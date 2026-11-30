@@ -462,7 +462,14 @@ export const STUFE_A: DrillSpec[] = [
     // Tangente und bleibt in ihr". Das war falsch: Mit -0,5 sind es 11 %
     // Zonenquote, mit mittigem Treffpunkt 27 %.
     zone: null,
-    skills: ['cut', 'position'],
+    // Nur noch 'cut' (0.20.2). Bis dahin stand hier auch 'position' - ein
+    // Rest aus der Zeit mit Zielzone, die 0.19.2 entfernt hat. Die
+    // Faehigkeiten einer Uebung heben das Rating (skills.ts) und steuern
+    // den Vorschlag des Coaches (coach.ts): Wer diese Uebung trifft, bekam
+    // damit eine Stellungsfaehigkeit gutgeschrieben, die kein einziger
+    // Versuch geprueft hat - ohne Zone fragt die Wertung nur, ob der Ball
+    // faellt. Kommt die Zone zurueck, kommt 'position' mit ihr.
+    skills: ['cut'],
     shotType: 'cut',
     // Aus Stufe B hierher gewechselt, von 4 auf 3 (0.20.1).
     //

@@ -74,8 +74,14 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Fassung einer der beiden Uebungen uebernommen hat, behaelt seine Stufe
  *    und seine Zahl; darauf weist der Hinweis auf die ueberarbeitete
  *    Vorlage hin (seedStamp).
+ * 13: "Mitteltasche im Schnitt" traegt nur noch die Faehigkeit 'cut'
+ *    (0.20.2). Die Stellungsfaehigkeit war ein Rest aus der Zeit mit
+ *    Zielzone (bis 0.19.2). Die Faehigkeiten heben das Rating (skills.ts)
+ *    und steuern den Vorschlag des Coaches (coach.ts) - auf einem Geraet,
+ *    das 12 geladen hat, schriebe die Uebung sonst weiter eine Faehigkeit
+ *    gut, die sie nicht prueft.
  */
-export const SEED_VERSION = 12
+export const SEED_VERSION = 13
 
 let running: Promise<void> | null = null
 

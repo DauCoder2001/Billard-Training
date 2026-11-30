@@ -6,6 +6,35 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.2 – 30.11.2026
+
+**„Mitteltasche im Schnitt" trägt nur noch die Fähigkeit „Schnittball".**
+Die Stellungsfähigkeit stand seit 0.19.2 ohne Grund dabei: Damals hat die
+Übung ihre Zielzone verloren, weil die Ruhelage des Weißen um 16 Zoll
+streute und keine Zone etwas verlangt hätte. Die Fähigkeit blieb stehen.
+
+Das ist nicht nur ein Schild. Die Fähigkeiten einer Übung heben das Rating
+(`skills.ts`) und steuern, was der Coach vorschlägt (`coach.ts`). Ohne Zone
+fragt die Wertung aber nur, ob der Ball fällt — wer die Übung traf, bekam
+eine Stellungsfähigkeit gutgeschrieben, die kein einziger Versuch geprüft
+hat. Kommt die Zone zurück, kommt die Fähigkeit mit ihr.
+
+`SEED_VERSION` steigt auf **13**: 12 ist mit 0.20.1 veröffentlicht worden,
+und auf einem Gerät, das sie geladen hat, schriebe die Übung sonst weiter
+gut, was sie nicht prüft.
+
+### Der zweite Fall bleibt stehen
+
+Dieselbe Lage hat **„Cluster öffnen"**: Fähigkeiten `position` und `stun`,
+Zielzone seit 0.19.2 keine — dort streut die Ruhelage nach dem Aufbrechen um
+23 bis 27 Zoll, bei jedem Effet und jedem Tempo. Die Übung ist nicht
+angefasst, weil sie anders liegt als die Mitteltasche: Ihre Aufgabe *ist*
+zur Hälfte eine Stellungsaufgabe — den Weißen so durch den Cluster schicken,
+dass er aufgeht —, und genau das wertet die App heute gar nicht, weder über
+eine Zone noch über die Trefferquote. Dort ist die Fähigkeit nicht zu viel,
+sondern die Wertung zu wenig. Das ist dieselbe Frage, die beim Kick zur
+Wertungsart „Nur Berührung" geführt hat, und sie steht weiter offen.
+
 ## 0.20.1 – 30.11.2026
 
 Zwei Übungen wechseln die Stufe. Es sind die beiden, die die Prüfung in

@@ -443,7 +443,7 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-wachsende-linie': 'cf4c4a54',
       'builtin-stop-lang': '0b1e6a69',
       'builtin-schnitt-45': 'fcb70158',
-      'builtin-mitteltasche-schnitt': '4955350e',
+      'builtin-mitteltasche-schnitt': '8f513b69',
       'builtin-bande-lang': 'd4e4fc19',
       'builtin-kombination-zwei': 'fdc0d3c1',
       'builtin-bandenball-fest': '048d5cac',
