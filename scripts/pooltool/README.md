@@ -59,6 +59,43 @@ Ein Lauf dauert etwa zehn Minuten (38 Übungen, je 100 Versuche, rund 90
 Millisekunden je Versuch). Beim allerersten Aufruf kommen etwa 20 Sekunden
 dazu: numba übersetzt die Physik in Maschinencode.
 
+### Was der Bericht von selbst meldet
+
+Unter der Tabelle steht ein Abschnitt **„Anzusehen"** mit zwei Prüfungen.
+Beide melden nur, sie urteilen nicht — entschieden wird je Übung von Hand.
+
+**Geht die Übung bei fehlerfreiem Stoß auf?** Ein Versuch ohne jede
+Streuung: gleiche Richtung, gleiches Tempo, gleicher Treffpunkt. Was hier
+misslingt, ist nicht schwer, sondern falsch aufgebaut — ein Mensch kann es
+dann auch nicht besser, und die gemessene Trefferquote sind Zufallstreffer
+der Streuung. Das ist die Prüfung, die den Kick über eine Bande gefunden
+hat: Er lochte fehlerfrei gestoßen null von fünf Mal ein, während vier
+andere Übungen der Schwierigkeit 8 fünf von fünf einlochten. Sie kostet
+einen Versuch je Übung.
+
+**Schwierigkeit gegen Messung.** Jede Übung wird mit dem Feld verglichen,
+das zwei Stufen leichter oder zwei Stufen schwerer bewertet ist. Misst sie
+besser als die Hälfte des leichteren Feldes, ist sie zu schwer bewertet —
+und umgekehrt. Gerechnet wird ohne angepasste Kurve: Eine Gerade durch
+Quoten zwischen 0 und 100 Prozent meldet sonst die leichteste und die
+schwerste Übung der Sammlung, nur weil eine Gerade dort nicht mehr passt.
+
+Steht eine gemeldete Übung schon am Rand des Schwierigkeitsbandes ihrer
+Stufe — A trägt 1 bis 4, B trägt 4 bis 6, C trägt 6 bis 8 (Konzept 3.1) —,
+schreibt der Bericht **„steht schon am Rand ihres Bandes"** dazu. Eine
+andere Zahl löst die Meldung dort nicht auf; die Antwort hieße, die Übung in
+eine andere Stufe zu stellen, und das ist eine Frage an den Aufbau der
+Sammlung. Verschwiegen wird die Meldung deswegen nicht — sie sagt nur, wohin
+sie gehört.
+
+Nicht verglichen werden Kick, Bandenball, Karambolage, Kombination und
+Safe. Dort bekommt die Nachrechnung den Punkt vorgegeben, den ein Mensch
+erst finden muss, und misst nur das Ausführen. Gemessen am 30.11.2026 über
+alle 38 Übungen: Wo das Zielen die Aufgabe ist, läuft die Schwierigkeit der
+gemessenen Quote entgegen (r = −0,57, wie es sein soll); bei diesen fünf
+läuft sie mit ihr (r = +0,58) — die Zahl sagt dort das Gegenteil dessen,
+was sie soll.
+
 ### Das Tempo steht in Tischlängen
 
 Bis 0.19.1 sagte die App zu `speed` nur „1..10", und was eine 6 in Metern je

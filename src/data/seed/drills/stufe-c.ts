@@ -101,13 +101,39 @@ export const STUFE_C: DrillSpec[] = [
     dist: 30,
     kickRail: 'bottom',
     zone: null,
-    mode: 'pocket',
+    // Gewertet wird die Beruehrung, nicht das Einlochen - so, wie der
+    // Hinweis es seit der ersten Fassung sagt. Bis 0.19.5 stand hier
+    // 'pocket', und die Uebung war damit nicht spielbar:
+    //
+    // * Fuenf fehlerfreie Stoesse - gleiche Richtung, gleiches Tempo,
+    //   gleicher Treffpunkt - lochen 0 von 5 ein und beruehren 5 von 5.
+    // * Von 161 Stossrichtungen in 0,05-Grad-Schritten lochen genau zwei
+    //   ein. Das Trefferfenster ist 0,05 Grad breit, und die gerechnete
+    //   Richtung liegt 0,38 Grad daneben - sieben Fensterbreiten entfernt.
+    // * Grund: spiegelRichtung (build.ts) spiegelt die Richtung an der
+    //   Bande. Eine echte Bande spiegelt nicht. Gemessen kommt der Weisse
+    //   unter 132,4 Grad an und geht unter 43,1 Grad ab, wo die Spiegelung
+    //   47,6 Grad verlangt. Der Objektball geht dadurch rund 16 Grad neben
+    //   der Linie zur Tasche ab.
+    //
+    // Die 7 Prozent Trefferquote des Berichts waren Zufallstreffer der
+    // Streuung. Beruehrt wird der Ball in 91 Prozent der Versuche.
+    mode: 'contact',
     skills: ['kick', 'bank'],
+    // Bleibt bei 8, obwohl die gewertete Beruehrung mit 91 Prozent die
+    // hoechste Quote der Stufe C ist. Offene Frage: Die Nachrechnung bekommt
+    // den Bandenpunkt vorgegeben und streut nur um ihn herum - sie misst das
+    // Ausfuehren, nicht das Finden. Genau das Finden ist hier aber die
+    // Faehigkeit ("Das Diamantensystem hilft beim Zielen"). Die 91 Prozent
+    // sagen deshalb nichts darueber, wie schwer die Uebung fuer einen
+    // Menschen ist; klaeren wuerde das nur ein Vergleich mit echten
+    // Ergebnissen aus Einheiten.
     shotType: 'kick',
     difficulty: 8,
     speed: 2.25,
     coachNotes:
-      'Zählt schon als Treffer, wenn der Objektball sauber getroffen wird. Das Diamantensystem hilft beim Zielen.',
+      'Zählt schon als Treffer, wenn der Objektball sauber getroffen wird – ob er dabei fällt, ' +
+      'entscheidet nach der Bande fast nur der Zufall. Das Diamantensystem hilft beim Zielen.',
   },
   {
     slug: 'karambolage',
@@ -123,8 +149,36 @@ export const STUFE_C: DrillSpec[] = [
     skills: ['carom'],
     shotType: 'carom',
     difficulty: 8,
-    speed: 2.5,
-    coachNotes: 'Die Abgangslinie des Weißen steht bei Stun senkrecht auf der Linie des Objektballs.',
+    // Ein Hauch Rueckzieher statt Stun. Mit Stun bei 2,5 Laengen fiel der
+    // Weisse in 59 von 250 Versuchen selbst, in einer eigenen Messung vom
+    // 28.11.2026 zu 75 % in die Mitte oben und in 55 von 73 Faellen ohne
+    // jede Bande: Der zweite Ball liegt 5,8 Zoll vor dieser Tasche an der
+    // Bande - der gerechnete Punkt auf der Tangente liegt 0,5 Zoll
+    // ausserhalb des Tisches und wird auf die Bande geschoben -, und die
+    // Stun-Tangente zeigt an ihm vorbei ins Loch. Mit 2,25 Laengen und
+    // -0,35 sind es 15 von 250, die Guete steigt von 22 auf 27 % und die
+    // Streuung sinkt von 16,8 auf 8,0 Zoll.
+    //
+    // Was der Bericht nicht messen kann, ist der Karambol selbst. Eigens
+    // gezaehlt, je 250 Versuche (28.11.2026): Mit Stun wurde der zweite
+    // Ball in 44 % getroffen, mit 2,25 / -0,35 in 72 %, und die ganze
+    // Aufgabe - Karambol, Treffer, kein Kratzer - gelingt in 23 % statt in
+    // 8 %.
+    //
+    // Den zweiten Ball naeher zu legen hilft nicht: Bei carom 18 und 16
+    // wird er in 72 bzw. 82 % getroffen, aber der Weisse prallt von ihm in
+    // die Mitteltasche ab (82 bzw. 87 % Kratzer). Geprueft wurden die
+    // Abstaende 12 bis 22 und die Tempi 2,0 bis 2,5 mit Drall 0 bis -0,5;
+    // 2,25 / -0,35 hat von allen den kleinsten Kratzeranteil.
+    //
+    // Offen: Gewertet wird hier der gefallene Objektball, und der faellt
+    // bei jeder gemessenen Variante nur in 22 bis 24 %. Die Aufgabe der
+    // Uebung ist aber der Karambol - dieselbe Frage wie beim Kick.
+    speed: 2.25,
+    spin: { x: 0, y: -0.35 },
+    coachNotes:
+      'Nicht ganz mit Stun: Ein Hauch Rückzieher nimmt den Weißen von der Tangente weg, ' +
+      'die sonst knapp an dem zweiten Ball vorbei in die Mitteltasche zeigt.',
   },
   {
     // Der Slug heisst weiter "links", damit gespeicherte Einheiten und

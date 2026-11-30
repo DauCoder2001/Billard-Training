@@ -6,6 +6,426 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.0 – 30.11.2026
+
+Sieben Übungen, bei denen die Messung einen Fehler im Aufbau zeigte und nicht
+nur eine hohe Schwierigkeit — und eine Prüfung, die solche Fehler künftig von
+selbst meldet. Drei der sieben hat sie gleich selbst gefunden, und zwei
+Schwierigkeitszahlen hat sie auf die gemessene Stelle gerückt.
+
+### Der Kick
+
+Im Hinweis zu „Kick über eine Bande" steht seit der ersten Fassung: „Zählt
+schon als Treffer, wenn der Objektball sauber getroffen wird." Gewertet wurde
+trotzdem nur das Einlochen. Und das ist an dieser Übung nicht zu leisten:
+
+| | |
+|---|---|
+| Fünf fehlerfreie Stöße — gleiche Richtung, gleiches Tempo, gleicher Treffpunkt | **0 von 5 gefallen**, 5 von 5 berührt |
+| Von 161 Stoßrichtungen in 0,05-Grad-Schritten lochen ein | **genau zwei** |
+| Breite des Trefferfensters | **0,05 Grad** |
+| Abstand der gerechneten Richtung davon | **0,38 Grad** — sieben Fensterbreiten |
+
+Zum Vergleich: Dieselben fünf fehlerfreien Stöße lochen beim 75-Grad-Schnitt,
+bei der Karambolage, beim Cluster und beim langen Rückzieher 5 von 5 ein. Der
+Kick war die einzige Übung, die auch bei perfektem Stoß nicht aufgeht.
+
+Der Grund steckt im Aufbau: `spiegelRichtung` spiegelt die Stoßrichtung an der
+Bande. Eine echte Bande spiegelt nicht. Gemessen kommt der Weiße unter 132,4
+Grad an und geht unter 43,1 Grad ab, wo die Spiegelung 47,6 Grad verlangt — 4,5
+Grad daneben. Der Objektball geht dadurch rund 16 Grad neben der Linie zur
+Tasche ab. Die 7 % Trefferquote im Bericht waren Zufallstreffer der Streuung.
+
+### Neu
+
+- **Wertungsart „Nur Berührung".** Sie wertet, dass der Objektball getroffen
+  wurde, nicht ob er fällt — die Fähigkeit, die ein Kick wirklich übt, und die
+  Art, wie ein Kick im Spiel beurteilt wird. Im Baukasten steht sie als vierte
+  Wahl neben „Nur Einlochen", „Nur Position des Weißen" und „Einlochen und
+  Position". Am Tisch heißen die Knöpfe „Getroffen" und „Verfehlt"; nach der
+  Lage des Weißen wird nicht gefragt, weil sie in keine Punkte eingeht.
+- **Der Kick nutzt sie.** Seine gemessene Güte steigt damit von 7 % auf 88 %.
+
+### Behoben
+
+- **Die Wertung einer Übung gilt auch ohne Zielzone.** `build.ts` setzte
+  `mode: zone === null ? 'pocket' : …` — die fehlende Zielzone gewann über die
+  Angabe der Übung. Der Kick trug dadurch „Nur Einlochen", obwohl er eine
+  Wertung verlangt, die gar keine Zone braucht. Jetzt gewinnt die Angabe, und
+  die Zielzone entscheidet nur dort, wo keine gemacht wurde. An den übrigen 37
+  Übungen ändert sich nichts.
+- **„Gewertet wird …" kennt alle vier Arten.** Der Satz auf der Stoßseite kam
+  aus einer Kette von Fragezeichen, deren letzter Zweig „Treffer und Lage des
+  Weißen" sagte — die Berührung wäre dort stillschweigend falsch beschrieben
+  worden. Jetzt steht eine Tabelle über alle Wertungsarten, die das Typprüfen
+  vollständig hält.
+- **Die Nachrechnung misst, was die App wertet.** `nachrechnen.py` prüfte bei
+  jeder Übung außer der Safe die Tasche. Beim Kick maß sie damit ein 0,05 Grad
+  breites Trefferfenster, also Glück statt Können.
+
+### Der Weiße fällt zu oft
+
+Vier Übungen schicken den Weißen in über 20 % der Versuche selbst ins Loch.
+Nachgemessen wurde bei allen vier, in welche Tasche er fällt und nach wie
+vielen Banden — bei zwei davon ist die Ursache ein Fehler im Aufbau, der sich
+ohne jeden Verlust beheben lässt.
+
+- **„Mitteltasche im Schnitt" spielt 2,25 statt 2,75 Tischlängen.** Die 2,75
+  waren ein Rest aus der Zeit, als die Übung noch eine Zielzone hatte; die
+  wurde in 0.19.2 entfernt, das Tempo blieb stehen. Der Weiße folgte dem Ball
+  hinterher in die Ecke unten rechts — zu 81 % dorthin, in 28 von 58 Fällen
+  ohne jede Bande.
+
+  | | 2,75 Längen | 2,25 Längen |
+  |---|---|---|
+  | Trefferquote | 88 % | **88 %** |
+  | Weißer gefallen | 66 von 250 | **1 von 250** |
+  | Güte | 65 % | **88 %** |
+  | Streuung der Ruhelage | 15,7" | **6,9"** |
+
+  Die Trefferquote ändert sich nicht — nur der Kratzer verschwindet. Bei 1,75
+  und 1,25 Längen gilt dasselbe mit noch weniger Streuung.
+
+- **Die „Karambolage" spielt 2,25 Längen mit einem Hauch Rückzieher.** Der
+  zweite Ball liegt 5,8 Zoll vor der Mitteltasche oben, an der Bande: Der
+  gerechnete Punkt auf der Stun-Tangente liegt 0,5 Zoll außerhalb des Tisches
+  und wird auf die Bande geschoben. Die Tangente zeigt damit an ihm vorbei ins
+  Loch — der Weiße fiel in 59 von 250 Versuchen, zu 75 % in genau diese
+  Tasche und in 55 von 73 Fällen ohne jede Bande.
+
+  Dabei fiel auf, dass der Bericht diese Übung nie an ihrer eigenen Aufgabe
+  geprüft hat: Er zählt den gefallenen Objektball, die Aufgabe ist aber „Der
+  Weiße springt vom ersten Ball ab und trifft den zweiten." Eigens gezählt, je
+  250 Versuche:
+
+  | | mit Stun (2,5) | 2,25 mit −0,35 |
+  |---|---|---|
+  | Zweiter Ball getroffen | 44 % | **72 %** |
+  | Weißer gefallen | 29 % | **8 %** |
+  | Ganze Aufgabe gelungen | 8 % | **23 %** |
+
+  Der Hinweis verlangte bisher Stun — und genau Stun schickt den Weißen ins
+  Loch. Jetzt steht dort, dass ein Hauch Rückzieher ihn von der Tangente
+  nimmt. Den zweiten Ball näher zu legen hilft nicht: Bei den Abständen 18 und
+  16 wird er in 72 bzw. 82 % getroffen, aber der Weiße prallt von ihm in die
+  Mitteltasche ab (82 bzw. 87 % Kratzer). Geprüft wurden die Abstände 12 bis 22
+  und die Tempi 2,0 bis 2,5 mit Drall 0 bis −0,5.
+
+- **„Schnittball 45 Grad" spielt 1,25 statt 2,25 Tischlängen, mit neuer
+  Zielzone.** Der Weiße lief über die untere Bande in die Mitteltasche — zu
+  97 % dorthin, nach genau einer Bande.
+
+  | | 2,25 Längen | 1,25 Längen |
+  |---|---|---|
+  | Trefferquote | 21 % | **21 %** |
+  | Weißer gefallen | 67 von 250 | **0 von 250** |
+  | In der Zielzone | 49 % | **83 %** |
+  | Güte | 8 % | **18 %** |
+  | Streuung der Ruhelage | 4,7" | **3,5"** |
+
+  Gemessen in Stufen von 1,0 bis 2,25 Längen, je 250 Versuche: Ab 1,125 Längen
+  ist die Trefferquote konstant bei 26 %, der Kratzer wächst von 0 über 22 auf
+  30 %. Jede Stufe mehr Tempo kauft also **keinen einzigen Treffer** und
+  bezahlt nur den Weißen. Nach unten gibt es eine echte Kante bei 1,0 Längen:
+  Dort fällt nur noch in 8 %, obwohl der Objektball ankommt — die Fehlversuche
+  bleiben im Mittel 4,8 Zoll vor der Tasche liegen (bei 2,25 Längen sind es 45
+  Zoll), er hängt in den Backen. 1,25 Längen liegen eine Stufe darüber.
+
+  Die Zielzone wandert von (40 / 30) auf **(57 / 18) mit Radius 6** — dorthin,
+  wo der Weiße bei diesem Tempo wirklich zur Ruhe kommt, 20 Zoll von der
+  nächsten Tasche entfernt. Der Hinweis sagt jetzt, wofür das Tempo da ist:
+  genug, damit der Ball ankommt, aber keins darüber.
+
+  Der Radius ist gemessen gewählt, nicht geschätzt. Ein einzelner
+  Zufallsstartwert trügt hier — zwei Läufe gaben bei Radius 8 einmal 91 und
+  einmal 100 %. Über sechs Startwerte zu je 250 Versuchen (1500 Versuche, 384
+  gelocht, kein einziger gefallener Weißer) läuft die Kurve so:
+
+  | Radius | r3 | r4 | r5 | **r6** | r7 | r8 |
+  |---|---|---|---|---|---|---|
+  | In der Zielzone | 55 % | 69 % | 79 % | **86 %** | 92 % | 95 % |
+
+  85 % ist der Median aller 23 Übungen mit Zielzone — Radius 6 trifft ihn.
+  Mit Radius 8 hätte die Zone nichts mehr gefragt.
+
+### Zwei Fragen, die auseinanderfallen
+
+Bei der Safe ist die Tasche reine Konstruktion — der Ball soll nicht fallen,
+deshalb steht dort seit 0.19.5 keine „Zieltasche" mehr. Beim Kick wird auf die
+Tasche gespielt, die Punkte gibt es nur schon vorher. Die Zieltasche bleibt
+also stehen, die Trefferquote wird zum Strich. Dafür gibt es jetzt zwei
+getrennte Fragen im Code: `pocketCounts` („gibt das Einlochen Punkte?") und
+`pocketIsAim` („ist die Tasche das Ziel?").
+
+### Der Bericht prüft sich selbst
+
+Die Nachrechnung meldet jetzt von selbst, was anzusehen ist — in einem
+Abschnitt **„Anzusehen"** unter der Tabelle und in einer Zeile auf der
+Konsole.
+
+- **Geht die Übung bei fehlerfreiem Stoß auf?** Ein Versuch ohne jede
+  Streuung. Was dort misslingt, ist nicht schwer, sondern falsch aufgebaut.
+  Genau so ist der Kick aufgefallen — und genau so hätte er beim ersten Lauf
+  auffallen müssen. Gegengeprüft: Mit der alten Wertung „Einlochen" meldet
+  die Prüfung ihn wieder.
+- **Schwierigkeit gegen Messung.** Jede Übung gegen das Feld, das zwei
+  Stufen leichter oder schwerer bewertet ist. Kick, Bandenball, Karambolage,
+  Kombination und Safe bleiben außen vor: Dort bekommt die Nachrechnung den
+  Punkt vorgegeben, den ein Mensch erst finden muss. Gemessen über alle 38
+  Übungen läuft die Schwierigkeit dort der Messung **entgegen** (r = +0,58),
+  während sie ihr sonst folgt (r = −0,57).
+
+Der erste Lauf meldet vier Übungen zur Ansicht — und **zwei, die bei
+fehlerfreiem Stoß nicht aufgehen**:
+
+- **„Mitteltasche aus der Entfernung"** (Stufe A, Schwierigkeit 4) steht auf
+  0,5 Tischlängen. Dort fallen 30 %, und die Fehlversuche bleiben im Median
+  4,4 Zoll vor der Tasche liegen — der Ball kommt an und hängt in den
+  Backen. Bei 0,75 Längen fallen **95 %**. Über ±2 Grad Zielabweichung lochte
+  bei 0,5 Längen keine einzige Richtung ein: Die 32 % im Bericht sind
+  Zufallstreffer der Tempostreuung.
+- **„Bandenball über die Langbande"** (Stufe B, Schwierigkeit 5) hat sein
+  Trefferfenster bei −0,15 bis −0,05 Grad. Die gezeichnete Ziellinie liegt
+  bei 0 Grad — also **außerhalb des eigenen Fensters**. Wer genau dorthin
+  zielt, wohin die App zeigt, locht nie ein.
+
+Beide sind behoben:
+
+- **„Mitteltasche aus der Entfernung" spielt 0,75 statt 0,5 Tischlängen**,
+  und die Zielzone wandert von (50 / 16,25) auf (50 / 11,75) mit. Sie ist
+  damit die Übung, die sich am stärksten ändert:
+
+  | | 0,5 Längen | 0,75 Längen |
+  |---|---|---|
+  | Trefferquote | 32 % | **99 %** |
+  | Güte | 32 % | **99 %** |
+  | Abstand Zone ↔ Ruhelage | 2,2" | **0,2"** |
+
+  1,0 Längen lochen ebenso in 95 %, lassen den Weißen aber nur noch 4,9 Zoll
+  vor der Tasche liegen statt 11,7; bei 1,25 fällt er in 41 % selbst.
+
+- **„Bandenball über die Langbande": der Objektball liegt auf (60 / 32)
+  statt (60 / 36).** Die Geometrie war nicht falsch — gespiegelt wird seit
+  0.19.1 richtig an der Umkehrlinie. Eine echte Bande spiegelt aber nur bei
+  einem bestimmten Einfallswinkel sauber. Gemessen bei 2,25 Tischlängen, je
+  nach Abstand des Balles von der Bande:
+
+  | Objektball | Abstand zur Bande | Einfall | Mitte des Trefferfensters |
+  |---|---|---|---|
+  | y = 26 | 24" | 61,3° | +0,140° |
+  | y = 30 | 20" | 59,9° | +0,045° |
+  | **y = 32** | **18"** | **59,1°** | **0,000°** |
+  | y = 36 (bisher) | 14" | 57,4° | −0,105° |
+  | y = 43 | 7" | 54,2° | −0,325° |
+
+  Bei rund 59 Grad Einfall spiegelt diese Bande wirklich. Die Lage in der
+  Breite ändert daran fast nichts (x von 48 bis 72 gemessen: −0,075 bis
+  −0,115 Grad) — es ist der Winkel, nicht die Stelle. Auf (60 / 32) liegt
+  die gezeichnete Ziellinie genau in der Mitte ihres eigenen Fensters.
+
+  **Die Trefferquote ändert das nicht** (19 % vorher, 18 % nachher, das ist
+  Rauschen). Das Fenster ist mit 0,17 Grad das zweitengste der Sammlung, und
+  gegen 0,35 Grad Zielstreuung kommt auch eine mittige Lage nicht weiter.
+  Behoben ist etwas anderes: Wer genau dorthin zielt, wohin die App zeigt,
+  hatte vorher die schlechteste Aussicht und hat jetzt die beste. Der Hinweis
+  sagt dazu jetzt auch die Richtung — weniger Kraft lässt den Ball länger
+  herauskommen, nicht nur mehr Kraft kürzer.
+
+Nach beiden Änderungen bestehen **alle 38 Übungen** den fehlerfreien Stoß.
+
+### Die Einstufung
+
+Die zweite Prüfung hatte fünf Übungen gemeldet. Nachgemessen wurde jede
+einzeln, und jede hat einen anderen Grund: Bei zwei war die Zahl falsch, bei
+zwei verbietet das Band der Stufe die richtige Zahl, und bei einer war nicht
+die Zahl das Problem, sondern die Zielzone.
+
+Danach meldet die Prüfung nur noch die zwei, bei denen sie selbst dazusagt,
+dass eine andere Zahl sie nicht auflöst.
+
+**Geändert:**
+
+- **„Mitteltasche aus der Entfernung" steht auf 2 statt 4.** Mit dem
+  berichtigten Tempo hat sie das zweitbreiteste Trefferfenster der ganzen
+  Sammlung — 1,48 Grad, hinter „Gerader Ball nah" (1,68 Grad,
+  Schwierigkeit 1) und vor „Mitteltasche gerade" (1,28 Grad,
+  Schwierigkeit 3). Die Güte liegt mit 99 % gleichauf mit dem geraden Ball
+  nah. Eine 4 stand über dem ganzen Feld, das zwei Stufen leichter bewertet
+  ist (56 %).
+- **„Ball an der Bande gerade" steht auf 3 statt 4.** Güte 67 %, Fenster
+  1,03 Grad — beides im oberen Drittel der Stufe A. Keine 2, weil die Bande
+  eine eigene Fähigkeit ist: Der Ball wirkt voller, als er ist, und das
+  misst die Nachrechnung nicht mit.
+
+Bei dieser Übung ist dabei eine alte offene Frage beantwortet. Die Mitte
+ihres Trefferfensters liegt bei **+0,38 Grad**, also nicht auf der
+gezeichneten Linie — das sah nach demselben Fehler aus wie beim Bandenball.
+Es ist das Gegenteil. Gemessen mit dem Objektball in verschiedenen Abständen
+zur Bande:
+
+| Lücke zur Bande | Fenster | Mitte | von … bis |
+|---|---|---|---|
+| **1,38" (wie gebaut)** | **1,03°** | **+0,38°** | −0,13 … +0,88 |
+| 2,38" | 0,93° | +0,30° | −0,15 … +0,75 |
+| 3,88" | 0,62° | +0,15° | −0,15 … +0,45 |
+| 4,88" | 0,48° | +0,05° | −0,18 … +0,28 |
+| 8,88" | 0,38° | +0,00° | −0,18 … +0,18 |
+
+Nach unten endet das Fenster immer bei rund −0,15 Grad, ganz gleich wo der
+Ball liegt. Was die Bande hinzugibt, liegt **allein auf der vollen Seite**:
+Wer zu voll trifft, dem führt sie den Ball trotzdem in die Tasche. Je näher
+der Ball an ihr liegt, desto mehr — von 0,38 auf 1,03 Grad, also fast das
+Dreifache. Genau das meint der Hinweis mit „Hier hilft die Bande", und jetzt
+steht die Zahl dazu.
+
+**Nicht geändert, weil das Band es nicht trägt:**
+
+- **„Mitteltasche im Schnitt" bleibt 4**, obwohl die Messung für 3 spricht:
+  88 % Güte und mit 1,15 Grad das breiteste Fenster aller Schnittbälle,
+  gleichauf mit „Mitteltasche gerade" (1,28 Grad, Schwierigkeit 3).
+- **„Schnittball 45 Grad" bleibt 6**, obwohl die Messung für 7 spricht: Sein
+  Fenster von 0,23 Grad ist dasselbe wie beim „Rückzieher lang" und beim
+  „Cluster öffnen" — beide mit 8 bewertet —, und 18 % Güte liegen unter dem
+  Feld, das zwei Stufen schwerer bewertet ist (24 %).
+
+Stufe B trägt 4 bis 6 (Konzept 3.1), und beide stehen schon am Rand ihres
+Bandes: die eine unten, die andere oben. Tiefer oder höher ginge nur mit
+einem Wechsel der Stufe, und das ist eine Frage an den Aufbau der Sammlung,
+nicht an diese Zahl. **Der Bericht sagt das jetzt selbst dazu** — eine
+Meldung mit dem Zusatz „steht schon am Rand ihres Bandes" ist keine
+Einstufungsfrage mehr.
+
+**Die Zahl bleibt, die Übung ist geändert:**
+
+**„Schnittball 15 Grad" behält seine 3, spielt aber 2,0 statt 4,25 Längen,
+und die Zielzone wandert von (60 / 12) r8 auf (82 / 34) r5,5.** Die Prüfung
+hatte sie als zu leicht bewertet gemeldet (16 % Güte gegen 20 % im Feld zwei
+Stufen höher). Die Ursache lag nicht in der Einstufung, sondern in der Zone.
+
+Die ganze Tempoleiter, je 250 Versuche:
+
+| Tempo | Treffer | In der Zone | Güte | Weißer fällt |
+|---|---|---|---|---|
+| 1,0 | **43 %** | 0 % | 0 % | 0 |
+| 1,5 | 29 % | 0 % | 0 % | 0 |
+| 2,0 | 33 % | 0 % | 0 % | 0 |
+| 2,5 | 37 % | 0 % | 0 % | 7 |
+| 3,0 | 31 % | 0 % | 0 % | 87 |
+| 3,5 | 32 % | 0 % | 0 % | **125** |
+| 4,0 | 32 % | 27 % | 7 % | 29 |
+| **4,25 (bisher)** | 37 % | 47 % | **16 %** | 14 |
+| 4,5 | 33 % | 35 % | 11 % | 13 |
+
+**Die Trefferquote hängt nicht am Tempo** — sie liegt über die ganze Leiter
+zwischen 29 und 43 %. Die alte Zone dagegen wurde unter 3,75 Längen von
+keinem einzigen Versuch erreicht; sie allein erzwang das höchste Tempo der
+ganzen Stufe A, und dazwischen liegt ein Tal, in dem die Hälfte der Weißen
+selbst fällt (125 von 250 bei 3,5 Längen).
+
+**Der Aufbau war nie das Problem.** Das Trefferfenster ist bei jeder Stufe
+von 1,0 bis 2,5 Längen 0,33 Grad breit, voll und genau mittig — daraus
+folgen die Trefferquoten, und die Familie steht damit in einer Reihe:
+
+| Übung | Fenster | Trefferquote |
+|---|---|---|
+| Schnittball 10 Grad | 0,43° | 46 % |
+| Schnittball 20 Grad | 0,38° | 41 % |
+| Schnittball 15 Grad | 0,33° | 34 % |
+
+Nicht der Winkel macht die Reihenfolge, sondern die Länge: Der 15-Grad-Ball
+hat den weitesten Anlauf und den längsten Weg zur Tasche. Erst ab 3,5 Längen
+löst sich sein Fenster auf — bei 4,25 ist es über eine Spanne von 3,75 Grad
+**zu 85 % durchlöchert**. Was dort einlochte, traf nicht, weil gezielt
+wurde, sondern weil der Ball irgendwo absprang.
+
+**Warum 2,0 Längen und nicht sanfter.** Die Güte liegt auf jeder Stufe von
+1,0 bis 2,5 bei 30 bis 33 % — sie entscheidet nichts. Entschieden hat, ob
+die Zone die Tempostufen überhaupt auseinanderhält. Je Stufe die Zone auf
+die gemessene Ruhelage gelegt, den Radius genommen, der 85 % trägt, und dann
+dieselbe Zone gegen *alle* Stufen gehalten (je 750 Versuche):
+
+| Zone | gebaut für | trifft dort | nächstbeste Stufe |
+|---|---|---|---|
+| (90 / 31) r3,5 | 1,0 | 86 % | **1,75: 89 %** |
+| (89 / 30) r3,5 | 1,75 | 90 % | **1,0: 85 %** |
+| (94 / 30) r3 | 1,5 | 94 % | 1,25: 32 % |
+| **(82 / 34) r5,5** | **2,0** | **86 %** | **13 %** |
+
+Bei 1,0 und 1,75 Längen liegt der Weiße an derselben Stelle — er läuft
+dazwischen an die kurze Bande und kommt zurück. Eine Zone dort verlangt
+nichts, weil zwei verschiedene Tempi sie treffen. Bei 2,0 ist sie eindeutig.
+
+Gegengerechnet mit anderen Startwerten als bei der Suche (je 750 Versuche):
+
+| | 4,25 Längen, (60 / 12) r8 | 2,0 Längen, (82 / 34) r5,5 |
+|---|---|---|
+| Trefferquote | 38 % | 37 % |
+| In der Zone | 51 % | **86 %** |
+| Weißer fällt | **49** | **0** |
+| Falsche Tasche | 23 | 3 |
+| Güte | 18 % | **32 %** |
+
+Der fehlerfreie Stoß endet auf (82,3 / 33,6) — mitten in der neuen Zone. Der
+Hinweis sagt jetzt auch, was das Tempo tut: Der Weiße läuft an die kurze
+Bande und von dort zurück, ein Viertel mehr und er landet an der oberen
+Bande.
+
+### Was offen bleibt
+
+- **Ob zwei Übungen in Stufe B richtig stehen**, ist offen: „Mitteltasche im
+  Schnitt" misst sich wie eine 3, „Schnittball 45 Grad" wie eine 7, und
+  beide stehen am Rand des Bandes 4 bis 6. Das zu lösen hieße, sie in eine
+  andere Stufe zu stellen — eine Frage an den Aufbau der Sammlung.
+- **Das Trefferfenster des Bandenballs bleibt 0,17 Grad breit.** Gegen
+  0,35 Grad Zielstreuung sind das rund 19 % Trefferquote, und daran ändert
+  die Lage nichts. Ob eine Übung, deren Fähigkeit das Finden des
+  Bandenpunktes ist, am Einlochen gemessen werden soll, ist dieselbe Frage,
+  die beim Kick zur Wertungsart „Nur Berührung" geführt hat.
+
+- **„Position in die Kitchen" behält ihre 21 % Kratzer.** Sie sind der Preis
+  der Aufgabe: Die Tangente des 20-Grad-Anschnitts zeigt fast genau auf die
+  Mitteltasche oben (83 % der Kratzer gehen dorthin, 42 von 53 ohne Bande),
+  und über 30 Zoll Anlauf ist der Rückzieher so weit aufgebraucht, dass der
+  Stoß wie Stun läuft. Jede gemessene Alternative verliert an der Zielzone
+  mehr, als sie am Kratzer gewinnt: 3,5 Längen mittig kommen auf 2 % Kratzer,
+  aber 28 % Zonenquote statt 81 %, und die Güte fällt von 23 auf 11 %.
+- **Die 21 % Trefferquote beim Schnittball 45 Grad sind kein Fehler.** Der
+  Aufbau ist sauber: Fehlerfrei gestoßen fällt der Ball 5 von 5, und das
+  Trefferfenster liegt mittig bei +0,00 Grad. Es ist nur 0,23 Grad breit,
+  gegen 0,35 Grad Streuung in der Stoßrichtung — daraus folgen die 21 %.
+  Nicht der Schnittwinkel macht das, sondern die Länge: Gemessen über die
+  Sammlung hat „Mitteltasche im Schnitt" mit 35 Grad das breiteste Fenster
+  aller Schnittbälle (1,15 Grad), weil ihr Objektball nur 17 Zoll zu laufen
+  hat statt 34.
+- **Gewertet wird bei der Karambolage der gefallene Objektball**, und der
+  fällt bei jeder gemessenen Variante nur in 22 bis 29 %. Die Aufgabe der
+  Übung ist aber der Karambol — dieselbe Frage, die beim Kick zur Wertungsart
+  „Nur Berührung" geführt hat.
+- **Eine Zielzone für „Mitteltasche im Schnitt" ist wieder denkbar.** Der Satz
+  „Diese Übung ist nicht zu stellen" stand auf 16 Zoll Streuung; bei 2,25
+  Längen sind es 6,9 Zoll, Ruhelage (64,8 / 42,1). Welche Zone das wäre, ist
+  nicht gemessen.
+- **Die Schwierigkeit 8 bleibt stehen**, obwohl die gewertete Berührung mit
+  91 % die höchste Quote der Stufe C ist. Die Nachrechnung bekommt den
+  Bandenpunkt vorgegeben und streut nur um ihn herum — sie misst das
+  Ausführen, nicht das Finden. Genau das Finden ist hier aber die Fähigkeit.
+  Die 91 % sagen deshalb nichts darüber, wie schwer die Übung für einen
+  Menschen ist; klären würde das nur ein Vergleich mit echten Ergebnissen.
+- **Der gezeichnete Weg des Objektballs** führt weiter bis in die Ecke oben
+  rechts. Anders als bei der Safe widerspricht das keinem Hinweis — dorthin
+  wird gespielt. Die gerechnete Richtung liegt aber 0,38 Grad neben der, die
+  wirklich einlocht. Das zu berichtigen hieße, den Bandenrückprall über alle
+  Tempostufen zu messen, denn er hängt an Tempo und Drall.
+- **Der Erfolg „Schweres Kaliber"** verlangt 80 % auf einer Übung der
+  Schwierigkeit 8 oder höher. Mit dem Kick ist das erstmals erreichbar; die
+  übrigen vier Übungen ab 8 liegen gemessen bei 12 %, 22 %, 24 % und 27 %.
+
+### Hinweis für eigene Fassungen
+
+Der Fingerabdruck des Kicks ändert sich — Wertung und Hinweis gehören zu den
+überwachten Bereichen. Wer ihn abgewandelt gespeichert hat, sieht beim nächsten
+Start „Vorlage überarbeitet". An den Ballpositionen ändert sich nichts.
+
 ## 0.19.5 – 27.11.2026
 
 Das Bild einer Übung soll sagen, was die Übung verlangt. Beim „Safe hinter

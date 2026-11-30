@@ -44,8 +44,23 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 10: Der Weg des Objektballs beim Safe endet dort, wo der Ball wirklich
  *    liegen bleibt, statt in der Ecke unten rechts (0.19.5). Das ist ein
  *    anderes Bild auf dem Tisch und erreicht ein Geraet nur so.
+ * 11: Sechs Uebungen berichtigt (0.20.0). Der Kick wertet die Beruehrung
+ *    statt des Einlochens - ohne diese Erhoehung bliebe er auf einem Geraet
+ *    unspielbar, weil er dort weiter das Einlochen verlangte (gemessen: zwei
+ *    von 161 Stossrichtungen lochen ein). Dazu drei neue Tempi, bei denen
+ *    der Weisse nicht mehr selbst faellt: Mitteltasche im Schnitt,
+ *    Karambolage (zusaetzlich mit Rueckzieher) und Schnittball 45 Grad
+ *    (zusaetzlich mit neuer Zielzone). Und zwei, die bei fehlerfreiem Stoss
+ *    gar nicht aufgingen: Mitteltasche aus der Entfernung (mehr Tempo und
+ *    verschobene Zielzone) und Bandenball ueber die Langbande (der
+ *    Objektball liegt anders). Dazu der Schnittball 15 Grad: 2,0 statt 4,25
+ *    Tischlaengen und die Zielzone von (60 / 12) r8 auf (82 / 34) r5,5 -
+ *    die alte Zone war unter 3,75 Laengen nicht zu erreichen und erzwang
+ *    damit ein Tempo, bei dem 49 von 750 Weissen selbst fielen. Und zwei
+ *    Schwierigkeiten auf die gemessene Stelle gerueckt: Mitteltasche aus
+ *    der Entfernung von 4 auf 2, Ball an der Bande gerade von 4 auf 3.
  */
-export const SEED_VERSION = 10
+export const SEED_VERSION = 11
 
 let running: Promise<void> | null = null
 

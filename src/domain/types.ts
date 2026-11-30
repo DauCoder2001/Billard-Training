@@ -163,7 +163,17 @@ export interface ShotAttributes {
 
 // -------------------------------------------------------------- Bewertung --
 
-export const SCORING_MODES = ['pocket', 'position', 'pocket+position'] as const
+/**
+ * Die Wertungsarten einer Uebung.
+ *
+ * `contact` wertet allein, dass der Objektball getroffen wurde - nicht, ob
+ * er faellt. Das ist beim Kick die Aufgabe: nachgemessen am 27.11.2026
+ * lochen von 161 Stossrichtungen in 0,05-Grad-Schritten genau zwei ein, das
+ * Trefferfenster ist 0,05 Grad breit. Wer dort das Einlochen verlangt,
+ * verlangt Glueck. Die saubere Beruehrung gelingt in 91 Prozent der
+ * Versuche und ist die Faehigkeit, die geuebt wird.
+ */
+export const SCORING_MODES = ['pocket', 'contact', 'position', 'pocket+position'] as const
 
 export type ScoringMode = (typeof SCORING_MODES)[number]
 

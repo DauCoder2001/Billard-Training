@@ -257,6 +257,16 @@ den 65 % bereits abgezogen — die Güte multipliziert die Fehlversuche weg.
   nicht ob der Cluster aufgeht, und der Kick mit 7 % Treffern ist eher
   falsch aufgebaut als schwer. Eine Reihenfolge auf einer Messung, die man
   gerade anzweifelt, ist keine Verbesserung.
+
+  **Beim Kick hat sich der Verdacht bestaetigt** (0.20.0, 27.11.2026): Bei
+  fehlerfreiem Stoß fallen 0 von 5, von 161 Stoßrichtungen in
+  0,05-Grad-Schritten lochen genau zwei ein, und die gerechnete Richtung
+  liegt 0,38 Grad daneben — sieben Fensterbreiten. Die Übung wertet jetzt
+  die Berührung, wie ihr Hinweis es immer schon sagte; die Güte steigt von
+  7 % auf 88 %. Die **Schwierigkeit 8 bleibt trotzdem stehen**: die
+  Nachrechnung bekommt den Bandenpunkt vorgegeben und misst damit das
+  Ausführen, nicht das Finden — und das Finden ist hier die Fähigkeit.
+  Beim Cluster steht der zweite Zweifel unverändert.
 - **Schnittball 15 Grad** behält seine 3, obwohl er mit 16 % Güte die
   schwerste Übung der Stufe A ist. Dort ist nicht die Schwierigkeit das
   Problem, sondern das Tempo: 4,25 Tischlängen — Anstoßtempo — für einen
@@ -264,9 +274,10 @@ den 65 % bereits abgezogen — die Güte multipliziert die Fehlversuche weg.
   Aufbau, eigene Messung.
 - **Der sehr dünne Schnitt mit 75 Grad** behält seine 9, obwohl das Band der
   Stufe C bei 8 endet. Das Konzept nennt ihn namentlich als die gewollte
-  Ausnahme, und gemessen ist er dort auch die zweitschwerste Übung (12 %
-  Güte, nur der Kick liegt darunter). Die Prüfung schreibt die Ausnahme
-  jetzt fest, damit sie nicht aus Versehen verschwindet.
+  Ausnahme, und gemessen ist er dort mit 12 % Güte auch die schwerste
+  Übung — seit der Kick die Berührung wertet und nicht mehr an einem
+  0,05 Grad breiten Trefferfenster hängt (0.20.0). Die Prüfung schreibt die
+  Ausnahme jetzt fest, damit sie nicht aus Versehen verschwindet.
 - **„Schweres Kaliber".** Nach dem Umzug des Safes gibt es fünf Übungen mit
   Schwierigkeit 8 oder höher; die beste davon schließt der gerechnete
   Spieler mit 28 Punkten ab, verlangt sind 80. Der Erfolg war aber auch
@@ -283,9 +294,23 @@ den 65 % bereits abgezogen — die Güte multipliziert die Fehlversuche weg.
   daneben zählen noch mit. Genau diese Lücke hat 0.19.3 geschlossen: der
   Safe trägt die 6 und zählt für den Erfolg nicht mehr mit.
 
-  **Der Erfolg selbst bleibt offen.** Entweder die Punktschwelle sinkt, oder
-  er hängt künftig an der Stufe statt an der Zahl. Keine
-  Schwierigkeitsfrage.
+  **Der Erfolg selbst bleibt offen** — aber nicht mehr unerreichbar. Die
+  50-Prozent-Schwelle, die am 27.11.2026 vorgeschlagen war, ist
+  zurückgezogen: 50 liegt zwischen „Im Aufbau" (40) und „Sicher" (60), der
+  schwerste Erfolg wäre für ein Ergebnis vergeben, das die App selbst
+  mittelmäßig nennt. Stattdessen ist mit 0.20.0 die Übung berichtigt worden,
+  an der es hing. Der Kick trägt weiter die 8 und erreicht gewertet 88 %
+  Güte — damit ist „Schweres Kaliber" erstmals über eine Übung erreichbar,
+  die auch spielbar ist. Die übrigen vier ab Schwierigkeit 8 liegen bei
+  12 %, 22 %, 24 % und 27 %.
+
+  Zur Klarstellung, weil es anders im Umlauf war: **Die Schwellen stehen
+  heute nicht je Übung.** Alle 38 tragen dieselben 40/60/80/90 aus einer
+  einzigen Zeile (`build.ts`, `thresholds: { ...DEFAULT_THRESHOLDS }`). Das
+  Datenmodell erlaubt eigene Schwellen, benutzt werden sie nirgends. Und der
+  Erfolg prüft `s.score >= 80` fest verdrahtet, statt
+  `thresholds.advanced` der Übung zu lesen — heute dasselbe Ergebnis, aber
+  zwei Quellen für eine Zahl.
 
 Der Grundsatz aus dem Konzept (3.1) gilt weiter: **Das Thema bestimmt die
 Stufe, die Schwierigkeit ordnet innerhalb der Stufe.** Also wird nicht die

@@ -144,6 +144,68 @@ describe('Eine Uebung mit Sperrzone', () => {
   })
 })
 
+describe('Die Knoepfe, wenn nur die Beruehrung zaehlt', () => {
+  // Beim Kick ueber eine Bande ist das Einlochen nicht zu leisten: von 161
+  // Stossrichtungen lochen zwei ein. Gewertet wird der saubere Treffer am
+  // Ball, und genau das fragen die Knoepfe.
+  beforeEach(async () => {
+    const basis = stoss()
+    await db.shots.put({
+      ...basis,
+      scoring: { ...basis.scoring, mode: 'contact', targetZone: null },
+    })
+  })
+
+  it('fragt nach dem Treffer am Ball, nicht nach der Tasche', async () => {
+    zeige(<TrainPage />, ORT)
+    expect(await screen.findByRole('button', { name: 'Getroffen' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Verfehlt' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Eingelocht' })).toBe(null)
+    expect(screen.queryByRole('button', { name: 'Ball liegt' })).toBe(null)
+  })
+
+  it('verlangt keine Lage des Weissen', async () => {
+    // Sie geht in keine Punkte ein. Ein Knopf, der erst nach einem Tipp auf
+    // den Tisch freigibt, waere hier eine Huerde ohne Zweck.
+    zeige(<TrainPage />, ORT)
+    const knopf = async (name: string) =>
+      ((await screen.findByRole('button', { name })) as HTMLButtonElement).disabled
+    expect(await knopf('Getroffen')).toBe(false)
+    expect(await knopf('Verfehlt')).toBe(false)
+    expect(screen.queryByText(/Auf den Tisch tippen/)).toBe(null)
+  })
+
+  it('schreibt beim Verfehlen die fehlende Beruehrung mit', async () => {
+    // Ohne sie bliebe `touched` undefined, und das heisst "nicht erfasst" -
+    // der verfehlte Stoss braechte dann die volle Punktzahl.
+    zeige(<TrainPage />, ORT)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Verfehlt' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Verfehlt' }))
+
+    await waitFor(async () => expect(await db.sessions.count()).toBe(1))
+    const [einheit] = await db.sessions.toArray()
+    expect(einheit.score).toBe(0)
+    expect(einheit.results.map((r) => r.touched)).toEqual([false, false])
+    expect(einheit.results.map((r) => r.points)).toEqual([0, 0])
+  })
+
+  it('gibt fuer den getroffenen Ball die volle Punktzahl', async () => {
+    zeige(<TrainPage />, ORT)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Getroffen' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Getroffen' }))
+
+    await waitFor(async () => expect(await db.sessions.count()).toBe(1))
+    const [einheit] = await db.sessions.toArray()
+    expect(einheit.score).toBe(100)
+    expect(einheit.results.map((r) => r.touched)).toEqual([true, true])
+    // Eingelocht wird nicht erfasst: die Trefferquote ist bei dieser
+    // Wertung kein Mass, und auf der Stossseite steht dafuer ein Strich.
+    expect(einheit.results.map((r) => r.pocketed)).toEqual([false, false])
+  })
+})
+
 describe('Die Knoepfe einer Safe', () => {
   // Bei einer Safe ist der gefallene Objektball der Fehlversuch. "Eingelocht"
   // waere dort die falsche Frage - und bis 0.19.3 der einzige Knopf, der

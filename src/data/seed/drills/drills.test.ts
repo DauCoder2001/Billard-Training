@@ -21,7 +21,14 @@ import {
 import { LEVELS } from '@/domain/types'
 import type { Ball, Level, Point, Shot, TargetZone } from '@/domain/types'
 import { feasibilityHints } from '@/domain/feasibility'
-import { attemptPoints, needsTouch, pocketCounts } from '@/domain/scoring'
+import {
+  attemptPoints,
+  needsCueBallEnd,
+  needsTouch,
+  pocketCounts,
+  pocketIsAim,
+  shotMode,
+} from '@/domain/scoring'
 import { SEED_VERSION } from '../../bootstrap'
 import { ANDERE_SEITE } from './build'
 import { RETIRED_IDS, SEED_SPECS, seedIdsSince, seedShots } from './index'
@@ -262,13 +269,44 @@ describe('mitgelieferte Uebungen', () => {
     // Die eine gewollte Ausnahme: der sehr duenne Schnitt mit 75 Grad hat 9,
     // gehoert thematisch aber nach C - ein duenner Schnitt ist eine
     // Spielsituation, keine Spezialtechnik (Konzept 3.1, dort namentlich
-    // genannt). Gemessen ist er in C auch die zweitschwerste Uebung: 12 %
-    // Guete, nur der Kick liegt darunter.
+    // genannt). Gemessen ist er in C mit 12 % Guete die schwerste Uebung -
+    // seit der Kick die Beruehrung wertet und damit nicht mehr an einem 0,05
+    // Grad breiten Trefferfenster haengt (0.20.0).
     expect(ausserhalb('C', 6, 8)).toEqual(['builtin-schnitt-75: 9'])
     // Und die Stufe B nutzt ihr Band aus: bis 0.19.2 trugen alle sieben
     // Uebungen die 6, obwohl ihre gemessene Guete von 65 % bis 8 % reicht.
     const b = shots.filter((s) => s.level === 'B')
     expect(new Set(b.map((s) => s.attributes.difficulty))).toEqual(new Set([4, 5, 6]))
+  })
+
+  it('wertet den Kick so, wie sein Hinweis es verlangt', () => {
+    // "Zaehlt schon als Treffer, wenn der Objektball sauber getroffen wird."
+    // Bis 0.19.5 verlangte die App trotzdem den gefallenen Ball - und das
+    // ist an dieser Uebung nicht zu leisten: Von 161 Stossrichtungen in
+    // 0,05-Grad-Schritten lochen genau zwei ein, bei fehlerfreiem Stoss
+    // fallen 0 von 5 (nachgerechnet am 27.11.2026 mit genau diesem Aufbau).
+    const kick = shots.find((s) => s.id === 'builtin-kick-eine-bande')
+    if (!kick) throw new Error('Kick ueber eine Bande fehlt in der Sammlung')
+    const punkte = (pocketed: boolean, touched?: boolean) =>
+      attemptPoints(kick.scoring, { pocketed, scratch: false, cueBallEnd: null, touched }, true)
+    // Beruehrt: volle Punkte, ob der Ball dabei faellt oder nicht.
+    expect(punkte(false, true)).toBe(10)
+    expect(punkte(true, true)).toBe(10)
+    // Verfehlt: keine. Ohne diesen Fall braechte der daneben gegangene
+    // Stoss dieselben Punkte wie der getroffene.
+    expect(punkte(false, false)).toBe(0)
+    // Ein gefallener Ball wurde zwangslaeufig getroffen - auch wenn die
+    // Beruehrung nicht eigens erfasst wurde (alte Einheiten).
+    expect(punkte(true)).toBe(10)
+    expect(punkte(false)).toBe(10)
+    // Erfasst werden muss die Beruehrung, nicht die Lage des Weissen: die
+    // geht hier in keine Punkte ein.
+    expect(needsTouch(kick)).toBe(true)
+    expect(needsCueBallEnd(kick)).toBe(false)
+    // Die Zielzone fehlt, und trotzdem bleibt es bei der Beruehrung. Bis
+    // 0.19.5 machte die fehlende Zone in build.ts jede Wertung zu 'pocket'.
+    expect(kick.scoring.targetZone).toBe(null)
+    expect(shotMode(kick)).toBe('contact')
   })
 
   it('wertet die Safe so, wie ihr Hinweis es verlangt', () => {
@@ -289,19 +327,30 @@ describe('mitgelieferte Uebungen', () => {
     expect(pocketCounts(safe)).toBe(false)
   })
 
-  it('kennt genau eine Uebung, bei der das Einlochen nicht zaehlt', () => {
-    // Die Sonderwertung ist fuer Safes gedacht. Kaeme sie bei einer Uebung
-    // dazu, die eigentlich einlochen will, waere das kein neues Feld,
-    // sondern ein Fehler im Aufbau.
+  it('kennt genau zwei Uebungen, bei denen das Einlochen keine Punkte gibt', () => {
+    // Die Sonderwertungen sind fuer die Safe und den Kick gedacht. Kaeme
+    // eine davon bei einer Uebung dazu, die eigentlich einlochen will, waere
+    // das kein neues Feld, sondern ein Fehler im Aufbau.
     const ohne = shots.filter((s) => !pocketCounts(s))
-    expect(ohne.map((s) => s.id)).toEqual(['builtin-safe-hinter-ball'])
+    expect(ohne.map((s) => `${s.id}: ${shotMode(s)}`)).toEqual([
+      'builtin-kick-eine-bande: contact',
+      'builtin-safe-hinter-ball: position',
+    ])
   })
 
-  it('schickt den Objektball in keine Tasche, wo das Einlochen nicht zaehlt', () => {
+  it('nennt nur bei der Safe die Tasche als blosse Konstruktionslinie', () => {
+    // Zwei verschiedene Fragen: Die Safe soll den Ball nicht lochen, dort
+    // ist die Tasche kein Ziel. Beim Kick wird auf die Tasche gespielt, die
+    // Punkte gibt es nur schon vorher - die Richtung bleibt die Ansage.
+    const ohneZiel = shots.filter((s) => !pocketIsAim(s))
+    expect(ohneZiel.map((s) => s.id)).toEqual(['builtin-safe-hinter-ball'])
+  })
+
+  it('schickt den Objektball in keine Tasche, wo die Tasche kein Ziel ist', () => {
     // Bei einer Safe soll der Ball liegen bleiben. Ein gezeichneter Weg bis
     // in die Taschenmuendung sagt das Gegenteil - und steht direkt ueber
     // einem Hinweis, der ihn verbietet.
-    for (const shot of shots.filter((s) => !pocketCounts(s))) {
+    for (const shot of shots.filter((s) => !pocketIsAim(s))) {
       const weg = shot.paths.find((p) => p.role === 'object')
       if (!weg) throw new Error(`${shot.id}: kein Weg des Objektballs`)
       const ende = weg.segments[weg.segments.length - 1].to
@@ -368,7 +417,7 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-stop-kurz': 'a0bd59ab',
       'builtin-nachlauf-mittel': '9e61cdf5',
       'builtin-rueckzieher-kurz': '051dd281',
-      'builtin-schnitt-15': 'c0c8899f',
+      'builtin-schnitt-15': '49ffffab',
       'builtin-schnitt-30': '08228277',
       'builtin-mitteltasche-gerade': '96c79fb6',
       'builtin-gerade-nah': '906dccc6',
@@ -381,14 +430,14 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-rueckzieher-55': 'ccbce956',
       'builtin-schnitt-10-rechts': 'e5df0e63',
       'builtin-schnitt-20-rechts': '888145ca',
-      'builtin-mitteltasche-weit': '9bc7d26d',
-      'builtin-bande-gerade': '7c62cd84',
+      'builtin-mitteltasche-weit': '2d9a72ae',
+      'builtin-bande-gerade': '931cdd99',
       'builtin-luecke-breit': 'f71ab4cd',
       'builtin-wachsende-linie': 'cf4c4a54',
       'builtin-stop-lang': '0b1e6a69',
-      'builtin-schnitt-45': 'd0bf6f9c',
-      'builtin-mitteltasche-schnitt': 'd35dc63a',
-      'builtin-bande-lang': '485c73b8',
+      'builtin-schnitt-45': 'be04fd2f',
+      'builtin-mitteltasche-schnitt': 'aa5455e7',
+      'builtin-bande-lang': 'd4e4fc19',
       'builtin-kombination-zwei': 'fdc0d3c1',
       'builtin-bandenball-fest': '048d5cac',
       'builtin-position-kitchen': 'c1860cc1',
@@ -396,8 +445,8 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-schnitt-60': '144fc27c',
       'builtin-schnitt-75': '2a73eed1',
       'builtin-bande-kurz': 'de9d7b5b',
-      'builtin-kick-eine-bande': 'fd1c4a53',
-      'builtin-karambolage': '39f68d4c',
+      'builtin-kick-eine-bande': '83c65fe0',
+      'builtin-karambolage': '9ae963b9',
       'builtin-seiteneffet-links': '49a276d7',
       'builtin-position-eng': 'eed07402',
       'builtin-cluster-oeffnen': '9becf14e',

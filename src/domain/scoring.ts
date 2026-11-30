@@ -42,6 +42,11 @@ export function inAvoidZone(end: Point | null, zone: TargetZone | undefined): bo
  *
  * Und ohne Objektball gibt es nichts einzulochen: dann zaehlt nur die Lage
  * des Weissen - sofern eine Zielzone da ist, an der sie sich messen laesst.
+ *
+ * Die Beruehrung braucht dagegen keine Zielzone: sie ist am Objektball
+ * gemessen, nicht am Weissen. Deshalb steht sie vor der Zonenpruefung -
+ * sonst wuerde aus 'contact' ohne Zone stillschweigend 'pocket', und genau
+ * das Einlochen, das diese Wertung nicht verlangt, haette die Punkte.
  */
 export function effectiveMode(
   scoring: ShotScoring,
@@ -49,8 +54,14 @@ export function effectiveMode(
 ): ShotScoring['mode'] {
   if (!hasObjectBall) return scoring.targetZone ? 'position' : 'pocket'
   if (scoring.mode === 'pocket') return 'pocket'
+  if (scoring.mode === 'contact') return 'contact'
   if (!scoring.targetZone) return 'pocket'
   return scoring.mode
+}
+
+/** Die Wertungsart, die fuer diesen Stoss wirklich gilt. */
+export function shotMode(shot: Shot): ShotScoring['mode'] {
+  return effectiveMode(shot.scoring, hasObjectBall(shot))
 }
 
 /**
@@ -79,6 +90,18 @@ export function attemptPoints(
   switch (mode) {
     case 'pocket':
       return result.pocketed ? MAX_POINTS : 0
+    case 'contact':
+      // Gewertet wird die saubere Beruehrung, nicht der gefallene Ball.
+      // Beim Kick ueber eine Bande ist das die Aufgabe: von 161
+      // Stossrichtungen in 0,05-Grad-Schritten lochen genau zwei ein
+      // (nachgemessen am 27.11.2026), beruehrt wird der Ball aber in 91
+      // Prozent der Versuche. Das Einlochen zu verlangen hiesse, Glueck zu
+      // bewerten.
+      //
+      // Ein gefallener Ball wurde zwangslaeufig getroffen - das zaehlt
+      // auch dann, wenn die Beruehrung nicht eigens erfasst wurde.
+      if (result.pocketed) return MAX_POINTS
+      return result.touched === false ? 0 : MAX_POINTS
     case 'position':
       // Ohne Objektball gibt es nichts einzulochen - dann zaehlt allein, wo
       // der Weisse liegen bleibt.
@@ -166,30 +189,54 @@ export function scratchRate(results: Attempt[]): number {
  */
 export function needsCueBallEnd(shot: Shot): boolean {
   if (shot.scoring.avoidZone) return true
-  return effectiveMode(shot.scoring, hasObjectBall(shot)) !== 'pocket'
+  const mode = shotMode(shot)
+  // Wo nur die Beruehrung zaehlt, aendert die Lage des Weissen an den
+  // Punkten nichts. Dann danach zu fragen, hiesse den Spieler am Tisch
+  // etwas eintippen zu lassen, das nirgends eingeht.
+  if (mode === 'contact') return false
+  return mode !== 'pocket'
 }
 
 /**
- * Zaehlt das Einlochen bei dieser Uebung ueberhaupt?
+ * Gibt das Einlochen bei dieser Uebung Punkte?
  *
- * Nein bei einer Safe und bei einer Uebung ohne Objektball. Dort ist eine
- * Trefferquote von 0 Prozent kein schlechtes Ergebnis, sondern die Aufgabe -
- * deshalb steht in der Statistik ein Strich statt einer Zahl.
+ * Nein bei einer Safe, bei einer Uebung ohne Objektball und dort, wo nur
+ * die Beruehrung zaehlt. In allen drei Faellen ist eine Trefferquote kein
+ * Mass fuer das Gelingen - deshalb steht in der Statistik ein Strich statt
+ * einer Zahl, und die Quote ueber alle Stoesse laesst diese Versuche aus.
  */
 export function pocketCounts(shot: Shot): boolean {
-  return effectiveMode(shot.scoring, hasObjectBall(shot)) !== 'position'
+  const mode = shotMode(shot)
+  return mode !== 'position' && mode !== 'contact'
+}
+
+/**
+ * Ist die Tasche das Ziel des Stosses - oder nur die Linie, aus der der
+ * Aufbau gerechnet wurde?
+ *
+ * Zwei verschiedene Fragen, und sie fallen auseinander: Bei einer Safe soll
+ * der Ball gerade nicht fallen, dort ist die Tasche reine Konstruktion und
+ * hat als "Zieltasche" nichts auf der Stossseite zu suchen. Beim Kick wird
+ * dagegen auf die Tasche gespielt - Punkte gibt es schon fuer die saubere
+ * Beruehrung, weil die Tasche nach der Bande kaum zu treffen ist, aber die
+ * Richtung bleibt die Ansage.
+ */
+export function pocketIsAim(shot: Shot): boolean {
+  return shotMode(shot) !== 'position'
 }
 
 /**
  * Muss beim Training erfasst werden, ob der Objektball beruehrt wurde?
  *
- * Nur bei einer Safe: dort entscheidet es ueber die Punkte (attemptPoints,
- * Fall `position`). Bei allen anderen Uebungen sagt der gefallene oder
- * verfehlte Ball schon alles, was die Wertung braucht, und ein vierter
- * Knopf am Tisch waere nur ein Knopf mehr.
+ * Bei einer Safe und beim Kick: dort entscheidet es ueber die Punkte
+ * (attemptPoints, Faelle `position` und `contact`). Bei allen anderen
+ * Uebungen sagt der gefallene oder verfehlte Ball schon alles, was die
+ * Wertung braucht, und ein vierter Knopf am Tisch waere nur ein Knopf mehr.
  */
 export function needsTouch(shot: Shot): boolean {
-  return hasObjectBall(shot) && effectiveMode(shot.scoring, true) === 'position'
+  if (!hasObjectBall(shot)) return false
+  const mode = shotMode(shot)
+  return mode === 'position' || mode === 'contact'
 }
 
 /** Hat der Stoss ueberhaupt einen Ball zum Einlochen? */

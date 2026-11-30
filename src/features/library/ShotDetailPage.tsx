@@ -15,12 +15,21 @@ import { seedShotById } from '@/data/seed/drills'
 import { POCKET_BY_ID } from '@/domain/geometry'
 import { hasNewerTemplate } from '@/domain/seedStamp'
 import { speedLabel, speedName } from '@/domain/tempo'
-import { hasObjectBall, pocketCounts, pocketRate, proficiencyFor, scratchRate } from '@/domain/scoring'
+import {
+  hasObjectBall,
+  pocketCounts,
+  pocketIsAim,
+  pocketRate,
+  proficiencyFor,
+  scratchRate,
+  shotMode,
+} from '@/domain/scoring'
 import {
   MAX_ATTEMPTS,
   MIN_ATTEMPTS,
   SESSION_ATTEMPTS,
   SHOT_TYPE_LABELS,
+  type ScoringMode,
   type SessionFormat,
 } from '@/domain/types'
 import { ProficiencyBadge, SkillChips, Stat } from '@/ui/bits'
@@ -41,6 +50,20 @@ const FORMATS: { id: SessionFormat; label: string; attempts: number | null }[] =
 const ShareDialog = lazyChunk(() =>
   import('@/features/share/ShareDialog').then((m) => ({ default: m.ShareDialog })),
 )
+
+/**
+ * Was bei welcher Wertung zaehlt - ein Satz je Art.
+ *
+ * Als Record ueber ScoringMode, nicht als Kette aus Fragezeichen: so
+ * meldet das Typpruefen eine neue Wertungsart, statt sie unter den
+ * letzten Zweig fallen zu lassen.
+ */
+const WERTUNG_TEXT: Record<ScoringMode, string> = {
+  pocket: 'Gewertet wird nur, ob der Ball fällt.',
+  contact: 'Gewertet wird nur, ob der Objektball getroffen wird.',
+  position: 'Gewertet wird nur, wo der Weiße liegen bleibt.',
+  'pocket+position': 'Gewertet werden Treffer und die Lage des Weißen.',
+}
 
 export function ShotDetailPage() {
   const { id } = useParams()
@@ -254,11 +277,7 @@ export function ShotDetailPage() {
               ))}
             </div>
             <span className="small muted">
-              {shot.scoring.mode === 'pocket'
-                ? 'Gewertet wird nur, ob der Ball fällt.'
-                : shot.scoring.mode === 'position'
-                  ? 'Gewertet wird nur, wo der Weiße liegen bleibt.'
-                  : 'Gewertet werden Treffer und die Lage des Weißen.'}
+              {WERTUNG_TEXT[shotMode(shot)]}
             </span>
           </div>
 
@@ -317,7 +336,7 @@ export function ShotDetailPage() {
                 haengen an ihr (shot.ts, computeCutAngle). Sie ist dort die
                 Anspielrichtung, kein Ziel, und hat als "Zieltasche" nichts
                 neben einem Hinweis zu suchen, der das Gegenteil sagt. */}
-            {pocket && pocketCounts(shot) && (
+            {pocket && pocketIsAim(shot) && (
               <div className="small muted">Zieltasche: {pocket.label}</div>
             )}
             <SkillChips skills={shot.attributes.skills} />

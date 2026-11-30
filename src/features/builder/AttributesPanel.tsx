@@ -28,6 +28,7 @@ const TABS: { id: Tab; label: string }[] = [
 
 const SCORING_LABELS: Record<ScoringMode, string> = {
   pocket: 'Nur Einlochen',
+  contact: 'Nur Berührung',
   position: 'Nur Position des Weißen',
   'pocket+position': 'Einlochen und Position',
 }

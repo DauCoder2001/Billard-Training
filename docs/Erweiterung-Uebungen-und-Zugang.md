@@ -581,9 +581,10 @@ ausgelieferte Fassung mit Eintrag im CHANGELOG.
 | 0.19.3 ✓ | **Schwierigkeiten nach der Messung** — erledigt am 27.11.2026. Nur die Ausreißer: die Stufe B über ihr Band 4–6 aufgefächert (alle sieben trugen die 6, bei einer Güte von 65 % bis 8 %) und „Safe hinter den Ball" von 8 auf 6, weil er von allen C-Übungen am leichtesten aufgeht. Rangkorrelation vorher: A −0,54, B nicht berechenbar, C −0,07. Offen bleiben die Reihenfolge innerhalb der Stufe C, der Schnittball 15 Grad (ein Tempo-Problem) und der Erfolg „Schweres Kaliber" | 0.19.2 |
 | 0.19.4 ✓ | **Wertung einer Safe berichtigt** — erledigt am 27.11.2026. „Safe hinter den Ball" gab 10 Punkte für den gefallenen Objektball und 0 für den gelungenen Safe, obwohl sein Hinweis das Gegenteil verlangt — seit dem ersten Commit. Der Modus „Nur Position des Weißen" wertet jetzt allein die Lage, ein Versuch hält fest, ob der Objektball berührt wurde, und die Knöpfe am Tisch heißen „Ball liegt" / „Ball gefallen" / „Nicht getroffen". Der Erfolg „Schweres Kaliber" bleibt offen | 0.19.3 |
 | 0.19.5 ✓ | **Bild der Safe berichtigt** — erledigt am 27.11.2026. Der gezeichnete Weg des Objektballs führte 44 Zoll weit bis in die Ecke unten rechts, obwohl der Ball gemessen 4,0 Zoll rollt und in 250 Versuchen kein einziges Mal fällt. Der Bauplan kennt dafür jetzt `objectRoll`; die „Zieltasche" steht nicht mehr da, wo das Einlochen nicht zählt | 0.19.4 |
-| 0.20.0 | Modell für Spezialtechniken (3.6): `jump` und `masse` als Stoßart und Fähigkeit, `air` am Wegsegment — die Voraussetzung dafür, dass Stufe D überhaupt gebaut werden *kann* | — |
-| 0.21.0 | Stufenprüfungen und vier neue Erfolge (4.) | 0.19.2, 0.20.0 |
-| **1.0.0** | Vier Stufen mit tragfähigem Umfang, vier Prüfungen, nachgerechnet, eigene Adresse | 0.21.0 |
+| 0.20.0 ✓ | **Der Kick wertet die Berührung** — erledigt am 27.11.2026. „Kick über eine Bande" verlangte das Einlochen, obwohl sein Hinweis seit der ersten Fassung sagt, dass der saubere Treffer am Ball schon zählt — und obwohl das Einlochen dort nicht zu leisten ist: Bei fehlerfreiem Stoß fallen 0 von 5, von 161 Stoßrichtungen in 0,05-Grad-Schritten lochen genau zwei ein. Neue Wertungsart „Nur Berührung"; die gemessene Güte steigt von 7 % auf 88 %. Der Erfolg „Schweres Kaliber" ist damit erreichbar, bleibt aber unentschieden | 0.19.4 |
+| 0.21.0 | Modell für Spezialtechniken (3.6): `jump` und `masse` als Stoßart und Fähigkeit, `air` am Wegsegment — die Voraussetzung dafür, dass Stufe D überhaupt gebaut werden *kann* | — |
+| 0.22.0 | Stufenprüfungen und vier neue Erfolge (4.) | 0.19.2, 0.21.0 |
+| **1.0.0** | Vier Stufen mit tragfähigem Umfang, vier Prüfungen, nachgerechnet, eigene Adresse | 0.22.0 |
 
 **Vorgezogen am 26.11.2026.** Die Nachrechnung stand als 0.21.0 am Ende. Nach
 0.18.3 war belegt, dass mindestens eine Zielzone falsch war und die App nicht
@@ -628,7 +629,7 @@ am Server.
 - **Trickshots und die Bewertung:** Ein Trickshot hat keine sinnvolle Zielzone
   und keine Trefferquote von 60 %. Vielleicht gehören sie gar nicht ins
   Training, sondern in eine eigene Ecke „Zum Spaß", ohne Einfluss auf das
-  Profil. Vor dem Modell für Spezialtechniken (0.20.0) entscheiden.
+  Profil. Vor dem Modell für Spezialtechniken (0.21.0) entscheiden.
 - **Zahl je Stufe:** 25 ist ein Richtwert (E6), und seit 0.18.1 kein Ziel
   mehr, auf das hin gearbeitet wird. Die Aufteilung ergibt sich daraus,
   welche Übungen sinnvoll sind — nicht umgekehrt.

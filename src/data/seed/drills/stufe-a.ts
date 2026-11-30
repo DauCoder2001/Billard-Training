@@ -91,12 +91,49 @@ export const STUFE_A: DrillSpec[] = [
     pocket: 'br',
     cut: 15,
     dist: 26,
-    zone: { x: 60, y: 12, r: 8 },
+    // Zone und Tempo sind gemessen (0.20.0). Vorher stand hier (60 / 12) r8
+    // bei 4,25 Tischlaengen - die hoechste Stufe der ganzen Sammlung -, und
+    // die Zone war der Grund dafuer: Unter 3,75 Laengen erreichte sie kein
+    // einziger Versuch. Dazwischen liegt ein Tal, in dem die Haelfte der
+    // Weissen selbst faellt (125 von 250 bei 3,5).
+    //
+    // Der Aufbau selbst war nie das Problem. Das Trefferfenster ist bei
+    // jeder Stufe von 1,0 bis 2,5 Laengen 0,33 Grad breit, voll und genau
+    // mittig (+0,000); daraus folgen die 34 bis 39 % Trefferquote, und die
+    // Nachbarn liegen mit 0,43 Grad (10 Grad, 46 %) und 0,38 Grad (20 Grad,
+    // 41 %) genau in derselben Reihe. Erst ab 3,5 Laengen loest sich das
+    // Fenster auf: Bei 4,25 ist es ueber eine Spanne von 3,75 Grad zu 85 %
+    // durchloechert - was dort einlocht, prallt irgendwo ab.
+    //
+    // Gewaehlt ist 2,0 Laengen mit der Zone auf der gemessenen Ruhelage.
+    // Nicht, weil die Guete dort am hoechsten waere - sie liegt auf jeder
+    // Stufe von 1,0 bis 2,5 bei 30 bis 33 % -, sondern weil nur diese Zone
+    // die Tempostufen auseinanderhaelt. Je Zone der Radius, der 85 %
+    // traegt, dann dieselbe Zone gegen alle Stufen gehalten (je 750
+    // Versuche, 30.11.2026):
+    //
+    //   (90 / 31) r3,5 fuer 1,0   -> 1,0: 86 %   aber 1,75: 89 %
+    //   (89 / 30) r3,5 fuer 1,75  -> 1,75: 90 %  aber 1,0: 85 %
+    //   (94 / 30) r3   fuer 1,5   -> 1,5: 94 %   1,25: 32 %, 1,0: 28 %
+    //   (82 / 34) r5,5 fuer 2,0   -> 2,0: 86 %   naechstbeste 13 %
+    //
+    // Bei 1,0 und 1,75 liegt der Weisse an derselben Stelle - er laeuft
+    // dazwischen an die kurze Bande und kommt zurueck. Eine Zone dort
+    // verlangt nichts. Bei 2,0 ist sie eindeutig.
+    //
+    // Gegengerechnet mit anderen Startwerten als bei der Suche (7, 1007,
+    // 2007; je 750 Versuche): 37 % Treffer, 86 % Zone, kein einziger
+    // gefallener Weisser, 3 falsche Taschen, Guete 32 % - vorher 18 %
+    // Guete bei 49 gefallenen Weissen. Der fehlerfreie Stoss endet auf
+    // (82,3 / 33,6), also mitten in der Zone.
+    zone: { x: 82, y: 34, r: 5.5 },
     skills: ['cut', 'position'],
     shotType: 'cut',
     difficulty: 3,
-    speed: 4.25,
+    speed: 2,
     coachNotes: 'Den Geisterball vor dem Objektball sehen, nicht den Objektball selbst anvisieren. ' +
+      'Zwei Tischlängen: Der Weiße läuft an die kurze Bande und von dort zurück in die Zone – ' +
+      'ein Viertel mehr, und er landet an der oberen Bande. ' +
       ANDERE_SEITE,
   },
   {
@@ -375,11 +412,31 @@ export const STUFE_A: DrillSpec[] = [
     pocket: 'bm',
     cut: 0,
     dist: 30,
-    cueAfter: { along: 'follow', dist: 0, r: 4 },
+    // Die Zone liegt dort, wo der Weisse wirklich liegen bleibt: 4,5 Zoll
+    // hinter dem Geisterball, gemessen (50,0 / 11,7), Streuung 1,4 Zoll
+    // ueber 1500 Versuche. Mit Radius 4 wird sie in 100 % der gelochten
+    // Versuche getroffen - wie schon vorher, die Zone war nie das Problem.
+    cueAfter: { along: 'follow', dist: 4.5, r: 4 },
     skills: ['stun', 'position'],
     shotType: 'cut',
-    difficulty: 4,
-    speed: 0.5,
+    // Von 4 auf 2 (0.20.0). Mit dem berichtigten Tempo hat diese Uebung das
+    // zweitbreiteste Trefferfenster der ganzen Sammlung: 1,48 Grad, hinter
+    // "Gerader Ball nah" (1,68 Grad, Schwierigkeit 1) und vor "Mitteltasche
+    // gerade" (1,28 Grad, Schwierigkeit 3). Die Guete liegt bei 99 % wie
+    // beim geraden Ball nah. Eine 4 stand ueber dem ganzen Feld, das zwei
+    // Stufen leichter bewertet ist (56 %).
+    difficulty: 2,
+    // 0,5 Tischlaengen waren zu wenig: Der Objektball kam an der Tasche an
+    // und blieb in den Backen haengen. Gemessen am 30.11.2026 ueber ±2 Grad
+    // Zielabweichung lochte bei 0,5 Laengen *keine einzige* Richtung ein -
+    // die 32 % im Bericht waren Zufallstreffer der Tempostreuung, und die
+    // Fehlversuche blieben im Median 4,4 Zoll vor der Tasche liegen.
+    //
+    // Je 250 Versuche: 0,5 Laengen 30 % Treffer, 0,75 Laengen 95 %, 1,0
+    // Laengen 95 %, 1,25 Laengen 95 % - aber dort faellt der Weisse in
+    // 41 % selbst, weil er dem Ball in die Mitteltasche folgt. Bei 0,75
+    // kommt er 11,7 Zoll vor der Tasche zur Ruhe, bei 1,0 nur noch 4,9.
+    speed: 0.75,
     coachNotes:
       'Die Mündung der Mitteltasche ist nur zwei Bälle breit und steht quer zum Stoß. Über diese Entfernung verzeiht sie seitlich fast nichts.',
   },
@@ -402,7 +459,22 @@ export const STUFE_A: DrillSpec[] = [
     zone: null,
     skills: ['rail', 'stun'],
     shotType: 'cut',
-    difficulty: 4,
+    // Von 4 auf 3 (0.20.0). Guete 67 %, Trefferfenster 1,03 Grad - beides
+    // im oberen Drittel der Stufe A. Keine 2, weil die Bande hier eine
+    // eigene Faehigkeit ist: Der Ball wirkt voller, als er ist, und das
+    // misst die Nachrechnung nicht mit.
+    //
+    // Die Mitte des Fensters liegt bei +0,38 Grad, also nicht auf der
+    // gezeichneten Linie. Das ist kein Fehler, sondern die Bande selbst:
+    // Nach unten endet das Fenster bei -0,13 Grad, nach oben reicht es bis
+    // +0,88 - wer zu voll trifft, dem fuehrt die Bande den Ball trotzdem
+    // in die Tasche. Zieht man den Ball von ihr weg, schrumpft das Fenster
+    // mit und rueckt auf die Linie: bei 4,88 Zoll Luecke 0,48 Grad mit
+    // Mitte +0,05, bei 8,88 Zoll 0,38 Grad mit Mitte +0,00. Die Bande ist
+    // hier also knapp 0,65 Grad Fenster wert - fast zwei Drittel. Genau das
+    // meint der Hinweis mit "Hier hilft die Bande" (gemessen 30.11.2026 mit
+    // dem Gitter der Sammlung, 0,025 Grad Schritt ueber +-2 Grad).
+    difficulty: 3,
     speed: 1,
     coachNotes:
       'Bandenbälle wirken voller, als sie sind. Hier hilft die Bande: liegt das Queue parallel zu ihr, stimmt die Richtung meist schon.',

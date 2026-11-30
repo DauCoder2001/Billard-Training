@@ -277,3 +277,22 @@ describe('Die Zieltasche auf der Stossseite', () => {
     expect(screen.getByText('55.0°')).toBeTruthy()
   })
 })
+
+describe('Der Kick auf der Stossseite', () => {
+  it('nennt die Zieltasche, aber keine Trefferquote', async () => {
+    // Zwei verschiedene Fragen: Gespielt wird auf die Tasche, also steht sie
+    // da. Punkte gibt es schon fuer die saubere Beruehrung - also ist die
+    // Trefferquote kein Mass fuer das Gelingen und steht als Strich.
+    const kick = seedShotById('builtin-kick-eine-bande')
+    if (!kick) throw new Error('Keine Vorlage zum Kick ueber eine Bande')
+    await db.shots.add({ ...kick, id: 's1' })
+
+    zeige(<ShotDetailPage />, ORT)
+
+    expect(await screen.findByRole('heading', { name: 'Kick über eine Bande' })).toBeTruthy()
+    expect(screen.getByText('Zieltasche: Ecke oben rechts')).toBeTruthy()
+    expect(screen.getByText('Gewertet wird nur, ob der Objektball getroffen wird.')).toBeTruthy()
+    const quote = screen.getByText('Trefferquote').closest('.card')
+    expect(quote?.textContent).toBe('Trefferquote–Einlochen zählt nicht')
+  })
+})

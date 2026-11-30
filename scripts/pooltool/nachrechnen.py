@@ -26,6 +26,7 @@ import argparse
 import functools
 import json
 import math
+import statistics
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -271,6 +272,11 @@ def uebung_rechnen(
     # nur die gefallenen Baelle auswertet, misst genau die misslungenen
     # Versuche - und bekommt eine Zielzone, die nie erreicht wird.
     safe = uebung.get("wertung") == "position"
+    # Und bei der Wertung 'contact' zaehlt die saubere Beruehrung, nicht die
+    # Tasche. Wer hier das Einlochen misst, misst beim Kick ueber eine Bande
+    # ein 0,05 Grad breites Trefferfenster - also Glueck, nicht Koennen,
+    # und bekommt 7 Prozent statt der 91, die die App wertet.
+    kontakt = uebung.get("wertung") == "contact"
 
     for _ in range(laeufe):
         try:
@@ -288,7 +294,12 @@ def uebung_rechnen(
             erg.beruehrt += 1
         if lauf["abzug"]:
             erg.abzug += 1
-        gelungen = lauf["tasche"] is None if safe else lauf["tasche"] == soll
+        if kontakt:
+            gelungen = lauf["beruehrt"]
+        elif safe:
+            gelungen = lauf["tasche"] is None
+        else:
+            gelungen = lauf["tasche"] == soll
         if gelungen:
             erg.getroffen += 1
             if lauf["weisser"] is not None:
@@ -406,7 +417,117 @@ def tempo_bericht(messungen: list[tuple[dict, list[tuple[float, Ergebnis]], floa
     return "\n".join(zeilen) + "\n"
 
 
-def bericht(ergebnisse: list[Ergebnis], laeufe: int) -> str:
+# Uebungen, bei denen die Nachrechnung nur das Ausfuehren misst, nicht das
+# Finden: Sie bekommt den Bandenpunkt, den Karambolpunkt oder den Treffpunkt
+# der Kombination vorgegeben und streut nur um ihn herum. Genau das Finden
+# ist dort aber die Faehigkeit. Gemessen am 30.11.2026 ueber alle 38
+# Uebungen: Wo das Zielen die Aufgabe ist, laeuft die Schwierigkeit der
+# gemessenen Quote entgegen (r = -0,57), bei diesen vier laeuft sie mit ihr
+# (r = +0,58) - die Zahl sagt dort das Gegenteil dessen, was sie soll.
+# Die Safe steht aus demselben Grund dabei: Ihre Schwierigkeit liegt im
+# Beurteilen der Lage, und die bekommt die Nachrechnung vorgegeben.
+NICHT_VERGLEICHBAR = frozenset({"kick", "bank", "carom", "combination", "safety"})
+
+# Wie viele Stufen Abstand eine Uebung zum Vergleichsfeld haben muss, und
+# wie gross das Feld mindestens sein muss. Zwei Stufen, weil eine 5 und
+# eine 6 dasselbe meinen koennen; drei Uebungen, damit der Mittelwert nicht
+# an einer einzigen haengt.
+AUFFAELLIG_ABSTAND = 2
+AUFFAELLIG_FELD = 3
+
+# Das Schwierigkeitsband je Stufe (Konzept 3.1, geprueft in drills.test.ts).
+# Die Baender ueberlappen mit Absicht: eine 4 kann in A wie in B stehen,
+# eine 6 in B wie in C. Steht eine Uebung schon am Rand ihres Bandes, laesst
+# sich die Meldung nicht durch eine andere Zahl aufloesen, sondern nur durch
+# einen Wechsel der Stufe - und das ist eine Frage an den Aufbau der
+# Sammlung. Der Bericht sagt das dazu, statt die Meldung zu verschweigen.
+BAENDER = {"A": (1, 4), "B": (4, 6), "C": (6, 8), "D": (8, 10)}
+
+
+class OhneStreuung:
+    """Ein Wuerfel, der nie streut.
+
+    Damit laesst sich derselbe Versuch fehlerfrei spielen, ohne die
+    Streuungen oben anzufassen: gleiche Richtung, gleiches Tempo, gleicher
+    Treffpunkt.
+    """
+
+    @staticmethod
+    def normal(mitte: float, _streuung: float) -> float:
+        return mitte
+
+
+def fehlerfrei_gelingt(uebung: dict, tisch: Table) -> bool | None:
+    """Geht die Uebung bei voellig fehlerfreiem Stoss auf?
+
+    Was hier misslingt, ist nicht schwer, sondern falsch aufgebaut - ein
+    Mensch kann es dann auch nicht besser. Das ist die Pruefung, die den
+    Kick ueber eine Bande gefunden hat: Er lochte fehlerfrei gestossen null
+    von fuenf Mal ein, weil die Bande als Spiegel gerechnet war, waehrend
+    vier andere Uebungen der Schwierigkeit 8 fuenf von fuenf einlochten.
+
+    Gibt None zurueck, wenn pooltool sich verrechnet hat.
+    """
+    try:
+        lauf = einmal_spielen(uebung, tisch, OhneStreuung())
+    except Exception:  # noqa: BLE001 - der Bericht soll weiterlaufen
+        return None
+    if uebung.get("wertung") == "contact":
+        return lauf["beruehrt"]
+    if uebung.get("wertung") == "position":
+        return lauf["tasche"] is None
+    return lauf["tasche"] == TASCHEN[uebung["tasche"]["id"]]
+
+
+def auffaellig(ergebnisse: list[Ergebnis], arten: dict[str, str]) -> list[dict]:
+    """Wo liegen Schwierigkeit und Messung weit auseinander?
+
+    Verglichen wird jede Uebung mit dem Feld, das zwei Stufen leichter oder
+    zwei Stufen schwerer bewertet ist. Misst sie besser als die Haelfte des
+    leichteren Feldes, ist sie zu schwer bewertet - und umgekehrt. Gerechnet
+    wird ohne angepasste Kurve: Eine Gerade durch Quoten zwischen 0 und
+    100 Prozent meldet sonst die leichteste und die schwerste Uebung der
+    Sammlung, nur weil eine Gerade dort nicht mehr passt.
+
+    Das ersetzt kein Urteil. Die Quote misst, wie genau gezielt werden muss,
+    und sonst nichts - nicht, was ein Fehlversuch kostet, nicht, wie schwer
+    die Linie zu finden ist. Gemeldet wird, was anzusehen ist.
+    """
+    feld = [
+        (e, guete(e, e.zone is not None))
+        for e in ergebnisse
+        if e.gueltig and arten.get(e.id) not in NICHT_VERGLEICHBAR
+    ]
+    raus: list[dict] = []
+    for e, q in feld:
+        leichter = [x for _, x in feld if _.schwierigkeit <= e.schwierigkeit - AUFFAELLIG_ABSTAND]
+        schwerer = [x for _, x in feld if _.schwierigkeit >= e.schwierigkeit + AUFFAELLIG_ABSTAND]
+        band = BAENDER.get(e.stufe or "")
+        if len(leichter) >= AUFFAELLIG_FELD and q > statistics.median(leichter):
+            raus.append({
+                "id": e.id, "name": e.name, "schwierigkeit": e.schwierigkeit,
+                "guete": q, "richtung": "zu schwer bewertet",
+                "grenze": e.schwierigkeit - AUFFAELLIG_ABSTAND,
+                "feld": len(leichter), "mittel": statistics.median(leichter),
+                "am_rand": bool(band and e.schwierigkeit <= band[0]),
+            })
+        elif len(schwerer) >= AUFFAELLIG_FELD and q < statistics.median(schwerer):
+            raus.append({
+                "id": e.id, "name": e.name, "schwierigkeit": e.schwierigkeit,
+                "guete": q, "richtung": "zu leicht bewertet",
+                "grenze": e.schwierigkeit + AUFFAELLIG_ABSTAND,
+                "feld": len(schwerer), "mittel": statistics.median(schwerer),
+                "am_rand": bool(band and e.schwierigkeit >= band[1]),
+            })
+    return sorted(raus, key=lambda d: -abs(d["guete"] - d["mittel"]))
+
+
+def bericht(
+    ergebnisse: list[Ergebnis],
+    laeufe: int,
+    fehlerfrei: dict[str, bool | None],
+    auffaellige: list[dict],
+) -> str:
     zeilen: list[str] = []
     zeilen.append(f"# Nachrechnung mit pooltool ({pt.__version__})")
     zeilen.append("")
@@ -456,7 +577,83 @@ def bericht(ergebnisse: list[Ergebnis], laeufe: int) -> str:
             f"{mitte_text} | {e.streuung:.1f}\" | {zone_text} | {abstand} |"
         )
 
+    zeilen.extend(auffaellig_text(ergebnisse, fehlerfrei, auffaellige))
     return "\n".join(zeilen) + "\n"
+
+
+def auffaellig_text(
+    ergebnisse: list[Ergebnis],
+    fehlerfrei: dict[str, bool | None],
+    auffaellige: list[dict],
+) -> list[str]:
+    """Die beiden Pruefungen als Abschnitt - was anzusehen ist."""
+    zeilen = ["", "## Anzusehen", ""]
+
+    zeilen.append("### Geht die Uebung bei fehlerfreiem Stoss auf?")
+    zeilen.append("")
+    zeilen.append(
+        "Ein Versuch ohne jede Streuung: gleiche Richtung, gleiches Tempo, "
+        "gleicher Treffpunkt. Was hier misslingt, ist nicht schwer, sondern "
+        "falsch aufgebaut - ein Mensch kann es dann auch nicht besser."
+    )
+    zeilen.append("")
+    misslungen = [e for e in ergebnisse if fehlerfrei.get(e.id) is False]
+    ungeklaert = [e for e in ergebnisse if fehlerfrei.get(e.id) is None]
+    if not misslungen:
+        zeilen.append(f"Alle {len(ergebnisse)} Uebungen gelingen.")
+    else:
+        for e in misslungen:
+            zeilen.append(
+                f"- **{e.name}** (Stufe {e.stufe}, Schwierigkeit {e.schwierigkeit}) "
+                f"gelingt fehlerfrei gestossen **nicht**. Die gemessenen "
+                f"{e.trefferquote * 100:.0f} % sind dann Zufallstreffer der Streuung."
+            )
+    for e in ungeklaert:
+        zeilen.append(f"- {e.name}: pooltool hat sich verrechnet, nicht geprueft.")
+
+    zeilen.append("")
+    zeilen.append("### Schwierigkeit gegen Messung")
+    zeilen.append("")
+    zeilen.append(
+        f"Verglichen wird jede Uebung mit dem Feld, das {AUFFAELLIG_ABSTAND} Stufen "
+        f"leichter oder {AUFFAELLIG_ABSTAND} Stufen schwerer bewertet ist "
+        f"(mindestens {AUFFAELLIG_FELD} Uebungen). Nicht verglichen werden Kick, "
+        "Bandenball, Karambolage, Kombination und Safe: Dort bekommt die "
+        "Nachrechnung den Punkt vorgegeben, den ein Mensch erst finden muss, "
+        "und misst nur das Ausfuehren."
+    )
+    zeilen.append("")
+    if not auffaellige:
+        zeilen.append("Keine Uebung faellt aus ihrem Feld.")
+    else:
+        zeilen.append("| Uebung | Schwierigkeit | Guete | Vergleichsfeld | Befund |")
+        zeilen.append("|---|---|---|---|---|")
+        for a in auffaellige:
+            wort = "leichter" if a["richtung"] == "zu schwer bewertet" else "schwerer"
+            befund = a["richtung"]
+            if a.get("am_rand"):
+                befund += " (steht schon am Rand ihres Bandes)"
+            zeilen.append(
+                f"| {a['name']} | {a['schwierigkeit']}/10 | {a['guete'] * 100:.0f} % | "
+                f"{a['feld']} Uebungen mit {a['grenze']} oder {wort}: "
+                f"{a['mittel'] * 100:.0f} % | {befund} |"
+            )
+        zeilen.append("")
+        zeilen.append(
+            "Das ist kein Urteil, sondern eine Frage. Die Guete misst, wie genau "
+            "gezielt werden muss - nicht, was ein Fehlversuch kostet und nicht, "
+            "wie schwer die Linie zu finden ist."
+        )
+        if any(a.get("am_rand") for a in auffaellige):
+            zeilen.append("")
+            zeilen.append(
+                "Wer schon am Rand ihres Bandes steht, laesst sich nicht durch "
+                "eine andere Zahl aufloesen: Stufe A traegt 1 bis 4, B traegt 4 "
+                "bis 6, C traegt 6 bis 8 (Konzept 3.1). Dort hiesse die Antwort, "
+                "die Uebung in eine andere Stufe zu stellen - eine Frage an den "
+                "Aufbau der Sammlung, nicht an diese Zahl."
+            )
+    return zeilen
 
 
 def main() -> int:
@@ -539,11 +736,19 @@ def main() -> int:
         return 0
 
     ergebnisse = []
+    # Der fehlerfreie Stoss kostet einen Versuch je Uebung und faellt
+    # deshalb neben den Hunderten nicht ins Gewicht.
+    fehlerfrei: dict[str, bool | None] = {}
     for i, uebung in enumerate(uebungen, start=1):
         print(f"[{i}/{len(uebungen)}] {uebung['name']}", flush=True)
         ergebnisse.append(uebung_rechnen(uebung, tisch, args.laeufe, args.saat + i))
+        fehlerfrei[uebung["id"]] = fehlerfrei_gelingt(uebung, tisch)
 
-    args.ausgabe.write_text(bericht(ergebnisse, args.laeufe), encoding="utf-8")
+    arten = {u["id"]: u["stossart"] for u in uebungen}
+    auffaellige = auffaellig(ergebnisse, arten)
+    args.ausgabe.write_text(
+        bericht(ergebnisse, args.laeufe, fehlerfrei, auffaellige), encoding="utf-8"
+    )
     (args.ausgabe.with_suffix(".json")).write_text(
         json.dumps(
             [
@@ -561,6 +766,10 @@ def main() -> int:
                     "streuung": e.streuung,
                     "zone": e.zone,
                     "fehler": e.fehler,
+                    "fehlerfrei": fehlerfrei.get(e.id),
+                    "auffaellig": next(
+                        (a for a in auffaellige if a["id"] == e.id), None
+                    ),
                 }
                 for e in ergebnisse
             ],
@@ -571,6 +780,14 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"Bericht: {args.ausgabe}")
+    schlecht = [e.name for e in ergebnisse if fehlerfrei.get(e.id) is False]
+    if schlecht:
+        print(f"Fehlerfrei gestossen misslingen: {', '.join(schlecht)}")
+    if auffaellige:
+        print(
+            "Schwierigkeit anzusehen bei: "
+            + ", ".join(a["name"] for a in auffaellige)
+        )
     return 0
 
 

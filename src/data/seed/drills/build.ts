@@ -29,6 +29,7 @@ import type {
   Level,
   Point,
   PocketId,
+  ScoringMode,
   Shot,
   ShotType,
   SkillTag,
@@ -213,7 +214,7 @@ export interface DrillSpec {
    * und Schnittwinkel gerechnet.
    */
   objectRoll?: number
-  mode?: 'pocket' | 'position' | 'pocket+position'
+  mode?: ScoringMode
   skills: SkillTag[]
   shotType: ShotType
   difficulty: number
@@ -282,7 +283,11 @@ export function buildDrill(spec: DrillSpec): Shot {
 
   if (spec.carom !== undefined) {
     // Bei Stun laeuft der Weisse nach dem Treffer auf der Tangente weiter.
-    // Der zweite Ball wird genau dorthin gelegt.
+    // Der zweite Ball wird genau dorthin gelegt - notfalls auf die Bande
+    // geschoben, wenn der gerechnete Punkt ausserhalb des Tisches liegt.
+    // Eine Uebung darf dazu etwas Drall mitbringen; der Weisse weicht dann
+    // von der gezeichneten Tangente ab. Bei der Karambolage ist das
+    // gewollt und nachgemessen (siehe stufe-c.ts).
     const ghost = ghostBall(object, objectAim)
     const travel = norm({ x: objectAim.x - object.x, y: objectAim.y - object.y })
     const approach = norm({ x: ghost.x - cue.x, y: ghost.y - cue.y })
@@ -396,7 +401,7 @@ export function buildDrill(spec: DrillSpec): Shot {
       skills: spec.skills,
     },
     scoring: {
-      mode: zone === null ? 'pocket' : (spec.mode ?? 'pocket+position'),
+      mode: spec.mode ?? (zone === null ? 'pocket' : 'pocket+position'),
       targetZone: zone,
       thresholds: { ...DEFAULT_THRESHOLDS },
       scratchRisk: spec.skills.includes('thinCut') || spec.shotType === 'break',

@@ -20,7 +20,7 @@ import {
   buildAttempt,
   hasObjectBall,
   needsCueBallEnd,
-  needsTouch,
+  shotMode,
   sessionScore,
 } from '@/domain/scoring'
 import { aimPoint, cueBall, objectBalls } from '@/domain/shot'
@@ -70,7 +70,13 @@ export function TrainerView({
   // Eine Safe: Gewertet wird allein die Lage des Weissen, und der Objektball
   // soll liegen bleiben. "Eingelocht" waere hier der Fehlversuch, deshalb
   // heissen die Knoepfe anders.
-  const safe = needsTouch(shot)
+  //
+  // Beim Kick zaehlt die Beruehrung: dort heisst der gelungene Versuch
+  // "Getroffen", und "Verfehlt" muss die fehlende Beruehrung mitschreiben -
+  // ohne sie gaebe es fuer den verfehlten Ball die volle Punktzahl.
+  const modus = shotMode(shot)
+  const safe = mitObjektball && modus === 'position'
+  const kontakt = modus === 'contact'
   useEffect(() => {
     onProgress?.(results.length)
   }, [results.length, onProgress])
@@ -208,9 +214,15 @@ export function TrainerView({
         <button
           className="btn btn--wide btn--primary"
           disabled={busy || done || (needsPosition && !end)}
-          onClick={() => void record(safe ? false : mitObjektball, false, safe ? true : undefined)}
+          onClick={() =>
+            void record(
+              safe || kontakt ? false : mitObjektball,
+              false,
+              safe || kontakt ? true : undefined,
+            )
+          }
         >
-          {safe ? 'Ball liegt' : mitObjektball ? 'Eingelocht' : 'Erfassen'}
+          {kontakt ? 'Getroffen' : safe ? 'Ball liegt' : mitObjektball ? 'Eingelocht' : 'Erfassen'}
         </button>
         {safe && (
           <>
@@ -231,7 +243,11 @@ export function TrainerView({
           </>
         )}
         {mitObjektball && !safe && (
-          <button className="btn btn--wide" disabled={busy || done} onClick={() => void record(false, false)}>
+          <button
+            className="btn btn--wide"
+            disabled={busy || done}
+            onClick={() => void record(false, false, kontakt ? false : undefined)}
+          >
             Verfehlt
           </button>
         )}

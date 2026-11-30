@@ -10,6 +10,7 @@ import {
   needsTouch,
   orderedThresholds,
   pocketCounts,
+  pocketIsAim,
   pocketRate,
   positionPoints,
   proficiencyFor,
@@ -327,6 +328,54 @@ describe('Die Sperrzone', () => {
   })
 })
 
+describe('Nur die Beruehrung', () => {
+  const nurKontakt = scoring({ mode: 'contact', targetZone: null })
+
+  it('gibt die volle Punktzahl fuer den getroffenen Ball', () => {
+    const punkte = (r: Partial<Attempt>) =>
+      attemptPoints(nurKontakt, { pocketed: false, scratch: false, cueBallEnd: null, ...r }, true)
+    expect(punkte({ touched: true })).toBe(MAX_POINTS)
+    // Ob der Ball dabei faellt, ist nicht die Aufgabe.
+    expect(punkte({ touched: true, pocketed: true })).toBe(MAX_POINTS)
+    expect(punkte({ touched: false })).toBe(0)
+    // Ein gefallener Ball wurde zwangslaeufig getroffen - auch wenn die
+    // Beruehrung nicht erfasst wurde oder faelschlich als verfehlt gilt.
+    expect(punkte({ pocketed: true })).toBe(MAX_POINTS)
+    expect(punkte({ pocketed: true, touched: false })).toBe(MAX_POINTS)
+    // Alte Einheiten ohne das Feld behalten ihre Punkte.
+    expect(punkte({})).toBe(MAX_POINTS)
+  })
+
+  it('bleibt beim Kratzer bei null', () => {
+    // Der Kratzer ist ein Fehlversuch, auch wenn der Ball getroffen wurde:
+    // der Weisse liegt in der Tasche, der Stoss ist vergeben.
+    expect(
+      attemptPoints(nurKontakt, { pocketed: false, scratch: true, cueBallEnd: null, touched: true }, true),
+    ).toBe(0)
+  })
+
+  it('verlangt die Lage des Weissen nur wegen einer Sperrzone', () => {
+    const mitSperre = {
+      ...createShot(),
+      scoring: scoring({ mode: 'contact', targetZone: null, avoidZone: zone }),
+    }
+    expect(needsCueBallEnd(mitSperre)).toBe(true)
+    // Und die Sperre greift auch hier: wer dort liegenbleibt, hat den
+    // Versuch vergeben, so gut der Ball auch getroffen war.
+    expect(
+      attemptPoints(mitSperre.scoring, { pocketed: false, scratch: false, cueBallEnd: zone, touched: true }, true),
+    ).toBe(0)
+  })
+
+  it('faellt ohne Objektball auf die Lage des Weissen zurueck', () => {
+    // Ohne Ball gibt es nichts zu beruehren. Dann zaehlt, was messbar ist.
+    const ohneBall = nurWeisser({ scoring: scoring({ mode: 'contact' }) })
+    expect(effectiveMode(ohneBall.scoring, false)).toBe('position')
+    expect(needsTouch(ohneBall)).toBe(false)
+    expect(needsCueBallEnd(ohneBall)).toBe(true)
+  })
+})
+
 describe('Zaehlt das Einlochen, und muss die Beruehrung erfasst werden?', () => {
   function safeStoss(): Shot {
     const basis = createShot()
@@ -336,6 +385,23 @@ describe('Zaehlt das Einlochen, und muss die Beruehrung erfasst werden?', () => 
   it('laesst das Einlochen bei der Safe aussen vor', () => {
     expect(pocketCounts(safeStoss())).toBe(false)
     expect(needsTouch(safeStoss())).toBe(true)
+  })
+
+  it('laesst es auch bei der Beruehrung aussen vor, nennt die Tasche aber weiter', () => {
+    // Beim Kick wird auf die Tasche gespielt, die Punkte gibt es nur schon
+    // fuer die saubere Beruehrung. Deshalb faellt die Trefferquote weg, die
+    // Zieltasche aber nicht - anders als bei der Safe.
+    const kick = { ...createShot(), scoring: scoring({ mode: 'contact', targetZone: null }) }
+    expect(pocketCounts(kick)).toBe(false)
+    expect(pocketIsAim(kick)).toBe(true)
+    expect(pocketIsAim(safeStoss())).toBe(false)
+    expect(needsTouch(kick)).toBe(true)
+    // Ohne Zielzone bleibt es bei der Beruehrung. Bis 0.19.5 wurde daraus
+    // 'pocket', weil die fehlende Zone vor der Wertungsart geprueft wurde.
+    expect(effectiveMode(kick.scoring, true)).toBe('contact')
+    // Und die Lage des Weissen wird nicht verlangt: sie geht in keine
+    // Punkte ein, also muss am Tisch niemand darauf tippen.
+    expect(needsCueBallEnd(kick)).toBe(false)
   })
 
   it('zaehlt es bei allen anderen Arten mit', () => {
