@@ -31,6 +31,7 @@ const SCORING_LABELS: Record<ScoringMode, string> = {
   contact: 'Nur Berührung',
   position: 'Nur Position des Weißen',
   'pocket+position': 'Einlochen und Position',
+  'pocket+breakout': 'Einlochen und Cluster öffnen',
 }
 
 export function AttributesPanel() {

@@ -6,6 +6,82 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.3 – 30.11.2026
+
+**„Cluster öffnen" wertet beide Hälften seiner Aufgabe.** Die Beschreibung
+verlangt seit der ersten Fassung beides — „Ball einlochen und dabei zwei
+zusammenliegende Bälle trennen" —, Punkte gab es bis 0.20.2 nur für das
+Einlochen. Damit war der Cluster der einzige Teil der Sammlung, der eine
+Aufgabe stellte und nichts dafür gab. Das ist die Frage, die 0.20.2 noch
+ausdrücklich offen gelassen hat.
+
+Neue Wertungsart **`pocket+breakout`** („Einlochen und Cluster öffnen"): fünf
+Punkte für den gefallenen Ball, fünf für den geteilten Cluster, unabhängig
+voneinander. Am Tisch stehen dafür drei Knöpfe statt einem — „Gelocht,
+Cluster offen" als Hauptaktion, dazu „Nur gelocht" und „Nur Cluster offen";
+„Verfehlt" zählt beides als nicht erfüllt. Nach der Lage des Weißen fragt
+die Übung weiter nicht, denn eine Zielzone hat sie seit 0.19.2 nicht mehr.
+
+### Das Tempo geht zurück auf 2,25 Tischlängen
+
+Eine Wertung ist nur so viel wert wie das, was sie verlangt. Gemessen mit
+den Störbällen im Spiel, 2250 Versuche je Tempo über neun Zufallsstartwerte:
+
+| Tempo | gelocht | Cluster offen | beides | Weißer fällt |
+|---|---|---|---|---|
+| 2,50 (bisher) | 27 % | **96 %** | 26 % | 0,5 % |
+| **2,25** | 27 % | **71 %** | 21 % | 4 % |
+
+Bei 2,5 Längen ist die zweite Hälfte geschenkt: Wer den Ball locht, öffnet
+den Cluster so gut wie immer mit. Eine Wertung hätte dort in 96 von 100
+Versuchen Punkte für etwas verteilt, das von allein geschieht. Bei 2,25
+verlangt jede Hälfte etwas, und beides zusammen gelingt in einem von fünf
+Versuchen.
+
+Nach unten ist 2,25 die Kante, nicht eine Wahl unter mehreren: Fehlerfrei
+gestoßen liegen die beiden Bälle danach 15,2 Zoll auseinander, bei 2,125
+noch 2,3 — sie haben sich nicht bewegt. Eine Stufe tiefer wäre die Aufgabe
+nicht schwer, sondern nicht zu erfüllen. Der Weiße fällt dafür in 4 %
+statt 0,5 % der Versuche; das ist in der Güte abgezogen. Die Schwierigkeit
+bleibt bei 8, die Stufe bei C — im Bericht fällt die Güte von 29 auf 23 %,
+und das Band 6 bis 8 hält weiter.
+
+**Alte Einheiten verlieren nichts.** Kein gespielter Versuch trägt die neue
+Angabe, und „nicht erfasst" gilt deshalb als getrennt — sonst verlöre jede
+Einheit, die vor heute gespielt wurde, nachträglich die halbe Punktzahl.
+
+`SEED_VERSION` steigt auf **14**: 13 ist mit 0.20.2 noch nicht
+veröffentlicht, aber die Übung ändert Wertungsart und Tempo, und ohne
+Erhöhung bliebe ein Gerät bei der halben Aufgabe stehen.
+
+### Die Nachrechnung kennt den Cluster jetzt auch
+
+Bisher prüfte „Geht die Übung bei fehlerfreiem Stoß auf?" nur, ob der Ball
+fällt. Bei dieser Übung heißt fehlerfrei jetzt: Ball gefallen **und**
+Cluster offen (über 4,5 Zoll Abstand, aus 2,5 gestartet). Die Meldung „Alle
+38 Uebungen gelingen" deckt damit wirklich beide Hälften. In die Güte geht
+die Clusterquote mit ein, wo die App sie wertet, und der Bericht hat eine
+Spalte „Cluster offen" mehr.
+
+### Zwei Zahlen aus 0.20.1 waren falsch
+
+`korrelation.py` hat die Zahl der Versuche geraten — 250 stand im Skript,
+der Bericht läuft mit 100 je Übung. Der Abzug für gefallene Weiße war damit
+um das Zweieinhalbfache zu klein. Jetzt schreibt `nachrechnen.py` die Zahl
+in `bericht.json`, und das Skript hört auf, wenn sie fehlt. Richtig
+gerechnet:
+
+| | n | 0.20.1 stand | richtig | heute (0.20.3) |
+|---|---|---|---|---|
+| Zielen ist die Aufgabe | 32 | −0,74 | **−0,76** | **−0,80** |
+| Punkt vorgegeben | 6 | +0,62 | **+0,53** | **+0,53** |
+
+Die Aussage bleibt dieselbe. Im Code, im README und im Abschnitt 0.20.1
+stehen jetzt die nachgerechneten Zahlen.
+
+Dazu im Abschnitt 0.20.2 berichtigt: „Cluster öffnen" trägt die Fähigkeiten
+`breakout` und `position`, nicht `position` und `stun`.
+
 ## 0.20.2 – 30.11.2026
 
 **„Mitteltasche im Schnitt" trägt nur noch die Fähigkeit „Schnittball".**
@@ -25,7 +101,8 @@ gut, was sie nicht prüft.
 
 ### Der zweite Fall bleibt stehen
 
-Dieselbe Lage hat **„Cluster öffnen"**: Fähigkeiten `position` und `stun`,
+Dieselbe Lage hat **„Cluster öffnen"**: Fähigkeiten `breakout` und
+`position`,
 Zielzone seit 0.19.2 keine — dort streut die Ruhelage nach dem Aufbrechen um
 23 bis 27 Zoll, bei jedem Effet und jedem Tempo. Die Übung ist nicht
 angefasst, weil sie anders liegt als die Mitteltasche: Ihre Aufgabe *ist*
@@ -82,7 +159,7 @@ stehen längst in C, und die 50 würden es nach derselben Messung auch.
 
 ### Was die Prüfung jetzt sagt
 
-Der Bericht nach dem Wechsel (38 Übungen, je 250 Versuche):
+Der Bericht nach dem Wechsel (38 Übungen, je 100 Versuche):
 
 > Alle 38 Uebungen gelingen.
 >
@@ -124,11 +201,11 @@ Jetzt liegt es da: `scripts/pooltool/korrelation.py` rechnet sie aus
 
 | | n | r |
 |---|---|---|
-| Zielen ist die Aufgabe | 32 | **−0,74** |
-| Punkt vorgegeben | 6 | **+0,62** |
+| Zielen ist die Aufgabe | 32 | **−0,76** |
+| Punkt vorgegeben | 6 | **+0,53** |
 
 Die Aussage bleibt dieselbe und wird deutlicher. Dieselbe Rechnung auf den
-Bericht von 0.20.0 gibt −0,77 und +0,62 — der Wechsel der beiden Übungen
+Bericht von 0.20.0 gibt −0,77 und +0,53 — der Wechsel der beiden Übungen
 verschiebt also nur die zweite Stelle. Woher die −0,57 kamen, ist nicht
 mehr zu sagen; es waren auch nicht „vier" Übungen mit vorgegebenem Punkt,
 sondern sechs (zwei Bandenbälle, Kombination, Safe, Karambolage, Kick).

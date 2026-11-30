@@ -68,6 +68,17 @@ STREUUNG_RICHTUNG = 0.35  # Grad
 STREUUNG_TEMPO = 0.04  # Anteil von V0
 STREUUNG_TREFFPUNKT = 0.04  # Anteil des Ballradius
 
+#: Ab welchem Abstand der Mittelpunkte ein Cluster als geoeffnet gilt: zwei
+#: Ballbreiten, so wie die Messung vom 27.11.2026 es genannt hat.
+CLUSTER_OFFEN_AB = 4.5
+
+#: Wie nah zwei Stoerbaelle zu Beginn liegen muessen, um als Cluster zu
+#: gelten. Ein Cluster ist nirgends eigens gekennzeichnet - er ist an der
+#: Lage zu erkennen. Bei "Cluster oeffnen" liegen die Baelle 6 und 7 genau
+#: 2,3 Zoll auseinander und beruehren sich damit; das naechste Paar
+#: Stoerbaelle der Sammlung ("Durch die Luecke") liegt 6,4 Zoll auseinander.
+CLUSTER_NAH_BIS = 2.5
+
 #: Wie nah zwei Taschen-Ids einander entsprechen: App -> pooltool.
 #: App: x laeuft von 0 bis 100 (Laenge), y von 0 bis 50 (Breite).
 #: pooltool: x laeuft ueber die Breite, y ueber die Laenge.
@@ -134,8 +145,13 @@ class Ergebnis:
     falsche_tasche: int = 0
     abzug: int = 0  # Weisser faellt
     in_zone: int = 0
+    cluster_auf: int = 0
+    hat_cluster: bool = False
     ruhelagen: list[tuple[float, float]] = field(default_factory=list)
     zone: dict | None = None
+    #: Die Wertungsart der App ('pocket', 'contact', 'position',
+    #: 'pocket+position', 'pocket+breakout'). Die Guete richtet sich danach.
+    wertung: str | None = None
     abstuerze: int = 0
     fehler: str | None = None
 
@@ -152,6 +168,16 @@ class Ergebnis:
     def zonenquote(self) -> float:
         """Anteil der Laeufe in der Zone, gemessen an den Treffern."""
         return self.in_zone / self.getroffen if self.getroffen else 0.0
+
+    @property
+    def clusterquote(self) -> float:
+        """Anteil der Versuche, in denen der Cluster aufging.
+
+        Gemessen an allen gerechneten Versuchen, nicht an den Treffern: Die
+        beiden Haelften der Aufgabe haengen nicht aneinander, wer den Ball
+        verfehlt, kann den Cluster trotzdem oeffnen.
+        """
+        return self.cluster_auf / self.gueltig if self.gueltig else 0.0
 
     @property
     def mitte(self) -> tuple[float, float] | None:
@@ -184,6 +210,22 @@ def tisch_bauen(tisch: dict) -> Table:
         side_pocket_width=tisch["mittelmaul"] * ZOLL,
     )
     return Table.from_table_specs(specs)
+
+
+def cluster_baelle(uebung: dict) -> list[str]:
+    """Stoerbaelle, die zu Beginn aneinanderliegen.
+
+    Leer, wenn die Uebung keinen Cluster hat - dann gibt es nichts zu
+    oeffnen, und die Frage stellt sich nicht.
+    """
+    hindernisse = [b for b in uebung["baelle"] if b["art"] == "obstacle"]
+    nah: set[str] = set()
+    for i, a in enumerate(hindernisse):
+        for b in hindernisse[i + 1:]:
+            if math.dist((a["x"], a["y"]), (b["x"], b["y"])) <= CLUSTER_NAH_BIS:
+                nah.add(a["id"])
+                nah.add(b["id"])
+    return sorted(nah)
 
 
 def system_bauen(uebung: dict, tisch: Table) -> pt.System:
@@ -241,10 +283,24 @@ def einmal_spielen(
         elif ball == "cue":
             weisser_gefallen = True
 
+    # Liegt der Cluster danach auseinander? Gefragt ist der Abstand am Ende,
+    # nicht ob er getroffen wurde: Ein Cluster, den der Weisse streift ohne
+    # ihn zu trennen, ist nicht geoeffnet.
+    cluster = cluster_baelle(uebung)
+    cluster_offen = None
+    if len(cluster) >= 2:
+        lagen = [nach_app(system.balls[i].state.rvw[0]) for i in cluster]
+        cluster_offen = all(
+            math.dist(a, b) > CLUSTER_OFFEN_AB
+            for i, a in enumerate(lagen)
+            for b in lagen[i + 1:]
+        )
+
     return {
         "tasche": getroffen_in,
         "beruehrt": beruehrt,
         "abzug": weisser_gefallen,
+        "cluster_offen": cluster_offen,
         "weisser": None if weisser_gefallen else nach_app(system.balls["cue"].state.rvw[0]),
     }
 
@@ -265,6 +321,7 @@ def uebung_rechnen(
         tempo=uebung["tempo"],
         laeufe=laeufe,
         zone=uebung["zone"],
+        wertung=uebung.get("wertung"),
     )
     soll = TASCHEN[uebung["tasche"]["id"]]
     # Bei einer Safe ist der gefallene Objektball der Fehlversuch, nicht der
@@ -277,6 +334,12 @@ def uebung_rechnen(
     # ein 0,05 Grad breites Trefferfenster - also Glueck, nicht Koennen,
     # und bekommt 7 Prozent statt der 91, die die App wertet.
     kontakt = uebung.get("wertung") == "contact"
+    # Und bei 'pocket+breakout' besteht die Aufgabe aus zwei Haelften: der
+    # gefallene Ball und der geoeffnete Cluster, in der App je fuenf Punkte.
+    # Wer hier nur die Tasche misst, misst die halbe Uebung. Gezaehlt wird
+    # der Cluster bei jeder Uebung, die einen hat; in die Guete geht er nur
+    # dort ein, wo die App ihn wertet (siehe guete).
+    erg.hat_cluster = len(cluster_baelle(uebung)) >= 2
 
     for _ in range(laeufe):
         try:
@@ -292,6 +355,8 @@ def uebung_rechnen(
 
         if lauf["beruehrt"]:
             erg.beruehrt += 1
+        if lauf.get("cluster_offen"):
+            erg.cluster_auf += 1
         if lauf["abzug"]:
             erg.abzug += 1
         if kontakt:
@@ -343,6 +408,10 @@ def guete(erg: Ergebnis, hat_zone: bool) -> float:
     q = erg.trefferquote
     if hat_zone:
         q *= erg.zonenquote
+    if erg.wertung == "pocket+breakout":
+        # Beide Haelften zusammen, so wie die App sie wertet: volle Punkte
+        # gibt es nur, wenn der Ball faellt und der Cluster aufgeht.
+        q *= erg.clusterquote
     return q * (1 - erg.abzug / max(erg.laeufe, 1))
 
 
@@ -422,8 +491,8 @@ def tempo_bericht(messungen: list[tuple[dict, list[tuple[float, Ergebnis]], floa
 # der Kombination vorgegeben und streut nur um ihn herum. Genau das Finden
 # ist dort aber die Faehigkeit. Gemessen am 30.11.2026 ueber alle 38
 # Uebungen: Wo das Zielen die Aufgabe ist, laeuft die Schwierigkeit der
-# gemessenen Guete entgegen (32 Uebungen, r = -0,74), bei diesen sechs laeuft
-# sie mit ihr (r = +0,62) - die Zahl sagt dort das Gegenteil dessen, was sie
+# gemessenen Guete entgegen (32 Uebungen, r = -0,80), bei diesen sechs laeuft
+# sie mit ihr (r = +0,53) - die Zahl sagt dort das Gegenteil dessen, was sie
 # soll. Nachzurechnen mit korrelation.py aus dem letzten Bericht; von Hand
 # weitergetragen wird die Zahl nicht mehr.
 # Die Safe steht aus demselben Grund dabei: Ihre Schwierigkeit liegt im
@@ -478,7 +547,12 @@ def fehlerfrei_gelingt(uebung: dict, tisch: Table) -> bool | None:
         return lauf["beruehrt"]
     if uebung.get("wertung") == "position":
         return lauf["tasche"] is None
-    return lauf["tasche"] == TASCHEN[uebung["tasche"]["id"]]
+    gelocht = lauf["tasche"] == TASCHEN[uebung["tasche"]["id"]]
+    if uebung.get("wertung") == "pocket+breakout":
+        # Beide Haelften, sonst meldet die Pruefung "gelingt" fuer eine
+        # Aufgabe, von der sie nur die eine Haelfte angesehen hat.
+        return gelocht and bool(lauf.get("cluster_offen"))
+    return gelocht
 
 
 def auffaellig(ergebnisse: list[Ergebnis], arten: dict[str, str]) -> list[dict]:
@@ -540,21 +614,23 @@ def bericht(
         "Tempo in Tischlaengen, umgerechnet ueber die gemessene Kurve in "
         "tischlaengen.json. Guete ist der Anteil der Versuche, in denen der Ball "
         "faellt und der Weisse in der Zielzone zur Ruhe kommt, abzueglich falscher "
-        "Taschen und gefallener Weisser."
+        "Taschen und gefallener Weisser. Wo die App den geoeffneten Cluster "
+        "mitwertet, geht auch er in die Guete ein."
     )
     zeilen.append("")
     zeilen.append(
-        "| Uebung | Stufe | Schwierigkeit | Tempo | Treffer | In der Zone | Guete | "
+        "| Uebung | Stufe | Schwierigkeit | Tempo | Treffer | In der Zone | "
+        "Cluster offen | Guete | "
         "Objektball beruehrt | Falsche Tasche | Weisser faellt | Mittlere Ruhelage | "
         "Streuung | Zone laut App | Abstand |"
     )
-    zeilen.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    zeilen.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 
     for e in sorted(ergebnisse, key=lambda x: (x.stufe or "Z", -x.trefferquote)):
         if e.gueltig == 0:
             zeilen.append(
                 f"| {e.name} | {e.stufe} | {e.schwierigkeit} | {e.tempo:g} | "
-                f"**kein Versuch gerechnet: {e.fehler}** | | | | | | | | | |"
+                f"**kein Versuch gerechnet: {e.fehler}** | | | | | | | | | | |"
             )
             continue
         mitte = e.mitte
@@ -570,9 +646,10 @@ def bericht(
         treffer_text = f"{e.trefferquote * 100:.0f} %"
         if e.abstuerze:
             treffer_text += f" ({e.abstuerze} Versuche ausgefallen)"
+        cluster_text = f"{e.clusterquote * 100:.0f} %" if e.hat_cluster else "–"
         zeilen.append(
             f"| {e.name} | {e.stufe} | {e.schwierigkeit}/10 | {e.tempo:g} | "
-            f"{treffer_text} | {zonenquote} | "
+            f"{treffer_text} | {zonenquote} | {cluster_text} | "
             f"{guete(e, e.zone is not None) * 100:.0f} % | "
             f"{e.beruehrt / e.gueltig * 100:.0f} % | "
             f"{e.falsche_tasche} | {e.abzug} | "
@@ -759,11 +836,18 @@ def main() -> int:
                     "name": e.name,
                     "stufe": e.stufe,
                     "schwierigkeit": e.schwierigkeit,
+                    # Ohne die Zahl der Versuche laesst sich aus `abzug`
+                    # kein Anteil rechnen - korrelation.py hat sie einmal
+                    # geraten und lag um das Zweieinhalbfache daneben.
+                    "laeufe": e.laeufe,
+                    "gueltig": e.gueltig,
                     "trefferquote": e.trefferquote,
                     "beruehrt": e.beruehrt / e.gueltig if e.gueltig else 0.0,
                     "falsche_tasche": e.falsche_tasche,
                     "abzug": e.abzug,
                     "zonenquote": e.zonenquote,
+                    "clusterquote": e.clusterquote if e.hat_cluster else None,
+                    "wertung": e.wertung,
                     "mitte": e.mitte,
                     "streuung": e.streuung,
                     "zone": e.zone,

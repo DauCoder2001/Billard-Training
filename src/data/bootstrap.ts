@@ -80,8 +80,14 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    und steuern den Vorschlag des Coaches (coach.ts) - auf einem Geraet,
  *    das 12 geladen hat, schriebe die Uebung sonst weiter eine Faehigkeit
  *    gut, die sie nicht prueft.
+ * 14: "Cluster oeffnen" wertet beide Haelften seiner Aufgabe (0.20.3): den
+ *    gefallenen Ball und den geoeffneten Cluster, je fuenf Punkte, und
+ *    spielt dafuer 2,25 statt 2,5 Tischlaengen. Ohne diese Erhoehung bliebe
+ *    die Uebung auf einem Geraet bei der alten Wertung stehen - und damit
+ *    bei der halben Aufgabe, denn die Beschreibung verlangt seit der ersten
+ *    Fassung beides.
  */
-export const SEED_VERSION = 13
+export const SEED_VERSION = 14
 
 let running: Promise<void> | null = null
 

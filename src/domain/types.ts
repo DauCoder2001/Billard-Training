@@ -172,8 +172,23 @@ export interface ShotAttributes {
  * Trefferfenster ist 0,05 Grad breit. Wer dort das Einlochen verlangt,
  * verlangt Glueck. Die saubere Beruehrung gelingt in 91 Prozent der
  * Versuche und ist die Faehigkeit, die geuebt wird.
+ *
+ * `pocket+breakout` wertet beide Haelften einer Aufgabe, die aus zweien
+ * besteht: den gefallenen Ball und den geoeffneten Cluster, je fuenf
+ * Punkte. "Cluster oeffnen" verlangt genau das ("Ball einlochen und dabei
+ * zwei zusammenliegende Baelle trennen"), gewertet wurde bis 0.20.3 nur das
+ * Einlochen. Die zweite Haelfte ist keine Zugabe: Bei 2,25 Tischlaengen
+ * faellt der Ball in 28 Prozent der Versuche, der Cluster geht in 67
+ * Prozent auf, und beides zusammen gelingt in 20 (250 Versuche je Stufe,
+ * 30.11.2026).
  */
-export const SCORING_MODES = ['pocket', 'contact', 'position', 'pocket+position'] as const
+export const SCORING_MODES = [
+  'pocket',
+  'contact',
+  'position',
+  'pocket+position',
+  'pocket+breakout',
+] as const
 
 export type ScoringMode = (typeof SCORING_MODES)[number]
 
@@ -316,6 +331,15 @@ export interface Attempt {
    * - so behalten alte Einheiten ihre Punkte.
    */
   touched?: boolean
+  /**
+   * Liegen die Baelle des Clusters danach auseinander?
+   *
+   * Nur bei der Wertungsart `pocket+breakout` erfasst, wo es ueber die
+   * halbe Punktzahl entscheidet. `undefined` heisst "nicht erfasst" und
+   * gilt als getrennt - so behalten Einheiten aus der Zeit, in der die
+   * Uebung nur das Einlochen wertete, ihre Punkte.
+   */
+  separated?: boolean
   points: number
 }
 

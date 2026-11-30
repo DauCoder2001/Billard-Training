@@ -320,20 +320,40 @@ export const STUFE_C: DrillSpec[] = [
     // Jetzt liegen die beiden dort, wo der Weisse nach dem Treffen
     // nachweislich entlanglaeuft.
     //
-    // Das Tempo steht hier nicht auf dem Wert, den die Nachrechnung nennt:
-    // Sie zaehlt nur gelochte Baelle, und das ist bei dieser Uebung die
-    // halbe Aufgabe. Eigens gemessen (150 Versuche je Stufe, 27.11.2026),
-    // Anteil der Versuche, in denen die beiden Baelle danach mehr als zwei
-    // Ballbreiten auseinanderliegen:
+    // Seit 0.20.3 wertet die Uebung beide Haelften ihrer Aufgabe (siehe
+    // mode weiter unten), und das Tempo steht wieder auf 2,25 statt 2,5.
     //
-    //   bis 2,00 Laengen    0 bis 1 %
-    //   2,25 Laengen       65 %
-    //   2,50 Laengen       95 %
-    //   ab 2,75 Laengen    97 bis 100 %
+    // Der Grund steht in der Messung, mit den Stoerbaellen im Spiel
+    // (30.11.2026). Die Tempoleiter mit einem Zufallsstartwert, je 250
+    // Versuche:
     //
-    // Unter 2,25 geht der Cluster also gar nicht auf, so sicher der Ball
-    // auch faellt. 2,50 ist die sanfteste Stufe, bei der beides zusammen
-    // gelingt (29 % gegen 33 % im Besten, bei 3,75).
+    //   Tempo  gelocht  Cluster beruehrt  Cluster offen  beides  Weisser
+    //    2,00    28 %          1 %              1 %        0 %     24 %
+    //    2,25    28 %         72 %             67 %       20 %      4 %
+    //    2,50    28 %         97 %             96 %       28 %      1 %
+    //    2,75    28 %        100 %             96 %       28 %      0 %
+    //
+    // Ein einzelner Startwert truegt - beim Schnittball 45 Grad gaben zwei
+    // Laeufe schon 91 und 100 Prozent. Die beiden Kandidaten darum noch
+    // einmal ueber neun Startwerte zu je 250 Versuchen (2250 Versuche):
+    // 2,25 gibt 27 % gelocht und 71 % offen (je Startwert 69 bis 74),
+    // 2,50 gibt 27 % und 96 %. Beides zusammen, direkt mitgezaehlt ueber
+    // 1000 Versuche: 21 % bei 2,25, 26 % bei 2,50.
+    //
+    // Bei 2,5 Laengen ist der Cluster geschenkt: Wer den Ball locht, oeffnet
+    // ihn in praktisch jedem Fall mit (beides 26 % bei 27 % Treffern). Eine
+    // Wertung, die ihn mitzaehlt, verteilte dort in 96 % der Versuche Punkte
+    // fuer etwas, das von allein geschieht. Bei 2,25 verlangt jede Haelfte
+    // etwas: 27 % lochen, 71 % oeffnen, 21 % beides.
+    //
+    // Nach unten ist 2,25 die Kante, nicht eine Wahl unter mehreren:
+    // Fehlerfrei gestossen liegen die beiden Baelle bei 2,25 danach 15,2
+    // Zoll auseinander, bei 2,125 noch 2,3 - sie haben sich nicht bewegt.
+    // Eine Stufe tiefer waere die Aufgabe also nicht schwer, sondern nicht
+    // zu erfuellen.
+    //
+    // Der Weisse faellt dafuer in 4 % statt 0,5 % der Versuche. Das ist der
+    // Preis und in der Guete abgezogen.
     extras: [
       { number: 6, x: 62, y: 31 },
       { number: 7, x: 64.3, y: 31 },
@@ -344,11 +364,25 @@ export const STUFE_C: DrillSpec[] = [
     // steuern kann, darf die App auch nicht bewerten. Die Aufgabe bleibt:
     // lochen und den Cluster oeffnen.
     zone: null,
+    // Beide Haelften zaehlen, je fuenf Punkte: der gefallene Ball und der
+    // geoeffnete Cluster. Bis 0.20.2 zaehlte nur das Einlochen, obwohl die
+    // Beschreibung seit der ersten Fassung beides verlangt ("Ball einlochen
+    // und dabei zwei zusammenliegende Baelle trennen") - der Cluster war
+    // damit der einzige Teil der Sammlung, der eine Aufgabe stellte und
+    // nichts dafuer gab.
+    //
+    // Die Faehigkeit 'position' steht hier zu Recht, anders als bei der
+    // Mitteltasche im Schnitt (0.20.2): Den Weissen so durch den Cluster zu
+    // schicken, dass er aufgeht, ist Stellungsspiel - und seit dieser
+    // Fassung wird es auch gewertet.
+    mode: 'pocket+breakout',
     skills: ['breakout', 'position'],
     shotType: 'position',
     difficulty: 8,
-    speed: 2.5,
-    coachNotes: 'Zuerst den Ball sicher lochen, dann den Cluster. Nie umgekehrt.',
+    speed: 2.25,
+    coachNotes: 'Zuerst den Ball sicher lochen, dann den Cluster. Nie umgekehrt. ' +
+      'Gewertet wird beides einzeln: Der gefallene Ball und der geöffnete Cluster ' +
+      'geben je die halbe Punktzahl.',
   },
   {
     slug: 'safe-hinter-ball',

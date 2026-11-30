@@ -7,6 +7,7 @@ import {
   inAvoidZone,
   isScorable,
   needsCueBallEnd,
+  needsSeparated,
   needsTouch,
   orderedThresholds,
   pocketCounts,
@@ -373,6 +374,63 @@ describe('Nur die Beruehrung', () => {
     expect(effectiveMode(ohneBall.scoring, false)).toBe('position')
     expect(needsTouch(ohneBall)).toBe(false)
     expect(needsCueBallEnd(ohneBall)).toBe(true)
+  })
+})
+
+describe('Einlochen und Cluster oeffnen', () => {
+  const beides = scoring({ mode: 'pocket+breakout', targetZone: null })
+  const punkte = (r: Partial<Attempt>) =>
+    attemptPoints(beides, { pocketed: false, scratch: false, cueBallEnd: null, ...r }, true)
+
+  it('teilt die Punkte auf die beiden Haelften auf', () => {
+    expect(punkte({ pocketed: true, separated: true })).toBe(MAX_POINTS)
+    // Die Haelften haengen nicht aneinander: Jede fuer sich ist die halbe
+    // Aufgabe und damit die halbe Punktzahl.
+    expect(punkte({ pocketed: true, separated: false })).toBe(MAX_POINTS / 2)
+    expect(punkte({ pocketed: false, separated: true })).toBe(MAX_POINTS / 2)
+    expect(punkte({ pocketed: false, separated: false })).toBe(0)
+  })
+
+  it('laesst alten Einheiten ihre Punkte', () => {
+    // Bis 0.20.2 wertete "Cluster oeffnen" nur das Einlochen, und kein
+    // Versuch traegt die Angabe. Nicht erfasst gilt deshalb als getrennt -
+    // sonst verloere jede gespielte Einheit nachtraeglich die halbe
+    // Punktzahl.
+    expect(punkte({ pocketed: true })).toBe(MAX_POINTS)
+    expect(punkte({})).toBe(MAX_POINTS / 2)
+  })
+
+  it('bleibt beim Kratzer bei null', () => {
+    expect(punkte({ pocketed: true, separated: true, scratch: true })).toBe(0)
+  })
+
+  it('fragt nach dem Cluster, nicht nach der Lage des Weissen', () => {
+    const stoss = { ...createShot(), scoring: beides }
+    expect(needsSeparated(stoss)).toBe(true)
+    expect(needsTouch(stoss)).toBe(false)
+    // Ohne Zielzone geht die Lage des Weissen in keine Punkte ein. Wer hier
+    // danach fragte, liesse am Tisch etwas eintippen, das nirgends steht.
+    expect(needsCueBallEnd(stoss)).toBe(false)
+    // Und die Wertungsart faellt nicht auf 'pocket' zurueck, nur weil keine
+    // Zielzone da ist - genau das waere die halbe Aufgabe.
+    expect(effectiveMode(beides, true)).toBe('pocket+breakout')
+    // Das Einlochen zaehlt hier mit, anders als bei Safe und Beruehrung.
+    expect(pocketCounts(stoss)).toBe(true)
+    expect(pocketIsAim(stoss)).toBe(true)
+  })
+
+  it('schreibt die Angabe nur mit, wo sie erfasst wurde', () => {
+    const stoss = { ...createShot(), scoring: beides }
+    const mit = buildAttempt(stoss, 0, {
+      pocketed: true,
+      scratch: false,
+      cueBallEnd: null,
+      separated: false,
+    })
+    expect(mit.separated).toBe(false)
+    expect(mit.points).toBe(MAX_POINTS / 2)
+    const ohne = buildAttempt(stoss, 0, { pocketed: true, scratch: false, cueBallEnd: null })
+    expect('separated' in ohne).toBe(false)
   })
 })
 

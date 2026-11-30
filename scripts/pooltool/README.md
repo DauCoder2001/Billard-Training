@@ -92,8 +92,8 @@ Nicht verglichen werden Kick, Bandenball, Karambolage, Kombination und
 Safe. Dort bekommt die Nachrechnung den Punkt vorgegeben, den ein Mensch
 erst finden muss, und misst nur das Ausführen. Über alle 38 Übungen: Wo das
 Zielen die Aufgabe ist, läuft die Schwierigkeit der gemessenen Güte entgegen
-(32 Übungen, r = −0,74, wie es sein soll); bei den sechs mit vorgegebenem
-Punkt läuft sie mit ihr (r = +0,62) — die Zahl sagt dort das Gegenteil
+(32 Übungen, r = −0,80, wie es sein soll); bei den sechs mit vorgegebenem
+Punkt läuft sie mit ihr (r = +0,53) — die Zahl sagt dort das Gegenteil
 dessen, was sie soll.
 
 Die beiden Zahlen stehen nicht von Hand hier, sondern werden aus dem letzten

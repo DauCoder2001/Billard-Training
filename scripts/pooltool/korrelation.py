@@ -26,9 +26,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import nachrechnen as nr  # noqa: E402
 
-#: Versuche je Uebung im Bericht - bericht.json nennt nur die Abzuege.
-LAEUFE = 250
-
 
 def raenge(werte: list[float]) -> list[float]:
     """Raenge von 1 an, bei Bindungen der Mittelwert der belegten Plaetze."""
@@ -59,11 +56,28 @@ def spearman(a: list[float], b: list[float]) -> float:
 
 
 def guete_aus_bericht(e: dict) -> float:
-    """Dieselbe Formel wie nachrechnen.guete, aus den Zahlen des Berichts."""
+    """Dieselbe Formel wie nachrechnen.guete, aus den Zahlen des Berichts.
+
+    Die Zahl der Versuche kommt aus dem Bericht, nicht aus diesem Skript:
+    Sie stand hier eine Fassung lang als 250, waehrend der Bericht mit 100
+    je Uebung laeuft - der Abzug fuer gefallene Weisse war damit um das
+    Zweieinhalbfache zu klein.
+    """
+    laeufe = e.get("gueltig") or e.get("laeufe")
+    if not laeufe:
+        raise SystemExit(
+            "Der Bericht nennt keine Zahl der Versuche. "
+            "nachrechnen.py neu laufen lassen, dann steht sie darin."
+        )
     q = e["trefferquote"]
     if e.get("zone"):
         q *= e["zonenquote"]
-    return q * (1 - e["abzug"] / LAEUFE)
+    if e.get("wertung") == "pocket+breakout" and e.get("clusterquote") is not None:
+        # Wo die App beide Haelften wertet, zaehlt auch hier nur, was beide
+        # erfuellt - sonst stuende diese Uebung mit der halben Aufgabe in
+        # der Rangfolge.
+        q *= e["clusterquote"]
+    return q * (1 - e["abzug"] / laeufe)
 
 
 def main() -> int:

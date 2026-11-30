@@ -2046,7 +2046,7 @@
    "name": "Cluster öffnen",
    "stufe": "C",
    "schwierigkeit": 8,
-   "tempo": 2.5,
+   "tempo": 2.25,
    "stossart": "position",
    "schnittwinkel": 20,
    "ueberBande": false,
@@ -2106,7 +2106,7 @@
    },
    "erhoehung": 0,
    "zone": null,
-   "wertung": "pocket"
+   "wertung": "pocket+breakout"
   },
   {
    "id": "builtin-safe-hinter-ball",

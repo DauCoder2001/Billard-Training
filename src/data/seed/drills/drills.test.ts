@@ -286,6 +286,24 @@ describe('mitgelieferte Uebungen', () => {
     expect(new Set(b.map((s) => s.attributes.difficulty))).toEqual(new Set([4, 5, 6]))
   })
 
+  it('wertet beim Cluster beide Haelften der Aufgabe', () => {
+    // "Ball einlochen und dabei zwei zusammenliegende Baelle trennen" - bis
+    // 0.20.2 gab es Punkte nur fuer die erste Haelfte. Gemessen bei 2,25
+    // Tischlaengen ueber 2250 Versuche (30.11.2026): 27 % lochen, 71 %
+    // oeffnen den Cluster, 21 % beides. Bei den 2,5 Laengen davor war die
+    // zweite Haelfte geschenkt - 96 % -, deshalb gehoert das Tempo dazu.
+    const cluster = shots.find((s) => s.id === 'builtin-cluster-oeffnen')
+    if (!cluster) throw new Error('Cluster oeffnen fehlt in der Sammlung')
+    expect(cluster.scoring.mode).toBe('pocket+breakout')
+    expect(cluster.attributes.speed).toBe(2.25)
+    const punkte = (pocketed: boolean, separated?: boolean) =>
+      attemptPoints(cluster.scoring, { pocketed, scratch: false, cueBallEnd: null, separated }, true)
+    expect(punkte(true, true)).toBe(10)
+    expect(punkte(true, false)).toBe(5)
+    expect(punkte(false, true)).toBe(5)
+    expect(punkte(false, false)).toBe(0)
+  })
+
   it('wertet den Kick so, wie sein Hinweis es verlangt', () => {
     // "Zaehlt schon als Treffer, wenn der Objektball sauber getroffen wird."
     // Bis 0.19.5 verlangte die App trotzdem den gefallenen Ball - und das
@@ -456,7 +474,7 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-karambolage': '9ae963b9',
       'builtin-seiteneffet-links': '49a276d7',
       'builtin-position-eng': 'eed07402',
-      'builtin-cluster-oeffnen': '9becf14e',
+      'builtin-cluster-oeffnen': '1894d0be',
       'builtin-safe-hinter-ball': '70960842',
       'builtin-lange-gerade': '51cfaee6',
     }

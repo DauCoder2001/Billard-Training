@@ -55,6 +55,9 @@ export function effectiveMode(
   if (!hasObjectBall) return scoring.targetZone ? 'position' : 'pocket'
   if (scoring.mode === 'pocket') return 'pocket'
   if (scoring.mode === 'contact') return 'contact'
+  // Der geoeffnete Cluster braucht so wenig eine Zielzone wie die
+  // Beruehrung: gemessen wird an den Stoerbaellen, nicht am Weissen.
+  if (scoring.mode === 'pocket+breakout') return 'pocket+breakout'
   if (!scoring.targetZone) return 'pocket'
   return scoring.mode
 }
@@ -73,7 +76,7 @@ export function shotMode(shot: Shot): ShotScoring['mode'] {
  */
 export function attemptPoints(
   scoring: ShotScoring,
-  result: Pick<Attempt, 'pocketed' | 'scratch' | 'cueBallEnd' | 'touched'>,
+  result: Pick<Attempt, 'pocketed' | 'scratch' | 'cueBallEnd' | 'touched' | 'separated'>,
   hasObjectBall = true,
 ): number {
   if (result.scratch) return 0
@@ -123,6 +126,19 @@ export function attemptPoints(
       return result.pocketed ? 0 : pos * 2
     case 'pocket+position':
       return result.pocketed ? 5 + pos : 0
+    case 'pocket+breakout': {
+      // Zwei Haelften, je fuenf Punkte. Anders als beim Einlochen mit
+      // Position haengt die zweite nicht an der ersten: Wer den Cluster
+      // oeffnet und den Ball verfehlt, hat die halbe Aufgabe erfuellt -
+      // und umgekehrt. Beides zusammen gelingt bei "Cluster oeffnen" in
+      // 20 von 100 Versuchen, je einzeln in 28 und 67.
+      //
+      // Nicht erfasst gilt als getrennt, wie bei der Beruehrung: So
+      // behalten Einheiten aus der Zeit, in der nur das Einlochen zaehlte,
+      // ihre Punkte.
+      const loch = result.pocketed ? 5 : 0
+      return loch + (result.separated === false ? 0 : 5)
+    }
   }
 }
 
@@ -190,10 +206,10 @@ export function scratchRate(results: Attempt[]): number {
 export function needsCueBallEnd(shot: Shot): boolean {
   if (shot.scoring.avoidZone) return true
   const mode = shotMode(shot)
-  // Wo nur die Beruehrung zaehlt, aendert die Lage des Weissen an den
-  // Punkten nichts. Dann danach zu fragen, hiesse den Spieler am Tisch
-  // etwas eintippen zu lassen, das nirgends eingeht.
-  if (mode === 'contact') return false
+  // Wo nur die Beruehrung oder der geoeffnete Cluster zaehlt, aendert die
+  // Lage des Weissen an den Punkten nichts. Dann danach zu fragen, hiesse
+  // den Spieler am Tisch etwas eintippen zu lassen, das nirgends eingeht.
+  if (mode === 'contact' || mode === 'pocket+breakout') return false
   return mode !== 'pocket'
 }
 
@@ -239,6 +255,15 @@ export function needsTouch(shot: Shot): boolean {
   return mode === 'position' || mode === 'contact'
 }
 
+/**
+ * Muss beim Training erfasst werden, ob der Cluster aufgegangen ist?
+ *
+ * Nur bei `pocket+breakout`, wo es ueber die halbe Punktzahl entscheidet.
+ */
+export function needsSeparated(shot: Shot): boolean {
+  return shotMode(shot) === 'pocket+breakout'
+}
+
 /** Hat der Stoss ueberhaupt einen Ball zum Einlochen? */
 export function hasObjectBall(shot: Shot): boolean {
   return shot.balls.some((b) => b.kind === 'object')
@@ -261,7 +286,13 @@ export function isScorable(shot: Shot): boolean {
 export function buildAttempt(
   shot: Shot,
   index: number,
-  input: { pocketed: boolean; scratch: boolean; cueBallEnd: Point | null; touched?: boolean },
+  input: {
+    pocketed: boolean
+    scratch: boolean
+    cueBallEnd: Point | null
+    touched?: boolean
+    separated?: boolean
+  },
 ): Attempt {
   return {
     index,
@@ -271,6 +302,7 @@ export function buildAttempt(
     // Nur mitschreiben, wo es erfasst wurde: ein `touched: undefined` im
     // Datensatz liesse sich spaeter nicht von "nicht beruehrt" trennen.
     ...(input.touched === undefined ? {} : { touched: input.touched }),
+    ...(input.separated === undefined ? {} : { separated: input.separated }),
     points: attemptPoints(shot.scoring, input, hasObjectBall(shot)),
   }
 }

@@ -77,6 +77,10 @@ export function TrainerView({
   const modus = shotMode(shot)
   const safe = mitObjektball && modus === 'position'
   const kontakt = modus === 'contact'
+  // Zaehlt der geoeffnete Cluster mit, hat ein Versuch vier Ausgaenge statt
+  // zwei: Die beiden Haelften haengen nicht aneinander. Darum vier Knoepfe,
+  // und nur der erste ist die Hauptaktion.
+  const cluster = modus === 'pocket+breakout'
   useEffect(() => {
     onProgress?.(results.length)
   }, [results.length, onProgress])
@@ -85,11 +89,16 @@ export function TrainerView({
   const done = index >= planned
   const running = sessionScore(results, Math.max(index, 1))
 
-  const record = async (pocketed: boolean, scratch: boolean, touched?: boolean) => {
+  const record = async (
+    pocketed: boolean,
+    scratch: boolean,
+    touched?: boolean,
+    separated?: boolean,
+  ) => {
     if (busy || done) return
     const next = [
       ...results,
-      buildAttempt(shot, index, { pocketed, scratch, cueBallEnd: end, touched }),
+      buildAttempt(shot, index, { pocketed, scratch, cueBallEnd: end, touched, separated }),
     ]
     setResults(next)
     setEnd(null)
@@ -219,10 +228,19 @@ export function TrainerView({
               safe || kontakt ? false : mitObjektball,
               false,
               safe || kontakt ? true : undefined,
+              cluster ? true : undefined,
             )
           }
         >
-          {kontakt ? 'Getroffen' : safe ? 'Ball liegt' : mitObjektball ? 'Eingelocht' : 'Erfassen'}
+          {kontakt
+            ? 'Getroffen'
+            : safe
+              ? 'Ball liegt'
+              : cluster
+                ? 'Gelocht, Cluster offen'
+                : mitObjektball
+                  ? 'Eingelocht'
+                  : 'Erfassen'}
         </button>
         {safe && (
           <>
@@ -242,11 +260,31 @@ export function TrainerView({
             </button>
           </>
         )}
+        {cluster && (
+          <>
+            <button
+              className="btn btn--wide"
+              disabled={busy || done}
+              onClick={() => void record(true, false, undefined, false)}
+            >
+              Nur gelocht
+            </button>
+            <button
+              className="btn btn--wide"
+              disabled={busy || done}
+              onClick={() => void record(false, false, undefined, true)}
+            >
+              Nur Cluster offen
+            </button>
+          </>
+        )}
         {mitObjektball && !safe && (
           <button
             className="btn btn--wide"
             disabled={busy || done}
-            onClick={() => void record(false, false, kontakt ? false : undefined)}
+            onClick={() =>
+              void record(false, false, kontakt ? false : undefined, cluster ? false : undefined)
+            }
           >
             Verfehlt
           </button>

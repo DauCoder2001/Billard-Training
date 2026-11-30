@@ -63,6 +63,7 @@ const WERTUNG_TEXT: Record<ScoringMode, string> = {
   contact: 'Gewertet wird nur, ob der Objektball getroffen wird.',
   position: 'Gewertet wird nur, wo der Weiße liegen bleibt.',
   'pocket+position': 'Gewertet werden Treffer und die Lage des Weißen.',
+  'pocket+breakout': 'Gewertet werden Treffer und der geöffnete Cluster – je zur Hälfte.',
 }
 
 export function ShotDetailPage() {
