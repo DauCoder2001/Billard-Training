@@ -3,6 +3,13 @@
  *
  * Lagen, wie sie im Spiel vorkommen, samt der Frage, was man tut, wenn
  * nichts faellt (Konzept 3.4).
+ *
+ * Dazu die Schnittbaelle, die zu schwer sind, um in B zu stehen: 45, 60 und
+ * 75 Grad. Der Schnittball 45 Grad ist mit 0.20.1 aus Stufe B hierher
+ * gewechselt - ein Schnitt ist fuer sich keine Spielsituation, aber das
+ * Band der Stufe B endet bei 6, und gemessen ist er eine 7. Die 60 und 75
+ * Grad standen hier schon vorher; das Konzept nennt den duennen Schnitt
+ * namentlich als Spielsituation (3.1).
  */
 
 import { ANDERE_SEITE } from './build'
@@ -32,6 +39,74 @@ export const STUFE_C: DrillSpec[] = [
     speed: 2.25,
     coachNotes:
       'Sauberer, langer Stoß statt roher Kraft. Ein flacher Queue ist wichtiger als Tempo.',
+  },
+  {
+    slug: 'schnitt-45',
+    level: 'C',
+    name: 'Schnittball 45 Grad',
+    description: 'Deutlicher Anschnitt, der Objektball verliert Tempo.',
+    object: { x: 68, y: 34 },
+    pocket: 'tr',
+    cut: 45,
+    dist: 30,
+    // Die alte Zone (40 / 30) mit Radius 9 gehoerte zu den alten 2,25
+    // Laengen und wurde in 45 % der gelochten Versuche getroffen. Sie zu
+    // verschieben half nicht: auf der gemessenen Ruhelage (34,8 / 30,9)
+    // waren es 50 %. Der Grund stand nicht an der Zone, sondern am Tempo -
+    // der Weisse fiel in 30 % der Versuche selbst, und ein gefallener
+    // Weisser ist nie in der Zone. Mit 1,25 Laengen kommt er auf
+    // (56,9 / 18,1) zur Ruhe, Streuung 4,0 Zoll, 20 Zoll von der naechsten
+    // Tasche entfernt (sechs Zufallsstartwerte zu je 250 Versuchen,
+    // 29.11.2026 - ein einzelner Startwert taeuscht hier, zwei Laeufe
+    // gaben bei r8 einmal 91 und einmal 100 %).
+    //
+    // Der Radius 6 ist gemessen gewaehlt: Er wird in 86 % der gelochten
+    // Versuche getroffen, und 85 % ist der Median aller 23 Uebungen mit
+    // Zielzone. Die Kurve laeuft r3 55 %, r4 69 %, r5 79 %, r6 86 %,
+    // r7 92 %, r8 95 %. Mit r8 fragt die Zone nichts mehr; r6 kostet zwei
+    // Punkte Guete (22 statt 24 %) und verlangt dafuer wieder etwas.
+    zone: { x: 57, y: 18, r: 6 },
+    skills: ['cut'],
+    shotType: 'cut',
+    // Aus Stufe B hierher gewechselt, von 6 auf 7 (0.20.1).
+    //
+    // Die Messung sagt 7: Das Trefferfenster von 0,23 Grad ist dasselbe wie
+    // beim "Rueckzieher lang" und beim "Cluster oeffnen" - beide mit 8
+    // bewertet -, und als die Pruefung sie meldete, lag ihre Guete mit 18 %
+    // unter dem Feld, das zwei Stufen schwerer bewertet ist (24 %). Nach
+    // dem Wechsel misst derselbe Lauf 25 % - das ist der Abstand zwischen
+    // zwei Zufallsstartwerten, nicht eine Aenderung an der Uebung. Die 7
+    // gibt es im Band der Stufe B nicht (4 bis 6, Konzept 3.1).
+    //
+    // Anders als bei der Mitteltasche im Schnitt folgt die Stufe hier der
+    // Zahl und nicht dem Thema: Diese Uebung hat eine Zielzone, fragt also
+    // genau das, worum es in Stufe B geht. Sie steht hier, weil sie so
+    // schwer ist wie das, was hier steht - und weil die Stufe C mit 60 und
+    // 75 Grad die beiden schwereren Schnitte schon haelt. Damit ist die
+    // Reihe 45 / 60 / 75 beisammen. Entschieden am 30.11.2026; das Konzept
+    // fuehrt den 45-Grad-Schnitt in 3.3 noch bei Stufe B.
+    difficulty: 7,
+    // Der Aufbau selbst ist sauber: Fehlerfrei gestossen faellt der Ball
+    // 5 von 5, und das Fenster liegt mittig bei +0,00 Grad. Es ist nur eben
+    // schmal, und daraus folgen die 21 bis 26 % Trefferquote. Nicht der
+    // Schnittwinkel macht das, sondern die Laenge: Die Mitteltasche im
+    // Schnitt hat mit 35 Grad das breiteste Fenster aller Schnittbaelle
+    // (1,15 Grad), weil ihr Objektball nur 17 Zoll zu laufen hat statt 34.
+    //
+    // 2,25 Laengen schickten den Weissen in 30 % der Versuche ueber die
+    // untere Bande in die Mitteltasche - zu 97 % dorthin, nach genau einer
+    // Bande. Gemessen in Stufen von 1,0 bis 2,25 (je 250 Versuche):
+    // Von 1,125 Laengen aufwaerts ist die Trefferquote konstant 26 %, der
+    // Kratzer waechst von 0 ueber 22 auf 30 %. Jede Stufe mehr Tempo kauft
+    // also keinen einzigen Treffer und bezahlt nur den Weissen. Nach unten
+    // gibt es eine echte Kante bei 1,0 Laengen: Dort faellt nur noch in
+    // 8 %, obwohl der Objektball ankommt - die Fehlversuche bleiben im
+    // Mittel 4,8 Zoll vor der Tasche liegen (bei 2,25 sind es 45 Zoll).
+    // Er haengt in den Backen. 1,25 liegt eine Stufe ueber dieser Kante.
+    speed: 1.25,
+    coachNotes: 'Genug Tempo, damit der Ball ankommt – aber keins darüber: Der Objektball nimmt ' +
+      'bei 45 Grad nur die Hälfte mit, und jede Stufe zu viel schickt den Weißen über die untere ' +
+      'Bande in die Mitteltasche. ' + ANDERE_SEITE,
   },
   {
     slug: 'schnitt-60',

@@ -4,16 +4,16 @@
   "name": "Stop-Shot kurz",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.556,
+  "trefferquote": 0.53,
   "beruehrt": 1.0,
   "falsche_tasche": 1,
   "abzug": 0,
-  "zonenquote": 0.9928057553956835,
+  "zonenquote": 0.9811320754716981,
   "mitte": [
-   73.93218350473245,
-   26.204782992913234
+   74.05468376892665,
+   26.243793308866856
   ],
-  "streuung": 0.9636460897269742,
+  "streuung": 0.9583353818055651,
   "zone": {
    "x": 73.40900974233027,
    "y": 26.59099025766973,
@@ -28,16 +28,16 @@
   "name": "Nachlauf mittel",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.336,
+  "trefferquote": 0.28,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.9285714285714286,
   "mitte": [
-   88.93861705786809,
-   45.9374837850416
+   88.93328248458356,
+   45.88411031485181
   ],
-  "streuung": 2.8473739120918693,
+  "streuung": 2.566554146627207,
   "zone": {
    "x": 88,
    "y": 44,
@@ -52,16 +52,16 @@
   "name": "Rückzieher kurz",
   "stufe": "A",
   "schwierigkeit": 4,
-  "trefferquote": 0.516,
+  "trefferquote": 0.51,
   "beruehrt": 1.0,
-  "falsche_tasche": 10,
-  "abzug": 19,
-  "zonenquote": 0.5426356589147286,
+  "falsche_tasche": 2,
+  "abzug": 8,
+  "zonenquote": 0.5294117647058824,
   "mitte": [
-   46.81163325445751,
-   43.26422303327756
+   47.41707331891445,
+   43.19833900166083
   ],
-  "streuung": 6.277045801748022,
+  "streuung": 6.431862257447378,
   "zone": {
    "x": 50.51325753774187,
    "y": 41.057065990075074,
@@ -76,16 +76,16 @@
   "name": "Schnittball 15 Grad",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.3,
+  "trefferquote": 0.28,
   "beruehrt": 1.0,
-  "falsche_tasche": 1,
+  "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.9066666666666666,
+  "zonenquote": 0.8928571428571429,
   "mitte": [
-   82.49475525784653,
-   33.51313739120954
+   82.24783467211856,
+   33.35961747194583
   ],
-  "streuung": 3.5439271696121764,
+  "streuung": 3.7029489737309196,
   "zone": {
    "x": 82,
    "y": 34,
@@ -100,16 +100,16 @@
   "name": "Schnittball 30 Grad",
   "stufe": "A",
   "schwierigkeit": 4,
-  "trefferquote": 0.296,
+  "trefferquote": 0.32,
   "beruehrt": 1.0,
-  "falsche_tasche": 3,
-  "abzug": 3,
-  "zonenquote": 0.8378378378378378,
+  "falsche_tasche": 2,
+  "abzug": 2,
+  "zonenquote": 0.84375,
   "mitte": [
-   59.44711194442932,
-   15.583379712883659
+   59.54674909422929,
+   15.045720344997381
   ],
-  "streuung": 2.7806348858676886,
+  "streuung": 2.5453435059523013,
   "zone": {
    "x": 55,
    "y": 18,
@@ -124,16 +124,16 @@
   "name": "Mitteltasche gerade",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.936,
+  "trefferquote": 0.99,
   "beruehrt": 1.0,
-  "falsche_tasche": 1,
+  "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.7735042735042735,
+  "zonenquote": 0.797979797979798,
   "mitte": [
-   50.11186424564117,
-   23.02508907877109
+   50.03722810420593,
+   23.09299095392269
   ],
-  "streuung": 3.1959091811802214,
+  "streuung": 3.054318069512899,
   "zone": {
    "x": 50,
    "y": 24,
@@ -148,16 +148,16 @@
   "name": "Gerader Ball nah",
   "stufe": "A",
   "schwierigkeit": 1,
-  "trefferquote": 0.988,
+  "trefferquote": 1.0,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   87.92108532584942,
-   9.82622017800531
+   87.97134177468776,
+   9.821427500733257
   ],
-  "streuung": 0.8174151737272796,
+  "streuung": 0.7867210049662962,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -168,16 +168,16 @@
   "name": "Gerader Ball mittel",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.44,
+  "trefferquote": 0.4,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   79.3858849614197,
-   38.16172882356566
+   79.37781400131661,
+   37.94940717082974
   ],
-  "streuung": 1.3930728102359016,
+  "streuung": 1.316213277953926,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -188,16 +188,16 @@
   "name": "Stop-Shot nah",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.908,
+  "trefferquote": 0.91,
   "beruehrt": 1.0,
-  "falsche_tasche": 1,
+  "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.6167400881057269,
+  "zonenquote": 0.5934065934065934,
   "mitte": [
-   80.17722059149331,
-   24.770141213184502
+   80.17138547895658,
+   24.721596846851483
   ],
-  "streuung": 2.528241736929591,
+  "streuung": 2.5429946783213646,
   "zone": {
    "x": 78.60914410136438,
    "y": 26.76862089471726,
@@ -212,16 +212,16 @@
   "name": "Stop-Shot mittel",
   "stufe": "A",
   "schwierigkeit": 4,
-  "trefferquote": 0.288,
+  "trefferquote": 0.32,
   "beruehrt": 1.0,
-  "falsche_tasche": 30,
-  "abzug": 4,
-  "zonenquote": 0.8472222222222222,
+  "falsche_tasche": 7,
+  "abzug": 1,
+  "zonenquote": 0.875,
   "mitte": [
-   69.75948704817704,
-   29.862288397627342
+   69.82244447979828,
+   29.70065669884504
   ],
-  "streuung": 1.997965997953825,
+  "streuung": 1.7863998092994602,
   "zone": {
    "x": 68.11177724890486,
    "y": 28.77643355625993,
@@ -236,16 +236,16 @@
   "name": "Nachlauf 20 cm",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.672,
+  "trefferquote": 0.71,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 1.0,
   "mitte": [
-   77.46457263028879,
-   17.787366398150432
+   77.68565347163695,
+   17.69345836016971
   ],
-  "streuung": 1.0368996125546457,
+  "streuung": 0.9692124910696249,
   "zone": {
    "x": 76.44685488084528,
    "y": 18.56344916104787,
@@ -260,16 +260,16 @@
   "name": "Nachlauf 50 cm",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.432,
+  "trefferquote": 0.38,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.9907407407407407,
+  "zonenquote": 1.0,
   "mitte": [
-   77.75379961069319,
-   11.91422785026466
+   77.66399350086456,
+   11.813030059210126
   ],
-  "streuung": 1.865677235951453,
+  "streuung": 1.7171998064251834,
   "zone": {
    "x": 77.56368572324,
    "y": 12.130737854905627,
@@ -284,16 +284,16 @@
   "name": "Rückzieher 30 cm",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.7,
+  "trefferquote": 0.73,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.6228571428571429,
+  "zonenquote": 0.5205479452054794,
   "mitte": [
-   64.64767422517288,
-   33.884358271806384
+   64.9366044980787,
+   33.852728639205296
   ],
-  "streuung": 3.9506808003278358,
+  "streuung": 4.10044416666143,
   "zone": {
    "x": 63.85238577221498,
    "y": 34.7318819086575,
@@ -308,16 +308,16 @@
   "name": "Rückzieher 55 cm",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.6,
+  "trefferquote": 0.54,
   "beruehrt": 1.0,
-  "falsche_tasche": 6,
-  "abzug": 4,
-  "zonenquote": 0.4533333333333333,
+  "falsche_tasche": 3,
+  "abzug": 1,
+  "zonenquote": 0.5,
   "mitte": [
-   51.32527380119363,
-   35.04084359711915
+   50.574172056264345,
+   35.828123869174405
   ],
-  "streuung": 7.1654008705327,
+  "streuung": 7.049367564853806,
   "zone": {
    "x": 52.39343470964857,
    "y": 33.667208841427225,
@@ -332,16 +332,16 @@
   "name": "Schnittball 10 Grad",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.464,
+  "trefferquote": 0.41,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   87.17132272463363,
-   25.888299604011607
+   86.76683591555336,
+   25.92845070324184
   ],
-  "streuung": 1.7038532254237404,
+  "streuung": 1.648579772809593,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -352,16 +352,16 @@
   "name": "Schnittball 20 Grad",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.404,
+  "trefferquote": 0.4,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   95.5784805283677,
-   31.963133002257813
+   95.49535673802481,
+   31.915991497966512
   ],
-  "streuung": 2.0405607211697956,
+  "streuung": 1.8711529850143378,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -372,16 +372,16 @@
   "name": "Mitteltasche aus der Entfernung",
   "stufe": "A",
   "schwierigkeit": 2,
-  "trefferquote": 0.988,
+  "trefferquote": 1.0,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 1.0,
   "mitte": [
-   50.20408888635368,
-   11.62393071574506
+   50.27143590141662,
+   11.739459824018194
   ],
-  "streuung": 1.1956751029694686,
+  "streuung": 1.179568625067033,
   "zone": {
    "x": 50,
    "y": 11.75,
@@ -392,20 +392,40 @@
   "auffaellig": null
  },
  {
-  "id": "builtin-bande-gerade",
-  "name": "Ball an der Bande gerade",
+  "id": "builtin-mitteltasche-schnitt",
+  "name": "Mitteltasche im Schnitt",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.668,
+  "trefferquote": 0.9,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   79.30770415135216,
-   46.6380490459852
+   64.48078481874796,
+   41.49360726074383
   ],
-  "streuung": 1.6009026764668235,
+  "streuung": 6.92507354185703,
+  "zone": null,
+  "fehler": null,
+  "fehlerfrei": true,
+  "auffaellig": null
+ },
+ {
+  "id": "builtin-bande-gerade",
+  "name": "Ball an der Bande gerade",
+  "stufe": "A",
+  "schwierigkeit": 3,
+  "trefferquote": 0.63,
+  "beruehrt": 1.0,
+  "falsche_tasche": 0,
+  "abzug": 0,
+  "zonenquote": 0.0,
+  "mitte": [
+   79.2368189041641,
+   46.534467299475956
+  ],
+  "streuung": 1.6155793574550164,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -416,16 +436,16 @@
   "name": "Durch die Lücke",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.504,
+  "trefferquote": 0.57,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   81.61416509552714,
-   18.22008842050384
+   81.28578317975085,
+   18.348194103356956
   ],
-  "streuung": 1.3403185662633508,
+  "streuung": 1.238118550219896,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -436,16 +456,16 @@
   "name": "Wachsende Linie",
   "stufe": "A",
   "schwierigkeit": 3,
-  "trefferquote": 0.696,
+  "trefferquote": 0.67,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   79.70390848618393,
-   5.698998955797285
+   79.99846632238621,
+   5.62471680846242
   ],
-  "streuung": 1.3189054480455829,
+  "streuung": 1.3158720994467699,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -456,16 +476,16 @@
   "name": "Stop-Shot lang",
   "stufe": "B",
   "schwierigkeit": 5,
-  "trefferquote": 0.248,
+  "trefferquote": 0.31,
   "beruehrt": 1.0,
-  "falsche_tasche": 26,
-  "abzug": 23,
-  "zonenquote": 0.9193548387096774,
+  "falsche_tasche": 9,
+  "abzug": 10,
+  "zonenquote": 0.9032258064516129,
   "mitte": [
-   73.33139315095386,
-   13.874237639916835
+   73.29407374617583,
+   13.637022213606357
   ],
-  "streuung": 2.1121016338415783,
+  "streuung": 2.231918035604725,
   "zone": {
    "x": 74,
    "y": 13.6,
@@ -476,84 +496,20 @@
   "auffaellig": null
  },
  {
-  "id": "builtin-schnitt-45",
-  "name": "Schnittball 45 Grad",
-  "stufe": "B",
-  "schwierigkeit": 6,
-  "trefferquote": 0.212,
-  "beruehrt": 1.0,
-  "falsche_tasche": 0,
-  "abzug": 0,
-  "zonenquote": 0.8301886792452831,
-  "mitte": [
-   56.80122427075835,
-   17.972889853540693
-  ],
-  "streuung": 3.4721123626187205,
-  "zone": {
-   "x": 57,
-   "y": 18,
-   "r": 6
-  },
-  "fehler": null,
-  "fehlerfrei": true,
-  "auffaellig": {
-   "id": "builtin-schnitt-45",
-   "name": "Schnittball 45 Grad",
-   "schwierigkeit": 6,
-   "guete": 0.176,
-   "richtung": "zu leicht bewertet",
-   "grenze": 8,
-   "feld": 3,
-   "mittel": 0.244,
-   "am_rand": true
-  }
- },
- {
-  "id": "builtin-mitteltasche-schnitt",
-  "name": "Mitteltasche im Schnitt",
-  "stufe": "B",
-  "schwierigkeit": 4,
-  "trefferquote": 0.88,
-  "beruehrt": 1.0,
-  "falsche_tasche": 4,
-  "abzug": 1,
-  "zonenquote": 0.0,
-  "mitte": [
-   64.82774139531324,
-   42.06017816917576
-  ],
-  "streuung": 6.889961450384749,
-  "zone": null,
-  "fehler": null,
-  "fehlerfrei": true,
-  "auffaellig": {
-   "id": "builtin-mitteltasche-schnitt",
-   "name": "Mitteltasche im Schnitt",
-   "schwierigkeit": 4,
-   "guete": 0.87648,
-   "richtung": "zu schwer bewertet",
-   "grenze": 2,
-   "feld": 8,
-   "mittel": 0.556,
-   "am_rand": true
-  }
- },
- {
   "id": "builtin-bande-lang",
   "name": "Bandenball über die Langbande",
   "stufe": "B",
   "schwierigkeit": 5,
-  "trefferquote": 0.176,
+  "trefferquote": 0.19,
   "beruehrt": 1.0,
-  "falsche_tasche": 3,
-  "abzug": 0,
+  "falsche_tasche": 1,
+  "abzug": 1,
   "zonenquote": 0.0,
   "mitte": [
-   69.88782092754805,
-   46.50363882045583
+   69.77929611666136,
+   46.8863817976777
   ],
-  "streuung": 3.417517303446823,
+  "streuung": 2.88795342861464,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -564,16 +520,16 @@
   "name": "Kombination aus zwei Bällen",
   "stufe": "B",
   "schwierigkeit": 6,
-  "trefferquote": 0.084,
+  "trefferquote": 0.05,
   "beruehrt": 1.0,
-  "falsche_tasche": 21,
-  "abzug": 2,
+  "falsche_tasche": 6,
+  "abzug": 5,
   "zonenquote": 0.0,
   "mitte": [
-   58.26759222550337,
-   26.3705763141611
+   53.440272136418606,
+   29.120560163649323
   ],
-  "streuung": 5.630717428956898,
+  "streuung": 2.055787837588448,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -584,16 +540,16 @@
   "name": "Ball an der Bande",
   "stufe": "B",
   "schwierigkeit": 4,
-  "trefferquote": 0.56,
+  "trefferquote": 0.59,
   "beruehrt": 1.0,
-  "falsche_tasche": 2,
+  "falsche_tasche": 1,
   "abzug": 0,
-  "zonenquote": 0.8428571428571429,
+  "zonenquote": 0.8983050847457628,
   "mitte": [
-   75.23384751772268,
-   43.95875491315421
+   74.8974283904936,
+   43.83106106297346
   ],
-  "streuung": 3.153018403674357,
+  "streuung": 2.6967520899587947,
   "zone": {
    "x": 78,
    "y": 40,
@@ -608,16 +564,16 @@
   "name": "Position in die Kitchen",
   "stufe": "B",
   "schwierigkeit": 5,
-  "trefferquote": 0.356,
+  "trefferquote": 0.38,
   "beruehrt": 1.0,
-  "falsche_tasche": 22,
-  "abzug": 53,
-  "zonenquote": 0.8651685393258427,
+  "falsche_tasche": 7,
+  "abzug": 23,
+  "zonenquote": 0.7894736842105263,
   "mitte": [
-   15.475461936253206,
-   27.17238141429487
+   15.620128375495815,
+   27.311011341613074
   ],
-  "streuung": 5.745897706281764,
+  "streuung": 6.410541997155797,
   "zone": {
    "x": 15,
    "y": 25,
@@ -632,16 +588,16 @@
   "name": "Rückzieher lang",
   "stufe": "C",
   "schwierigkeit": 8,
-  "trefferquote": 0.264,
+  "trefferquote": 0.26,
   "beruehrt": 1.0,
   "falsche_tasche": 2,
   "abzug": 0,
-  "zonenquote": 0.9242424242424242,
+  "zonenquote": 0.9615384615384616,
   "mitte": [
-   69.7052498866296,
-   16.00405591700695
+   70.52389413939268,
+   15.487474121618467
   ],
-  "streuung": 2.8319307419529016,
+  "streuung": 1.5517563616206422,
   "zone": {
    "x": 65.00741711272433,
    "y": 18.09823975112031,
@@ -652,20 +608,44 @@
   "auffaellig": null
  },
  {
+  "id": "builtin-schnitt-45",
+  "name": "Schnittball 45 Grad",
+  "stufe": "C",
+  "schwierigkeit": 7,
+  "trefferquote": 0.27,
+  "beruehrt": 1.0,
+  "falsche_tasche": 0,
+  "abzug": 0,
+  "zonenquote": 0.9259259259259259,
+  "mitte": [
+   57.128861162907896,
+   18.284236628450373
+  ],
+  "streuung": 3.166996011713514,
+  "zone": {
+   "x": 57,
+   "y": 18,
+   "r": 6
+  },
+  "fehler": null,
+  "fehlerfrei": true,
+  "auffaellig": null
+ },
+ {
   "id": "builtin-schnitt-60",
   "name": "Dünner Schnitt 60 Grad",
   "stufe": "C",
   "schwierigkeit": 7,
-  "trefferquote": 0.276,
+  "trefferquote": 0.2,
   "beruehrt": 1.0,
   "falsche_tasche": 0,
-  "abzug": 39,
-  "zonenquote": 0.855072463768116,
+  "abzug": 18,
+  "zonenquote": 0.7,
   "mitte": [
-   43.07892361117248,
-   42.70041235772003
+   43.21881419123368,
+   42.87412920243676
   ],
-  "streuung": 5.484603217807845,
+  "streuung": 6.430959108823441,
   "zone": {
    "x": 45,
    "y": 40,
@@ -680,16 +660,16 @@
   "name": "Sehr dünner Schnitt 75 Grad",
   "stufe": "C",
   "schwierigkeit": 9,
-  "trefferquote": 0.132,
-  "beruehrt": 0.644,
+  "trefferquote": 0.1,
+  "beruehrt": 0.59,
   "falsche_tasche": 0,
-  "abzug": 29,
+  "abzug": 9,
   "zonenquote": 0.0,
   "mitte": [
-   52.338204616002436,
-   41.327175392693896
+   53.10741784497899,
+   41.0838990735532
   ],
-  "streuung": 5.389015713124119,
+  "streuung": 5.680711549708746,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -700,16 +680,16 @@
   "name": "Bandenball über die Kurzbande",
   "stufe": "C",
   "schwierigkeit": 7,
-  "trefferquote": 0.256,
+  "trefferquote": 0.26,
   "beruehrt": 1.0,
-  "falsche_tasche": 18,
-  "abzug": 1,
+  "falsche_tasche": 5,
+  "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   95.83775178750153,
-   33.86465957342895
+   96.88333771564838,
+   34.11427215483633
   ],
-  "streuung": 2.9901361927077064,
+  "streuung": 2.173192733650154,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -720,16 +700,16 @@
   "name": "Kick über eine Bande",
   "stufe": "C",
   "schwierigkeit": 8,
-  "trefferquote": 0.912,
-  "beruehrt": 0.912,
+  "trefferquote": 0.9,
+  "beruehrt": 0.9,
   "falsche_tasche": 0,
-  "abzug": 8,
+  "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   78.20419081053177,
-   34.24409841633142
+   77.99343432070332,
+   33.301528746902385
   ],
-  "streuung": 16.669872555780742,
+  "streuung": 17.179540962366307,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -740,16 +720,16 @@
   "name": "Karambolage",
   "stufe": "C",
   "schwierigkeit": 8,
-  "trefferquote": 0.292,
+  "trefferquote": 0.27,
   "beruehrt": 1.0,
-  "falsche_tasche": 9,
-  "abzug": 15,
+  "falsche_tasche": 1,
+  "abzug": 4,
   "zonenquote": 0.0,
   "mitte": [
-   37.59855588363595,
-   41.39334221783525
+   36.338658246351876,
+   41.48732082066516
   ],
-  "streuung": 7.971197426188411,
+  "streuung": 8.96037221746396,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -760,16 +740,16 @@
   "name": "Seiteneffet über die Bande",
   "stufe": "C",
   "schwierigkeit": 7,
-  "trefferquote": 0.38,
+  "trefferquote": 0.31,
   "beruehrt": 1.0,
-  "falsche_tasche": 14,
-  "abzug": 15,
-  "zonenquote": 0.7368421052631579,
+  "falsche_tasche": 8,
+  "abzug": 8,
+  "zonenquote": 0.5806451612903226,
   "mitte": [
-   20.051053975352083,
-   43.04388975994464
+   21.298162158176773,
+   42.055698262879
   ],
-  "streuung": 6.547049024685155,
+  "streuung": 8.318989711359384,
   "zone": {
    "x": 18.1,
    "y": 42,
@@ -784,16 +764,16 @@
   "name": "Enge Position",
   "stufe": "C",
   "schwierigkeit": 7,
-  "trefferquote": 0.32,
+  "trefferquote": 0.38,
   "beruehrt": 1.0,
-  "falsche_tasche": 3,
-  "abzug": 11,
-  "zonenquote": 0.6125,
+  "falsche_tasche": 1,
+  "abzug": 4,
+  "zonenquote": 0.7105263157894737,
   "mitte": [
-   88.8521471890048,
-   31.31284097132725
+   89.01275371778027,
+   31.619710425088808
   ],
-  "streuung": 3.796676585143058,
+  "streuung": 3.5780173284337726,
   "zone": {
    "x": 88.6,
    "y": 31.3,
@@ -808,16 +788,16 @@
   "name": "Cluster öffnen",
   "stufe": "C",
   "schwierigkeit": 8,
-  "trefferquote": 0.272,
+  "trefferquote": 0.29,
   "beruehrt": 1.0,
-  "falsche_tasche": 10,
-  "abzug": 1,
+  "falsche_tasche": 4,
+  "abzug": 0,
   "zonenquote": 0.0,
   "mitte": [
-   90.29072510110723,
-   32.63028563480219
+   90.78367067692277,
+   32.650076429141436
   ],
-  "streuung": 8.253153263195355,
+  "streuung": 8.113759217702324,
   "zone": null,
   "fehler": null,
   "fehlerfrei": true,
@@ -832,12 +812,12 @@
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.792,
+  "zonenquote": 0.74,
   "mitte": [
-   68.98982442450173,
-   37.966439279925055
+   69.28213701568275,
+   38.131303615458066
   ],
-  "streuung": 3.0404299286395093,
+  "streuung": 3.4130165477692134,
   "zone": {
    "x": 71.1,
    "y": 39.9,
@@ -856,12 +836,12 @@
   "beruehrt": 1.0,
   "falsche_tasche": 0,
   "abzug": 0,
-  "zonenquote": 0.9,
+  "zonenquote": 0.8125,
   "mitte": [
-   81.30361288226672,
-   9.94168090565385
+   81.52687746807999,
+   9.964913229681654
   ],
-  "streuung": 0.8036478753010913,
+  "streuung": 0.7502269738098796,
   "zone": {
    "x": 76.6,
    "y": 12.3,

@@ -422,8 +422,10 @@ def tempo_bericht(messungen: list[tuple[dict, list[tuple[float, Ergebnis]], floa
 # der Kombination vorgegeben und streut nur um ihn herum. Genau das Finden
 # ist dort aber die Faehigkeit. Gemessen am 30.11.2026 ueber alle 38
 # Uebungen: Wo das Zielen die Aufgabe ist, laeuft die Schwierigkeit der
-# gemessenen Quote entgegen (r = -0,57), bei diesen vier laeuft sie mit ihr
-# (r = +0,58) - die Zahl sagt dort das Gegenteil dessen, was sie soll.
+# gemessenen Guete entgegen (32 Uebungen, r = -0,74), bei diesen sechs laeuft
+# sie mit ihr (r = +0,62) - die Zahl sagt dort das Gegenteil dessen, was sie
+# soll. Nachzurechnen mit korrelation.py aus dem letzten Bericht; von Hand
+# weitergetragen wird die Zahl nicht mehr.
 # Die Safe steht aus demselben Grund dabei: Ihre Schwierigkeit liegt im
 # Beurteilen der Lage, und die bekommt die Nachrechnung vorgegeben.
 NICHT_VERGLEICHBAR = frozenset({"kick", "bank", "carom", "combination", "safety"})

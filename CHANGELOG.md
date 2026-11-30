@@ -6,6 +6,117 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.1 – 30.11.2026
+
+Zwei Übungen wechseln die Stufe. Es sind die beiden, die die Prüfung in
+0.20.0 als Letzte gemeldet hat und die sie selbst nicht mehr auflösen
+konnte: Beide standen am Rand des Bandes 4 bis 6, und die Messung ordnete
+sie außerhalb ein. Danach meldet die Prüfung **nichts mehr** — weder beim
+fehlerfreien Stoß noch bei der Einstufung.
+
+| | von | nach | Schwierigkeit | gemessene Güte |
+|---|---|---|---|---|
+| Mitteltasche im Schnitt | B | **A** | 4 → **3** | 90 % |
+| Schnittball 45 Grad | B | **C** | 6 → **7** | 25 % |
+
+Die Sammlung bleibt bei 38 Übungen, die Verteilung ist jetzt **A 21, B 5,
+C 12**. Stufe B nutzt ihr Band weiter aus: 4, 5 und 6 kommen alle vor.
+
+### Die beiden Fälle liegen nicht gleich
+
+**„Mitteltasche im Schnitt" nach A.** Hier sagen Messung und Thema dasselbe.
+Die Güte liegt bei 90 %, das Trefferfenster mit 1,15 Grad ist das breiteste
+aller Schnittbälle — der Objektball hat nur 17 Zoll bis zur Tasche, und
+nicht der Schnittwinkel macht die Genauigkeit, sondern die Länge. Damit
+steht sie neben „Mitteltasche gerade" (1,28 Grad, Schwierigkeit 3). Und das
+Thema spricht nicht dagegen: Stufe B ist die Kontrolle des Weißen, diese
+Übung hat seit 0.19.2 keine Zielzone mehr und fragt genau das nicht. Was
+bleibt, ist ein Anschnitt ohne Bande auf mittlerer Entfernung, mittig
+getroffen — das Thema der Stufe A.
+
+**„Schnittball 45 Grad" nach C.** Hier folgt die Stufe der Zahl und nicht
+dem Thema, und das ist bewusst so entschieden. Die Messung ist eindeutig:
+Das Trefferfenster von 0,23 Grad ist dasselbe wie beim „Rückzieher lang" und
+beim „Cluster öffnen" — beide mit 8 bewertet —, und als die Prüfung sie
+meldete, lagen ihre 18 % Güte unter dem Feld, das zwei Stufen schwerer
+bewertet ist (24 %). Gegen den Wechsel
+stand: Diese Übung **hat** eine Zielzone, fragt also genau das, worum es in
+Stufe B geht, und ein 45-Grad-Schnitt ist für sich keine Spielsituation.
+Dafür stand: Die Stufe C hält mit 60 und 75 Grad die beiden schwereren
+Schnitte schon, und damit ist die Reihe 45 / 60 / 75 beisammen.
+
+Der Grundsatz des Konzepts — *das Thema bestimmt die Stufe, die
+Schwierigkeit ordnet innerhalb der Stufe* (3.1) — ist damit in einem Fall
+nicht angewendet. Das steht so im Code und in 3.3, samt dem, was daraus
+folgt: Der Plan führte „Schnitt 40°, 50°, 60°" bei Stufe B; die 60 Grad
+stehen längst in C, und die 50 würden es nach derselben Messung auch.
+
+### Was die Prüfung jetzt sagt
+
+Der Bericht nach dem Wechsel (38 Übungen, je 250 Versuche):
+
+> Alle 38 Uebungen gelingen.
+>
+> Keine Uebung faellt aus ihrem Feld.
+
+Das ist der erste Lauf seit es diese Prüfung gibt, der beide Fragen ohne
+Befund beantwortet.
+
+### Die Sammlung erreicht die Geräte nur über eine neue Fassung
+
+`SEED_VERSION` steigt von 11 auf **12**. 11 ist heute mit 0.20.0
+veröffentlicht worden — der Pages-Lauf ging um 17:14 Uhr durch —, also schon
+ausgeliefert. Ohne Erhöhung behielte ein Gerät, das sie geladen hat, die
+alten Stufen und Zahlen.
+
+Dazu ein Punkt, der vorher nie auffiel: `migrateLevels` setzt eine Stufe nur
+dort ein, wo noch keine steht. Eine **geänderte** Stufe erreicht ein Gerät
+darüber nicht — das ist die erste, die sich ändert, und sie reist deshalb
+über `SEED_VERSION`. Wer eine eigene Fassung einer der beiden Übungen
+übernommen hat, behält seine Stufe und seine Zahl; darauf weist der Hinweis
+auf die überarbeitete Vorlage hin.
+
+**Was die Stufe heute tut:** Sie ordnet die Sammlung — Filter, Sortierung und
+das Schild an der Übung. Die Schranke „frei ist genau Stufe A" (Konzept E2)
+gibt es im Code noch nicht; heute bekommt jedes Gerät alle 38 Übungen. Wenn
+sie kommt, ist „Mitteltasche im Schnitt" ohne Anmeldung dabei und
+„Schnittball 45 Grad" nicht mehr.
+
+### Eine Zahl, die niemand nachrechnen konnte
+
+Im Code und im README stand, dass die Schwierigkeit der gemessenen Güte
+entgegenläuft (r = −0,57), bei den Übungen mit vorgegebenem Punkt aber mit
+ihr (r = +0,58). Das Skript, das diese beiden Zahlen gerechnet hat, lag nie
+im Projekt — nachrechnen ließ sich also keine von beiden.
+
+Jetzt liegt es da: `scripts/pooltool/korrelation.py` rechnet sie aus
+`bericht.json`, mit derselben Güte-Formel wie der Bericht und über Ränge
+(Spearman). Gemessen:
+
+| | n | r |
+|---|---|---|
+| Zielen ist die Aufgabe | 32 | **−0,74** |
+| Punkt vorgegeben | 6 | **+0,62** |
+
+Die Aussage bleibt dieselbe und wird deutlicher. Dieselbe Rechnung auf den
+Bericht von 0.20.0 gibt −0,77 und +0,62 — der Wechsel der beiden Übungen
+verschiebt also nur die zweite Stelle. Woher die −0,57 kamen, ist nicht
+mehr zu sagen; es waren auch nicht „vier" Übungen mit vorgegebenem Punkt,
+sondern sechs (zwei Bandenbälle, Kombination, Safe, Karambolage, Kick).
+
+### Was offen bleibt
+
+- **„Mitteltasche im Schnitt" trägt weiter die Fähigkeit `position`**, obwohl
+  sie seit 0.19.2 keine Zielzone hat. Das war in Stufe B schon so und wirkt
+  auf das Rating (`skills.ts`): Die Übung hebt eine Fähigkeit, die sie nicht
+  prüft. Entweder die Fähigkeit fällt weg, oder die Übung bekommt die Zone,
+  die seit 0.20.0 wieder stellbar wäre (Streuung 6,9 Zoll, Ruhelage
+  64,8 / 42,1). Welche Zone das wäre, ist nicht gemessen.
+- **Der Plan in Konzept 3.3 führt die Schnittbälle noch bei Stufe B.** Nach
+  dieser Entscheidung gehören 50 und 60 Grad nach C und nur die 40 nach B.
+  Nachgezogen ist der Satz, die Liste nicht — sie steht ohnehin unter E6 und
+  wird nicht in einem Zug abgearbeitet.
+
 ## 0.20.0 – 30.11.2026
 
 Sieben Übungen, bei denen die Messung einen Fehler im Aufbau zeigte und nicht

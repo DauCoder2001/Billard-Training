@@ -441,6 +441,61 @@ export const STUFE_A: DrillSpec[] = [
       'Die Mündung der Mitteltasche ist nur zwei Bälle breit und steht quer zum Stoß. Über diese Entfernung verzeiht sie seitlich fast nichts.',
   },
   {
+    slug: 'mitteltasche-schnitt',
+    level: 'A',
+    name: 'Mitteltasche im Schnitt',
+    description: 'Anschnitt in die Mitteltasche. Die Backen sind gnadenlos.',
+    object: { x: 55, y: 16 },
+    pocket: 'bm',
+    cut: 35,
+    dist: 26,
+    // Keine Zielzone - die Frage ist mit dem neuen Tempo aber offen.
+    // Gemessen ueber sechs Treffpunkte und fuenfzehn Tempostufen, je 100
+    // Versuche (27.11.2026): Der Ball faellt in 83 % der Versuche, bei
+    // jedem Treffpunkt und jedem Tempo. Bei den damaligen 2,75 Laengen
+    // streute die Ruhelage des Weissen um 16 Zoll, und die beste
+    // Zonenquote auf dem ganzen Faecher waren 27 %. Mit den 2,25 Laengen
+    // von heute sind es 6,9 Zoll, Ruhelage (64,8 / 42,1) - eine Zone
+    // waere damit wieder stellbar, welche, ist noch nicht gemessen.
+    //
+    // Bis 0.19.1 stand hier dazu "mit Rueckwaertsdrall bremst er auf der
+    // Tangente und bleibt in ihr". Das war falsch: Mit -0,5 sind es 11 %
+    // Zonenquote, mit mittigem Treffpunkt 27 %.
+    zone: null,
+    skills: ['cut', 'position'],
+    shotType: 'cut',
+    // Aus Stufe B hierher gewechselt, von 4 auf 3 (0.20.1).
+    //
+    // Die Messung sagt 3: Guete 88 % (Bericht vom 30.11.2026) bis 90 %
+    // (derselbe Lauf nach dem Wechsel, anderer Zufallsstartwert),
+    // Trefferfenster 1,15 Grad - das breiteste aller Schnittbaelle. Der Objektball hat nur 17 Zoll bis zur
+    // Tasche; nicht der Schnittwinkel macht die Genauigkeit, sondern die
+    // Laenge. Damit steht sie neben "Mitteltasche gerade" (1,28 Grad,
+    // Guete 72 %, Schwierigkeit 3) - und die 3 gibt es im Band der Stufe B
+    // nicht (4 bis 6, Konzept 3.1).
+    //
+    // Das Thema spricht nicht dagegen. Stufe B ist die Kontrolle des
+    // Weissen: dort zaehlt, wo er danach liegen bleibt. Diese Uebung hat
+    // seit 0.19.2 keine Zielzone mehr und fragt genau das nicht. Die
+    // fehlende Zone allein traegt das Argument nicht - Bandenball und
+    // Kombination haben in B auch keine -, aber die beiden sind mit Bande
+    // und zweitem Ball ein eigenes Thema der Stufe B. Hier bleibt ein
+    // Anschnitt ohne Bande auf mittlerer Entfernung, mittig getroffen, und
+    // das ist das Thema der Stufe A (Konzept 3.2).
+    difficulty: 3,
+    // 2,75 Laengen waren ein Rest aus der Zeit mit Zielzone und schickten
+    // den Weissen selbst ins Loch: 66 von 250 Versuchen im Bericht, und in
+    // einer eigenen Messung vom 28.11.2026 zu 81 % in die Ecke unten
+    // rechts, in 28 von 58 Faellen ohne jede Bande - der Weisse folgt dem
+    // Objektball hinterher. Mit 2,25 Laengen sind es 1 von 250. Die
+    // Trefferquote bleibt bei 88 %, die Guete steigt von 65 auf 88 %, die
+    // Streuung der Ruhelage sinkt von 15,7 auf 6,9 Zoll. Geprueft wurden
+    // auch 1,75 und 1,25 Laengen - auch dort 88 % Treffer und kein
+    // Kratzer, nur noch weniger Streuung.
+    speed: 2.25,
+    coachNotes: 'Bei Schnittbällen in die Mitte wird die wirksame Taschenöffnung schnell schmal.',
+  },
+  {
     slug: 'bande-gerade',
     level: 'A',
     since: 3,

@@ -59,8 +59,23 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    damit ein Tempo, bei dem 49 von 750 Weissen selbst fielen. Und zwei
  *    Schwierigkeiten auf die gemessene Stelle gerueckt: Mitteltasche aus
  *    der Entfernung von 4 auf 2, Ball an der Bande gerade von 4 auf 3.
+ * 12: Zwei Uebungen wechseln die Stufe (0.20.1). Mitteltasche im Schnitt von
+ *    B nach A mit Schwierigkeit 3 statt 4, Schnittball 45 Grad von B nach C
+ *    mit 7 statt 6. Die Stufe ordnet heute die Sammlung (Filter, Sortierung
+ *    und das Schild an der Uebung) und soll spaeter entscheiden, was ohne
+ *    Anmeldung zu sehen ist - frei ist dann genau Stufe A (Konzept E2; die
+ *    Schranke gibt es noch nicht, heute bekommt jedes Geraet alle 38). Die
+ *    Schwierigkeit wirkt auf den Vorschlag des Coaches und auf das Rating.
+ *    Beides erreicht ein Geraet nur ueber diese Erhoehung, denn 11 ist am
+ *    30.11.2026 veroeffentlicht worden. Eigens noetig ist die Erhoehung auch
+ *    deshalb, weil migrateLevels nur dort eine Stufe einsetzt, wo noch keine
+ *    steht (levelUpdates), und eine *geaenderte* Stufe damit nicht
+ *    erreicht - das ist die erste Stufe, die sich aendert. Wer eine eigene
+ *    Fassung einer der beiden Uebungen uebernommen hat, behaelt seine Stufe
+ *    und seine Zahl; darauf weist der Hinweis auf die ueberarbeitete
+ *    Vorlage hin (seedStamp).
  */
-export const SEED_VERSION = 11
+export const SEED_VERSION = 12
 
 let running: Promise<void> | null = null
 

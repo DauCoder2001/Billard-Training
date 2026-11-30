@@ -241,8 +241,13 @@ describe('mitgelieferte Uebungen', () => {
     // sie hier mit. Die 25 je Stufe aus dem Konzept sind ein Richtwert und
     // kein Soll: die Sammlung waechst von jetzt an Stueck fuer Stueck und
     // nicht in einem Zug auf eine Zielzahl (Entscheidung vom 26.11.2026).
+    //
+    // 0.20.1 hat zwei Uebungen die Stufe wechseln lassen, ohne die Sammlung
+    // zu vergroessern: Mitteltasche im Schnitt von B nach A, Schnittball 45
+    // Grad von B nach C. Beide standen am Rand des Bandes 4 bis 6, und die
+    // Messung ordnete sie ausserhalb ein (Schwierigkeit 3 und 7).
     const zahl = (l: Level) => shots.filter((s) => s.level === l).length
-    expect(LEVELS.map(zahl)).toEqual([20, 7, 11, 0])
+    expect(LEVELS.map(zahl)).toEqual([21, 5, 12, 0])
     expect(shots).toHaveLength(38)
   })
 
@@ -275,6 +280,8 @@ describe('mitgelieferte Uebungen', () => {
     expect(ausserhalb('C', 6, 8)).toEqual(['builtin-schnitt-75: 9'])
     // Und die Stufe B nutzt ihr Band aus: bis 0.19.2 trugen alle sieben
     // Uebungen die 6, obwohl ihre gemessene Guete von 65 % bis 8 % reicht.
+    // Seit 0.20.1 sind es fuenf Uebungen - die beiden am Rand des Bandes
+    // haben die Stufe gewechselt -, und 4, 5 und 6 kommen weiter alle vor.
     const b = shots.filter((s) => s.level === 'B')
     expect(new Set(b.map((s) => s.attributes.difficulty))).toEqual(new Set([4, 5, 6]))
   })
@@ -435,8 +442,8 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-luecke-breit': 'f71ab4cd',
       'builtin-wachsende-linie': 'cf4c4a54',
       'builtin-stop-lang': '0b1e6a69',
-      'builtin-schnitt-45': 'be04fd2f',
-      'builtin-mitteltasche-schnitt': 'aa5455e7',
+      'builtin-schnitt-45': 'fcb70158',
+      'builtin-mitteltasche-schnitt': '4955350e',
       'builtin-bande-lang': 'd4e4fc19',
       'builtin-kombination-zwei': 'fdc0d3c1',
       'builtin-bandenball-fest': '048d5cac',

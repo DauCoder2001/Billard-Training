@@ -44,7 +44,7 @@ Stop-Shot (Schwierigkeit 2).
 | Nr. | Frage | Entscheidung |
 |---|---|---|
 | E1 | Was ist eine Stufe? | **Ordnung und Filter.** Eine Übung trägt ihre Stufe; die Sammlung lässt sich danach sortieren und filtern. Nichts wird durch Fortschritt gesperrt, nichts muss „freigespielt" werden. |
-| E2 | Darf die Version ohne Anmeldung weniger? | **Ja.** Ohne Anmeldung die 25 Übungen der Stufe A im Browserspeicher; B, C und D brauchen einen vom Verein angelegten Benutzer. |
+| E2 | Darf die Version ohne Anmeldung weniger? | **Ja.** Ohne Anmeldung die Übungen der Stufe A im Browserspeicher (heute 21); B, C und D brauchen einen vom Verein angelegten Benutzer. Die Schranke ist noch nicht gebaut — heute bekommt jedes Gerät alle 38. |
 | E3 | Womit fangen wir an? | **Erst Sammlung und Stufen.** Läuft ohne Server, ohne CueDesk-Produktion, bringt sofort Nutzen. Konto, Trainer und CueDesk-Button danach. |
 | E4 | Wie wird Machbarkeit geprüft? | **Beides.** Der Baukasten warnt sofort bei geometrisch Unmöglichem; die 100 mitgelieferten Übungen werden einmalig außerhalb der App mit pooltool nachgerechnet. |
 | E5 | Übung oder Stoß? | **Übung** für den Aufbau in der Sammlung — in der Oberfläche und hier. Das dreht die Festlegung vom 28.10.2026 um; Begründung in 2.2. |
@@ -125,7 +125,18 @@ eine Spielsituation, keine Spezialtechnik. Umgekehrt steht ein kleiner Massé
 in D, auch wenn er leichter ist als manches in C. **Grundsatz: das Thema
 bestimmt die Stufe, die Schwierigkeit ordnet innerhalb der Stufe.**
 
-### 3.2 Stufe A — Grundschläge (6 + 14 = 20) ✓ 0.18.0
+**Nachgezogen am 30.11.2026 (0.20.1):** Der Grundsatz gilt, aber nicht gegen
+das Band. Steht eine Übung schon am Rand ihres Bandes und misst sich
+außerhalb, gibt es keine Zahl mehr, die beides erfüllt — dann entscheidet die
+Messung über die Stufe. So gewechselt sind „Mitteltasche im Schnitt" von B
+nach A (Schwierigkeit 3) und „Schnittball 45 Grad" von B nach C (7). Bei der
+ersten sagt das Thema dasselbe: Sie hat seit 0.19.2 keine Zielzone und fragt
+damit nicht, worum es in B geht. Bei der zweiten nicht: Sie hat eine
+Zielzone, und ein 45-Grad-Schnitt ist für sich keine Spielsituation. Dort
+geht die Zahl vor — mit 60 und 75 Grad stehen die beiden schwereren Schnitte
+schon in C.
+
+### 3.2 Stufe A — Grundschläge (21) ✓ 0.18.0
 
 Alles auf kurzer bis mittlerer Distanz, Treffpunkt in der Mitte oder knapp
 darüber und darunter, keine Bande im Weg. Das ist die Stufe, die jeder ohne
@@ -234,9 +245,12 @@ kommt. Von den beiden widersprüchlichen Zonen war **keine** richtig
 (siehe [Nachrechnung-mit-pooltool.md](Nachrechnung-mit-pooltool.md)). **Mit
 0.19.2 liegt sie auf (18,1 / 42)** — am gemessenen Ort.
 
-### 3.3 Stufe B — Kontrolle des Weißen (7 heute + 18 neu)
+### 3.3 Stufe B — Kontrolle des Weißen (5 heute + 18 neu)
 
-- Schnitt 40°, 50°, 60°, je links und rechts (6, davon 45° schon da → 5 neu)
+- Schnitt 40°, je links und rechts (2) — **nachgezogen am 30.11.2026:** Die
+  Liste nannte 40°, 50° und 60° und zählte den 45er dazu. Der 60er steht
+  längst in C, der 45er seit 0.20.1 auch, und der 50er gehört nach derselben
+  Messung dorthin. In B bleibt der 40-Grad-Schnitt.
 - Tangentenlinie: nach dem Treffer eine vorgegebene Zone treffen (4)
 - Zielzone klein (Radius 3 Zoll) auf zwei Entfernungen (2)
 - Seiteneffet: Weißer über eine Bande in eine Zone (3)
@@ -244,7 +258,7 @@ kommt. Von den beiden widersprüchlichen Zonen war **keine** richtig
 - Ball an der Bande im Schnitt (1)
 - Zwei-Ball-Kette: einlochen und auf den nächsten Ball Position spielen (1)
 
-### 3.4 Stufe C — Spielsituationen (11 heute, geplant + 13)
+### 3.4 Stufe C — Spielsituationen (12 heute, geplant + 13)
 
 Die Stufe hatte 12; „Seiteneffet rechts" ist mit 0.18.3 zurückgenommen worden
 (3.2.3). Die Liste unten ist der alte Plan und steht unter E6: sie wird nicht
@@ -449,7 +463,7 @@ Anmeldekonfiguration der Produktionsdatenbank. Der Umzug erspart das.
 
 | Weg | Was man bekommt | Was es braucht |
 |---|---|---|
-| **1. Frei im Browser** (`training.cuedesk.de`) | Stufe A (25 Übungen), Baukasten, Statistik, Erfolge — alles im Browserspeicher, nichts auf dem Server | nur den Umzug (6.) |
+| **1. Frei im Browser** (`training.cuedesk.de`) | Stufe A (heute 21 Übungen), Baukasten, Statistik, Erfolge — alles im Browserspeicher, nichts auf dem Server | nur den Umzug (6.) |
 | **2. Vom Vereins-Tablet** (Button *Training* in CueDesk) | wie Weg 1, ohne Anmeldung am gemeinsamen Gerät | nur den Button in CueDesk |
 | **3. Mit Vereins-Benutzer** | alle 100 Übungen, Daten auf allen Geräten, Statistik in CueDesk, Freigabe an den Trainer | Konto und Abgleich aus [Konto-und-Abgleich.md](Konto-und-Abgleich.md) |
 
@@ -582,6 +596,7 @@ ausgelieferte Fassung mit Eintrag im CHANGELOG.
 | 0.19.4 ✓ | **Wertung einer Safe berichtigt** — erledigt am 27.11.2026. „Safe hinter den Ball" gab 10 Punkte für den gefallenen Objektball und 0 für den gelungenen Safe, obwohl sein Hinweis das Gegenteil verlangt — seit dem ersten Commit. Der Modus „Nur Position des Weißen" wertet jetzt allein die Lage, ein Versuch hält fest, ob der Objektball berührt wurde, und die Knöpfe am Tisch heißen „Ball liegt" / „Ball gefallen" / „Nicht getroffen". Der Erfolg „Schweres Kaliber" bleibt offen | 0.19.3 |
 | 0.19.5 ✓ | **Bild der Safe berichtigt** — erledigt am 27.11.2026. Der gezeichnete Weg des Objektballs führte 44 Zoll weit bis in die Ecke unten rechts, obwohl der Ball gemessen 4,0 Zoll rollt und in 250 Versuchen kein einziges Mal fällt. Der Bauplan kennt dafür jetzt `objectRoll`; die „Zieltasche" steht nicht mehr da, wo das Einlochen nicht zählt | 0.19.4 |
 | 0.20.0 ✓ | **Der Kick wertet die Berührung** — erledigt am 27.11.2026. „Kick über eine Bande" verlangte das Einlochen, obwohl sein Hinweis seit der ersten Fassung sagt, dass der saubere Treffer am Ball schon zählt — und obwohl das Einlochen dort nicht zu leisten ist: Bei fehlerfreiem Stoß fallen 0 von 5, von 161 Stoßrichtungen in 0,05-Grad-Schritten lochen genau zwei ein. Neue Wertungsart „Nur Berührung"; die gemessene Güte steigt von 7 % auf 88 %. Der Erfolg „Schweres Kaliber" ist damit erreichbar, bleibt aber unentschieden | 0.19.4 |
+| 0.20.1 ✓ | **Zwei Übungen wechseln die Stufe** — erledigt am 30.11.2026. Beide standen am Rand des Bandes 4 bis 6 und maßen sich außerhalb: „Mitteltasche im Schnitt" nach A mit Schwierigkeit 3 (90 % Güte, breitestes Trefferfenster aller Schnittbälle), „Schnittball 45 Grad" nach C mit 7 (Fenster 0,23 Grad, wie bei zwei Übungen mit 8). Verteilung jetzt A 21, B 5, C 12. Danach meldet die Prüfung nichts mehr — weder beim fehlerfreien Stoß noch bei der Einstufung. `SEED_VERSION` 12, weil 11 schon ausgeliefert ist und `migrateLevels` eine *geänderte* Stufe nicht trägt | 0.20.0 |
 | 0.21.0 | Modell für Spezialtechniken (3.6): `jump` und `masse` als Stoßart und Fähigkeit, `air` am Wegsegment — die Voraussetzung dafür, dass Stufe D überhaupt gebaut werden *kann* | — |
 | 0.22.0 | Stufenprüfungen und vier neue Erfolge (4.) | 0.19.2, 0.21.0 |
 | **1.0.0** | Vier Stufen mit tragfähigem Umfang, vier Prüfungen, nachgerechnet, eigene Adresse | 0.22.0 |

@@ -996,6 +996,61 @@
    "wertung": "pocket+position"
   },
   {
+   "id": "builtin-mitteltasche-schnitt",
+   "name": "Mitteltasche im Schnitt",
+   "stufe": "A",
+   "schwierigkeit": 3,
+   "tempo": 2.25,
+   "stossart": "cut",
+   "schnittwinkel": 35,
+   "ueberBande": false,
+   "ueberKick": false,
+   "weisser": {
+    "x": 47.78961773101972,
+    "y": 42.924221004831075
+   },
+   "objektball": {
+    "x": 55,
+    "y": 16
+   },
+   "zielball": "obj",
+   "anspielpunkt": {
+    "x": 55.67111873455588,
+    "y": 18.147579950578816
+   },
+   "geisterball": {
+    "x": 55.67111873455588,
+    "y": 18.147579950578816
+   },
+   "objektziel": {
+    "x": 50,
+    "y": 0
+   },
+   "baelle": [
+    {
+     "id": "obj",
+     "art": "object",
+     "x": 55,
+     "y": 16
+    }
+   ],
+   "tasche": {
+    "id": "bm",
+    "name": "Mitte unten",
+    "punkt": {
+     "x": 50,
+     "y": 0
+    }
+   },
+   "effet": {
+    "x": 0,
+    "y": 0
+   },
+   "erhoehung": 0,
+   "zone": null,
+   "wertung": "pocket"
+  },
+  {
    "id": "builtin-bande-gerade",
    "name": "Ball an der Bande gerade",
    "stufe": "A",
@@ -1230,120 +1285,6 @@
     "r": 5
    },
    "wertung": "pocket+position"
-  },
-  {
-   "id": "builtin-schnitt-45",
-   "name": "Schnittball 45 Grad",
-   "stufe": "B",
-   "schwierigkeit": 6,
-   "tempo": 1.25,
-   "stossart": "cut",
-   "schnittwinkel": 45,
-   "ueberBande": false,
-   "ueberKick": false,
-   "weisser": {
-    "x": 55.88021877802861,
-    "y": 4.783004627584752
-   },
-   "objektball": {
-    "x": 68,
-    "y": 34
-   },
-   "zielball": "obj",
-   "anspielpunkt": {
-    "x": 65.96671254636664,
-    "y": 33.03654676766479
-   },
-   "geisterball": {
-    "x": 65.96671254636664,
-    "y": 33.03654676766479
-   },
-   "objektziel": {
-    "x": 98.40900974233027,
-    "y": 48.40900974233027
-   },
-   "baelle": [
-    {
-     "id": "obj",
-     "art": "object",
-     "x": 68,
-     "y": 34
-    }
-   ],
-   "tasche": {
-    "id": "tr",
-    "name": "Ecke oben rechts",
-    "punkt": {
-     "x": 98.40900974233027,
-     "y": 48.40900974233027
-    }
-   },
-   "effet": {
-    "x": 0,
-    "y": 0
-   },
-   "erhoehung": 0,
-   "zone": {
-    "x": 57,
-    "y": 18,
-    "r": 6
-   },
-   "wertung": "pocket+position"
-  },
-  {
-   "id": "builtin-mitteltasche-schnitt",
-   "name": "Mitteltasche im Schnitt",
-   "stufe": "B",
-   "schwierigkeit": 4,
-   "tempo": 2.25,
-   "stossart": "cut",
-   "schnittwinkel": 35,
-   "ueberBande": false,
-   "ueberKick": false,
-   "weisser": {
-    "x": 47.78961773101972,
-    "y": 42.924221004831075
-   },
-   "objektball": {
-    "x": 55,
-    "y": 16
-   },
-   "zielball": "obj",
-   "anspielpunkt": {
-    "x": 55.67111873455588,
-    "y": 18.147579950578816
-   },
-   "geisterball": {
-    "x": 55.67111873455588,
-    "y": 18.147579950578816
-   },
-   "objektziel": {
-    "x": 50,
-    "y": 0
-   },
-   "baelle": [
-    {
-     "id": "obj",
-     "art": "object",
-     "x": 55,
-     "y": 16
-    }
-   ],
-   "tasche": {
-    "id": "bm",
-    "name": "Mitte unten",
-    "punkt": {
-     "x": 50,
-     "y": 0
-    }
-   },
-   "effet": {
-    "x": 0,
-    "y": 0
-   },
-   "erhoehung": 0,
-   "zone": null,
-   "wertung": "pocket"
   },
   {
    "id": "builtin-bande-lang",
@@ -1635,6 +1576,65 @@
     "x": 65.00741711272433,
     "y": 18.09823975112031,
     "r": 9
+   },
+   "wertung": "pocket+position"
+  },
+  {
+   "id": "builtin-schnitt-45",
+   "name": "Schnittball 45 Grad",
+   "stufe": "C",
+   "schwierigkeit": 7,
+   "tempo": 1.25,
+   "stossart": "cut",
+   "schnittwinkel": 45,
+   "ueberBande": false,
+   "ueberKick": false,
+   "weisser": {
+    "x": 55.88021877802861,
+    "y": 4.783004627584752
+   },
+   "objektball": {
+    "x": 68,
+    "y": 34
+   },
+   "zielball": "obj",
+   "anspielpunkt": {
+    "x": 65.96671254636664,
+    "y": 33.03654676766479
+   },
+   "geisterball": {
+    "x": 65.96671254636664,
+    "y": 33.03654676766479
+   },
+   "objektziel": {
+    "x": 98.40900974233027,
+    "y": 48.40900974233027
+   },
+   "baelle": [
+    {
+     "id": "obj",
+     "art": "object",
+     "x": 68,
+     "y": 34
+    }
+   ],
+   "tasche": {
+    "id": "tr",
+    "name": "Ecke oben rechts",
+    "punkt": {
+     "x": 98.40900974233027,
+     "y": 48.40900974233027
+    }
+   },
+   "effet": {
+    "x": 0,
+    "y": 0
+   },
+   "erhoehung": 0,
+   "zone": {
+    "x": 57,
+    "y": 18,
+    "r": 6
    },
    "wertung": "pocket+position"
   },
