@@ -6,6 +6,16 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.6 – 01.12.2026
+
+**Die Zieltasche steht jetzt auf der Registerkarte „Stoß".** Mit dem Ring aus
+0.20.5 verschwand das letzte Zeichen, das die gewählte Tasche benannte, solange
+der Objektball noch keinen Weg hat — bei einer frisch angelegten Übung zeigte
+das Diagramm also kein Ziel. Unter „Stoßart" steht nun eine Zeile „Zieltasche"
+mit dem Namen der Tasche („Ecke unten rechts") oder „Keine gewählt" samt dem
+Hinweis, dass ein Tippen im Diagramm sie wählt. Gewählt wird sie unverändert
+im Diagramm.
+
 ## 0.20.5 – 01.12.2026
 
 **Der Ring um die Zieltasche ist weg.** Im Editor lag ein bernsteinfarbener

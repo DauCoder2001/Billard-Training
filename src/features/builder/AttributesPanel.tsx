@@ -116,6 +116,23 @@ export function AttributesPanel() {
                 </select>
               </div>
 
+              {/*
+                * Die Zieltasche in Worten, seit 0.20.6 auch hier. Im Diagramm
+                * zeigt sie nur noch der Weg des Objektballs - der Ring um die
+                * Tasche fiel mit 0.20.5 weg -, und dieser Weg fehlt einer
+                * frisch angelegten Uebung. Gewaehlt wird die Tasche weiter im
+                * Diagramm; diese Zeile sagt, was gewaehlt ist.
+                */}
+              <div className="stack" style={{ gap: 6 }}>
+                <span className="tiny">Zieltasche</span>
+                <strong>{pocket ? pocket.label : 'Keine gewählt'}</strong>
+                <span className="small muted">
+                  {pocket
+                    ? 'Ein Tippen im Diagramm wählt eine andere.'
+                    : 'Tippe im Diagramm auf eine Tasche.'}
+                </span>
+              </div>
+
               <div className="field">
                 <label htmlFor="a-level">Stufe</label>
                 <select
