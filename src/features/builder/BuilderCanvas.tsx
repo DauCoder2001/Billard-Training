@@ -3,7 +3,6 @@
 
 import { memo, useCallback, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { POCKETS, TABLE, clampBall, midpoint, resolveOverlaps, snapToGrid } from '@/domain/geometry'
-import { aimPoint, cueBall, objectBalls } from '@/domain/shot'
 import type { Ball, Point, Shot } from '@/domain/types'
 import {
   AimLayer,
@@ -227,9 +226,6 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
 
   // ------------------------------------------------------------ Zeichnen
 
-  const cue = cueBall(shot)
-  const obj = objectBalls(shot)[0]
-  const aim = aimPoint(shot)
   const zone = shot.scoring.targetZone
   const sperre = shot.scoring.avoidZone
   const activePath = shot.paths.find((p) => p.id === selectedPathId) ?? null
@@ -283,13 +279,7 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
         }}
       />
 
-      {showAim && (
-        <AimLayer
-          cue={cue ? { x: cue.x, y: cue.y } : null}
-          object={obj ? { x: obj.x, y: obj.y } : null}
-          aim={aim}
-        />
-      )}
+      {showAim && <AimLayer shot={shot} />}
 
       <BallLayer
         balls={shot.balls}

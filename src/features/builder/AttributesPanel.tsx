@@ -189,7 +189,8 @@ export function AttributesPanel() {
                 <span className="tiny">Schnittwinkel</span>
                 <strong>{computeCutAngle(shot).toFixed(1)}°</strong>
                 <span className="small muted">
-                  Ergibt sich aus der Lage von Weißem, Objektball und Tasche.
+                  Ergibt sich aus der Lage von Weißem und Objektball und daraus, wohin der
+                  Objektball läuft – beim Bandenball also zur Bande, nicht zur Tasche.
                 </span>
               </div>
             </div>

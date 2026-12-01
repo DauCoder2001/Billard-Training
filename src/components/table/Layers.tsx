@@ -2,7 +2,8 @@
 
 import { useId, type PointerEvent as ReactPointerEvent } from 'react'
 import { TABLE, controlThrough, ghostBall } from '@/domain/geometry'
-import type { Ball, BallPath, Point, TargetZone } from '@/domain/types'
+import { cueApproachPoint, objectAimPoint, objectBalls } from '@/domain/shot'
+import type { Ball, BallPath, Point, Shot, TargetZone } from '@/domain/types'
 import { CUE_FILL, GHOST_STROKE, ballStyle } from './balls'
 import { flipY, uprightTransform, useTableOrientation } from './space'
 
@@ -287,14 +288,24 @@ export function AvoidZoneLayer({ zone }: { zone: TargetZone | undefined }) {
 // -------------------------------------------------------------- Ziellinie
 
 interface AimLayerProps {
-  cue: Point | null
-  object: Point | null
-  aim: Point | null
+  shot: Shot
 }
 
-/** Geisterball und Anspiellinie als Hilfe beim Aufbauen. */
-export function AimLayer({ cue, object, aim }: AimLayerProps) {
-  if (!cue || !object || !aim) return null
+/**
+ * Geisterball und Anspiellinie als Hilfe beim Aufbauen.
+ *
+ * Die drei Punkte kommen aus dem Stoss selbst und nicht von aussen: Bis
+ * 0.20.3 uebergab jede der drei Stellen, die diese Ebene zeichnet, den
+ * Weissen und die Tasche - und damit beim Bandenball und beim Kick die
+ * falsche Richtung. Ein Stoss hat nur eine Anspiellinie; sie gehoert
+ * dorthin, wo sie gerechnet wird (shot.ts).
+ */
+export function AimLayer({ shot }: AimLayerProps) {
+  const ball = objectBalls(shot)[0]
+  const cue = cueApproachPoint(shot)
+  const aim = objectAimPoint(shot)
+  if (!cue || !ball || !aim) return null
+  const object: Point = { x: ball.x, y: ball.y }
   const ghost = ghostBall(object, aim)
   return (
     <g pointerEvents="none" opacity={0.7}>

@@ -6,6 +6,63 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.4 – 01.12.2026
+
+**Die Ziellinie zeigt beim Bandenball dorthin, wo der Ball hinläuft.** Im
+Editor klebte der Geisterball am Objektball und ließ sich nicht
+verschieben. Der Grund: Diesen Punkt gab es nicht. Der gestrichelte Kreis
+war eine Anzeige, die bei jedem Bild neu aus der **Zieltasche** gerechnet
+wurde — `aimPoint()` gab immer den Punkt in der Tasche zurück, und die
+Ebene, die ihn zeichnet, nimmt keine Eingaben an.
+
+Beim Bandenball läuft der Objektball aber nicht zur Tasche, sondern zur
+Bande. Bei „Bandenball über die Langbande" lag der Geisterball dadurch auf
+(58,24 / 33,40) statt auf (58,84 / 30,07): **3,38 Zoll daneben**, anderthalb
+Ballbreiten, die Richtung um **97,5 Grad** verdreht. Die gestrichelte Linie
+zur Ecke zeigte einen Weg, den der Ball nie nimmt.
+
+### Der Schnittwinkel kam aus derselben Quelle
+
+Und er wurde beim Speichern festgeschrieben: `saveShot` ruft `touchShot`,
+das den Winkel neu rechnet. Wer eine dieser Übungen im Editor öffnete und
+sicherte — ohne etwas am Aufbau zu ändern —, bekam die falsche Zahl in die
+Übung geschrieben:
+
+| Übung | gebaut mit | Editor zeigte |
+|---|---|---|
+| Bandenball über die Langbande | 0° | **102,3°** |
+| Bandenball über die Kurzbande | 0° | **159,6°** |
+| Kick über eine Bande | 20° | **6,8°** |
+| Kombination aus zwei Bällen | 0° | 0,7° |
+| Karambolage / Safe | 40° / 55° | 40° / 55° |
+
+### Zwei Punkte, beide aus dem Stoss selbst
+
+Sie standen längst da — in den Wegen, die jede Übung mitbringt:
+
+- **Wohin der Objektball zielt** (`objectAimPoint`): der erste Punkt seines
+  eigenen Weges. Beim geraden Einlocher ist das die Tasche, beim Bandenball
+  der Punkt an der Bande, bei einer Kombination der Kontaktpunkt am zweiten
+  Ball. Nur ohne gezeichneten Weg bleibt die Tasche übrig. Läuft das erste
+  Stück gebogen, zählt sein Kontrollpunkt, denn dorthin geht der Ball
+  zuerst.
+- **Von wo der Weiße kommt** (`cueApproachPoint`): die letzte Bande vor dem
+  Treffer. Was im Weg des Weißen hinter dem Geisterball steht, ist sein
+  Lauf *nach* dem Stoß — eine Bande dort zählt nicht mit, sonst stünde die
+  Anspiellinie bei der Karambolage auf dem Kopf.
+
+Über die ganze Sammlung gerechnet stimmt der Winkel damit bei **allen 38
+Übungen** auf 0,05 Grad mit dem überein, mit dem sie gebaut wurden. Genau
+das prüft jetzt ein Test in `drills.test.ts`; die Regel selbst steht in
+`shot.test.ts`.
+
+**Verschieben lässt sich der Punkt über den Weg.** Der Bandenpunkt ist ein
+Punkt des Objektballweges: im Auswahlmodus den gelben Weg antippen, dann
+erscheinen die Griffe. Die Ziellinie folgt ihm jetzt.
+
+Die Übungen selbst sind unverändert — es waren die Anzeige und die
+Rechnung. `SEED_VERSION` bleibt deshalb bei 14.
+
 ## 0.20.3 – 30.11.2026
 
 **„Cluster öffnen" wertet beide Hälften seiner Aufgabe.** Die Beschreibung

@@ -23,7 +23,6 @@ import {
   shotMode,
   sessionScore,
 } from '@/domain/scoring'
-import { aimPoint, cueBall, objectBalls } from '@/domain/shot'
 import type { Attempt, Point, Shot } from '@/domain/types'
 
 interface TrainerViewProps {
@@ -118,9 +117,6 @@ export function TrainerView({
     }
   }
 
-  const cue = cueBall(shot)
-  const obj = objectBalls(shot)[0]
-
   return (
     <div className="builder">
       <header className="builder__head">
@@ -154,11 +150,7 @@ export function TrainerView({
             <TargetZoneLayer zone={shot.scoring.targetZone} />
             <AvoidZoneLayer zone={shot.scoring.avoidZone} />
             <PathLayer paths={shot.paths} balls={shot.balls} />
-            <AimLayer
-              cue={cue ? { x: cue.x, y: cue.y } : null}
-              object={obj ? { x: obj.x, y: obj.y } : null}
-              aim={aimPoint(shot)}
-            />
+            <AimLayer shot={shot} />
             <BallLayer balls={shot.balls} />
             {end && (
               <g pointerEvents="none">

@@ -21,6 +21,7 @@ import {
 import { LEVELS } from '@/domain/types'
 import type { Ball, Level, Point, Shot, TargetZone } from '@/domain/types'
 import { feasibilityHints } from '@/domain/feasibility'
+import { computeCutAngle } from '@/domain/shot'
 import {
   attemptPoints,
   needsCueBallEnd,
@@ -284,6 +285,22 @@ describe('mitgelieferte Uebungen', () => {
     // haben die Stufe gewechselt -, und 4, 5 und 6 kommen weiter alle vor.
     const b = shots.filter((s) => s.level === 'B')
     expect(new Set(b.map((s) => s.attributes.difficulty))).toEqual(new Set([4, 5, 6]))
+  })
+
+  it('rechnet denselben Schnittwinkel heraus, mit dem sie gebaut wurde', () => {
+    // Der Editor rechnet den Winkel aus der Lage neu und schreibt ihn beim
+    // Speichern fest (saveShot ruft touchShot). Stimmt die Rechnung nicht
+    // mit dem Aufbau ueberein, traegt jede gespeicherte Uebung hinterher
+    // eine andere Zahl, als sie gebaut wurde.
+    //
+    // Bis 0.20.3 war das bei vieren so, weil immer die Tasche als Ziel
+    // galt: Bandenball lang 0 statt 102,3 Grad, Bandenball kurz 0 statt
+    // 159,6, Kick 20 statt 6,8, Kombination 0 statt 0,7. Seit der Zielpunkt
+    // aus dem Weg des Objektballs kommt, stimmen alle.
+    const schief = shots
+      .map((s) => ({ name: s.name, gebaut: s.attributes.cutAngle, gerechnet: computeCutAngle(s) }))
+      .filter((r) => Math.abs(r.gerechnet - r.gebaut) > 0.05)
+    expect(schief).toEqual([])
   })
 
   it('wertet beim Cluster beide Haelften der Aufgabe', () => {
