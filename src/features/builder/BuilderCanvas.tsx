@@ -3,7 +3,7 @@
 
 import { memo, useCallback, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { POCKETS, TABLE, clampBall, midpoint, resolveOverlaps, snapToGrid } from '@/domain/geometry'
-import type { Ball, Point, Shot } from '@/domain/types'
+import type { Ball, Point } from '@/domain/types'
 import {
   AimLayer,
   AvoidZoneLayer,
@@ -287,7 +287,7 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
         onBallPointerDown={mode === 'select' || mode === 'path' ? onBallDown : undefined}
       />
 
-      <PocketTargets shot={shot} interactive={mode === 'select'} />
+      <PocketTargets interactive={mode === 'select'} />
 
       {activePath && <PathHandles pathId={activePath.id} onHandleDown={onHandleDown} />}
     </TableSvg>
@@ -331,25 +331,22 @@ const GridLayer = memo(function GridLayer({ step }: { step: number }) {
 
 // ------------------------------------------------------------------ Taschen
 
-function PocketTargets({ shot, interactive }: { shot: Shot; interactive: boolean }) {
+/**
+ * Die Taschen als Schaltflaechen: ein Tippen waehlt die Zieltasche.
+ *
+ * Nur die Trefferflaechen, kein Ring um die gewaehlte Tasche mehr (0.20.5).
+ * Er war bernsteinfarben wie der Weg des Objektballs, der ohnehin mit einer
+ * Pfeilspitze genau dort endet - zwei Zeichen fuer dieselbe Sache, und
+ * Bernstein ist im Diagramm der Weg. Welche Tasche gewaehlt ist, sagt die
+ * Angabenleiste in Worten ("Zieltasche: Ecke unten rechts").
+ */
+function PocketTargets({ interactive }: { interactive: boolean }) {
   const change = useBuilder((s) => s.change)
   return (
     <g>
       {POCKETS.map((p) => {
-        const active = shot.target.pocketId === p.id
         return (
           <g key={p.id}>
-            {active && (
-              <circle
-                cx={p.center.x}
-                cy={flipY(p.center.y)}
-                r={2.6}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth={0.45}
-                pointerEvents="none"
-              />
-            )}
             {interactive && (
               <circle
                 cx={p.center.x}

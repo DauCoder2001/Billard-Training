@@ -6,6 +6,20 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.5 – 01.12.2026
+
+**Der Ring um die Zieltasche ist weg.** Im Editor lag ein bernsteinfarbener
+Kreis um die gewählte Tasche. Daneben endet der Weg des Objektballs mit
+einer Pfeilspitze genau dort, und zwar in derselben Farbe — zwei Zeichen
+für dieselbe Aussage, und Bernstein heißt im Diagramm sonst „Weg des
+Objektballs".
+
+Die Taschen bleiben Schaltflächen: Ein Tippen wählt die Zieltasche wie
+bisher, nachgesehen im Editor. Welche es ist, steht als Satz unter
+„Erweitert" — „Zieltasche: Ecke unten rechts", und ohne Wahl „Noch keine
+Zieltasche gewählt. Tippe im Diagramm auf eine Tasche." Auf der
+Registerkarte „Stoß" steht sie nicht; der Weg des Objektballs zeigt sie.
+
 ## 0.20.4 – 01.12.2026
 
 **Die Ziellinie zeigt beim Bandenball dorthin, wo der Ball hinläuft.** Im
