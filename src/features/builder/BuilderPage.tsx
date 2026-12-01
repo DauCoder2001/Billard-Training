@@ -438,7 +438,7 @@ export function BuilderPage() {
             <div className="builder__sep" />
             <Tool
               label="Entfernen"
-              title="Markiertes entfernen (erst einen Ball oder Weg antippen)"
+              title="Markiertes entfernen (erst einen Ball oder Weg antippen). Ziel- und Sperrzone löschst du über die eingeblendeten Angaben unter „Bewertung“."
               icon="✕"
               disabled={!selectedBallId && !selectedPathId}
               onClick={removeSelected}

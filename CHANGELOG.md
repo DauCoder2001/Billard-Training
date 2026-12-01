@@ -6,6 +6,15 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.7 – 01.12.2026
+
+**Der Hinweis am Werkzeug „Entfernen" sagt jetzt, wo die Zonen weggehen.**
+Das ✕ links nimmt nur Bälle und Wege und bleibt grau, solange nichts davon
+angetippt ist — Ziel- und Sperrzone kennt es nicht. Wer sie loswerden wollte,
+fand den Weg dorthin nirgends beschrieben. Der Hinweis lautet nun:
+„Markiertes entfernen (erst einen Ball oder Weg antippen). Ziel- und
+Sperrzone löschst du über die eingeblendeten Angaben unter „Bewertung"."
+
 ## 0.20.6 – 01.12.2026
 
 **Die Zieltasche steht jetzt auf der Registerkarte „Stoß".** Mit dem Ring aus
