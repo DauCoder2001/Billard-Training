@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.4 – 02.12.2026
+
+**„Zurücksetzen" räumt den Tisch jetzt leer.** Bisher legte es Weißen und
+Objektball in Standardlage zurück auf den Tisch und rührte die Sperrzone gar
+nicht an. Seit 0.21.0 fängt eine neue Übung leer an — „Ausgangszustand" hieß
+damit an zwei Stellen zweierlei. Entfernt werden nun Bälle, Wege, Zielzone
+und Sperrzone; die Zieltasche fällt auf die Ecke unten rechts zurück, denn
+ohne Tasche hätte der Stoß kein Ziel.
+
+Stehen bleibt, was nicht auf dem Tisch liegt: Name, Beschreibung, Stufe,
+Stoßart, Tempo, Schwellen, Hinweis des Coachs und Schlagworte. Der
+Rückfragetext sagt das jetzt auch so.
+
 ## 0.21.3 – 02.12.2026
 
 **Die Entf-Taste nimmt jetzt auch Ziel- und Sperrzone weg.** Bisher kannte

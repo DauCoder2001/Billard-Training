@@ -257,34 +257,40 @@ export function BuilderPage() {
 
   const removeSelected = () => entferneGewaehltes(useBuilder.getState())
 
+  /**
+   * Raeumt den Tisch leer - derselbe Ausgangszustand, mit dem seit 0.21.0
+   * auch eine neue Uebung anfaengt.
+   *
+   * Bis 0.21.3 legte das Zuruecksetzen stattdessen Weissen und Objektball in
+   * Standardlage zurueck auf den Tisch und ruehrte die Sperrzone gar nicht
+   * an. Seit die neue Uebung leer beginnt, hiesse "Ausgangszustand" damit an
+   * zwei Stellen zweierlei.
+   *
+   * Stehen bleibt, was nicht auf dem Tisch liegt: Name, Beschreibung, Stufe,
+   * Stossart, Tempo, Schwellen, Hinweis des Coachs, Schlagworte. Die
+   * Zieltasche faellt auf die Ecke unten rechts zurueck, denn ohne Tasche
+   * waere der Stoss ohne Ziel.
+   */
   const resetShot = async () => {
     const ok = await dialogs.confirm({
       title: 'Alles zurücksetzen?',
-      message: 'Bälle, Wege, Zieltasche und Zielzone werden auf den Ausgangszustand gesetzt.',
+      message:
+        'Der Tisch wird leer geräumt: Bälle, Wege, Zielzone und Sperrzone werden entfernt. ' +
+        'Die Zieltasche geht zurück auf die Ecke unten rechts.',
       confirmLabel: 'Zurücksetzen',
       danger: true,
     })
     if (!ok) return
-    useBuilder.getState().change((s) => {
-      const fresh = createShot()
-      return {
-        ...s,
-        balls: fresh.balls,
-        paths: [],
-        target: fresh.target,
-        // Die Zone stand im Dialog, blieb aber unberuehrt. Sie wird nur
-        // zurueckgesetzt, wenn der Stoss ueberhaupt eine hat - ein reiner
-        // Lochstoss bekommt durch das Zuruecksetzen keine dazu. Der Radius
-        // kommt wie beim neuen Stoss aus den Einstellungen.
-        scoring:
-          s.scoring.targetZone && fresh.scoring.targetZone
-            ? {
-                ...s.scoring,
-                targetZone: { ...fresh.scoring.targetZone, r: settings.defaultTargetRadius },
-              }
-            : s.scoring,
-      }
-    })
+    const store = useBuilder.getState()
+    store.change((s) => ({
+      ...s,
+      balls: [],
+      paths: [],
+      target: createShot().target,
+      scoring: { ...s.scoring, targetZone: null, avoidZone: undefined },
+    }))
+    // Was gewaehlt war, liegt nicht mehr da.
+    store.select(null, null, null)
   }
 
   /**

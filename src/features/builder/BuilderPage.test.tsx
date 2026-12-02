@@ -486,3 +486,73 @@ describe('Eine neue Uebung', () => {
     ).toBeGreaterThan(0)
   })
 })
+
+describe('Zuruecksetzen im Baukasten', () => {
+  /*
+   * Seit 0.21.4 raeumt es den Tisch leer - derselbe Ausgangszustand, mit
+   * dem seit 0.21.0 auch eine neue Uebung anfaengt. Bis 0.21.3 legte es
+   * stattdessen Weissen und Objektball in Standardlage zurueck und liess
+   * die Sperrzone stehen.
+   */
+  const vollerTisch = async () => {
+    const basis = createShot({ id: 's1', name: 'Meine Übung', description: 'Kurz erklärt' })
+    await db.shots.add({
+      ...basis,
+      target: { pocketId: 'tl', cheat: 0.5 },
+      scoring: {
+        ...basis.scoring,
+        targetZone: { x: 75, y: 12.5, r: 6 },
+        avoidZone: { x: 20, y: 20, r: 6 },
+      },
+      paths: [
+        {
+          id: 'p1',
+          ballId: basis.balls[0].id,
+          role: 'cue',
+          segments: [{ to: { x: 60, y: 25 } }],
+        },
+      ],
+    })
+    zeige(<BuilderPage />, ORT)
+    await userEvent.click(await screen.findByRole('button', { name: 'Zurücksetzen' }))
+  }
+
+  /** Der zweite Knopf dieses Namens steht im Dialog. */
+  const imDialog = async (name: string) => {
+    const knoepfe = await screen.findAllByRole('button', { name })
+    await userEvent.click(knoepfe[knoepfe.length - 1])
+  }
+
+  it('nimmt Baelle, Wege und beide Zonen weg', async () => {
+    await vollerTisch()
+    await imDialog('Zurücksetzen')
+
+    const shot = useBuilder.getState().shot
+    expect(shot.balls).toEqual([])
+    expect(shot.paths).toEqual([])
+    expect(shot.scoring.targetZone).toBeNull()
+    expect(shot.scoring.avoidZone).toBeUndefined()
+    expect(shot.target).toEqual({ pocketId: 'br', cheat: 0 })
+  })
+
+  it('laesst stehen, was nicht auf dem Tisch liegt', async () => {
+    await vollerTisch()
+    await imDialog('Zurücksetzen')
+
+    const shot = useBuilder.getState().shot
+    expect(shot.name).toBe('Meine Übung')
+    expect(shot.description).toBe('Kurz erklärt')
+    expect(shot.scoring.mode).toBe('pocket+position')
+    expect(shot.scoring.thresholds).toEqual(createShot().scoring.thresholds)
+  })
+
+  it('ruehrt nichts an, wenn die Rueckfrage abgebrochen wird', async () => {
+    await vollerTisch()
+    await imDialog('Abbrechen')
+
+    const shot = useBuilder.getState().shot
+    expect(shot.balls.length).toBe(2)
+    expect(shot.paths.length).toBe(1)
+    expect(shot.scoring.avoidZone).toBeTruthy()
+  })
+})
