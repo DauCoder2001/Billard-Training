@@ -21,6 +21,12 @@ export type BuilderMode =
   | 'zone'
   | 'avoid'
 
+/**
+ * Welche Zone gerade gewaehlt ist. Baelle und Wege haben eine Id, Zonen
+ * nicht - es gibt je Stoss hoechstens eine von jeder Art.
+ */
+export type ZoneKind = 'target' | 'avoid'
+
 export interface Drag {
   kind: 'ball' | 'pathPoint' | 'pathCurve' | 'zone' | 'avoidZone'
   ballId?: string
@@ -37,6 +43,7 @@ interface BuilderState {
   mode: BuilderMode
   selectedBallId: string | null
   selectedPathId: string | null
+  selectedZone: ZoneKind | null
   /** Rolle des naechsten neu gezeichneten Weges. */
   pathRole: BallPath['role']
   drag: Drag | null
@@ -46,7 +53,7 @@ interface BuilderState {
 
   init: (shot: Shot, isNew: boolean) => void
   setMode: (mode: BuilderMode) => void
-  select: (ballId: string | null, pathId?: string | null) => void
+  select: (ballId: string | null, pathId?: string | null, zone?: ZoneKind | null) => void
   setDrag: (drag: Drag | null) => void
   setPathRole: (role: BallPath['role']) => void
 
@@ -62,6 +69,7 @@ interface BuilderState {
   startPath: (ballId: string | null, from: Point | null) => void
   appendPathPoint: (to: Point) => void
   removePath: (id: string) => void
+  removeZone: (kind: ZoneKind) => void
 }
 
 function nextNumber(balls: Ball[]): number {
@@ -77,6 +85,7 @@ export const useBuilder = create<BuilderState>((set, get) => ({
   mode: 'select',
   selectedBallId: null,
   selectedPathId: null,
+  selectedZone: null,
   pathRole: 'cue',
   drag: null,
   dirty: false,
@@ -90,13 +99,22 @@ export const useBuilder = create<BuilderState>((set, get) => ({
       mode: 'select',
       selectedBallId: null,
       selectedPathId: null,
+      selectedZone: null,
       drag: null,
       dirty: false,
       isNew,
     }),
 
-  setMode: (mode) => set({ mode, selectedPathId: mode === 'path' ? get().selectedPathId : null }),
-  select: (ballId, pathId = null) => set({ selectedBallId: ballId, selectedPathId: pathId }),
+  setMode: (mode) =>
+    set({
+      mode,
+      selectedPathId: mode === 'path' ? get().selectedPathId : null,
+      // Eine gewaehlte Zone gehoert zur Auswahl; ein anderes Werkzeug
+      // hebt sie auf, sonst loeschte Entf spaeter unversehens.
+      selectedZone: null,
+    }),
+  select: (ballId, pathId = null, zone = null) =>
+    set({ selectedBallId: ballId, selectedPathId: pathId, selectedZone: zone }),
   setDrag: (drag) => set({ drag }),
   setPathRole: (pathRole) => set({ pathRole }),
 
@@ -180,6 +198,21 @@ export const useBuilder = create<BuilderState>((set, get) => ({
       paths: shot.paths.filter((p) => p.ballId !== id),
     }))
     set({ selectedBallId: null })
+  },
+
+  /**
+   * Nimmt die Ziel- oder Sperrzone weg. Dieselbe Wirkung haben die Knoepfe
+   * unter "Bewertung"; hier liegt der Weg ueber Auswahl und Entf-Taste.
+   */
+  removeZone: (kind) => {
+    get().change((shot) => ({
+      ...shot,
+      scoring:
+        kind === 'target'
+          ? { ...shot.scoring, targetZone: null }
+          : { ...shot.scoring, avoidZone: undefined },
+    }))
+    set({ selectedZone: null })
   },
 
   startPath: (ballId, from) => {

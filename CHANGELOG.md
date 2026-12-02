@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.3 – 02.12.2026
+
+**Die Entf-Taste nimmt jetzt auch Ziel- und Sperrzone weg.** Bisher kannte
+sie nur Bälle und Wege; die Zonen gingen allein über die Knöpfe unter
+„Bewertung". Jetzt gilt überall dasselbe: antippen, dann Entf — oder das
+Werkzeug ✕ links, das sich dafür ebenfalls freigibt. Eine angetippte Zone
+bekommt denselben Ring wie ein angetippter Ball, damit man sieht, was die
+Taste treffen würde. Die Knöpfe unter „Bewertung" bleiben, wo sie sind.
+
+Dazu zwei Kleinigkeiten unter der Haube: Das Antippen wählt eine Zone
+jetzt auch dann, wenn sich der Tischpunkt nicht ausrechnen lässt — gewählt
+ist gewählt, gezogen wird erst danach. Und `clientToTable` prüft, ob es
+`getScreenCTM` überhaupt gibt, statt nur auf null zu prüfen; ohne das warf
+das Antippen in der Testumgebung einen Fehler mitten im Zeigerereignis.
+
 ## 0.21.2 – 02.12.2026
 
 **Der Rahmen um die Bälle ist weg.** Hinter jedem Ball lag eine Scheibe,

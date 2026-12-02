@@ -3,7 +3,7 @@
 
 import { memo, useCallback, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { POCKETS, TABLE, clampBall, midpoint, resolveOverlaps, snapToGrid } from '@/domain/geometry'
-import type { Ball, Point } from '@/domain/types'
+import type { Ball, Point, TargetZone } from '@/domain/types'
 import {
   AimLayer,
   AvoidZoneLayer,
@@ -31,6 +31,7 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
   const drag = useBuilder((s) => s.drag)
   const selectedBallId = useBuilder((s) => s.selectedBallId)
   const selectedPathId = useBuilder((s) => s.selectedPathId)
+  const selectedZone = useBuilder((s) => s.selectedZone)
 
   const { select, setDrag, beginChange, apply, change, addBall, appendPathPoint } =
     useBuilder.getState()
@@ -140,8 +141,13 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
   const onZoneDown = (e: ReactPointerEvent<SVGCircleElement>) => {
     e.stopPropagation()
     const zone = shot.scoring.targetZone
+    if (!zone) return
+    // Antippen heisst waehlen - danach nimmt die Entf-Taste sie weg. Das
+    // steht vor dem Punkt: Gewaehlt wird auch dann, wenn sich der
+    // Tischpunkt nicht ausrechnen laesst.
+    select(null, null, 'target')
     const p = pointAt(e)
-    if (!zone || !p) return
+    if (!p) return
     beginChange()
     setDrag({ kind: 'zone', offset: { x: zone.x - p.x, y: zone.y - p.y } })
     capture(e.pointerId)
@@ -150,8 +156,10 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
   const onAvoidDown = (e: ReactPointerEvent<SVGCircleElement>) => {
     e.stopPropagation()
     const sperre = shot.scoring.avoidZone
+    if (!sperre) return
+    select(null, null, 'avoid')
     const p = pointAt(e)
-    if (!sperre || !p) return
+    if (!p) return
     beginChange()
     setDrag({ kind: 'avoidZone', offset: { x: sperre.x - p.x, y: sperre.y - p.y } })
     capture(e.pointerId)
@@ -244,10 +252,12 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
     >
       {settings.markings.grid && <GridLayer step={settings.snapStep} />}
       <TargetZoneLayer zone={zone} />
+      {zone && selectedZone === 'target' && <ZoneSelection zone={zone} />}
       {/* Die unsichtbaren Ziehflaechen gibt es nur im Auswahlmodus. Sonst
           wuerden sie Tippen zum Setzen von Baellen und Wegpunkten schlucken. */}
       {zone && mode === 'select' && (
         <circle
+          data-griff="zielzone"
           cx={zone.x}
           cy={flipY(zone.y)}
           r={Math.max(zone.r, 3)}
@@ -258,8 +268,10 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
       )}
 
       <AvoidZoneLayer zone={sperre} />
+      {sperre && selectedZone === 'avoid' && <ZoneSelection zone={sperre} />}
       {sperre && mode === 'select' && (
         <circle
+          data-griff="sperrzone"
           cx={sperre.x}
           cy={flipY(sperre.y)}
           r={Math.max(sperre.r, 3)}
@@ -291,6 +303,24 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
 
       {activePath && <PathHandles pathId={activePath.id} onHandleDown={onHandleDown} />}
     </TableSvg>
+  )
+}
+
+/**
+ * Der Ring um eine gewaehlte Zone - derselbe Akzent und dieselbe Staerke
+ * wie beim gewaehlten Ball, damit "gewaehlt" ueberall gleich aussieht.
+ */
+function ZoneSelection({ zone }: { zone: TargetZone }) {
+  return (
+    <circle
+      cx={zone.x}
+      cy={flipY(zone.y)}
+      r={zone.r + 1}
+      fill="none"
+      stroke="var(--accent)"
+      strokeWidth={0.4}
+      pointerEvents="none"
+    />
   )
 }
 

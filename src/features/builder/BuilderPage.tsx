@@ -27,6 +27,21 @@ const ShareDialog = lazyChunk(() =>
   import('@/features/share/ShareDialog').then((m) => ({ default: m.ShareDialog })),
 )
 
+/**
+ * Nimmt weg, was gerade gewaehlt ist - Ball, Weg, Zielzone oder Sperrzone.
+ *
+ * Gewaehlt ist immer hoechstens eines: select() setzt alle drei Felder auf
+ * einmal. Die Reihenfolge hier ist deshalb nur Form, keine Rangfolge.
+ * Dieselbe Stelle bedient die Entf-Taste und das Werkzeug "Entfernen";
+ * bis 0.21.2 kannte sie nur Baelle und Wege, und die Zonen gingen allein
+ * ueber die Knoepfe unter "Bewertung" weg.
+ */
+function entferneGewaehltes(store: ReturnType<typeof useBuilder.getState>) {
+  if (store.selectedBallId) store.removeBall(store.selectedBallId)
+  else if (store.selectedPathId) store.removePath(store.selectedPathId)
+  else if (store.selectedZone) store.removeZone(store.selectedZone)
+}
+
 export function BuilderPage() {
   const { id } = useParams()
   const location = useLocation()
@@ -41,6 +56,7 @@ export function BuilderPage() {
   const isNew = useBuilder((s) => s.isNew)
   const selectedBallId = useBuilder((s) => s.selectedBallId)
   const selectedPathId = useBuilder((s) => s.selectedPathId)
+  const selectedZone = useBuilder((s) => s.selectedZone)
   const canUndo = useBuilder((s) => s.past.length > 0)
   const canRedo = useBuilder((s) => s.future.length > 0)
 
@@ -115,8 +131,7 @@ export function BuilderPage() {
         e.preventDefault()
         store.redo()
       } else if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (store.selectedBallId) store.removeBall(store.selectedBallId)
-        else if (store.selectedPathId) store.removePath(store.selectedPathId)
+        entferneGewaehltes(store)
       } else if (e.key === 'Escape') {
         store.setMode('select')
         store.select(null, null)
@@ -240,11 +255,7 @@ export function BuilderPage() {
   // stehen und nennt den Grund - ausgeblendete Knoepfe sucht man sonst.
   const hatObjektbaelle = shot.balls.some((b) => b.kind === 'object')
 
-  const removeSelected = () => {
-    const store = useBuilder.getState()
-    if (store.selectedBallId) store.removeBall(store.selectedBallId)
-    else if (store.selectedPathId) store.removePath(store.selectedPathId)
-  }
+  const removeSelected = () => entferneGewaehltes(useBuilder.getState())
 
   const resetShot = async () => {
     const ok = await dialogs.confirm({
@@ -447,9 +458,9 @@ export function BuilderPage() {
             <div className="builder__sep" />
             <Tool
               label="Entfernen"
-              title="Markiertes entfernen (erst einen Ball oder Weg antippen). Ziel- und Sperrzone löschst du über die eingeblendeten Angaben unter „Bewertung“."
+              title="Markiertes entfernen: erst einen Ball, einen Weg, die Zielzone oder die Sperrzone antippen, dann hier oder mit der Entf-Taste. Zonen gehen auch über die eingeblendeten Angaben unter „Bewertung“ weg."
               icon="✕"
-              disabled={!selectedBallId && !selectedPathId}
+              disabled={!selectedBallId && !selectedPathId && !selectedZone}
               onClick={removeSelected}
             />
           </div>

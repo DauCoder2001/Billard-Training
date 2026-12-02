@@ -9,7 +9,7 @@
  */
 
 import { beforeEach, describe, expect, it } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useApp } from '@/app/store'
 import { db } from '@/data/db'
@@ -231,6 +231,79 @@ describe('Die Sperrzone im Baukasten', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Bewertung' }))
     expect(screen.getByText(/kostet den ganzen Versuch/)).toBeTruthy()
     expect(document.querySelector('[data-ebene="sperrzone"]')).toBeNull()
+  })
+})
+
+describe('Entfernen mit der Entf-Taste', () => {
+  /*
+   * Bis 0.21.2 nahm die Taste nur Baelle und Wege; Ziel- und Sperrzone
+   * gingen allein ueber die Knoepfe unter "Bewertung" weg. Jetzt gilt
+   * ueberall dasselbe: antippen, dann Entf.
+   */
+  const mitZonen = async () => {
+    const basis = createShot({ id: 's1', name: 'Meine Übung' })
+    await db.shots.add({
+      ...basis,
+      scoring: {
+        ...basis.scoring,
+        targetZone: { x: 75, y: 12.5, r: 6 },
+        avoidZone: { x: 20, y: 20, r: 6 },
+      },
+    })
+    zeige(<BuilderPage />, ORT)
+    await screen.findByRole('button', { name: 'Speichern' })
+  }
+
+  it('nimmt die Zielzone weg, nachdem sie angetippt wurde', async () => {
+    await mitZonen()
+    const griff = document.querySelector('[data-griff="zielzone"]')
+    expect(griff).toBeTruthy()
+
+    fireEvent.pointerDown(griff as Element)
+    expect(useBuilder.getState().selectedZone).toBe('target')
+
+    await userEvent.keyboard('{Delete}')
+
+    expect(useBuilder.getState().shot.scoring.targetZone).toBeNull()
+    expect(useBuilder.getState().shot.scoring.avoidZone).toBeTruthy()
+  })
+
+  it('nimmt die Sperrzone weg, nachdem sie angetippt wurde', async () => {
+    await mitZonen()
+    fireEvent.pointerDown(document.querySelector('[data-griff="sperrzone"]') as Element)
+    expect(useBuilder.getState().selectedZone).toBe('avoid')
+
+    await userEvent.keyboard('{Delete}')
+
+    expect(useBuilder.getState().shot.scoring.avoidZone).toBeUndefined()
+    expect(document.querySelector('[data-ebene="sperrzone"]')).toBeNull()
+    expect(useBuilder.getState().shot.scoring.targetZone).toBeTruthy()
+  })
+
+  it('laesst die Zonen in Ruhe, solange nichts gewaehlt ist', async () => {
+    await mitZonen()
+    expect(useBuilder.getState().selectedZone).toBeNull()
+
+    await userEvent.keyboard('{Delete}')
+
+    expect(useBuilder.getState().shot.scoring.targetZone).toBeTruthy()
+    expect(useBuilder.getState().shot.scoring.avoidZone).toBeTruthy()
+  })
+
+  it('gibt das Werkzeug "Entfernen" frei, sobald eine Zone gewaehlt ist', async () => {
+    await mitZonen()
+    const knopf = screen.getByRole('button', { name: 'Entfernen' })
+    expect(knopf.hasAttribute('disabled')).toBe(true)
+
+    fireEvent.pointerDown(document.querySelector('[data-griff="zielzone"]') as Element)
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Entfernen' }).hasAttribute('disabled'),
+      ).toBe(false),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Entfernen' }))
+    expect(useBuilder.getState().shot.scoring.targetZone).toBeNull()
   })
 })
 

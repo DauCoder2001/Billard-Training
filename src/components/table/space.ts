@@ -44,6 +44,11 @@ export function clientToTable(
 ): Point | null {
   if (!space) return null
   const svg = space.ownerSVGElement ?? (space as unknown as SVGSVGElement)
+  // getScreenCTM wurde bisher nur auf null geprueft, nicht auf Vorhandensein.
+  // In jsdom gibt es die Methode gar nicht, und der Aufruf warf einen
+  // TypeError mitten im Zeigerereignis - sichtbar, seit die Pruefung die
+  // Zonen antippt (0.21.3).
+  if (typeof space.getScreenCTM !== 'function') return null
   const matrix = space.getScreenCTM()
   if (!matrix || typeof svg.createSVGPoint !== 'function') return null
   const pt = svg.createSVGPoint()
