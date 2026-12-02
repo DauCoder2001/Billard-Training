@@ -150,4 +150,30 @@ describe('restoreSettings', () => {
     expect(settings.clothColor).toBe('#1f6b52')
     expect(settings.seededVersion).toBe(2)
   })
+
+  /**
+   * Die drei Versionszaehler sind der Grund, warum es diese Pruefung gibt.
+   * Sie steuern Migrationen, die beim naechsten Start laufen - ein
+   * vergessener Zaehler laesst eine Migration ein zweites Mal ueber Daten
+   * gehen, die sie schon hinter sich haben.
+   */
+  it('nimmt alle drei Versionszaehler aus der Datei', () => {
+    const settings = restoreSettings({
+      seededVersion: 14,
+      themeVersion: 1,
+      speedScaleVersion: 2,
+    })
+    expect(settings.seededVersion).toBe(14)
+    expect(settings.themeVersion).toBe(1)
+    // Bis 0.21.4 stand hier 0, und migrateSpeedScale rechnete danach jedes
+    // Tempo ein zweites Mal um (Befund 74).
+    expect(settings.speedScaleVersion).toBe(2)
+  })
+
+  it('laesst die Tempo-Sperre bei einer alten Sicherung auf 0', () => {
+    // Eine Sicherung von vor 0.19.2 kennt das Feld nicht. Dort soll die
+    // Umrechnung laufen - deshalb ist 0 hier die richtige Antwort und nicht
+    // nur ein Rueckfallwert.
+    expect(restoreSettings({ seededVersion: 8 }).speedScaleVersion).toBe(0)
+  })
 })

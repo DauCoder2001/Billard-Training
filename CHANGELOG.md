@@ -6,6 +6,25 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.5 – 02.12.2026
+
+**Eine eingespielte Sicherung verstellt nicht mehr das Tempo aller Übungen.**
+Beim Prüfen einer Sicherungsdatei wurden zwei von drei Versionszählern
+gelesen, der dritte nicht: die Sperre der Tempo-Umrechnung. Sie stand danach
+auf 0, und die App rechnete beim nächsten Schritt jedes gespeicherte Tempo
+ein zweites Mal um — nachgerechnet 31 der 38 mitgelieferten Übungen. Aus dem
+Touch-Ball mit 0,5 Tischlängen wurde einer mit 1,0, aus 2,25 Längen 2,0, aus
+3,25 Längen 2,5. Betroffen waren selbstgebaute Übungen genauso, denn es ist
+dasselbe Feld. Der Zähler wird jetzt mitgelesen. Fehlt er in der Datei, weil
+die Sicherung von vor 0.19.2 stammt, läuft die Umrechnung wie bisher — dort
+gehört sie hin.
+
+**Innen:** Die Einstellungen einer Sicherung werden nicht mehr über die
+Standardwerte gespreizt, sondern Feld für Feld aufgeführt. Genau das Spreizen
+hatte den fehlenden Zähler verdeckt: der Standardwert füllte die Lücke, und
+die Typprüfung sah nichts. Jetzt fällt sie durch, wenn ein Feld fehlt. Zwei
+neue Prüfungen halten alle drei Zähler fest.
+
 ## 0.21.4 – 02.12.2026
 
 **„Zurücksetzen" räumt den Tisch jetzt leer.** Bisher legte es Weißen und

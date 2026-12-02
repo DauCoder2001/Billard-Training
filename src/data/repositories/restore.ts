@@ -210,11 +210,16 @@ export function sanitizeMarkings(raw: unknown): Markings {
 /**
  * Einstellungen. Fehlendes bleibt beim Standard - die Einstellungen sind das
  * eine, was auch ohne Sicherung einen gueltigen Stand hat.
+ *
+ * Alle Felder stehen hier einzeln, keines kommt aus einem Spreizen ueber
+ * DEFAULT_SETTINGS. Genau so ist speedScaleVersion bis 0.21.4 durchgefallen:
+ * Der Standardwert fuellte die Luecke, TypeScript meldete nichts, und die
+ * Sperre der Tempo-Umrechnung stand nach jedem Einspielen auf 0 (Befund 74).
+ * Einzeln aufgefuehrt faellt die Typpruefung durch, wenn ein Feld fehlt.
  */
 export function restoreSettings(raw: unknown): Settings {
   const s = fields(raw)
   return {
-    ...DEFAULT_SETTINGS,
     id: 'settings',
     activePlayerId: id(s.activePlayerId),
     clothColor: color(s.clothColor, DEFAULT_SETTINGS.clothColor),
@@ -229,5 +234,17 @@ export function restoreSettings(raw: unknown): Settings {
     defaultTargetRadius: num(s.defaultTargetRadius, 2, 20, DEFAULT_SETTINGS.defaultTargetRadius),
     seededVersion: int(s.seededVersion, 0, 1_000_000, DEFAULT_SETTINGS.seededVersion),
     themeVersion: int(s.themeVersion, 0, 1_000_000, DEFAULT_SETTINGS.themeVersion),
+    // Ohne diese Zeile stand die Sperre nach dem Einspielen auf 0, und
+    // migrateSpeedScale rechnete jedes gespeicherte Tempo ein zweites Mal
+    // durch speedFromLegacy - nachgerechnet 31 der 38 mitgelieferten
+    // Uebungen, der Touch-Ball von 0,5 auf 1,0 Tischlaengen. Fehlt das Feld
+    // in der Datei, weil die Sicherung von vor 0.19.2 stammt, bleibt es bei
+    // 0, und die Umrechnung laeuft genau dann richtigerweise.
+    speedScaleVersion: int(
+      s.speedScaleVersion,
+      0,
+      1_000_000,
+      DEFAULT_SETTINGS.speedScaleVersion,
+    ),
   }
 }
