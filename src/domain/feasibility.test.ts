@@ -12,7 +12,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { POCKET_BY_ID, TABLE, ghostBall, pocketAimPoint } from './geometry'
-import { MAX_CUT_ANGLE, feasibilityHints } from './feasibility'
+import { MAX_CUT_ANGLE, feasibilityHints, istUnberuehrt } from './feasibility'
 import { createShot } from './shot'
 import type { Ball, Shot } from './types'
 import { seedShots } from '@/data/seed/drills'
@@ -269,5 +269,43 @@ describe('Die Reihenfolge der Hinweise', () => {
       target: { pocketId: null, cheat: 0 },
     })
     expect(checks(shot).slice(0, 2)).toEqual(['scorable', 'overlap'])
+  })
+})
+
+describe('Der leere Tisch einer neuen Uebung', () => {
+  /** Wie der Baukasten eine neue Uebung anlegt (siehe BuilderPage). */
+  const leer = (): Shot =>
+    createShot({
+      balls: [],
+      paths: [],
+      scoring: { ...createShot().scoring, targetZone: null },
+    })
+
+  it('bekommt keinen einzigen Hinweis', () => {
+    expect(feasibilityHints(leer())).toEqual([])
+  })
+
+  it('meldet aber wieder, sobald der erste Ball liegt', () => {
+    // Die Gegenprobe: Ein Weisser allein ist ohne Objektball und ohne
+    // Zielzone nicht zu bewerten - genau das soll dann dastehen.
+    const mitBall = { ...leer(), balls: [weisser(25, 25)] }
+    expect(checks(mitBall)).toContain('scorable')
+  })
+
+  it('gilt nur, solange wirklich nichts daliegt', () => {
+    expect(istUnberuehrt(leer())).toBe(true)
+    expect(istUnberuehrt({ ...leer(), balls: [weisser(25, 25)] })).toBe(false)
+    expect(
+      istUnberuehrt({
+        ...leer(),
+        scoring: { ...leer().scoring, targetZone: { x: 75, y: 12.5, r: 6 } },
+      }),
+    ).toBe(false)
+    expect(
+      istUnberuehrt({
+        ...leer(),
+        scoring: { ...leer().scoring, avoidZone: { x: 50, y: 25, r: 6 } },
+      }),
+    ).toBe(false)
   })
 })

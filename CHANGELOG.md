@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.1 – 02.12.2026
+
+**Der leere Tisch wird nicht mehr als Fehler gemeldet.** Seit 0.21.0 fängt
+jede neue Übung leer an — und wurde prompt mit einer roten Zeile begrüßt:
+„Ohne Objektball und ohne Zielzone gibt es nichts zu bewerten." Sachlich
+stimmte das, aber ein leerer Tisch ist keine fehlerhafte Übung, sondern
+eine noch nicht begonnene. Die Machbarkeitsprüfung schweigt jetzt,
+solange weder Ball noch Zone noch Weg da ist; mit dem ersten davon gelten
+alle Regeln wieder, die Meldung eingeschlossen.
+
+Am Training ändert das nichts: Dort entscheidet weiterhin `isScorable`,
+und das nimmt eine Übung ohne Objektball und ohne Zielzone nicht an.
+
 ## 0.21.0 – 02.12.2026
 
 **Eine neue Übung fängt auf leerem Tisch an.** Bisher lagen Weißer und

@@ -297,6 +297,26 @@ function engeBande(cue: Point, stoss: Point): string | null {
 // ------------------------------------------------------------- Die Pruefung --
 
 /**
+ * Ein Tisch, auf dem noch gar nichts liegt.
+ *
+ * Seit 0.21.0 faengt jede neue Uebung so an. Das ist kein Fehler, sondern
+ * ein Anfang - die Pruefung schweigt deshalb, solange weder ein Ball noch
+ * eine Zone noch ein Weg da ist. Mit dem ersten davon gelten alle Regeln
+ * wieder, die Meldung "nichts zu bewerten" eingeschlossen.
+ *
+ * Am Training aendert das nichts: Dort entscheidet isScorable, und das
+ * nimmt eine Uebung ohne Objektball und ohne Zielzone weiter nicht an.
+ */
+export function istUnberuehrt(shot: Shot): boolean {
+  return (
+    shot.balls.length === 0 &&
+    shot.paths.length === 0 &&
+    !shot.scoring.targetZone &&
+    !shot.scoring.avoidZone
+  )
+}
+
+/**
  * Alle Hinweise zu einem Aufbau, in Lesereihenfolge: erst was die App selbst
  * ablehnt, dann der Aufbau als Ganzes, dann der Stoss von vorn nach hinten -
  * Queue, Anspiellinie, Kontakt, Weg des Objektballs, Tasche.
@@ -306,6 +326,8 @@ function engeBande(cue: Point, stoss: Point): string | null {
  */
 export function feasibilityHints(shot: Shot): FeasibilityHint[] {
   const hints: FeasibilityHint[] = []
+  if (istUnberuehrt(shot)) return hints
+
   const balls = realBalls(shot)
   const cue = cueBall(shot)
   const objekt = firstObject(shot)
