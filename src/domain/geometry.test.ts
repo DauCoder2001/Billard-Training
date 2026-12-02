@@ -193,12 +193,21 @@ describe('Hilfslinien und Anstossfeld', () => {
     }
   })
 
-  it('begrenzt das Anstossfeld mit Kopflinie und zweitem Diamanten', () => {
+  it('legt das Anstossfeld an die Kopflinie und mittig auf die Laengsachse', () => {
+    // Laengs: von der Kopfbande bis zur Kopflinie.
     expect(BREAK_BOX.x).toBe(0)
     expect(BREAK_BOX.width).toBe(TABLE.headString)
-    // Oben und unten der jeweils zweite Diamant der Laengsbande.
-    expect(BREAK_BOX.y).toBe(TABLE.diamondSpacing)
-    expect(BREAK_BOX.y + BREAK_BOX.height).toBe(TABLE.width - TABLE.diamondSpacing)
-    expect(BREAK_BOX.height).toBe(25)
+
+    /*
+     * Quer: 16 Zoll, mittig. Das Regelbild der World Nineball Tour gibt
+     * keine Zahl her, nachgemessen sind es 8,11 Zoll je Seite. Ein ganzer
+     * Diamant je Seite - bis 0.20.7 gezeichnet - waere mit 25 Zoll um die
+     * Haelfte zu breit.
+     */
+    expect(BREAK_BOX.height).toBe(16)
+    expect(BREAK_BOX.y).toBe(17)
+    expect(BREAK_BOX.y + BREAK_BOX.height).toBe(33)
+    expect(BREAK_BOX.y + BREAK_BOX.height / 2).toBe(TABLE.width / 2)
+    expect(BREAK_BOX.height).toBeLessThan(2 * TABLE.diamondSpacing)
   })
 })

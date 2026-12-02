@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.20.8 – 02.12.2026
+
+**Das Anstoßfeld war gut die Hälfte zu breit.** Gezeichnet wurde es von
+Diamant zu Diamant, also 12,5 Zoll nach jeder Seite der Längsachse —
+zusammen 25 Zoll. Das Regelwerk der World Nineball Tour nennt dafür keine
+Zahl, es zeigt nur ein Bild („is marked as below"); im ganzen Text steht
+kein Maß zur Break Box. Das Bild nachgemessen: Die beiden Kastenlinien
+liegen 55,5 Pixel von der Mitte, die Diamanten der Kopfbande stehen
+85,5 Pixel auseinander. Das sind 12,5 Zoll, also **8,11 Zoll je Seite**
+und **16,2 Zoll** insgesamt.
+
+Das Feld ist jetzt **16 Zoll breit** und liegt mittig auf der Längsachse,
+von y = 17 bis y = 33 Zoll. Längs bleibt alles, wie es war: von der
+Kopfbande bis zur Kopflinie, 25 Zoll — das stimmte mit dem Regelbild
+überein. Die Breite steht als `TABLE.breakBoxWidth` an einer Stelle.
+
 ## 0.20.7 – 01.12.2026
 
 **Der Hinweis am Werkzeug „Entfernen" sagt jetzt, wo die Zonen weggehen.**

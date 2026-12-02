@@ -24,6 +24,17 @@ export const TABLE = {
   diamondSpacing: 12.5,
   /** Kopflinie. */
   headString: 25,
+  /**
+   * Breite des Anstossfeldes (Break Box) quer zur Laengsachse.
+   *
+   * Die Regeln der World Nineball Tour geben dafuer keine Zahl an: Sie
+   * zeigen nur ein Bild ("is marked as below"). Im Bild liegen die beiden
+   * Kastenlinien 55,5 Pixel von der Mitte, waehrend die Diamanten der
+   * Kopfbande 85,5 Pixel auseinanderstehen - das sind 12,5 Zoll. Daraus
+   * 55,5 / 85,5 x 12,5 = 8,11 Zoll je Seite, zusammen 16,2 Zoll. Bis 0.20.7
+   * zeichnete die App 25 Zoll, also einen ganzen Diamanten je Seite.
+   */
+  breakBoxWidth: 16,
   /** Fusspunkt (Aufbaupunkt). */
   footSpot: { x: 75, y: 25 } as Point,
   headSpot: { x: 25, y: 25 } as Point,
@@ -179,14 +190,17 @@ export function diamondLines(): [Point, Point][] {
 
 /**
  * Die Break Box: das Feld, in dem der Weisse beim Anstoss liegen darf.
- * Begrenzt von der Kopfbande, der Kopflinie und den jeweils zweiten
- * Diamanten der beiden Laengsbanden.
+ *
+ * Laengs reicht sie von der Kopfbande bis zur Kopflinie, quer liegt sie
+ * mittig auf der Laengsachse und ist so breit wie TABLE.breakBoxWidth.
+ * Die Diamanten begrenzen sie nicht - das Regelbild zeigt deutlich
+ * weniger als einen Diamanten je Seite (siehe TABLE.breakBoxWidth).
  */
 export const BREAK_BOX = {
   x: 0,
-  y: TABLE.diamondSpacing,
+  y: (TABLE.width - TABLE.breakBoxWidth) / 2,
   width: TABLE.headString,
-  height: TABLE.width - 2 * TABLE.diamondSpacing,
+  height: TABLE.breakBoxWidth,
 } as const
 
 // --------------------------------------------------------------- Helfer ----
