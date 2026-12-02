@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.7 – 02.12.2026
+
+**Innen:** Zwei verwundbare Werkzeuge der Entwicklung sind abgelöst.
+`cross-spawn` 7.0.6 (als kritisch geführt: Befehlseinschub unter Windows beim
+Starten von Batch-Dateien) kam über ESLint, `terser` 5.51.2 (mittel: die
+`sourcesContent`-Angabe einer Eingabe-Sourcemap gibt Quelltext preis) über
+Vite und den PWA-Baustein. Was ausgeliefert wird, enthielt beides nicht —
+betroffen war der Entwicklungsrechner.
+
+Behoben wie schon bei `glob`: nicht durch einen Rückschritt eines Pakets,
+sondern durch zwei Festlegungen in `overrides` (`cross-spawn: ^7.1.2`,
+`terser: ^5.51.4`). Beide liegen in der Spanne, die die Pakete selbst
+verlangen. `npm audit` meldet jetzt 0, und der erzeugte `dist/sw.js` ist vor
+und nach der Umstellung Zeichen für Zeichen derselbe.
+
 ## 0.21.6 – 02.12.2026
 
 **Ein gelöschtes Profil zieht nicht mehr das aktive mit.** Nach dem Löschen
