@@ -27,7 +27,7 @@ export function BallLayer({
   const orientation = useTableOrientation()
   const r = TABLE.ballRadius
   return (
-    <g>
+    <g data-ebene="baelle">
       {balls.map((ball) => {
         const cx = ball.x
         const cy = flipY(ball.y)

@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.0 – 02.12.2026
+
+**Eine neue Übung fängt auf leerem Tisch an.** Bisher lagen Weißer und
+Objektball schon in Standardlage da, dazu eine Zielzone an der Fußbande.
+Wer etwas anderes bauen wollte, musste erst aufräumen. Jetzt ist das
+Spielfeld leer: keine Bälle, keine Zielzone, kein Weg — nur die
+Markierungen, die in den Einstellungen angehakt sind.
+
+Die Einstellungen wirken weiter: Die Schwellen für die Einstufung kommen
+beim Anlegen aus ihnen, der Radius der Zielzone greift in dem Augenblick,
+in dem mit dem Werkzeug eine Zone gesetzt wird.
+
+Unberührt bleibt „Zurücksetzen" im Baukasten: Es legt wie bisher Weißen
+und Objektball in Standardlage zurück auf den Tisch.
+
 ## 0.20.8 – 02.12.2026
 
 **Das Anstoßfeld war gut die Hälfte zu breit.** Gezeichnet wurde es von

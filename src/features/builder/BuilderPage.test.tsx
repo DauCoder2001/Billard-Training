@@ -382,3 +382,34 @@ describe('Reihe erzeugen', () => {
     expect(screen.queryByRole('button', { name: /anlegen/ })).toBeNull()
   })
 })
+
+describe('Eine neue Uebung', () => {
+  /*
+   * Seit 0.21.0 faengt sie auf leerem Tisch an. Vorher lagen Weisser und
+   * Objektball in Standardlage da und eine Zielzone dazu; wer etwas
+   * anderes bauen wollte, raeumte erst auf.
+   */
+  it('faengt auf leerem Tisch an', async () => {
+    zeige(<BuilderPage />, { pfad: '/builder', muster: '/builder' })
+    await screen.findByRole('button', { name: 'Speichern' })
+
+    const shot = useBuilder.getState().shot
+    expect(shot.balls).toEqual([])
+    expect(shot.paths).toEqual([])
+    expect(shot.scoring.targetZone).toBeNull()
+    expect(document.querySelector('[data-ebene="baelle"]')).toBeTruthy()
+    expect(document.querySelectorAll('[data-ebene="baelle"] circle')).toHaveLength(0)
+  })
+
+  it('und eine vorhandene Uebung zeigt ihre Baelle weiter', async () => {
+    // Die Gegenprobe: Sonst koennte die Zaehlung oben auch dann null
+    // ergeben, wenn die Baelle in einer anderen Ebene steckten.
+    await db.shots.add(createShot({ id: 's1', name: 'Meine Übung' }))
+    zeige(<BuilderPage />, ORT)
+    await screen.findByRole('button', { name: 'Speichern' })
+
+    expect(
+      document.querySelectorAll('[data-ebene="baelle"] circle').length,
+    ).toBeGreaterThan(0)
+  })
+})

@@ -53,6 +53,25 @@ export function BuilderPage() {
   // Haelt die Werkzeugleiste auf ganzen Knoepfen - siehe ui/toolFit.ts.
   const werkzeugliste = useToolFit()
 
+  /**
+   * Eine neue Uebung faengt auf leerem Tisch an: keine Baelle, keine
+   * Zielzone, kein Weg. Bis 0.20.8 lagen Weisser und Objektball schon in
+   * Standardlage da und eine Zielzone dazu - wer etwas anderes bauen
+   * wollte, musste erst aufraeumen. Die Schwellen kommen weiter aus den
+   * Einstellungen, der Radius der Zielzone auch: er greift, sobald der
+   * Nutzer mit dem Werkzeug eine Zone setzt.
+   */
+  const neueUebung = () =>
+    createShot({
+      balls: [],
+      scoring: {
+        mode: 'pocket+position',
+        targetZone: null,
+        thresholds: { ...settings.defaultThresholds },
+        scratchRisk: false,
+      },
+    })
+
   // Laden bzw. neuen Stoss anlegen.
   useEffect(() => {
     let cancelled = false
@@ -62,19 +81,9 @@ export function BuilderPage() {
         const existing = await db.shots.get(id)
         if (cancelled) return
         if (existing) init(existing, false)
-        else init(createShot(), true)
+        else init(neueUebung(), true)
       } else {
-        init(
-          createShot({
-            scoring: {
-              mode: 'pocket+position',
-              targetZone: { x: 75, y: 12.5, r: settings.defaultTargetRadius },
-              thresholds: { ...settings.defaultThresholds },
-              scratchRisk: false,
-            },
-          }),
-          true,
-        )
+        init(neueUebung(), true)
       }
       if (!cancelled) setLoaded(true)
     }
