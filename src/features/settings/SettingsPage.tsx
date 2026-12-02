@@ -115,8 +115,15 @@ export function SettingsPage() {
     if (!ok) return
     try {
       await deletePlayer(id)
-      const rest = players.filter((p) => p.id !== id)
-      if (rest[0]) await spielerWaehlen(rest[0].id)
+      // Nur einspringen, wenn das aktive Profil weg ist. Bis 0.21.5 wurde
+      // immer auf rest[0] umgeschaltet - und das ist das aelteste Profil
+      // (usePlayers sortiert nach createdAt). Wer bei drei Profilen das
+      // dritte loeschte, trainierte danach als erstes, ohne dass es jemand
+      // gesagt haette.
+      if (id === settings.activePlayerId) {
+        const rest = players.filter((p) => p.id !== id)
+        if (rest[0]) await spielerWaehlen(rest[0].id)
+      }
     } catch (err) {
       dialogs.toast(`Nicht gelöscht: ${storageErrorText(err)}`, 'error')
     }

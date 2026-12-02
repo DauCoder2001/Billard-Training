@@ -66,6 +66,37 @@ describe('Stossseite', () => {
     expect(adresse()).toBe('/library')
   })
 
+  it('streicht die geloeschte Uebung aus den Workouts', async () => {
+    // Befund 77: Bis 0.21.5 blieb der Eintrag stehen. In der Uebersicht stand
+    // dann "Unbekannte Übung", seine Versuche zaehlten in der Summe mit, und
+    // "Starten" blieb frei - wegbekommen liess sich der Eintrag nicht.
+    await db.shots.bulkAdd([
+      createShot({ id: 's1', name: 'Meine Übung' }),
+      createShot({ id: 's2', name: 'Bleibt' }),
+    ])
+    await db.workouts.add({
+      id: 'w1',
+      name: 'Aufwärmen',
+      description: '',
+      entries: [
+        { shotId: 's1', attempts: 10 },
+        { shotId: 's2', attempts: 5 },
+      ],
+      createdAt: 0,
+      updatedAt: 0,
+    })
+    zeige(<ShotDetailPage />, ORT)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Übung löschen' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Löschen' }))
+
+    await waitFor(async () => expect(await db.shots.get('s1')).toBeUndefined())
+    const workout = await db.workouts.get('w1')
+    expect(workout?.entries).toEqual([{ shotId: 's2', attempts: 5 }])
+    // Das Workout selbst bleibt - nur der Eintrag ist weg.
+    expect(workout?.name).toBe('Aufwärmen')
+  })
+
   it('sagt, wenn es den Stoss nicht gibt', async () => {
     zeige(<ShotDetailPage />, ORT)
 

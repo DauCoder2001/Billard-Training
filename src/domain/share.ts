@@ -297,8 +297,13 @@ export function sanitizeShot(raw: unknown, fassung = SHARE_VERSION): Shot {
     description: str(s.description, MAX_DESCRIPTION),
     coachNotes: str(s.coachNotes, MAX_NOTES),
     tags,
-    // Ein Stoss ohne Baelle liesse sich nicht ueben.
-    balls: balls.length > 0 ? balls : base.balls,
+    // Eine leere Liste ist seit 0.21.0 eine Aussage: so faengt jede neue
+    // Uebung an, und "Teilen" ist dabei nicht gesperrt. Bis 0.21.5 bekam der
+    // Empfaenger dafuer die Standardaufstellung - Weisser auf (25|25), Ball 1
+    // auf (62,5|25) -, also zwei Baelle, die der Absender nie gesetzt hat.
+    // Fehlt das Feld dagegen ganz, ist die Nutzlast kaputt oder alt; dann
+    // gilt weiter die Vorlage, statt einen leeren Tisch zu erfinden.
+    balls: Array.isArray(s.balls) ? balls : base.balls,
     paths,
     target: sanitizeTarget(s.target),
     attributes: sanitizeAttributes(s.attributes, base.attributes, fassung),

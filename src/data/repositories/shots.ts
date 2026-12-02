@@ -9,11 +9,34 @@ export async function saveShot(shot: Shot): Promise<Shot> {
   return next
 }
 
-/** Loescht den Stoss samt seiner Trainingshistorie. */
+/**
+ * Loescht den Stoss samt seiner Trainingshistorie - und streicht ihn aus
+ * jedem Workout, das ihn auffuehrt.
+ *
+ * Die Workouts gehoeren mit in die Klammer: bis 0.21.5 blieb der Eintrag auf
+ * eine geloeschte Uebung fuer immer stehen. In der Uebersicht stand dann
+ * "Unbekannte Uebung", seine Versuche zaehlten in der Summe mit, und
+ * "Starten" blieb frei und fuehrte in die Sackgasse "Dieses Workout enthaelt
+ * keine vorhandenen Uebungen mehr". Wegbekommen liess sich der Eintrag
+ * nicht - der Editor zeigt nur, was er benennen kann.
+ */
 export async function deleteShot(id: string): Promise<void> {
-  await db.transaction('rw', db.shots, db.sessions, async () => {
+  await db.transaction('rw', db.shots, db.sessions, db.workouts, async () => {
     await db.sessions.where('shotId').equals(id).delete()
     await db.shots.delete(id)
+    const betroffen = (await db.workouts.toArray()).filter((w) =>
+      w.entries.some((e) => e.shotId === id),
+    )
+    if (betroffen.length > 0) {
+      const jetzt = Date.now()
+      await db.workouts.bulkPut(
+        betroffen.map((w) => ({
+          ...w,
+          entries: w.entries.filter((e) => e.shotId !== id),
+          updatedAt: jetzt,
+        })),
+      )
+    }
   })
 }
 

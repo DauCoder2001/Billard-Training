@@ -6,6 +6,31 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.6 – 02.12.2026
+
+**Ein gelöschtes Profil zieht nicht mehr das aktive mit.** Nach dem Löschen
+wurde immer auf das älteste Profil umgeschaltet, egal welches weg war. Wer
+bei drei Profilen das dritte löschte, trainierte danach als erstes — ohne
+dass es jemand gesagt hätte, und mit den Ergebnissen beim falschen Spieler.
+Eingesprungen wird jetzt nur, wenn das aktive Profil selbst gelöscht wurde.
+
+**Eine geteilte leere Übung kommt leer an.** Seit 0.21.0 fängt eine neue
+Übung auf leerem Tisch an, und „Teilen" ist dabei nicht gesperrt. Der
+Empfänger bekam dafür die Standardaufstellung: Weißer und Ball 1 in
+Grundlage — zwei Bälle, die der Absender nie gesetzt hat. Jetzt kommt an,
+was abgeschickt wurde. Fehlt die Ballliste in einem Link dagegen ganz, weil
+er beschädigt ist, gilt weiter die Standardaufstellung.
+
+**Eine gelöschte Übung verschwindet auch aus den Workouts.** Bisher blieb
+ihr Eintrag für immer stehen: in der Übersicht stand „Unbekannte Übung",
+seine Versuche zählten in der Summe mit, und „Starten" blieb frei und führte
+in die Sackgasse „Dieses Workout enthält keine vorhandenen Übungen mehr".
+Wegbekommen ließ sich der Eintrag nicht. Jetzt wird er beim Löschen der
+Übung mitgestrichen — das Workout selbst bleibt.
+
+**Innen:** Vier neue Prüfungen, jede gegengeprüft: ohne die Korrektur fallen
+sie durch.
+
 ## 0.21.5 – 02.12.2026
 
 **Eine eingespielte Sicherung verstellt nicht mehr das Tempo aller Übungen.**

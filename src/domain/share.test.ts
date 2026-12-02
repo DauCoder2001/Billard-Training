@@ -38,6 +38,17 @@ describe('Teilen', () => {
     expect(decodeShot(encodeShot(original)).id).not.toBe(original.id)
   })
 
+  it('traegt den leeren Tisch einer neuen Uebung weiter', () => {
+    // Befund 76: Seit 0.21.0 faengt eine neue Uebung auf leerem Tisch an, und
+    // "Teilen" ist dabei nicht gesperrt. Bis 0.21.5 bekam der Empfaenger
+    // dafuer die Standardaufstellung - zwei Baelle, die der Absender nie
+    // gesetzt hat.
+    const leer = createShot({ balls: [], paths: [] })
+    const back = decodeShot(encodeShot(leer))
+    expect(back.balls).toEqual([])
+    expect(back.paths).toEqual([])
+  })
+
   it('uebernimmt keine fremde Markierung als mitgelieferte Uebung', () => {
     const original = { ...createShot(), builtIn: true, favorite: true }
     const back = decodeShot(encodeShot(original))

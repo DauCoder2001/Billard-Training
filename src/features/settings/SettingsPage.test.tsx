@@ -189,3 +189,55 @@ describe('Alle Daten loeschen', () => {
     expect(geloescht).not.toHaveBeenCalled()
   })
 })
+
+describe('Spielerprofile', () => {
+  /** Drei Profile in der Reihenfolge, in der usePlayers sie sortiert. */
+  async function dreiProfile(): Promise<void> {
+    await db.players.bulkPut([
+      { id: 'a', name: 'Anna', color: '#e8b530', skillRatings: {}, createdAt: 1 },
+      { id: 'b', name: 'Bert', color: '#4ea8de', skillRatings: {}, createdAt: 2 },
+      { id: 'c', name: 'Cem', color: '#e5573f', skillRatings: {}, createdAt: 3 },
+    ])
+    await useApp.getState().setActivePlayer('b')
+  }
+
+  /** Das Loeschen der angegebenen Zeile samt Rueckfrage. */
+  async function loesche(name: string): Promise<void> {
+    const zeile = screen.getByRole('button', { name }).closest('.row')
+    if (!zeile) throw new Error(`Keine Zeile fuer ${name}`)
+    const knopf = Array.from(zeile.querySelectorAll('button')).find(
+      (b) => b.textContent === 'Löschen',
+    )
+    if (!knopf) throw new Error(`Kein Loeschknopf fuer ${name}`)
+    await userEvent.click(knopf)
+    // Der Knopf in der Zeile und der im Dialog heissen gleich; der Dialog
+    // kommt nach.
+    const knoepfe = await screen.findAllByRole('button', { name: 'Löschen' })
+    await userEvent.click(knoepfe[knoepfe.length - 1])
+  }
+
+  it('laesst das aktive Profil stehen, wenn ein anderes geloescht wird', async () => {
+    // Befund 75: Bis 0.21.5 wurde immer auf rest[0] umgeschaltet - also auf
+    // das aelteste Profil. Wer bei drei Profilen das dritte loeschte,
+    // trainierte danach als erstes.
+    await dreiProfile()
+    zeige(<SettingsPage />, ORT)
+    await screen.findByRole('button', { name: 'Cem' })
+
+    await loesche('Cem')
+
+    await waitFor(async () => expect(await db.players.count()).toBe(2))
+    expect(useApp.getState().settings.activePlayerId).toBe('b')
+  })
+
+  it('springt ein, wenn das aktive Profil selbst geloescht wird', async () => {
+    await dreiProfile()
+    zeige(<SettingsPage />, ORT)
+    await screen.findByRole('button', { name: '● Bert' })
+
+    await loesche('● Bert')
+
+    await waitFor(() => expect(useApp.getState().settings.activePlayerId).toBe('a'))
+    expect(await db.players.get('b')).toBeUndefined()
+  })
+})
