@@ -10,9 +10,6 @@ import { LibraryPage } from '@/features/library/LibraryPage'
 import { ShotDetailPage } from '@/features/library/ShotDetailPage'
 import { SessionSummaryPage } from '@/features/training/SessionSummaryPage'
 import { WorkoutsPage } from '@/features/workouts/WorkoutsPage'
-import { StatsPage } from '@/features/stats/StatsPage'
-import { AchievementsPage } from '@/features/achievements/AchievementsPage'
-import { SettingsPage } from '@/features/settings/SettingsPage'
 
 // Builder und Training sind die groessten Teile und werden selten als
 // Erstes geoeffnet: sie kommen als eigene Buendel nach, damit der Start
@@ -34,6 +31,26 @@ const WorkoutRunPage = lazyChunk(() =>
 // ueber einen geteilten Link oder aus den Einstellungen geoeffnet.
 const ImportPage = lazyChunk(() =>
   import('@/features/share/ImportPage').then((m) => ({ default: m.ImportPage })),
+)
+// Auswertung, Erfolge und Einstellungen braucht beim Start niemand: der erste
+// Weg fuehrt zur Uebersicht oder in die Sammlung.
+//
+// Gemessen am Build (Befund 81): Das Hauptbuendel faellt von 549,82 auf
+// 365,50 kB und damit unter die Warnschwelle von 500 kB, die der Build bis
+// 0.21.7 bei jeder Auslieferung meldete. Beim Start geladen werden seither
+// zwei Dateien - das Hauptbuendel und ein gemeinsames Stueck von 149,38 kB
+// mit Zustand, Bootstrap und der Uebungssammlung -, zusammen 514,88 kB
+// gegen 549,82, gepackt 163,33 gegen 174,96 kB.
+const StatsPage = lazyChunk(() =>
+  import('@/features/stats/StatsPage').then((m) => ({ default: m.StatsPage })),
+)
+const AchievementsPage = lazyChunk(() =>
+  import('@/features/achievements/AchievementsPage').then((m) => ({
+    default: m.AchievementsPage,
+  })),
+)
+const SettingsPage = lazyChunk(() =>
+  import('@/features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 )
 
 /** Wartet auf die nachgeladenen Buendel; liegt ueber allen Seiten. */

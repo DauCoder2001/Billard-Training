@@ -6,6 +6,29 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.8 – 02.12.2026
+
+**Auswertung, Erfolge und Einstellungen kommen jetzt nach.** Sie lagen im
+Hauptbündel, obwohl der erste Weg nach dem Start zur Übersicht oder in die
+Sammlung führt. Gemessen am Build: das Hauptbündel fällt von 549,82 auf
+365,50 kB und damit unter die Warnschwelle von 500 kB, die bei jeder
+Auslieferung gemeldet wurde. Beim Start geladen werden seither 514,88 statt
+549,82 kB, gepackt 163,33 statt 174,96 kB. Offline bleibt alles verfügbar —
+der Offline-Vorrat nimmt die nachkommenden Teile mit auf.
+
+**Innen:** Die Kennzahlen je Übung stehen jetzt in einer Klammer
+(`useShotStats`). Sie gaben bei jedem Zeichnen eine neue Tabelle zurück, und
+weil genau die in der Abhängigkeitsliste der Sammlung steht, rechnete das
+Filtern und Sortieren jedes Mal neu — die Klammer dort war ohne Wirkung. Bei
+38 Übungen war davon nichts zu spüren; bei den geplanten 100 wäre es das.
+
+Dazu 15 neue Prüfungen für die Fortschreibung der Fähigkeits-Ratings
+(`domain/skills.ts`). Das Modul schreibt dauerhaft ins Spielerprofil und
+hatte als einziges im Rechenteil keine eigene Prüfung. Festgehalten sind nun
+die beiden ungleichen Schrittweiten (0,35 nach oben, 0,2 nach unten), dass
+ein Ergebnis ab 90 Prozent ein Rating nie senkt, und die Schwierigkeit als
+Faktor zwischen 0,55 und 1,0.
+
 ## 0.21.7 – 02.12.2026
 
 **Innen:** Zwei verwundbare Werkzeuge der Entwicklung sind abgelöst.

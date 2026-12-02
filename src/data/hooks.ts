@@ -1,6 +1,7 @@
 /** Reaktive Lesezugriffe. Aenderungen an der Datenbank aktualisieren die
  *  Oberflaeche von selbst, ohne dass Seiten neu geladen werden muessen. */
 
+import { useMemo } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
 import { statsByShot } from '@/domain/coach'
@@ -24,10 +25,17 @@ export function useSessions(playerId: string | null): Session[] | undefined {
   )
 }
 
-/** Kennzahlen je Stoss fuer den angegebenen Spieler. */
+/**
+ * Kennzahlen je Stoss fuer den angegebenen Spieler.
+ *
+ * statsByShot gibt eine neue Map zurueck. Ohne diese Klammer waere sie bei
+ * jedem Rendern eine andere, und jedes useMemo, das sie als Abhaengigkeit
+ * fuehrt, rechnete jedes Mal neu - bis 0.21.7 genau das Filtern und
+ * Sortieren der Sammlung (LibraryPage).
+ */
 export function useShotStats(playerId: string | null) {
   const sessions = useSessions(playerId)
-  return statsByShot(sessions ?? [])
+  return useMemo(() => statsByShot(sessions ?? []), [sessions])
 }
 
 export function useWorkouts(): Workout[] | undefined {
