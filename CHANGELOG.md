@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.21.2 – 02.12.2026
+
+**Der Rahmen um die Bälle ist weg.** Hinter jedem Ball lag eine Scheibe,
+einen halben Zoll größer als er selbst, in Schwarz auf 28 % — gedacht als
+Schatten. Weil sie eine harte Kante hat, sah sie nicht nach Schatten aus,
+sondern nach einem Rahmen: auf blauem Tuch (78/147/212) ein dunkelblauer
+Ring (56/106/153). Sie ist gestrichen.
+
+Die vollen Bälle bekommen dafür dieselbe dünne helle Kontur, die der Weiße
+und die Halben schon hatten. Ohne sie verschwände ein dunkelgrüner Ball
+auf grünem Tuch. Der Geisterball gewinnt doppelt: Unter seinem
+gestrichelten Ring lag bisher die dunkle Scheibe, jetzt sieht man das Tuch.
+
 ## 0.21.1 – 02.12.2026
 
 **Der leere Tisch wird nicht mehr als Fehler gemeldet.** Seit 0.21.0 fängt

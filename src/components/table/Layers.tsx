@@ -43,7 +43,12 @@ export function BallLayer({
             onPointerDown={(e) => onBallPointerDown?.(ball, e)}
             style={{ cursor: onBallPointerDown ? 'grab' : undefined }}
           >
-            <circle cx={cx} cy={cy} r={r + 0.5} fill="rgba(0,0,0,0.28)" />
+            {/* Hier lag bis 0.21.1 ein Schatten: eine Scheibe mit r + 0,5
+                in Schwarz auf 28 %. Weil sie eine harte Kante hat, sah sie
+                nicht nach Schatten aus, sondern nach einem Rahmen um jeden
+                Ball - auf blauem Tuch (78/147/212) ein dunkelblauer Ring
+                (56/106/153). Die duenne helle Kontur unten reicht, um den
+                Ball vom Tuch abzusetzen. */}
             {isGhost ? (
               <circle
                 cx={cx}
@@ -75,7 +80,10 @@ export function BallLayer({
                 <circle cx={cx} cy={cy} r={r} fill="none" stroke="#c9c3b2" strokeWidth={0.12} />
               </>
             ) : (
-              <circle cx={cx} cy={cy} r={r} fill={style.fill} />
+              // Dieselbe Kontur wie beim Weissen und bei den Halben: ein
+              // dunkelgruener Ball auf gruenem Tuch braucht sie, seit der
+              // Schatten weg ist.
+              <circle cx={cx} cy={cy} r={r} fill={style.fill} stroke="#c9c3b2" strokeWidth={0.12} />
             )}
 
             {showNumbers && ball.number && !isGhost && (
