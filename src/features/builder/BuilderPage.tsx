@@ -16,6 +16,7 @@ import type { BallPath, Markings, Point, Shot } from '@/domain/types'
 import { useDialogs } from '@/ui/Dialogs'
 import { useToolFit } from '@/ui/toolFit'
 import { AttributesPanel } from './AttributesPanel'
+import { BallStrip } from './BallStrip'
 import { FeasibilityHints } from './FeasibilityHints'
 import { SeriesDialog } from './SeriesDialog'
 import { BuilderCanvas } from './BuilderCanvas'
@@ -552,6 +553,10 @@ export function BuilderPage() {
             <button className="btn btn--sm" onClick={() => setSeriesOpen(true)}>
               Reihe erzeugen
             </button>
+            {/* Zwischen zwei Abstandhaltern, damit die Leiste in der Mitte
+                steht und nicht an den Knoepfen klebt. */}
+            <span className="spacer" />
+            <BallStrip />
             <span className="spacer" />
             {!isNew && (
               <>

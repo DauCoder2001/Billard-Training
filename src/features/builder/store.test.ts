@@ -60,3 +60,95 @@ describe('Einen Ball setzen', () => {
     expect(selectedBallId).toBe(shot.balls[0].id)
   })
 })
+
+/**
+ * Die Ballleiste (0.22.0).
+ *
+ * Bis 0.21.8 vergab der Baukasten die Nummer selbst: immer die kleinste
+ * freie. Die Leiste laesst den Nutzer waehlen - und greift einen Ball, der
+ * schon liegt.
+ */
+describe('Einen Ball in der Leiste waehlen', () => {
+  it('legt die gewaehlte Nummer statt der kleinsten freien', () => {
+    useBuilder.getState().ballWaehlen(9)
+    expect(useBuilder.getState().mode).toBe('addObject')
+    expect(useBuilder.getState().pendingNumber).toBe(9)
+
+    useBuilder.getState().addBall('object', { x: 20, y: 20 })
+
+    const [ball] = useBuilder.getState().shot.balls
+    expect(ball.number).toBe(9)
+    // Die Wahl ist verbraucht; der naechste Ball bekommt wieder die
+    // kleinste freie Nummer.
+    expect(useBuilder.getState().pendingNumber).toBeNull()
+    useBuilder.getState().addBall('object', { x: 40, y: 20 })
+    expect(useBuilder.getState().shot.balls[1].number).toBe(1)
+  })
+
+  it('waehlt einen Ball aus, der schon liegt, statt ihn zweimal zu legen', () => {
+    useBuilder.getState().ballWaehlen(9)
+    useBuilder.getState().addBall('object', { x: 20, y: 20 })
+    const id = useBuilder.getState().shot.balls[0].id
+    useBuilder.getState().setMode('addObject')
+
+    useBuilder.getState().ballWaehlen(9)
+
+    expect(useBuilder.getState().selectedBallId).toBe(id)
+    // Ausgewaehlt wird im Auswahlmodus: sonst legte der naechste Tipp auf
+    // das Tuch einen weiteren Ball, statt den gewaehlten zu fassen.
+    expect(useBuilder.getState().mode).toBe('select')
+    expect(useBuilder.getState().pendingNumber).toBeNull()
+    expect(useBuilder.getState().shot.balls).toHaveLength(1)
+  })
+
+  it('gibt die Nummer dem Stoerball, wenn dessen Werkzeug ansteht', () => {
+    useBuilder.getState().setMode('addObstacle')
+    useBuilder.getState().ballWaehlen(12)
+
+    // Die Leiste sagt die Nummer, die Werkzeuge links die Art.
+    expect(useBuilder.getState().mode).toBe('addObstacle')
+    useBuilder.getState().addBall('obstacle', { x: 20, y: 20 })
+
+    const [ball] = useBuilder.getState().shot.balls
+    expect(ball.kind).toBe('obstacle')
+    expect(ball.number).toBe(12)
+  })
+
+  it('haelt die Nummer beim Wechsel zwischen Objekt- und Stoerball', () => {
+    useBuilder.getState().ballWaehlen(9)
+    useBuilder.getState().setMode('addObstacle')
+    expect(useBuilder.getState().pendingNumber).toBe(9)
+
+    // Jedes andere Werkzeug hat mit der Nummer nichts zu tun.
+    useBuilder.getState().setMode('zone')
+    expect(useBuilder.getState().pendingNumber).toBeNull()
+  })
+
+  it('setzt den Weissen und waehlt ihn beim zweiten Mal aus', () => {
+    useBuilder.getState().ballWaehlen('cue')
+    expect(useBuilder.getState().mode).toBe('addCue')
+
+    useBuilder.getState().addBall('cue', { x: 25, y: 25 })
+    const id = useBuilder.getState().shot.balls[0].id
+    useBuilder.getState().ballWaehlen('cue')
+
+    expect(useBuilder.getState().selectedBallId).toBe(id)
+    expect(useBuilder.getState().mode).toBe('select')
+    expect(useBuilder.getState().shot.balls).toHaveLength(1)
+  })
+
+  it('faellt auf die kleinste freie Nummer zurueck, wenn die gewaehlte inzwischen liegt', () => {
+    // Nachgestellt: die Wahl steht, und der Ball kommt auf einem anderen
+    // Weg auf den Tisch - etwa ueber "Rack 9".
+    useBuilder.getState().ballWaehlen(3)
+    useBuilder.getState().change((s) => ({
+      ...s,
+      balls: [{ id: 'x', kind: 'object', number: 3, order: 1, x: 10, y: 10 }],
+    }))
+
+    useBuilder.getState().addBall('object', { x: 40, y: 20 })
+
+    const neu = useBuilder.getState().shot.balls[1]
+    expect(neu.number).toBe(1)
+  })
+})

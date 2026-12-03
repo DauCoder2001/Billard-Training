@@ -44,6 +44,11 @@ interface BuilderState {
   selectedBallId: string | null
   selectedPathId: string | null
   selectedZone: ZoneKind | null
+  /**
+   * Die Nummer, die der naechste gelegte Ball bekommt - gewaehlt in der
+   * Ballleiste. null heisst: die kleinste freie, wie bis 0.21.8 immer.
+   */
+  pendingNumber: number | null
   /** Rolle des naechsten neu gezeichneten Weges. */
   pathRole: BallPath['role']
   drag: Drag | null
@@ -54,6 +59,8 @@ interface BuilderState {
   init: (shot: Shot, isNew: boolean) => void
   setMode: (mode: BuilderMode) => void
   select: (ballId: string | null, pathId?: string | null, zone?: ZoneKind | null) => void
+  /** Ein Ball der Ballleiste: der Weisse oder eine der Nummern 1 bis 15. */
+  ballWaehlen: (wahl: number | 'cue') => void
   setDrag: (drag: Drag | null) => void
   setPathRole: (role: BallPath['role']) => void
 
@@ -86,6 +93,7 @@ export const useBuilder = create<BuilderState>((set, get) => ({
   selectedBallId: null,
   selectedPathId: null,
   selectedZone: null,
+  pendingNumber: null,
   pathRole: 'cue',
   drag: null,
   dirty: false,
@@ -100,21 +108,66 @@ export const useBuilder = create<BuilderState>((set, get) => ({
       selectedBallId: null,
       selectedPathId: null,
       selectedZone: null,
+      pendingNumber: null,
       drag: null,
       dirty: false,
       isNew,
     }),
 
   setMode: (mode) =>
-    set({
+    set((s) => ({
       mode,
-      selectedPathId: mode === 'path' ? get().selectedPathId : null,
+      selectedPathId: mode === 'path' ? s.selectedPathId : null,
       // Eine gewaehlte Zone gehoert zur Auswahl; ein anderes Werkzeug
       // hebt sie auf, sonst loeschte Entf spaeter unversehens.
       selectedZone: null,
-    }),
+      // Die gewaehlte Nummer gilt fuer Objekt- und Stoerball. Zwischen
+      // diesen beiden bleibt sie stehen - wer in der Leiste die 9 waehlt
+      // und dann auf "Stoerball" umschaltet, meint die 9 als Stoerball.
+      pendingNumber: mode === 'addObject' || mode === 'addObstacle' ? s.pendingNumber : null,
+    })),
   select: (ballId, pathId = null, zone = null) =>
     set({ selectedBallId: ballId, selectedPathId: pathId, selectedZone: zone }),
+
+  /**
+   * Ein Tippen in der Ballleiste - zweierlei, je nachdem, wo der Ball ist.
+   *
+   * Liegt er schon auf dem Tisch, wird er ausgewaehlt: derselbe Ring wie
+   * beim Antippen im Diagramm, und danach greifen Ziehen, Entf und das
+   * Werkzeug "Entfernen" wie gewohnt. So laesst sich jeder Ball einzeln und
+   * in beliebiger Reihenfolge fassen, auch einer, der dicht an einem anderen
+   * liegt.
+   *
+   * Liegt er noch nicht, ist er der naechste, der gelegt wird. Die Leiste
+   * sagt dabei die Nummer, die Werkzeuge links sagen die Art: steht
+   * "Stoerball" an, bleibt es dabei, sonst wird es ein Objektball.
+   */
+  ballWaehlen: (wahl) => {
+    const { shot, mode } = get()
+    const vorhanden =
+      wahl === 'cue'
+        ? shot.balls.find((b) => b.kind === 'cue')
+        : shot.balls.find((b) => b.number === wahl)
+
+    if (vorhanden) {
+      set({
+        mode: 'select',
+        selectedBallId: vorhanden.id,
+        selectedPathId: null,
+        selectedZone: null,
+        pendingNumber: null,
+      })
+      return
+    }
+
+    set({
+      mode: wahl === 'cue' ? 'addCue' : mode === 'addObstacle' ? 'addObstacle' : 'addObject',
+      pendingNumber: wahl === 'cue' ? null : wahl,
+      selectedBallId: null,
+      selectedPathId: null,
+      selectedZone: null,
+    })
+  },
   setDrag: (drag) => set({ drag }),
   setPathRole: (pathRole) => set({ pathRole }),
 
@@ -175,19 +228,33 @@ export const useBuilder = create<BuilderState>((set, get) => ({
   // einen, und sein Knopf sperrt sich danach ohnehin selbst.
   addBall: (kind, at) => {
     const id = newId()
+    const gewaehlt = get().pendingNumber
     get().change((shot) => {
+      // Die in der Leiste gewaehlte Nummer geht vor. Liegt sie inzwischen
+      // doch schon auf dem Tisch, zaehlt wieder die kleinste freie: zwei
+      // gleiche Baelle gibt es am echten Tisch nicht.
+      const frei = gewaehlt !== null && !shot.balls.some((b) => b.number === gewaehlt)
       const ball: Ball = {
         id,
         kind,
         x: at.x,
         y: at.y,
-        number: kind === 'object' || kind === 'obstacle' ? nextNumber(shot.balls) : undefined,
+        number:
+          kind === 'object' || kind === 'obstacle'
+            ? (frei ? gewaehlt : nextNumber(shot.balls))
+            : undefined,
         order:
           kind === 'object' ? shot.balls.filter((b) => b.kind === 'object').length + 1 : undefined,
       }
       return { ...shot, balls: [...shot.balls, ball] }
     })
-    set(kind === 'cue' ? { selectedBallId: id, mode: 'select' } : { selectedBallId: id })
+    // Die Wahl ist verbraucht: der Ball liegt. Das Werkzeug bleibt stehen,
+    // ein weiterer Tipp legt wieder die kleinste freie Nummer.
+    set(
+      kind === 'cue'
+        ? { selectedBallId: id, mode: 'select', pendingNumber: null }
+        : { selectedBallId: id, pendingNumber: null },
+    )
   },
 
   removeBall: (id) => {

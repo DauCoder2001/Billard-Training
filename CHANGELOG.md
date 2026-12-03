@@ -6,6 +6,35 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.22.0 – 03.12.2026
+
+**Eine Leiste mit allen Bällen im Baukasten.** Unter dem Tischbild stehen
+jetzt der Weiße und die fünfzehn Nummern beieinander, in denselben Farben
+wie im Diagramm. Bisher vergab der Baukasten die Nummer selbst — immer die
+kleinste freie. Wer die 9 auf den Tisch legen wollte, musste acht Bälle
+davor legen oder „Rack 9" nehmen und den Rest wieder wegräumen.
+
+Ein Tippen in der Leiste bedeutet zweierlei, je nachdem, wo der Ball ist:
+
+- **Er liegt noch nicht** → er ist der nächste, der gelegt wird. Das
+  Werkzeug springt auf „Objektball", der nächste Tipp aufs Tuch setzt genau
+  diesen Ball. Steht links „Störball" an, bleibt es dabei: die Leiste sagt
+  die Nummer, die Werkzeuge links sagen die Art.
+- **Er liegt schon** → er wird ausgewählt, mit demselben Ring wie beim
+  Antippen im Diagramm. So lässt sich jeder Ball einzeln und in beliebiger
+  Reihenfolge fassen — auch einer, der dicht an einem anderen liegt.
+
+Was schon auf dem Tisch liegt, ruht in der Leiste auf einem stillen
+Hintergrund. Doppelt vergeben werden kann eine Nummer damit nicht mehr;
+bisher fing die Zählung nach dem fünfzehnten Ball wieder bei 1 an, und es
+lagen zwei Einser auf dem Tisch.
+
+**Innen:** Die Entscheidung steckt in einem Stück im Store (`ballWaehlen`),
+nicht in der Leiste — so stehen beide Fälle an einer Stelle und lassen sich
+prüfen. Zehn neue Prüfungen, dazu die Gegenprobe im Browser: Ball 9 gewählt
+und gelegt, der nächste Tipp bringt wieder die 1, und ein Tippen auf die 9
+wählt den liegenden Ball aus.
+
 ## 0.21.8 – 02.12.2026
 
 **Auswertung, Erfolge und Einstellungen kommen jetzt nach.** Sie lagen im

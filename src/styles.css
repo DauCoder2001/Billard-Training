@@ -758,6 +758,59 @@ textarea {
   flex-wrap: wrap;
 }
 
+/* Die Ballleiste: alle Baelle an einer Stelle, einzeln waehlbar. Sie bleibt
+   als ganzer Block zusammen - bricht die Knopfleiste um, rutscht sie
+   geschlossen in die naechste Zeile, statt mitten in den Satz zu zerfallen. */
+.builder__balls {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+/* 32 x 32 px je Ball, also unter den 44 px, die ein Werkzeug links misst.
+   Sechzehn Baelle zu 44 px waeren 704 px breit und braechen die Knopfleiste
+   auf jedem Notebook um. Vertretbar, weil die Leiste eine Abkuerzung ist:
+   greifen laesst sich jeder Ball weiter im Diagramm, und dort liegt ueber
+   jedem Ball eine unsichtbare Flaeche von 2,4 Radien fuer den Finger. */
+.builder__ball {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  line-height: 0;
+}
+
+.builder__ball:hover {
+  background: var(--surface-2);
+}
+
+/* Liegt der Ball schon auf dem Tisch, ruht er sichtbar in der Leiste - ein
+   stiller Hintergrund, keine eigene Farbe: Farbe traegt hier die Nummer. */
+.builder__ball.is-liegt {
+  background: var(--surface-2);
+}
+
+/* Gewaehlt heisst im Baukasten ueberall dasselbe und sieht ueberall gleich
+   aus: Bernstein wie beim aktiven Werkzeug und beim Ring im Diagramm. */
+.builder__ball.is-on {
+  background: var(--surface-3);
+  border-color: var(--accent);
+}
+
+/* Trennt den Weissen von den Nummern: er ist kein Ball des Satzes. */
+.builder__balls-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 5px;
+  background: var(--line);
+}
+
 /* Die Machbarkeitshinweise liegen zwischen Werkzeugleiste und Angaben, also
    ausserhalb des klappbaren Bereichs: ein Hinweis, den man durch Einklappen
    der Angaben loswird, waere keiner. Der Streifen ist nur da, wenn es etwas
