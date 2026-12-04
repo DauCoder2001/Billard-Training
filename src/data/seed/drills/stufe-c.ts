@@ -449,31 +449,31 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'endloser-lauf',
     level: 'C',
     since: 15,
-    name: 'Der endlose Lauf',
-    description:
-      'Sechs Bälle in zwei Reihen, der Reihe nach gespielt. Gezählt wird, wie viele am Stück fallen.',
-    // Die sechs Baelle liegen auf dem Diamantraster, abwechselnd auf der
-    // einen und der anderen Reihe: y = 12,5 und y = 37,5 sind die beiden
-    // ersten Diamantlinien, je 12,5 Zoll von ihrer Langbande. Von Ball zu
-    // Ball sind es 12,5 Zoll der Laenge nach und 25 quer - also 28 Zoll
-    // Weg, jedes Mal ueber den Tisch. Das ist der Sinn des Aufbaus: Wer
-    // die Reihe spielt, muss sechsmal die Seite wechseln und kann nie
-    // gerade stehenbleiben.
+    name: 'Endloser Lauf von Ende zu Ende',
+    description: 'Drei Bälle an jedem Ende. Jeder Stoß geht über die ganze Tischlänge.',
+    // Je drei Baelle an den beiden Enden, auf dem Diamantraster: 12,5 Zoll
+    // vor der Kopf- und vor der Fussbande, quer auf den drei Diamantlinien
+    // 12,5 / 25 / 37,5. Die Reihenfolge wechselt nach jedem Ball das Ende -
+    // 1 steht vorn, 2 hinten, 3 vorn, und so weiter. Darum liegen zwischen
+    // zwei Baellen immer 75 Zoll Tischlaenge: Der Weisse muss jedes Mal
+    // hinueber, und wer gerade stehenbleibt, kommt nicht mehr weg.
     //
-    // Weiter nach innen gelegt (Richtung y = 25) wird die Uebung schwerer,
-    // weil die Baelle sich gegenseitig in den Weg kommen. Das steht als
+    // Die beiden **mittleren** Plaetze (y = 25) sind die schweren: Sie
+    // liegen von der anderen Seite aus hinter den beiden aeusseren. Deshalb
+    // tragen sie die hoechsten Nummern, kommen also zuletzt. Wer die Uebung
+    // schwerer will, legt weitere Baelle nach innen - das steht als
     // Steigerung im Hinweis und nicht als zweite Uebung: derselbe Aufbau
     // mit einem Regler ist keine neue Aufgabe (siehe ANDERE_SEITE).
-    object: { x: 25, y: 12.5 },
+    object: { x: 12.5, y: 12.5 },
     pocket: 'bl',
     cut: 25,
-    dist: 26,
+    dist: 28,
     extras: [
-      { number: 2, x: 37.5, y: 37.5, kind: 'object' },
-      { number: 3, x: 50, y: 12.5, kind: 'object' },
-      { number: 4, x: 62.5, y: 37.5, kind: 'object' },
-      { number: 5, x: 75, y: 12.5, kind: 'object' },
-      { number: 6, x: 87.5, y: 37.5, kind: 'object' },
+      { number: 2, x: 87.5, y: 37.5, kind: 'object' },
+      { number: 3, x: 12.5, y: 37.5, kind: 'object' },
+      { number: 4, x: 87.5, y: 12.5, kind: 'object' },
+      { number: 5, x: 12.5, y: 25, kind: 'object' },
+      { number: 6, x: 87.5, y: 25, kind: 'object' },
     ],
     mode: 'run',
     // Zwoelf sind zwei volle Durchgaenge. Ein Durchgang ohne Fehler sind
@@ -485,11 +485,8 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 7,
     speed: 1.25,
     coachNotes:
-      'Nicht auf den schönsten Winkel spielen, sondern auf den, der sicher zu erreichen ist – ' +
-      'der perfekte liegt meist hinter einem anderen Ball. Den Punkt an der letzten Bande wählen: ' +
-      'er entscheidet, mit welchem Winkel der Weiße ankommt. Nie gerade stehenbleiben. ' +
-      'Nach der 6 die sechs Bälle neu auflegen und weiterspielen – die Übung hört erst beim Fehler auf. ' +
-      'Wenn sie zu leicht wird: die Bälle näher zur Mitte legen, dann stehen sie sich gegenseitig im Weg. ' +
-      'Für eine Einheit reichen wenige Durchgänge – jeder ist ein ganzer Lauf.',
+      'Start mit Ball in Hand, dann die Bälle der Reihe nach. Nie gerade stehenbleiben – ' +
+      'der Weiße braucht auf den nächsten Ball einen Winkel. Nach der 6 neu auflegen und ' +
+      'weiterspielen: die Übung endet erst beim Fehler. Zu leicht? Mehr Bälle nach innen legen.',
   },
 ]

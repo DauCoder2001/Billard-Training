@@ -6,6 +6,37 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.23.1 – 04.12.2026
+
+**Der endlose Lauf war falsch aufgebaut.** Die sechs Bälle lagen in zwei
+Reihen längs des Tisches, je eine vor einer Langbande. Richtig ist: **je
+drei Bälle an den beiden Enden**, 12,5 Zoll vor der Kopf- und vor der
+Fußbande, quer auf den Diamantlinien 12,5 / 25 / 37,5. Die Reihenfolge
+wechselt nach jedem Ball das Ende, zwischen zwei Bällen liegen also immer
+75 Zoll Tischlänge – der Weiße muss jedes Mal hinüber, und wer gerade
+stehenbleibt, kommt nicht mehr weg.
+
+Die beiden **mittleren** Plätze sind die schweren: Sie liegen von der
+anderen Seite aus hinter den beiden äußeren. Deshalb tragen sie die 5 und
+die 6 und kommen zuletzt.
+
+**Name und Texte.** Die Übung heißt jetzt **„Endloser Lauf von Ende zu
+Ende"** statt „Der endlose Lauf" – der alte Name sagte nicht, worum es
+geht. Kurzbeschreibung und Hinweis sind kürzer: der Hinweis von sechs auf
+vier Sätze.
+
+**Befund 82: ein Ball galt als sein eigenes Hindernis.** Die
+Machbarkeitsprüfung meldete „Ball 1 steht im Weg des Weißen" – über den
+Objektball, auf den gespielt wird. Er steht genau einen Balldurchmesser
+hinter dem Geisterball, also haargenau auf der Grenze, an der die Prüfung
+abschneidet: gerechnet kam für denselben Abstand einmal
+2,250000000000001 heraus (zum Geisterball, damit nicht übersprungen) und
+einmal 2,249999999999999 (zur Strecke, damit im Weg). Welche Übung es traf,
+entschied die sechzehnte Nachkommastelle. Endet das erste Stück des Weißen
+am Geisterball, bleibt der Objektball jetzt außen vor. Beim Kick endet es an
+der Bande – dort steht ein Objektball davor wirklich im Weg und wird
+weiterhin gemeldet. Geprüft über einen Fächer von 61 Schnittwinkeln.
+
 ## 0.23.0 – 04.12.2026
 
 **Eine neue Übung: „Der endlose Lauf".** Sechs Bälle liegen auf dem

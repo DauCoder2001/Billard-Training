@@ -503,8 +503,8 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-cluster-oeffnen': '1894d0be',
       'builtin-safe-hinter-ball': '70960842',
       'builtin-lange-gerade': '51cfaee6',
-      // Neu in 0.23.0.
-      'builtin-endloser-lauf': '9d042974',
+      // Neu in 0.23.0, Aufbau berichtigt in 0.23.1.
+      'builtin-endloser-lauf': '1795d0f7',
     }
     expect(Object.fromEntries(shots.map((s) => [s.id, s.seedStamp]))).toEqual(erwartet)
   })
@@ -895,12 +895,12 @@ describe('mitgelieferte Uebungen', () => {
     expect(abweichungen).toEqual([])
   })
 
-  it('legt den endlosen Lauf auf das Diamantraster, Reihe um Reihe', () => {
-    // Der Aufbau ist die Uebung: Sechs Baelle in fester Reihenfolge, die
-    // beiden Reihen je 12,5 Zoll von ihrer Langbande. Von Ball zu Ball
-    // wechselt die Seite - wer die Reihe spielt, muss jedes Mal ueber den
-    // Tisch und kann nie gerade stehenbleiben. Verrutscht ein Ball, ist
-    // es nicht mehr diese Uebung.
+  it('legt den endlosen Lauf an die beiden Enden, je drei auf das Raster', () => {
+    // Der Aufbau ist die Uebung: je drei Baelle 12,5 Zoll vor der Kopf-
+    // und vor der Fussbande, quer auf den Diamantlinien 12,5 / 25 / 37,5.
+    // Die Reihenfolge wechselt nach jedem Ball das Ende, also liegen
+    // zwischen zwei Baellen immer 75 Zoll Tischlaenge. Verrutscht ein
+    // Ball, ist es nicht mehr diese Uebung.
     const lauf = shots.find((s) => s.id === 'builtin-endloser-lauf')
     if (!lauf) throw new Error('Der endlose Lauf fehlt in der Sammlung')
 
@@ -910,20 +910,24 @@ describe('mitgelieferte Uebungen', () => {
     expect(reihe.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
     expect(reihe.map((b) => b.order)).toEqual([1, 2, 3, 4, 5, 6])
     expect(reihe.map((b) => [b.x, b.y])).toEqual([
-      [25, 12.5],
-      [37.5, 37.5],
-      [50, 12.5],
-      [62.5, 37.5],
-      [75, 12.5],
+      [12.5, 12.5],
       [87.5, 37.5],
+      [12.5, 37.5],
+      [87.5, 12.5],
+      [12.5, 25],
+      [87.5, 25],
     ])
 
-    // Jeder Schritt: 12,5 Zoll der Laenge nach, 25 quer - und immer auf
-    // die andere Seite.
+    // Jeder Stoss geht ueber die ganze Laenge: nach jedem Ball steht der
+    // naechste am anderen Ende.
     for (let i = 1; i < reihe.length; i++) {
-      const schritt = `${i}: ${reihe[i].x - reihe[i - 1].x} / ${reihe[i].y - reihe[i - 1].y}`
-      expect(schritt).toBe(`${i}: 12.5 / ${i % 2 === 1 ? 25 : -25}`)
+      expect(`${i}: ${Math.abs(reihe[i].x - reihe[i - 1].x)}`).toBe(`${i}: 75`)
     }
+
+    // Die beiden mittleren Plaetze sind die schweren - sie liegen von der
+    // anderen Seite aus hinter den aeusseren und tragen deshalb die
+    // hoechsten Nummern.
+    expect(reihe.filter((b) => b.y === 25).map((b) => b.number)).toEqual([5, 6])
 
     // Und die Wertung, die diese Uebung ueberhaupt moeglich macht.
     expect(shotMode(lauf)).toBe('run')

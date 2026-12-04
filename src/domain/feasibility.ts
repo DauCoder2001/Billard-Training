@@ -380,7 +380,26 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
   }
 
   if (cue && erstesStueck) {
-    const stoerer = blockingBall(balls, at(cue), erstesStueck, [cue.id])
+    // Endet das erste Stueck am Geisterball, ist der Objektball dahinter
+    // das Ziel des Stosses und nicht sein Hindernis.
+    //
+    // **Hier lag ein Fehler (Befund 82).** Der Objektball steht genau
+    // einen Balldurchmesser hinter dem Geisterball - also haargenau auf
+    // der Grenze, an der blockingBall abschneidet. Gerechnet kam fuer
+    // denselben Abstand einmal 2,250000000000001 heraus (zum Geisterball,
+    // also nicht uebersprungen) und einmal 2,249999999999999 (zur
+    // Strecke, also im Weg): Der Ball meldete sich als sein eigenes
+    // Hindernis. Welche Uebung es traf, entschied die sechzehnte
+    // Nachkommastelle - aufgefallen am 04.12.2026 beim "Endlosen Lauf",
+    // dessen Weisser mit "Ball 1 steht im Weg des Weissen" bedacht wurde.
+    //
+    // Nicht uebersprungen wird er beim Kick: dort endet das erste Stueck
+    // an der Bande, und ein Objektball davor steht wirklich im Weg.
+    const geisterball = objekt && zielPunkt ? ghostBall(at(objekt), zielPunkt) : null
+    const zielIstGeisterball =
+      geisterball !== null && distance(geisterball, erstesStueck) < 1e-6
+    const egal = zielIstGeisterball && objekt ? [cue.id, objekt.id] : [cue.id]
+    const stoerer = blockingBall(balls, at(cue), erstesStueck, egal)
     if (stoerer) {
       hints.push({
         check: 'sightLine',

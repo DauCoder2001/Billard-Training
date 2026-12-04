@@ -151,6 +151,49 @@ describe('Sichtlinie', () => {
     const shot = aufbau([weisser(25, 25), objekt(62.5, 25), stoerer(44, 45)])
     expect(checks(shot)).not.toContain('sightLine')
   })
+
+  it('haelt den Objektball nicht fuer sein eigenes Hindernis', () => {
+    // Befund 82: Der Objektball steht genau einen Balldurchmesser hinter
+    // dem Geisterball - haargenau auf der Grenze, an der die Pruefung
+    // abschneidet. Gerechnet kam fuer denselben Abstand einmal
+    // 2,250000000000001 heraus (zum Geisterball) und einmal
+    // 2,249999999999999 (zur Strecke), und damit meldete sich der Ball
+    // selbst. Ob eine Uebung es traf, entschied die sechzehnte
+    // Nachkommastelle - also wird hier ueber einen ganzen Faecher von
+    // Schnittwinkeln geprueft, nicht an einem einzelnen Aufbau.
+    const ziel = pocketAimPoint(POCKET_BY_ID.bl)
+    const ball = { x: 12.5, y: 12.5 }
+    const ghost = ghostBall(ball, ziel)
+    const zurueck = Math.atan2(ghost.y - ball.y, ghost.x - ball.x)
+    const getroffen: string[] = []
+    for (let grad = 0; grad <= 60; grad += 1) {
+      const w = zurueck + (grad * Math.PI) / 180
+      const shot = aufbau([
+        weisser(ghost.x + Math.cos(w) * 28, ghost.y + Math.sin(w) * 28),
+        objekt(ball.x, ball.y),
+      ])
+      if (checks(shot).includes('sightLine')) getroffen.push(`${grad}°`)
+    }
+    expect(getroffen).toEqual([])
+  })
+
+  it('meldet den Objektball weiterhin, wenn der Weisse ueber die Bande kommt', () => {
+    // Beim Kick endet das erste Stueck an der Bande, nicht am
+    // Geisterball. Ein Objektball davor steht dann wirklich im Weg, und
+    // die Ausnahme von Befund 82 darf dort nicht greifen.
+    const shot = aufbau([weisser(25, 25), objekt(40, 25)], {
+      paths: [
+        {
+          id: 'path-cue',
+          ballId: 'cue',
+          role: 'cue',
+          segments: [{ to: { x: 60, y: 25 }, rail: true }],
+        },
+      ],
+    })
+    expect(checks(shot)).toContain('sightLine')
+    expect(text(shot, 'sightLine')).toBe('Ball 1 steht im Weg des Weißen.')
+  })
 })
 
 describe('Weg des Objektballs und Tasche', () => {
