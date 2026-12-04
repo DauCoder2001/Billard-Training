@@ -8,8 +8,22 @@ import type { Markings, Point } from '@/domain/types'
 import { contrastInk, shade } from './colors'
 import { OrientationContext, flipY, rotationFor, viewBoxFor, type Orientation } from './space'
 
-/** Breite der sichtbaren Bandenkante am Tuchrand. */
+/**
+ * Breite der sichtbaren Bandenkante.
+ *
+ * Sie wird **nach aussen** gezeichnet, nicht auf das Tuch. Die Spielflaeche
+ * ist zwischen den Bandennasen gemessen (WPA: 100 x 50 Zoll zwischen den
+ * Bandenspitzen) - die Nase ist also die Kante der Flaeche, und das Gummi
+ * liegt dahinter im Bandenspiegel. Bis 0.24.0 lag das Band auf dem Tuch:
+ * ein Ball an der Bande (Mitte 1,125 Zoll vor der Kante) verschwand
+ * dadurch zu 1,35 von 2,25 Zoll unter der Bande und sah aus, als laege er
+ * in ihr. Der Platz ist da - der gezeichnete Bandenspiegel ist 5 Zoll
+ * breit (TABLE.rail).
+ */
 const CUSHION = 1.35
+
+/** Abstand der Diamanten von der Bandennase. */
+const DIAMOND_INSET = 3
 
 /**
  * Das ruhige Bild eines festen Diagramms: ein Tisch mit seinen eigenen
@@ -50,9 +64,11 @@ const CUSHIONS: CushionSegment[] = [
 ]
 
 /**
- * Viereck eines Bandenstuecks: aussen auf der Bandenlinie, innen um die
- * Bandenbreite versetzt und an beiden Enden um dasselbe Mass eingezogen.
- * Daraus ergibt sich die Gehrung, mit der die Bande in die Tasche laeuft.
+ * Viereck eines Bandenstuecks: die Nase auf der Bandenlinie, der Ruecken um
+ * die Bandenbreite nach aussen versetzt und an beiden Enden um dasselbe Mass
+ * eingezogen. Daraus ergibt sich die Gehrung, mit der die Bande in die
+ * Tasche laeuft - hinter der Nase wird die Muendung breiter, so wie am
+ * Tisch (Einlaufwinkel 142 Grad an der Ecke).
  */
 function cushionPoints(seg: CushionSegment): string {
   const dx = seg.b.x - seg.a.x
@@ -60,11 +76,11 @@ function cushionPoints(seg: CushionSegment): string {
   const len = Math.hypot(dx, dy) || 1
   const ux = (dx / len) * CUSHION
   const uy = (dy / len) * CUSHION
-  const inner: Point[] = [
-    { x: seg.b.x + seg.n.x * CUSHION - ux, y: seg.b.y + seg.n.y * CUSHION - uy },
-    { x: seg.a.x + seg.n.x * CUSHION + ux, y: seg.a.y + seg.n.y * CUSHION + uy },
+  const ruecken: Point[] = [
+    { x: seg.b.x - seg.n.x * CUSHION - ux, y: seg.b.y - seg.n.y * CUSHION - uy },
+    { x: seg.a.x - seg.n.x * CUSHION + ux, y: seg.a.y - seg.n.y * CUSHION + uy },
   ]
-  return [seg.a, seg.b, ...inner].map((p) => `${p.x},${flipY(p.y)}`).join(' ')
+  return [seg.a, seg.b, ...ruecken].map((p) => `${p.x},${flipY(p.y)}`).join(' ')
 }
 
 interface TableSvgProps {
@@ -140,7 +156,11 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
           <g transform={`translate(${DIAGRAM.offset} ${DIAGRAM.offset})`}>
             {/* Diamanten sitzen auf der Bande, also ausserhalb der Spielflaeche. */}
             {diamondList.map((d, i) => {
-              const inset = 2.5
+              // 3 Zoll sind 76 mm: die Norm verlangt 70 bis 90 mm von der
+              // Bandeninnenkante. Bis 0.24.0 waren es 2,5 Zoll (64 mm) -
+              // zu dicht, und seit die Bande nach aussen gezeichnet wird,
+              // saessen die Diamanten fast auf ihr.
+              const inset = DIAMOND_INSET
               const x = d.rail === 'left' ? -inset : d.rail === 'right' ? TABLE.length + inset : d.x
               const y =
                 d.rail === 'bottom'

@@ -6,6 +6,38 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.24.1 – 04.12.2026
+
+**Die Bande lag auf dem Tuch.** Gezeichnet wurde sie bisher nach innen:
+Das Tuch-Rechteck ist genau die Spielfläche (100 × 50 Zoll), und darüber
+lag ein 1,35 Zoll breites Band. Ein Ball an der Bande – seine Mitte liegt
+1,125 Zoll vor der Kante – verschwand dadurch zu 1,35 von 2,25 Zoll
+darunter und sah aus, als läge er **in** der Bande. Betroffen waren sieben
+Bälle in zwei Übungen: die sechs Bandenbälle und der Störball 3 der
+Karambolage.
+
+Die Spielfläche wird zwischen den Bandennasen gemessen (WPA: 254 × 127 cm
+zwischen den Bandenspitzen). Die Nase ist damit die Kante der Fläche, und
+das Gummi gehört dahinter in den Bandenspiegel – der ist im Diagramm 5 Zoll
+breit, die 1,35 passen mit Reserve. Die Bande wird jetzt nach außen
+gezeichnet, die Gehrung an den Taschen entsprechend andersherum: hinter der
+Nase wird die Mündung breiter, so wie am Tisch.
+
+**An den Bällen hat sich nichts geändert, und es war auch nichts zu
+rechnen.** Nachgemessen über alle 40 Übungen: kein einziger Ball lag je
+außerhalb der Spielfläche. `clampBall` und `resolveOverlaps` klemmen jede
+Lage auf 1,125 bis 48,875 fest, beim Setzen wie beim Ziehen. Der Fehler war
+allein das Bild.
+
+**Diamanten.** Sie saßen 2,5 Zoll von der Bandennase; die Norm verlangt 70
+bis 90 mm. Jetzt 3 Zoll (76 mm) – und damit sichtbar neben der nach außen
+gerückten Bande statt auf ihr.
+
+**Innen:** eine neue Prüfung (`TableSvg.test.tsx`) hält beides fest – kein
+Punkt einer gezeichneten Bande liegt in der Spielfläche, und zu einem Ball
+an jeder der vier Banden hält jede Bandenkante mindestens einen Radius
+Abstand.
+
 ## 0.24.0 – 04.12.2026
 
 **Neue Übung: „Sechs Bandenbälle, der Reihe nach" (Stufe C).** Alle sechs
