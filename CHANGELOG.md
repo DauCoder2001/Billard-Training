@@ -6,6 +6,24 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.25.0 – 04.12.2026
+
+**Feinere Rasterweite im Baukasten.** Zur Auswahl steht jetzt auch
+**Sechzehntel Diamanten** – 0,781 Zoll statt bisher mindestens 1,563. Das
+Einrasten bleibt absolut gerechnet, die Stufe halbiert nur den Schritt.
+
+Gemessen: In der feinsten Stufe zeichnet das Raster 8001 Punkte. Das
+Diagramm wird trotzdem in jedem Bild neu gemalt, ohne aus dem Takt zu
+fallen – Mittelwert 16,7 ms je Bild, Höchstwert 18,1 bei 60 Bildern je
+Sekunde. Die Punkte entstehen nur neu, wenn sich die Weite ändert
+(`GridLayer` ist gemerkt), das Ziehen eines Balls rührt sie nicht an.
+
+Was die feinere Stufe **nicht** erreicht: die Lage „eine Kugelbreite vor
+der Bande" (46,625 Zoll). Sie ist kein Vielfaches irgendeiner Rasterweite,
+weil sie vom Rand aus gemessen wird und nicht vom Nullpunkt. Fest an der
+Bande geht dagegen in jeder Stufe – dort greift nach dem Einrasten die
+Klemmung auf 1,125 Zoll.
+
 ## 0.24.1 – 04.12.2026
 
 **Die Bande lag auf dem Tuch.** Gezeichnet wurde sie bisher nach innen:

@@ -360,6 +360,7 @@ export function SettingsPage() {
             <option value={TABLE.diamondSpacing / 2}>Halbe Diamanten</option>
             <option value={TABLE.diamondSpacing / 4}>Viertel Diamanten</option>
             <option value={TABLE.diamondSpacing / 8}>Achtel Diamanten</option>
+            <option value={TABLE.diamondSpacing / 16}>Sechzehntel Diamanten</option>
           </select>
         </div>
       </section>
