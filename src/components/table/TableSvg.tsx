@@ -8,22 +8,8 @@ import type { Markings, Point } from '@/domain/types'
 import { contrastInk, shade } from './colors'
 import { OrientationContext, flipY, rotationFor, viewBoxFor, type Orientation } from './space'
 
-/**
- * Breite der sichtbaren Bandenkante.
- *
- * Sie wird **nach aussen** gezeichnet, nicht auf das Tuch. Die Spielflaeche
- * ist zwischen den Bandennasen gemessen (WPA: 100 x 50 Zoll zwischen den
- * Bandenspitzen) - die Nase ist also die Kante der Flaeche, und das Gummi
- * liegt dahinter im Bandenspiegel. Bis 0.24.0 lag das Band auf dem Tuch:
- * ein Ball an der Bande (Mitte 1,125 Zoll vor der Kante) verschwand
- * dadurch zu 1,35 von 2,25 Zoll unter der Bande und sah aus, als laege er
- * in ihr. Der Platz ist da - der gezeichnete Bandenspiegel ist 5 Zoll
- * breit (TABLE.rail).
- */
+/** Breite der sichtbaren Bandenkante am Tuchrand. */
 const CUSHION = 1.35
-
-/** Abstand der Diamanten von der Bandennase. */
-const DIAMOND_INSET = 3
 
 /**
  * Das ruhige Bild eines festen Diagramms: ein Tisch mit seinen eigenen
@@ -64,11 +50,9 @@ const CUSHIONS: CushionSegment[] = [
 ]
 
 /**
- * Viereck eines Bandenstuecks: die Nase auf der Bandenlinie, der Ruecken um
- * die Bandenbreite nach aussen versetzt und an beiden Enden um dasselbe Mass
- * eingezogen. Daraus ergibt sich die Gehrung, mit der die Bande in die
- * Tasche laeuft - hinter der Nase wird die Muendung breiter, so wie am
- * Tisch (Einlaufwinkel 142 Grad an der Ecke).
+ * Viereck eines Bandenstuecks: aussen auf der Bandenlinie, innen um die
+ * Bandenbreite versetzt und an beiden Enden um dasselbe Mass eingezogen.
+ * Daraus ergibt sich die Gehrung, mit der die Bande in die Tasche laeuft.
  */
 function cushionPoints(seg: CushionSegment): string {
   const dx = seg.b.x - seg.a.x
@@ -76,11 +60,11 @@ function cushionPoints(seg: CushionSegment): string {
   const len = Math.hypot(dx, dy) || 1
   const ux = (dx / len) * CUSHION
   const uy = (dy / len) * CUSHION
-  const ruecken: Point[] = [
-    { x: seg.b.x - seg.n.x * CUSHION - ux, y: seg.b.y - seg.n.y * CUSHION - uy },
-    { x: seg.a.x - seg.n.x * CUSHION + ux, y: seg.a.y - seg.n.y * CUSHION + uy },
+  const inner: Point[] = [
+    { x: seg.b.x + seg.n.x * CUSHION - ux, y: seg.b.y + seg.n.y * CUSHION - uy },
+    { x: seg.a.x + seg.n.x * CUSHION + ux, y: seg.a.y + seg.n.y * CUSHION + uy },
   ]
-  return [seg.a, seg.b, ...ruecken].map((p) => `${p.x},${flipY(p.y)}`).join(' ')
+  return [seg.a, seg.b, ...inner].map((p) => `${p.x},${flipY(p.y)}`).join(' ')
 }
 
 interface TableSvgProps {
@@ -156,11 +140,7 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
           <g transform={`translate(${DIAGRAM.offset} ${DIAGRAM.offset})`}>
             {/* Diamanten sitzen auf der Bande, also ausserhalb der Spielflaeche. */}
             {diamondList.map((d, i) => {
-              // 3 Zoll sind 76 mm: die Norm verlangt 70 bis 90 mm von der
-              // Bandeninnenkante. Bis 0.24.0 waren es 2,5 Zoll (64 mm) -
-              // zu dicht, und seit die Bande nach aussen gezeichnet wird,
-              // saessen die Diamanten fast auf ihr.
-              const inset = DIAMOND_INSET
+              const inset = 2.5
               const x = d.rail === 'left' ? -inset : d.rail === 'right' ? TABLE.length + inset : d.x
               const y =
                 d.rail === 'bottom'
@@ -190,27 +170,10 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
               )}
             </g>
 
-            {/* Bandenkante entlang der Spielflaeche, an den Taschen auf
-                Gehrung. Die feine dunkle Linie ist der Schatten an der
-                Bandennase - ohne sie geht der Uebergang vom Tuch zur Bande
-                bei hellen Farben fast verloren. */}
+            {/* Bandenkante entlang der Spielflaeche, an den Taschen auf Gehrung. */}
             <g fill={cushionColor}>
               {CUSHIONS.map((seg, i) => (
                 <polygon key={i} points={cushionPoints(seg)} />
-              ))}
-            </g>
-            {/* Der Schatten an der Bandennase. Nur diese eine Kante: Tuch und
-                Bande trennen sich sonst kaum, und eine Linie rundherum
-                machte aus der Bande einen dunklen Rahmen. */}
-            <g stroke={markingColor} strokeWidth={0.18} opacity={0.45}>
-              {CUSHIONS.map((seg, i) => (
-                <line
-                  key={i}
-                  x1={seg.a.x}
-                  y1={flipY(seg.a.y)}
-                  x2={seg.b.x}
-                  y2={flipY(seg.b.y)}
-                />
               ))}
             </g>
 
@@ -287,35 +250,24 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
 
 /**
  * Ecktasche als gerundete Raute: ein um 45 Grad gedrehtes Quadrat um den
- * Tischeckpunkt. Seine dem Tisch zugewandte Seite ist genau die
- * Muendungslinie zwischen den beiden Backen - die Tasche schneidet also die
- * Tuchecke so weit ab, wie sie offen ist, und keinen Zoll weiter. Bis
- * 0.24.1 ragte sie eine halbe Zoll darueber hinaus; das fiel nicht auf,
- * solange die Bande darueber lag.
+ * Tischeckpunkt. Seine dem Tisch zugewandte Seite liegt parallel zur
+ * Muendung und ragt eine halbe Zoll darueber hinaus, damit die Tasche
+ * zwischen den Backen offen wirkt statt buendig abzuschliessen.
  */
 function CornerPocket({ pocket }: { pocket: Pocket }) {
   // jaws[0] liegt auf der Laengsbande, jaws[1] auf der Querbande - ihr
   // Schnittpunkt ist die Tischecke.
   const cx = pocket.jaws[1].x
   const cy = flipY(pocket.jaws[0].y)
-  const size = TABLE.cornerMouth + 2.5
-
-  // Gewachsen ist das Quadrat nur nach aussen: Seine Mitte rutscht um die
-  // halbe Zunahme aus der Ecke heraus, damit die dem Tuch zugewandte Kante
-  // die Muendungslinie bleibt. Sonst stuende die Tasche als kleine Raute in
-  // einer hellen Ecke - am Tisch reicht die Oeffnung bis unter die Bande.
-  const versatz = (size - TABLE.cornerMouth) / 2 / Math.SQRT2
-  const mx = cx - Math.sign(pocket.inward.x) * versatz
-  const my = cy + Math.sign(pocket.inward.y) * versatz
-
+  const size = TABLE.cornerMouth + 0.5
   return (
     <rect
-      x={mx - size / 2}
-      y={my - size / 2}
+      x={cx - size / 2}
+      y={cy - size / 2}
       width={size}
       height={size}
       rx={1.2}
-      transform={`rotate(45 ${mx} ${my})`}
+      transform={`rotate(45 ${cx} ${cy})`}
     />
   )
 }

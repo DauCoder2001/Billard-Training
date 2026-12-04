@@ -6,6 +6,25 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.25.2 – 04.12.2026
+
+**Die Tischzeichnung ist wieder die von 0.24.0.** `TableSvg.tsx` und
+`geometry.ts` sind Zeichen für Zeichen auf den Stand vor 0.24.1
+zurückgesetzt: Die Bande liegt wieder innen auf dem Tuch, die Diamanten
+sitzen wieder 2,5 Zoll von der Bandenlinie, die Ecktasche ragt wieder eine
+halbe Zoll über ihre Mündung, die Mitteltasche wieder 1,6 Zoll ins Tuch,
+und die Schattenlinie an der Nase ist weg. Die drei Prüfungen, die den
+neuen Zuschnitt festhielten, sind mit entfernt.
+
+Die Zeichnung ist damit wieder eine Ansichtssache und keine Messgröße. Was
+davon bleibt: **Ein Ball, der an der Bande liegt, ist zu 1,35 von 2,25 Zoll
+von der Bandengrafik verdeckt** – bei den sechs Bandenbällen und beim
+Störball 3 der Karambolage. An den Ballkoordinaten ändert das nichts, sie
+waren nie außerhalb der Spielfläche.
+
+Unberührt bleiben die Übung „Sechs Bandenbälle, der Reihe nach" (0.24.0)
+und die Rasterweite Sechzehntel Diamanten (0.25.0).
+
 ## 0.25.1 – 04.12.2026
 
 **Die Taschen lagen auf dem Tuch.** Seit die Bande nach außen gezeichnet
