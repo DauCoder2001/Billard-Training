@@ -91,8 +91,13 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    die App schon einmal gestartet hat: im Bestand fehlen eine neue und
  *    eine geloeschte Uebung gleichermassen, und nur die Angabe "since"
  *    trennt die beiden Faelle.
+ * 16: Derselbe endlose Lauf, richtig aufgebaut (0.23.2). 15 ist am
+ *    04.12.2026 veroeffentlicht worden, wer sie geladen hat, haette sonst
+ *    fuer immer die falsche Fassung: sechs Baelle in zwei Reihen laengs des
+ *    Tisches statt je drei an den beiden Enden. Das sind andere Baelle auf
+ *    dem Tisch, dazu ein anderer Name und kuerzere Texte.
  */
-export const SEED_VERSION = 15
+export const SEED_VERSION = 16
 
 let running: Promise<void> | null = null
 

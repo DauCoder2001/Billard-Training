@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.23.2 – 04.12.2026
+
+**Die Korrektur von 0.23.1 kam auf dem Gerät nicht an.** Die Übung lag
+dort schon aus 0.23.0 in der Datenbank, und eingespielt wird die
+Sammlung nur, wenn ihre Versionsnummer gestiegen ist – sie stand
+unverändert auf 15. Auf dem Bildschirm stand deshalb weiter „Der
+endlose Lauf" mit den sechs Bällen in zwei Reihen. Die Sammlung trägt
+jetzt die 16, damit erreicht die richtige Fassung jedes Gerät.
+
+Die Regel dazu steht seit jeher im Quelltext (`SEED_VERSION` in
+`bootstrap.ts`): **jede Änderung an einer mitgelieferten Übung braucht
+eine höhere Nummer**, sobald die alte Fassung einmal ausgeliefert war.
+Bei 0.23.1 war das übersehen worden; ein Test wacht darüber nicht, weil
+die Nummer nichts über den Inhalt weiß.
+
 ## 0.23.1 – 04.12.2026
 
 **Der endlose Lauf war falsch aufgebaut.** Die sechs Bälle lagen in zwei

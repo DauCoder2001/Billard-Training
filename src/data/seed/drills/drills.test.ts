@@ -452,6 +452,12 @@ describe('mitgelieferte Uebungen', () => {
     // Aenderung an der Vorlage gewollt? Dann die Zahl hier nachziehen und
     // im CHANGELOG nennen. War sie es nicht, ist die Rechnung kaputt.
     //
+    // **War sie gewollt, gehoert SEED_VERSION in bootstrap.ts erhoeht**,
+    // sobald die alte Fassung einmal ausgeliefert war. Sonst steht die
+    // Korrektur nur im Quelltext: eingespielt wird die Sammlung auf einem
+    // Geraet nur bei einer hoeheren Nummer. Genau das ist in 0.23.1
+    // passiert, siehe Eintrag 16 dort.
+    //
     // Entstanden beim Umzug der Anspiel-Rechnung nach domain/aim.ts
     // (0.17.0), der genau das nicht tun durfte.
     //
