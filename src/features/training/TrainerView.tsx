@@ -20,6 +20,7 @@ import {
   buildAttempt,
   hasObjectBall,
   needsCueBallEnd,
+  runTarget,
   shotMode,
   sessionScore,
 } from '@/domain/scoring'
@@ -55,6 +56,7 @@ export function TrainerView({
   const spaceRef = useRef<SVGGElement>(null)
   const [results, setResults] = useState<Attempt[]>([])
   const [end, setEnd] = useState<Point | null>(null)
+  const [balls, setBalls] = useState(0)
   const [busy, setBusy] = useState(false)
 
   // Zum Zuruecksetzen beim Wechsel auf einen anderen Stoss steht ein key am
@@ -80,6 +82,11 @@ export function TrainerView({
   // zwei: Die beiden Haelften haengen nicht aneinander. Darum vier Knoepfe,
   // und nur der erste ist die Hauptaktion.
   const cluster = modus === 'pocket+breakout'
+  // Ein Lauf: Ein Versuch ist hier keine Entscheidung, sondern eine Zahl.
+  // Gezaehlt wird am Tisch Ball fuer Ball mit, statt am Ende aus dem
+  // Gedaechtnis eingetippt - nach zwoelf Baellen weiss niemand mehr, ob es
+  // elf oder dreizehn waren.
+  const lauf = modus === 'run'
   useEffect(() => {
     onProgress?.(results.length)
   }, [results.length, onProgress])
@@ -93,14 +100,23 @@ export function TrainerView({
     scratch: boolean,
     touched?: boolean,
     separated?: boolean,
+    runLength?: number,
   ) => {
     if (busy || done) return
     const next = [
       ...results,
-      buildAttempt(shot, index, { pocketed, scratch, cueBallEnd: end, touched, separated }),
+      buildAttempt(shot, index, {
+        pocketed,
+        scratch,
+        cueBallEnd: end,
+        touched,
+        separated,
+        balls: runLength,
+      }),
     ]
     setResults(next)
     setEnd(null)
+    setBalls(0)
     if (next.length >= planned) {
       setBusy(true)
       try {
@@ -187,6 +203,7 @@ export function TrainerView({
             onClick={() => {
               setResults((r) => r.slice(0, -1))
               setEnd(null)
+              setBalls(0)
             }}
           >
             Letzten zurücknehmen
@@ -194,97 +211,138 @@ export function TrainerView({
         )}
       </div>
 
-      <div className="train__buttons">
-        {needsPosition && (
-          <span className="small muted train__hint">
-            {end
-              ? 'Position erfasst. Jetzt das Ergebnis wählen.'
-              : 'Auf den Tisch tippen, wo der Weiße liegen geblieben ist.'}
-          </span>
-        )}
-        {/* Zaehlt die Position mit, waere ein Treffer ohne erfasste Position
-            automatisch nur halb so viel wert. Lieber erst danach fragen. */}
-        {/* Ohne Objektball wurde nichts eingelocht: pocketed bleibt falsch,
-            sonst zaehlte die Trefferquote jeden erfassten Versuch als
-            Treffer - auch in der Statistik ueber alle Stoesse. Auf die
-            Punkte wirkt es sich nicht aus, dort zaehlt dann die Lage. */}
-        {/* Bei einer Safe heisst der Haupt-Knopf "Ball liegt": das ist der
-            gelungene Versuch. "Ball gefallen" und "Nicht getroffen" sind
-            die beiden Arten, sie zu vergeben, und brauchen keine erfasste
-            Lage - sie geben ohnehin null Punkte. */}
-        <button
-          className="btn btn--wide btn--primary"
-          disabled={busy || done || (needsPosition && !end)}
-          onClick={() =>
-            void record(
-              safe || kontakt ? false : mitObjektball,
-              false,
-              safe || kontakt ? true : undefined,
-              cluster ? true : undefined,
-            )
-          }
-        >
-          {kontakt
-            ? 'Getroffen'
-            : safe
-              ? 'Ball liegt'
-              : cluster
-                ? 'Gelocht, Cluster offen'
-                : mitObjektball
-                  ? 'Eingelocht'
-                  : 'Erfassen'}
-        </button>
-        {safe && (
-          <>
-            <button
-              className="btn btn--wide"
-              disabled={busy || done}
-              onClick={() => void record(true, false, true)}
-            >
-              Ball gefallen
-            </button>
-            <button
-              className="btn btn--wide"
-              disabled={busy || done}
-              onClick={() => void record(false, false, false)}
-            >
-              Nicht getroffen
-            </button>
-          </>
-        )}
-        {cluster && (
-          <>
-            <button
-              className="btn btn--wide"
-              disabled={busy || done}
-              onClick={() => void record(true, false, undefined, false)}
-            >
-              Nur gelocht
-            </button>
-            <button
-              className="btn btn--wide"
-              disabled={busy || done}
-              onClick={() => void record(false, false, undefined, true)}
-            >
-              Nur Cluster offen
-            </button>
-          </>
-        )}
-        {mitObjektball && !safe && (
+      {lauf ? (
+        <div className="train__buttons">
+          {/* Der Zaehler steht ueber den Knoepfen und ist die groesste Zahl
+              auf dem Bildschirm: Er ist das Ergebnis, nicht eine Beigabe. */}
+          <div className="train__run">
+            <span className="train__run-count">{balls}</span>
+            <span className="small muted">
+              {balls === 1 ? 'Ball am Stück' : 'Bälle am Stück'} · volle Punkte ab{' '}
+              {runTarget(shot.scoring)}
+            </span>
+          </div>
+          {/* Bernstein traegt die eine Handlung, die sich waehrend eines
+              Laufs immer wieder wiederholt. Der Lauf endet daneben, in
+              gewoehnlichem Grau - ein Fehler ist kein Hauptweg. */}
+          <button
+            className="btn btn--wide btn--primary train__run-plus"
+            disabled={busy || done}
+            onClick={() => setBalls((b) => b + 1)}
+          >
+            Ball gefallen
+          </button>
           <button
             className="btn btn--wide"
+            disabled={busy || done || balls === 0}
+            onClick={() => setBalls((b) => Math.max(0, b - 1))}
+          >
+            Einen zurück
+          </button>
+          {/* Ein Kratzer beendet den Lauf wie ein Fehlstoss. Ein eigener
+              Knopf dafuer gaebe nichts her: die Baelle davor zaehlen so
+              oder so, und die Kratzerquote ueber Laeufe sagt nichts. */}
+          <button
+            className="btn btn--wide btn--span3"
             disabled={busy || done}
+            onClick={() => void record(false, false, undefined, undefined, balls)}
+          >
+            {balls === 0 ? 'Lauf ohne Ball eintragen' : `Lauf mit ${balls} eintragen`}
+          </button>
+        </div>
+      ) : (
+        <div className="train__buttons">
+          {needsPosition && (
+            <span className="small muted train__hint">
+              {end
+                ? 'Position erfasst. Jetzt das Ergebnis wählen.'
+                : 'Auf den Tisch tippen, wo der Weiße liegen geblieben ist.'}
+            </span>
+          )}
+          {/* Zaehlt die Position mit, waere ein Treffer ohne erfasste Position
+              automatisch nur halb so viel wert. Lieber erst danach fragen. */}
+          {/* Ohne Objektball wurde nichts eingelocht: pocketed bleibt falsch,
+              sonst zaehlte die Trefferquote jeden erfassten Versuch als
+              Treffer - auch in der Statistik ueber alle Stoesse. Auf die
+              Punkte wirkt es sich nicht aus, dort zaehlt dann die Lage. */}
+          {/* Bei einer Safe heisst der Haupt-Knopf "Ball liegt": das ist der
+              gelungene Versuch. "Ball gefallen" und "Nicht getroffen" sind
+              die beiden Arten, sie zu vergeben, und brauchen keine erfasste
+              Lage - sie geben ohnehin null Punkte. */}
+          <button
+            className="btn btn--wide btn--primary"
+            disabled={busy || done || (needsPosition && !end)}
             onClick={() =>
-              void record(false, false, kontakt ? false : undefined, cluster ? false : undefined)
+              void record(
+                safe || kontakt ? false : mitObjektball,
+                false,
+                safe || kontakt ? true : undefined,
+                cluster ? true : undefined,
+              )
             }
           >
-            Verfehlt
+            {kontakt
+              ? 'Getroffen'
+              : safe
+                ? 'Ball liegt'
+                : cluster
+                  ? 'Gelocht, Cluster offen'
+                  : mitObjektball
+                    ? 'Eingelocht'
+                    : 'Erfassen'}
           </button>
-        )}
-        <button className="btn btn--wide btn--scratch" disabled={busy || done} onClick={() => void record(false, true)}>
-          Kratzer
-        </button>
-      </div>
+          {safe && (
+            <>
+              <button
+                className="btn btn--wide"
+                disabled={busy || done}
+                onClick={() => void record(true, false, true)}
+              >
+                Ball gefallen
+              </button>
+              <button
+                className="btn btn--wide"
+                disabled={busy || done}
+                onClick={() => void record(false, false, false)}
+              >
+                Nicht getroffen
+              </button>
+            </>
+          )}
+          {cluster && (
+            <>
+              <button
+                className="btn btn--wide"
+                disabled={busy || done}
+                onClick={() => void record(true, false, undefined, false)}
+              >
+                Nur gelocht
+              </button>
+              <button
+                className="btn btn--wide"
+                disabled={busy || done}
+                onClick={() => void record(false, false, undefined, true)}
+              >
+                Nur Cluster offen
+              </button>
+            </>
+          )}
+          {mitObjektball && !safe && (
+            <button
+              className="btn btn--wide"
+              disabled={busy || done}
+              onClick={() =>
+                void record(false, false, kontakt ? false : undefined, cluster ? false : undefined)
+              }
+            >
+              Verfehlt
+            </button>
+          )}
+          <button className="btn btn--wide btn--scratch" disabled={busy || done} onClick={() => void record(false, true)}>
+            Kratzer
+          </button>
+        </div>
+      )}
     </div>
   )
 }

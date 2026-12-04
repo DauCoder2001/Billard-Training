@@ -6,6 +6,43 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.23.0 – 04.12.2026
+
+**Eine neue Übung: „Der endlose Lauf".** Sechs Bälle liegen auf dem
+Diamantraster, abwechselnd auf den beiden Reihen 12,5 Zoll vor den
+Langbanden. Gespielt wird 1 bis 6 der Reihe nach – von Ball zu Ball sind es
+12,5 Zoll der Länge nach und 25 quer, also jedes Mal einmal über den Tisch.
+Wer die Reihe spielt, muss sechsmal die Seite wechseln und darf nie gerade
+stehenbleiben. Nach der 6 werden die sechs Bälle neu aufgelegt und es geht
+weiter: die Übung hört erst beim Fehler auf.
+
+**Dafür zählt die App zum ersten Mal eine Serie statt einzelner Treffer.**
+Alle bisherigen Wertungsarten fragen „ja oder nein" – diese fragt „wie
+viele". Ein Versuch ist ein ganzer Lauf, und am Tisch wird Ball für Ball
+mitgezählt: ein großer Knopf **Ball gefallen**, daneben **Einen zurück**
+für den Verzähler, darunter **Lauf mit … eintragen**. Nach dem Eintragen
+fängt der Zähler wieder bei null an.
+
+Zwölf Bälle am Stück geben die volle Punktzahl – zwei fehlerfreie
+Durchgänge. Daraus wird eine Leiter, die am Tisch nachvollziehbar ist: ein
+Durchgang sind 50 Prozent, sieben bis acht Bälle 60 („Sicher"), zehn 80
+(„Fortgeschritten"). Nach oben gedeckelt, denn die Übung ist endlos – ohne
+Deckel höbe ein einziger langer Lauf eine ganze Einheit über 100 Prozent.
+
+In der Auswertung stehen statt Trefferquote und Kratzern die beiden Zahlen,
+die bei dieser Übung etwas sagen: **längster Lauf** und **Bälle gesamt**.
+Auf der Seite der Übung steht der Rekord. Ein Kratzer beendet den Lauf, er
+löscht ihn nicht – wer sieben Bälle legt und beim achten den Weißen
+versenkt, hat sieben gespielt.
+
+**Innen:** Neue Wertungsart `run` mit einer eigenen Zielmarke
+(`scoring.runTarget`, Vorgabe 12) und einem neuen Feld im Versuch
+(`Attempt.balls`). Beide Felder fehlen, wo sie nicht gebraucht werden –
+sonst änderte sich der Fingerabdruck jeder mitgelieferten Übung. Im
+Baukasten lässt sich die Zielmarke einstellen. Zehn neue Prüfungen, jede
+gegengeprüft, dazu die Gegenprobe im Browser: zwei Läufe mit 3 und 2 Bällen
+ergeben 25 Prozent, 5 von 20 Punkten, längster Lauf 3.
+
 ## 0.22.0 – 03.12.2026
 
 **Eine Leiste mit allen Bällen im Baukasten.** Unter dem Tischbild stehen

@@ -247,9 +247,12 @@ describe('mitgelieferte Uebungen', () => {
     // zu vergroessern: Mitteltasche im Schnitt von B nach A, Schnittball 45
     // Grad von B nach C. Beide standen am Rand des Bandes 4 bis 6, und die
     // Messung ordnete sie ausserhalb ein (Schwierigkeit 3 und 7).
+    //
+    // 0.23.0 bringt "Der endlose Lauf" in die Stufe C: sechs Baelle in
+    // fester Reihenfolge, gewertet wird die Laenge der Serie.
     const zahl = (l: Level) => shots.filter((s) => s.level === l).length
-    expect(LEVELS.map(zahl)).toEqual([21, 5, 12, 0])
-    expect(shots).toHaveLength(38)
+    expect(LEVELS.map(zahl)).toEqual([21, 5, 13, 0])
+    expect(shots).toHaveLength(39)
   })
 
   it('haelt die Schwierigkeit der Stufe A im vorgesehenen Band', () => {
@@ -369,14 +372,20 @@ describe('mitgelieferte Uebungen', () => {
     expect(pocketCounts(safe)).toBe(false)
   })
 
-  it('kennt genau zwei Uebungen, bei denen das Einlochen keine Punkte gibt', () => {
-    // Die Sonderwertungen sind fuer die Safe und den Kick gedacht. Kaeme
-    // eine davon bei einer Uebung dazu, die eigentlich einlochen will, waere
-    // das kein neues Feld, sondern ein Fehler im Aufbau.
+  it('kennt genau drei Uebungen, bei denen das Einlochen keine Punkte gibt', () => {
+    // Die Sonderwertungen sind fuer die Safe, den Kick und den Lauf
+    // gedacht. Kaeme eine davon bei einer Uebung dazu, die eigentlich
+    // einlochen will, waere das kein neues Feld, sondern ein Fehler im
+    // Aufbau.
+    //
+    // Beim Lauf zaehlt das Einlochen durchaus - nur nicht je Versuch: Ein
+    // Versuch ist dort eine Serie, und eine Trefferquote ueber Serien
+    // waere der Anteil der Laeufe, in denen ueberhaupt ein Ball fiel.
     const ohne = shots.filter((s) => !pocketCounts(s))
     expect(ohne.map((s) => `${s.id}: ${shotMode(s)}`)).toEqual([
       'builtin-kick-eine-bande: contact',
       'builtin-safe-hinter-ball: position',
+      'builtin-endloser-lauf: run',
     ])
   })
 
@@ -494,6 +503,8 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-cluster-oeffnen': '1894d0be',
       'builtin-safe-hinter-ball': '70960842',
       'builtin-lange-gerade': '51cfaee6',
+      // Neu in 0.23.0.
+      'builtin-endloser-lauf': '9d042974',
     }
     expect(Object.fromEntries(shots.map((s) => [s.id, s.seedStamp]))).toEqual(erwartet)
   })
@@ -860,7 +871,7 @@ describe('mitgelieferte Uebungen', () => {
     expect(seedIdsSince(SEED_VERSION).size).toBe(0)
     expect(seedIdsSince(0).size).toBe(shots.length)
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(14)
+    expect(neuMitDrei.size).toBe(15)
     expect([...neuMitDrei].every((id) => shots.some((s) => s.id === id))).toBe(true)
   })
 
@@ -882,5 +893,41 @@ describe('mitgelieferte Uebungen', () => {
       }
     }
     expect(abweichungen).toEqual([])
+  })
+
+  it('legt den endlosen Lauf auf das Diamantraster, Reihe um Reihe', () => {
+    // Der Aufbau ist die Uebung: Sechs Baelle in fester Reihenfolge, die
+    // beiden Reihen je 12,5 Zoll von ihrer Langbande. Von Ball zu Ball
+    // wechselt die Seite - wer die Reihe spielt, muss jedes Mal ueber den
+    // Tisch und kann nie gerade stehenbleiben. Verrutscht ein Ball, ist
+    // es nicht mehr diese Uebung.
+    const lauf = shots.find((s) => s.id === 'builtin-endloser-lauf')
+    if (!lauf) throw new Error('Der endlose Lauf fehlt in der Sammlung')
+
+    const reihe = lauf.balls
+      .filter((b) => b.kind === 'object')
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    expect(reihe.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(reihe.map((b) => b.order)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(reihe.map((b) => [b.x, b.y])).toEqual([
+      [25, 12.5],
+      [37.5, 37.5],
+      [50, 12.5],
+      [62.5, 37.5],
+      [75, 12.5],
+      [87.5, 37.5],
+    ])
+
+    // Jeder Schritt: 12,5 Zoll der Laenge nach, 25 quer - und immer auf
+    // die andere Seite.
+    for (let i = 1; i < reihe.length; i++) {
+      const schritt = `${i}: ${reihe[i].x - reihe[i - 1].x} / ${reihe[i].y - reihe[i - 1].y}`
+      expect(schritt).toBe(`${i}: 12.5 / ${i % 2 === 1 ? 25 : -25}`)
+    }
+
+    // Und die Wertung, die diese Uebung ueberhaupt moeglich macht.
+    expect(shotMode(lauf)).toBe('run')
+    expect(lauf.scoring.runTarget).toBe(12)
+    expect(needsCueBallEnd(lauf)).toBe(false)
   })
 })

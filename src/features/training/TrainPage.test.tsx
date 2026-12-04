@@ -242,3 +242,75 @@ describe('Die Knoepfe einer Safe', () => {
     expect(await knopf('Nicht getroffen')).toBe(false)
   })
 })
+
+/**
+ * Die Erfassung eines Laufs.
+ *
+ * Hier ist ein Versuch kein Ball, sondern eine Serie: Am Tisch wird Ball
+ * fuer Ball mitgezaehlt und am Ende der ganze Lauf eingetragen. Geprueft
+ * wird der Weg, den jemand am Tisch wirklich geht - samt der Korrektur,
+ * wenn er sich verzaehlt hat.
+ */
+describe('Eine Einheit aus Läufen', () => {
+  function laufStoss(): Shot {
+    const basis = createShot({ id: 's1', name: 'Der endlose Lauf' })
+    return {
+      ...basis,
+      attributes: { ...basis.attributes, skills: ['position'], difficulty: 7 },
+      scoring: {
+        mode: 'run',
+        targetZone: null,
+        runTarget: 6,
+        thresholds: { ...DEFAULT_THRESHOLDS },
+        scratchRisk: false,
+      },
+    }
+  }
+
+  it('zählt die Bälle mit und trägt den Lauf ein', async () => {
+    await db.shots.put(laufStoss())
+    const { adresse } = zeige(<TrainPage />, ORT)
+
+    const plus = await screen.findByRole('button', { name: 'Ball gefallen' })
+    // Statt "Eingelocht" und "Kratzer" steht hier der Zaehler: ein Lauf
+    // kennt kein Ja oder Nein.
+    expect(screen.queryByRole('button', { name: 'Eingelocht' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Kratzer' })).toBeNull()
+
+    await userEvent.click(plus)
+    await userEvent.click(plus)
+    await userEvent.click(plus)
+    await userEvent.click(screen.getByRole('button', { name: 'Lauf mit 3 eintragen' }))
+
+    // Zweiter Lauf: einmal zu viel getippt, dann zurueckgenommen.
+    const plus2 = screen.getByRole('button', { name: 'Ball gefallen' })
+    await userEvent.click(plus2)
+    await userEvent.click(plus2)
+    await userEvent.click(plus2)
+    await userEvent.click(plus2)
+    await userEvent.click(screen.getByRole('button', { name: 'Einen zurück' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Lauf mit 3 eintragen' }))
+
+    await waitFor(() => expect(adresse().startsWith('/session/')).toBe(true))
+    const einheiten = await db.sessions.toArray()
+    expect(einheiten).toHaveLength(1)
+    expect(einheiten[0].results.map((r) => r.balls)).toEqual([3, 3])
+    // Drei von sechs Baellen sind die halbe Punktzahl, zweimal.
+    expect(einheiten[0].results.map((r) => r.points)).toEqual([5, 5])
+    expect(einheiten[0].score).toBe(50)
+  })
+
+  it('setzt den Zähler nach jedem Lauf zurück', async () => {
+    await db.shots.put(laufStoss())
+    zeige(<TrainPage />, ORT)
+
+    const plus = await screen.findByRole('button', { name: 'Ball gefallen' })
+    await userEvent.click(plus)
+    await userEvent.click(plus)
+    await userEvent.click(screen.getByRole('button', { name: 'Lauf mit 2 eintragen' }))
+
+    // Der naechste Lauf faengt bei null an - sonst zaehlte der vorige weiter.
+    expect(screen.getByRole('button', { name: 'Lauf ohne Ball eintragen' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Einen zurück' })).toHaveProperty('disabled', true)
+  })
+})

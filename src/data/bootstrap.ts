@@ -86,8 +86,13 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    die Uebung auf einem Geraet bei der alten Wertung stehen - und damit
  *    bei der halben Aufgabe, denn die Beschreibung verlangt seit der ersten
  *    Fassung beides.
+ * 15: "Der endlose Lauf" kommt dazu (0.23.0) - die erste Uebung mit der
+ *    Wertungsart "Serie". Ohne diese Erhoehung bekaeme sie niemand, der
+ *    die App schon einmal gestartet hat: im Bestand fehlen eine neue und
+ *    eine geloeschte Uebung gleichermassen, und nur die Angabe "since"
+ *    trennt die beiden Faelle.
  */
-export const SEED_VERSION = 14
+export const SEED_VERSION = 15
 
 let running: Promise<void> | null = null
 

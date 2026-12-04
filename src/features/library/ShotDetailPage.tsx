@@ -17,6 +17,7 @@ import { hasNewerTemplate } from '@/domain/seedStamp'
 import { speedLabel, speedName } from '@/domain/tempo'
 import {
   hasObjectBall,
+  longestRun,
   pocketCounts,
   pocketIsAim,
   pocketRate,
@@ -64,6 +65,7 @@ const WERTUNG_TEXT: Record<ScoringMode, string> = {
   position: 'Gewertet wird nur, wo der Weiße liegen bleibt.',
   'pocket+position': 'Gewertet werden Treffer und die Lage des Weißen.',
   'pocket+breakout': 'Gewertet werden Treffer und der geöffnete Cluster – je zur Hälfte.',
+  run: 'Gewertet wird, wie viele Bälle am Stück fallen – ein Versuch ist ein ganzer Lauf.',
 }
 
 export function ShotDetailPage() {
@@ -112,7 +114,12 @@ export function ShotDetailPage() {
   // hat nichts einzulochen, bei einer Safe soll der Ball gerade nicht
   // fallen. In beiden Faellen waeren 0 Prozent kein schlechtes Ergebnis.
   const zaehltEinlochen = pocketCounts(shot)
-  const grund = hasObjectBall(shot) ? 'Einlochen zählt nicht' : 'nichts einzulochen'
+  const lauf = shotMode(shot) === 'run'
+  const grund = !hasObjectBall(shot)
+    ? 'nichts einzulochen'
+    : lauf
+      ? 'gezählt wird die Serie'
+      : 'Einlochen zählt nicht'
   const pocket = shot.target.pocketId ? POCKET_BY_ID[shot.target.pocketId] : null
   // Eine uebernommene Uebung, deren Vorlage seither ueberarbeitet wurde.
   // Siehe domain/seedStamp.ts: ohne diesen Hinweis ginge die Korrektur
@@ -290,23 +297,33 @@ export function ShotDetailPage() {
             />
             <Stat label="Bestwert" value={history.length ? `${best.toFixed(0)} %` : '–'} />
             <Stat label="Einheiten" value={history.length} />
-            <Stat
-              label="Trefferquote"
-              value={
-                zaehltEinlochen && allAttempts.length
-                  ? `${pocketRate(allAttempts).toFixed(0)} %`
-                  : '–'
-              }
-              hint={
-                allAttempts.length
-                  ? `${zaehltEinlochen ? '' : grund + ' · '}Kratzer ${scratchRate(
-                      allAttempts,
-                    ).toFixed(0)} %`
-                  : zaehltEinlochen
-                    ? undefined
-                    : grund
-              }
-            />
+            {/* Bei einem Lauf zaehlt die Serienlaenge, nicht der einzelne
+                Ball - dort steht der Rekord statt der Trefferquote. */}
+            {lauf ? (
+              <Stat
+                label="Längster Lauf"
+                value={allAttempts.length ? longestRun(allAttempts) : '–'}
+                hint={allAttempts.length ? 'Bälle am Stück' : 'noch nie geübt'}
+              />
+            ) : (
+              <Stat
+                label="Trefferquote"
+                value={
+                  zaehltEinlochen && allAttempts.length
+                    ? `${pocketRate(allAttempts).toFixed(0)} %`
+                    : '–'
+                }
+                hint={
+                  allAttempts.length
+                    ? `${zaehltEinlochen ? '' : grund + ' · '}Kratzer ${scratchRate(
+                        allAttempts,
+                      ).toFixed(0)} %`
+                    : zaehltEinlochen
+                      ? undefined
+                      : grund
+                }
+              />
+            )}
           </div>
 
           {history.length > 1 && (

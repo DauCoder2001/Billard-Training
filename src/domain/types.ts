@@ -181,6 +181,14 @@ export interface ShotAttributes {
  * faellt der Ball in 28 Prozent der Versuche, der Cluster geht in 67
  * Prozent auf, und beides zusammen gelingt in 20 (250 Versuche je Stufe,
  * 30.11.2026).
+ *
+ * `run` wertet nicht einen Stoss, sondern einen ganzen Lauf: Ein Versuch
+ * ist eine Folge von Baellen, gespielt bis zum ersten Fehler, und gezaehlt
+ * wird, wie viele am Stueck gefallen sind. Alle anderen Wertungsarten
+ * fragen "ja oder nein" - diese fragt "wie viele". Wo eine Uebung aus
+ * mehreren Baellen in fester Reihenfolge besteht, ist die Laenge der Serie
+ * das Mass, und ein einzelner Ball sagt nichts: wer sechs Baelle legt und
+ * beim siebten scheitert, hat nicht "einen Versuch verfehlt".
  */
 export const SCORING_MODES = [
   'pocket',
@@ -188,6 +196,7 @@ export const SCORING_MODES = [
   'position',
   'pocket+position',
   'pocket+breakout',
+  'run',
 ] as const
 
 export type ScoringMode = (typeof SCORING_MODES)[number]
@@ -240,6 +249,16 @@ export interface ShotScoring {
    * auf eine ueberarbeitete Vorlage, ohne dass sich etwas geaendert haette.
    */
   avoidZone?: TargetZone
+  /**
+   * Wertungsart `run`: ab wie vielen Baellen am Stueck es die volle
+   * Punktzahl gibt.
+   *
+   * Fehlt das Feld, gilt DEFAULT_RUN_TARGET (scoring.ts). Es fehlt aus
+   * demselben Grund wie die Sperrzone: ein Feld mehr in jedem Stoss
+   * aenderte den Fingerabdruck jeder mitgelieferten Uebung
+   * (siehe seedStamp.ts).
+   */
+  runTarget?: number
   thresholds: Thresholds
   /** Markiert Stoesse mit erhoehtem Kratzerrisiko. */
   scratchRisk?: boolean
@@ -340,6 +359,14 @@ export interface Attempt {
    * Uebung nur das Einlochen wertete, ihre Punkte.
    */
   separated?: boolean
+  /**
+   * Wie viele Baelle sind in diesem Lauf am Stueck gefallen?
+   *
+   * Nur bei der Wertungsart `run` erfasst, wo die Zahl die Punkte
+   * bestimmt. `undefined` heisst "nicht erfasst" und zaehlt wie null -
+   * eine andere Annahme waere geraten.
+   */
+  balls?: number
   points: number
 }
 

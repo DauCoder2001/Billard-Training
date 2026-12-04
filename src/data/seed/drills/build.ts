@@ -215,6 +215,11 @@ export interface DrillSpec {
    */
   objectRoll?: number
   mode?: ScoringMode
+  /**
+   * Wertungsart `run`: ab wie vielen Baellen am Stueck es die volle
+   * Punktzahl gibt. Ohne Angabe gilt DEFAULT_RUN_TARGET (scoring.ts).
+   */
+  runTarget?: number
   skills: SkillTag[]
   shotType: ShotType
   difficulty: number
@@ -403,6 +408,9 @@ export function buildDrill(spec: DrillSpec): Shot {
     scoring: {
       mode: spec.mode ?? (zone === null ? 'pocket' : 'pocket+position'),
       targetZone: zone,
+      // Nur schreiben, wo es gebraucht wird: ein Feld in jeder Uebung
+      // aenderte jeden Fingerabdruck (seedStamp.ts).
+      ...(spec.runTarget === undefined ? {} : { runTarget: spec.runTarget }),
       thresholds: { ...DEFAULT_THRESHOLDS },
       scratchRisk: spec.skills.includes('thinCut') || spec.shotType === 'break',
     },

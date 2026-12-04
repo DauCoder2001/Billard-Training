@@ -969,6 +969,34 @@ textarea {
   text-align: center;
 }
 
+/* Die Erfassung eines Laufs: der Zaehler oben ueber die ganze Breite, dann
+   der Knopf, der sich waehrend eines Laufs wiederholt, und daneben die
+   Korrektur. Der Abschluss steht in einer eigenen Zeile darunter - er
+   beendet den Versuch und soll nicht neben dem "+1" liegen. */
+.train__run {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.train__run-count {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.train__run-plus {
+  grid-column: span 2;
+}
+
+.btn--span3 {
+  grid-column: 1 / -1;
+}
+
 /* -------------------------------------------------------------- Balken */
 
 .bars {

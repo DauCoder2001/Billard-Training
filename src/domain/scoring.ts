@@ -58,6 +58,11 @@ export function effectiveMode(
   // Der geoeffnete Cluster braucht so wenig eine Zielzone wie die
   // Beruehrung: gemessen wird an den Stoerbaellen, nicht am Weissen.
   if (scoring.mode === 'pocket+breakout') return 'pocket+breakout'
+  // Der Lauf auch nicht: gemessen wird die Laenge der Serie. Eine Zielzone
+  // koennte er gar nicht brauchen - der Weisse bleibt zwischen den Baellen
+  // eines Laufs ein halbes Dutzend Mal irgendwo liegen, und keine dieser
+  // Lagen ist die eine, an der sich der Versuch misst.
+  if (scoring.mode === 'run') return 'run'
   if (!scoring.targetZone) return 'pocket'
   return scoring.mode
 }
@@ -65,6 +70,38 @@ export function effectiveMode(
 /** Die Wertungsart, die fuer diesen Stoss wirklich gilt. */
 export function shotMode(shot: Shot): ShotScoring['mode'] {
   return effectiveMode(shot.scoring, hasObjectBall(shot))
+}
+
+/**
+ * Ab wie vielen Baellen am Stueck es die volle Punktzahl gibt, wenn die
+ * Uebung nichts anderes sagt.
+ *
+ * Zwoelf sind zwei volle Durchgaenge der Sechs-Ball-Uebung. Gegen die
+ * Schwellen gerechnet (DEFAULT_THRESHOLDS) ergibt das eine Leiter, die
+ * sich am Tisch nachvollziehen laesst: ein Durchgang ohne Fehler sind
+ * 50 Prozent ("Im Aufbau"), sieben bis acht Baelle 60 ("Sicher"), zehn 80
+ * ("Fortgeschritten"), zwoelf 100.
+ */
+export const DEFAULT_RUN_TARGET = 12
+
+/** Die Serienlaenge, die bei dieser Uebung volle Punkte gibt. */
+export function runTarget(scoring: ShotScoring): number {
+  const wert = scoring.runTarget
+  return typeof wert === 'number' && Number.isFinite(wert) && wert >= 1
+    ? Math.round(wert)
+    : DEFAULT_RUN_TARGET
+}
+
+/**
+ * Punkte fuer einen Lauf: anteilig zur Zielmarke, nach oben gedeckelt.
+ *
+ * Gedeckelt, weil die Uebung endlos ist - ohne Deckel koennte ein einziger
+ * langer Lauf eine ganze Einheit ueber 100 Prozent heben, und der
+ * Prozentwert steht hinterher als Guete im Profil des Spielers.
+ */
+export function runPoints(balls: number, target: number): number {
+  if (!Number.isFinite(balls) || balls <= 0) return 0
+  return Math.min(MAX_POINTS, Math.round((MAX_POINTS * balls) / Math.max(1, target)))
 }
 
 /**
@@ -76,18 +113,30 @@ export function shotMode(shot: Shot): ShotScoring['mode'] {
  */
 export function attemptPoints(
   scoring: ShotScoring,
-  result: Pick<Attempt, 'pocketed' | 'scratch' | 'cueBallEnd' | 'touched' | 'separated'>,
+  result: Pick<
+    Attempt,
+    'pocketed' | 'scratch' | 'cueBallEnd' | 'touched' | 'separated' | 'balls'
+  >,
   hasObjectBall = true,
 ): number {
-  if (result.scratch) return 0
-
-  // Die Sperrzone ist eine harte Regel: wer dort liegenbleibt, hat den
-  // Versuch vergeben - auch wenn der Ball gefallen ist. Anders als die
-  // Zielzone kennt sie keine Abstufung, das ist der Sinn einer Sperre. Sie
-  // gilt in jedem Bewertungsmodus, auch wenn sonst nur das Einlochen zaehlt.
-  if (inAvoidZone(result.cueBallEnd, scoring.avoidZone)) return 0
-
   const mode = effectiveMode(scoring, hasObjectBall)
+
+  // Beide harten Regeln messen einen einzelnen Stoss und gelten deshalb
+  // nicht fuer einen Lauf: Ein Kratzer beendet den Lauf, er loescht ihn
+  // nicht - wer sieben Baelle legt und beim achten den Weissen versenkt,
+  // hat sieben gespielt. Und eine Sperrzone kommt bei einem Lauf nicht vor
+  // (effectiveMode), denn es gibt keine eine Ruhelage, an der sie greifen
+  // koennte.
+  if (mode !== 'run') {
+    if (result.scratch) return 0
+
+    // Die Sperrzone ist eine harte Regel: wer dort liegenbleibt, hat den
+    // Versuch vergeben - auch wenn der Ball gefallen ist. Anders als die
+    // Zielzone kennt sie keine Abstufung, das ist der Sinn einer Sperre. Sie
+    // gilt in jedem Bewertungsmodus, auch wenn sonst nur das Einlochen zaehlt.
+    if (inAvoidZone(result.cueBallEnd, scoring.avoidZone)) return 0
+  }
+
   const pos = positionPoints(result.cueBallEnd, scoring.targetZone)
 
   switch (mode) {
@@ -139,6 +188,11 @@ export function attemptPoints(
       const loch = result.pocketed ? 5 : 0
       return loch + (result.separated === false ? 0 : 5)
     }
+    case 'run':
+      // Nicht erfasst zaehlt wie null: Bei allen anderen Wertungsarten gibt
+      // es einen vertretbaren Vorgabewert ("beruehrt", "getrennt"), hier
+      // waere jede Zahl geraten.
+      return runPoints(result.balls ?? 0, runTarget(scoring))
   }
 }
 
@@ -189,6 +243,22 @@ export function pocketRate(results: Attempt[]): number {
   return Math.round((hits / results.length) * 1000) / 10
 }
 
+/**
+ * Der laengste Lauf in diesen Versuchen, in Baellen.
+ *
+ * Das Mass der Uebung "Der endlose Lauf": Die Prozentzahl sagt, wie gut es
+ * im Schnitt lief, diese Zahl sagt, wie weit es einmal gereicht hat. Beides
+ * zusammen ist der Fortschritt, den der Spieler sieht.
+ */
+export function longestRun(results: Attempt[]): number {
+  return results.reduce((max, r) => Math.max(max, r.balls ?? 0), 0)
+}
+
+/** Alle Baelle, die in diesen Versuchen zusammen gefallen sind. */
+export function totalRunBalls(results: Attempt[]): number {
+  return results.reduce((sum, r) => sum + (r.balls ?? 0), 0)
+}
+
 /** Kratzerquote 0..100 ueber die erfassten Versuche. */
 export function scratchRate(results: Attempt[]): number {
   if (results.length === 0) return 0
@@ -204,8 +274,11 @@ export function scratchRate(results: Attempt[]): number {
  * die nie greift.
  */
 export function needsCueBallEnd(shot: Shot): boolean {
-  if (shot.scoring.avoidZone) return true
   const mode = shotMode(shot)
+  // Beim Lauf gibt es keine eine Ruhelage: der Weisse bleibt zwischen den
+  // Baellen mehrfach liegen, und keine dieser Lagen wird gewertet.
+  if (mode === 'run') return false
+  if (shot.scoring.avoidZone) return true
   // Wo nur die Beruehrung oder der geoeffnete Cluster zaehlt, aendert die
   // Lage des Weissen an den Punkten nichts. Dann danach zu fragen, hiesse
   // den Spieler am Tisch etwas eintippen zu lassen, das nirgends eingeht.
@@ -223,7 +296,10 @@ export function needsCueBallEnd(shot: Shot): boolean {
  */
 export function pocketCounts(shot: Shot): boolean {
   const mode = shotMode(shot)
-  return mode !== 'position' && mode !== 'contact'
+  // Beim Lauf auch nicht: Ein Versuch ist dort kein Ball, sondern eine
+  // Serie. Eine Trefferquote ueber Versuche waere die Quote der Laeufe, in
+  // denen ueberhaupt ein Ball fiel - keine Auskunft, die jemand sucht.
+  return mode !== 'position' && mode !== 'contact' && mode !== 'run'
 }
 
 /**
@@ -264,6 +340,16 @@ export function needsSeparated(shot: Shot): boolean {
   return shotMode(shot) === 'pocket+breakout'
 }
 
+/**
+ * Muss beim Training die Laenge des Laufs erfasst werden?
+ *
+ * Nur bei `run`. Dort ist die Zahl die ganze Wertung, deshalb sieht die
+ * Erfassung am Tisch anders aus als sonst: gezaehlt statt abgehakt.
+ */
+export function needsRunLength(shot: Shot): boolean {
+  return shotMode(shot) === 'run'
+}
+
 /** Hat der Stoss ueberhaupt einen Ball zum Einlochen? */
 export function hasObjectBall(shot: Shot): boolean {
   return shot.balls.some((b) => b.kind === 'object')
@@ -292,6 +378,7 @@ export function buildAttempt(
     cueBallEnd: Point | null
     touched?: boolean
     separated?: boolean
+    balls?: number
   },
 ): Attempt {
   return {
@@ -303,6 +390,7 @@ export function buildAttempt(
     // Datensatz liesse sich spaeter nicht von "nicht beruehrt" trennen.
     ...(input.touched === undefined ? {} : { touched: input.touched }),
     ...(input.separated === undefined ? {} : { separated: input.separated }),
+    ...(input.balls === undefined ? {} : { balls: input.balls }),
     points: attemptPoints(shot.scoring, input, hasObjectBall(shot)),
   }
 }

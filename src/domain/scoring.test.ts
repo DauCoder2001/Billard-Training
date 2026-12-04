@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DEFAULT_RUN_TARGET,
   MAX_POINTS,
   attemptPoints,
   buildAttempt,
   effectiveMode,
   inAvoidZone,
   isScorable,
+  longestRun,
   needsCueBallEnd,
+  needsRunLength,
   needsSeparated,
   needsTouch,
   orderedThresholds,
@@ -15,8 +18,11 @@ import {
   pocketRate,
   positionPoints,
   proficiencyFor,
+  runPoints,
+  runTarget,
   scratchRate,
   sessionScore,
+  totalRunBalls,
 } from './scoring'
 import { createShot } from './shot'
 import { DEFAULT_THRESHOLDS } from './types'
@@ -490,5 +496,105 @@ describe('Zaehlt das Einlochen, und muss die Beruehrung erfasst werden?', () => 
     })
     expect(mit.touched).toBe(false)
     expect(mit.points).toBe(0)
+  })
+})
+
+describe('Ein Lauf', () => {
+  /** Eine Uebung aus mehreren Baellen, gewertet nach der Laenge der Serie. */
+  function laufStoss(runTarget?: number): Shot {
+    const basis = createShot()
+    return {
+      ...basis,
+      scoring: {
+        ...basis.scoring,
+        mode: 'run',
+        targetZone: null,
+        ...(runTarget === undefined ? {} : { runTarget }),
+      },
+    }
+  }
+
+  it('braucht weder Zielzone noch Beruehrung noch Lage des Weissen', () => {
+    const s = laufStoss()
+    // Ohne Zielzone wird sonst aus jeder Wertungsart stillschweigend
+    // 'pocket' - beim Lauf darf das nicht passieren, denn eine Zielzone
+    // gibt es hier nie.
+    expect(effectiveMode(s.scoring, true)).toBe('run')
+    expect(needsCueBallEnd(s)).toBe(false)
+    expect(needsTouch(s)).toBe(false)
+    expect(needsSeparated(s)).toBe(false)
+    expect(needsRunLength(s)).toBe(true)
+    // Eine Trefferquote ueber Laeufe waere der Anteil der Laeufe, in denen
+    // ueberhaupt ein Ball fiel - keine Auskunft, die jemand sucht.
+    expect(pocketCounts(s)).toBe(false)
+    // Die Tasche bleibt die Ansage des ersten Balls.
+    expect(pocketIsAim(s)).toBe(true)
+  })
+
+  it('rechnet die Punkte anteilig zur Zielmarke und deckelt sie', () => {
+    const s = laufStoss(12)
+    const punkte = (balls: number) =>
+      attemptPoints(s.scoring, { pocketed: false, scratch: false, cueBallEnd: null, balls })
+    expect(punkte(0)).toBe(0)
+    // Ein voller Durchgang der Sechs-Ball-Uebung: die Haelfte.
+    expect(punkte(6)).toBe(5)
+    expect(punkte(10)).toBe(8)
+    expect(punkte(12)).toBe(MAX_POINTS)
+    // Endlos heisst: es kann weitergehen. Ohne Deckel hoebe ein einziger
+    // langer Lauf eine ganze Einheit ueber 100 Prozent.
+    expect(punkte(40)).toBe(MAX_POINTS)
+  })
+
+  it('nimmt die Zielmarke der Uebung, sonst die Vorgabe', () => {
+    expect(runTarget(laufStoss().scoring)).toBe(DEFAULT_RUN_TARGET)
+    expect(runTarget(laufStoss(6).scoring)).toBe(6)
+    // Unsinnige Werte fallen auf die Vorgabe zurueck, statt durch Null zu
+    // teilen oder Punkte zu verschenken.
+    expect(runTarget({ ...laufStoss().scoring, runTarget: 0 })).toBe(DEFAULT_RUN_TARGET)
+    expect(runPoints(3, 6)).toBe(5)
+    expect(runPoints(-2, 6)).toBe(0)
+  })
+
+  it('loescht einen Lauf nicht wegen eines Kratzers', () => {
+    // Ein Kratzer beendet den Lauf, er nimmt ihn nicht zurueck: Wer sieben
+    // Baelle legt und beim achten den Weissen versenkt, hat sieben
+    // gespielt. Bei jeder anderen Wertungsart ist der Versuch damit
+    // vergeben - dort misst ein Versuch einen einzelnen Stoss.
+    const s = laufStoss(12)
+    expect(
+      attemptPoints(s.scoring, { pocketed: false, scratch: true, cueBallEnd: null, balls: 6 }),
+    ).toBe(5)
+  })
+
+  it('zaehlt eine nicht erfasste Serie wie null', () => {
+    // Bei Beruehrung und Cluster gibt es einen vertretbaren Vorgabewert.
+    // Hier waere jede Zahl geraten.
+    const s = laufStoss(12)
+    expect(attemptPoints(s.scoring, { pocketed: false, scratch: false, cueBallEnd: null })).toBe(0)
+  })
+
+  it('schreibt die Serienlaenge nur mit, wo sie erfasst wurde', () => {
+    const s = laufStoss(12)
+    const ohne = buildAttempt(s, 0, { pocketed: false, scratch: false, cueBallEnd: null })
+    expect('balls' in ohne).toBe(false)
+    const mit = buildAttempt(s, 1, {
+      pocketed: false,
+      scratch: false,
+      cueBallEnd: null,
+      balls: 9,
+    })
+    expect(mit.balls).toBe(9)
+    expect(mit.points).toBe(8)
+  })
+
+  it('nennt den laengsten Lauf und alle Baelle zusammen', () => {
+    const s = laufStoss(12)
+    const laeufe = [4, 11, 7].map((balls, i) =>
+      buildAttempt(s, i, { pocketed: false, scratch: false, cueBallEnd: null, balls }),
+    )
+    expect(longestRun(laeufe)).toBe(11)
+    expect(totalRunBalls(laeufe)).toBe(22)
+    // Versuche ohne erfasste Serie zaehlen nicht mit.
+    expect(longestRun([attempt(0, 5)])).toBe(0)
   })
 })

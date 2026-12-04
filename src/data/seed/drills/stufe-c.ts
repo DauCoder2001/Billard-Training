@@ -445,4 +445,51 @@ export const STUFE_C: DrillSpec[] = [
     coachNotes:
       'Der Prüfstein für den Stoß. Wer hier daneben liegt, trifft nicht die Tasche, sondern hat eine krumme Stoßbewegung.',
   },
+  {
+    slug: 'endloser-lauf',
+    level: 'C',
+    since: 15,
+    name: 'Der endlose Lauf',
+    description:
+      'Sechs Bälle in zwei Reihen, der Reihe nach gespielt. Gezählt wird, wie viele am Stück fallen.',
+    // Die sechs Baelle liegen auf dem Diamantraster, abwechselnd auf der
+    // einen und der anderen Reihe: y = 12,5 und y = 37,5 sind die beiden
+    // ersten Diamantlinien, je 12,5 Zoll von ihrer Langbande. Von Ball zu
+    // Ball sind es 12,5 Zoll der Laenge nach und 25 quer - also 28 Zoll
+    // Weg, jedes Mal ueber den Tisch. Das ist der Sinn des Aufbaus: Wer
+    // die Reihe spielt, muss sechsmal die Seite wechseln und kann nie
+    // gerade stehenbleiben.
+    //
+    // Weiter nach innen gelegt (Richtung y = 25) wird die Uebung schwerer,
+    // weil die Baelle sich gegenseitig in den Weg kommen. Das steht als
+    // Steigerung im Hinweis und nicht als zweite Uebung: derselbe Aufbau
+    // mit einem Regler ist keine neue Aufgabe (siehe ANDERE_SEITE).
+    object: { x: 25, y: 12.5 },
+    pocket: 'bl',
+    cut: 25,
+    dist: 26,
+    extras: [
+      { number: 2, x: 37.5, y: 37.5, kind: 'object' },
+      { number: 3, x: 50, y: 12.5, kind: 'object' },
+      { number: 4, x: 62.5, y: 37.5, kind: 'object' },
+      { number: 5, x: 75, y: 12.5, kind: 'object' },
+      { number: 6, x: 87.5, y: 37.5, kind: 'object' },
+    ],
+    mode: 'run',
+    // Zwoelf sind zwei volle Durchgaenge. Ein Durchgang ohne Fehler sind
+    // damit 50 Prozent, sieben bis acht Baelle 60, zehn 80 - die Leiter
+    // steht in scoring.ts bei DEFAULT_RUN_TARGET.
+    runTarget: 12,
+    skills: ['position', 'cut'],
+    shotType: 'position',
+    difficulty: 7,
+    speed: 1.25,
+    coachNotes:
+      'Nicht auf den schönsten Winkel spielen, sondern auf den, der sicher zu erreichen ist – ' +
+      'der perfekte liegt meist hinter einem anderen Ball. Den Punkt an der letzten Bande wählen: ' +
+      'er entscheidet, mit welchem Winkel der Weiße ankommt. Nie gerade stehenbleiben. ' +
+      'Nach der 6 die sechs Bälle neu auflegen und weiterspielen – die Übung hört erst beim Fehler auf. ' +
+      'Wenn sie zu leicht wird: die Bälle näher zur Mitte legen, dann stehen sie sich gegenseitig im Weg. ' +
+      'Für eine Einheit reichen wenige Durchgänge – jeder ist ein ganzer Lauf.',
+  },
 ]

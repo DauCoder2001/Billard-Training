@@ -4,7 +4,16 @@ import { useMemo } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useActivePlayer } from '@/app/store'
 import { useSession, useSessions, useShot } from '@/data/hooks'
-import { MAX_POINTS, hasObjectBall, pocketCounts, pocketRate, scratchRate } from '@/domain/scoring'
+import {
+  MAX_POINTS,
+  hasObjectBall,
+  longestRun,
+  pocketCounts,
+  pocketRate,
+  scratchRate,
+  shotMode,
+  totalRunBalls,
+} from '@/domain/scoring'
 import { plural } from '@/domain/text'
 import { SESSION_ATTEMPTS } from '@/domain/types'
 import { ProficiencyBadge, Stat } from '@/ui/bits'
@@ -60,7 +69,12 @@ export function SessionSummaryPage() {
   // schlechtes Ergebnis, obwohl sie die Aufgabe ist. Dann steht dort ein
   // Strich mit dem Grund daneben.
   const zaehltEinlochen = pocketCounts(shot)
-  const grund = hasObjectBall(shot) ? 'Einlochen zählt nicht' : 'nichts einzulochen'
+  const lauf = shotMode(shot) === 'run'
+  const grund = !hasObjectBall(shot)
+    ? 'nichts einzulochen'
+    : lauf
+      ? 'gezählt wird die Serie'
+      : 'Einlochen zählt nicht'
   const previous = history.filter((s) => s.id !== session.id).slice(-1)[0]
   const delta = previous ? session.score - previous.score : null
   const points = session.results.reduce((a, r) => a + r.points, 0)
@@ -92,12 +106,31 @@ export function SessionSummaryPage() {
           }
         />
         <Stat label="Punkte" value={`${points} / ${session.results.length * MAX_POINTS}`} />
-        <Stat
-          label="Trefferquote"
-          value={zaehltEinlochen ? `${pocketRate(session.results).toFixed(0)} %` : '–'}
-          hint={zaehltEinlochen ? undefined : grund}
-        />
-        <Stat label="Kratzer" value={`${scratchRate(session.results).toFixed(0)} %`} />
+        {/* Bei einem Lauf sagen Trefferquote und Kratzerquote nichts: Ein
+            Versuch ist dort kein Ball, sondern eine Serie, und ein Kratzer
+            wird gar nicht erfasst - er beendet den Lauf wie ein Fehlstoss.
+            An ihrer Stelle stehen die beiden Zahlen, die der Spieler sucht. */}
+        {lauf ? (
+          <>
+            <Stat
+              label="Längster Lauf"
+              value={plural(longestRun(session.results), 'Ball', 'Bälle')}
+            />
+            <Stat
+              label="Bälle gesamt"
+              value={plural(totalRunBalls(session.results), 'Ball', 'Bälle')}
+            />
+          </>
+        ) : (
+          <>
+            <Stat
+              label="Trefferquote"
+              value={zaehltEinlochen ? `${pocketRate(session.results).toFixed(0)} %` : '–'}
+              hint={zaehltEinlochen ? undefined : grund}
+            />
+            <Stat label="Kratzer" value={`${scratchRate(session.results).toFixed(0)} %`} />
+          </>
+        )}
       </div>
 
       <div className="card stack">

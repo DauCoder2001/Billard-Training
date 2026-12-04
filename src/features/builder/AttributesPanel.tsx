@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { POCKET_BY_ID } from '@/domain/geometry'
-import { hasObjectBall, orderedThresholds } from '@/domain/scoring'
+import { hasObjectBall, orderedThresholds, runTarget } from '@/domain/scoring'
 import { computeCutAngle } from '@/domain/shot'
 import { SPEED_MAX, SPEED_MIN, SPEED_STEP, speedLabel, speedName } from '@/domain/tempo'
 import {
@@ -32,6 +32,7 @@ const SCORING_LABELS: Record<ScoringMode, string> = {
   position: 'Nur Position des Weißen',
   'pocket+position': 'Einlochen und Position',
   'pocket+breakout': 'Einlochen und Cluster öffnen',
+  run: 'Serie: Bälle am Stück',
 }
 
 export function AttributesPanel() {
@@ -256,6 +257,32 @@ export function AttributesPanel() {
                 </select>
               </div>
 
+              {/* Die Zielmarke gehoert nur zur Serie. Sie steht nicht in
+                  jedem Stoss: fehlt sie, gilt die Vorgabe aus scoring.ts -
+                  ein Feld mehr in jedem Stoss aenderte den Fingerabdruck
+                  jeder mitgelieferten Uebung (seedStamp.ts). */}
+              {scoring.mode === 'run' && (
+                <>
+                  <Range
+                    label={`Volle Punktzahl ab ${runTarget(scoring)} Bällen am Stück`}
+                    value={runTarget(scoring)}
+                    min={2}
+                    max={30}
+                    onStart={beginChange}
+                    onChange={(runTargetNeu) =>
+                      apply((s) => ({
+                        ...s,
+                        scoring: { ...s.scoring, runTarget: runTargetNeu },
+                      }))
+                    }
+                  />
+                  <p className="small muted">
+                    Ein Versuch ist ein ganzer Lauf: gespielt wird, bis ein Ball danebengeht.
+                    Gezählt wird, wie viele vorher gefallen sind.
+                  </p>
+                </>
+              )}
+
               {scoring.targetZone ? (
                 <>
                   <Range
@@ -286,9 +313,11 @@ export function AttributesPanel() {
                 </>
               ) : (
                 <p className="small muted">
-                  {hatObjektball
-                    ? 'Ohne Zielzone zählt nur das Einlochen. Zielzone im Werkzeug links setzen.'
-                    : 'Ohne Objektball und ohne Zielzone gibt es nichts zu bewerten – das Training nimmt diese Übung nicht an. Zielzone im Werkzeug links setzen.'}
+                  {scoring.mode === 'run'
+                    ? 'Bei der Serie wird keine Zone gewertet – weder Ziel- noch Sperrzone. Der Weiße bleibt innerhalb eines Laufs mehrfach liegen, und keine dieser Lagen ist die eine, an der sich der Versuch misst.'
+                    : hatObjektball
+                      ? 'Ohne Zielzone zählt nur das Einlochen. Zielzone im Werkzeug links setzen.'
+                      : 'Ohne Objektball und ohne Zielzone gibt es nichts zu bewerten – das Training nimmt diese Übung nicht an. Zielzone im Werkzeug links setzen.'}
                 </p>
               )}
 
@@ -322,7 +351,7 @@ export function AttributesPanel() {
                     Sperrzone entfernen
                   </button>
                 </>
-              ) : (
+              ) : scoring.mode === 'run' ? null : (
                 <p className="small muted">
                   Eine Sperrzone kostet den ganzen Versuch, wenn der Weiße darin liegen bleibt –
                   auch bei gefallenem Ball. Im Werkzeug links setzen.
