@@ -151,6 +151,21 @@ export interface DrillSpec {
   cut: number
   /** Abstand des Weissen vom Geisterball in Zoll. */
   dist: number
+  /**
+   * Zielpunkt in der Taschenmuendung, -1 bis 1 (0 = Mitte). Geht als
+   * `target.cheat` in den Stoss ein und bestimmt zugleich, worauf der
+   * Objektball gerechnet wird.
+   *
+   * Gebraucht wird das fuer einen Ball, der an der Langbande festliegt: Auf
+   * die Mitte der Eckmuendung gerechnet faellt die Ziellinie leicht vom
+   * Rand weg (die Mitte liegt 0,47 Zoll unter der Ballmitte an der Bande),
+   * und der Geisterball kaeme dadurch 0,03 bis 0,10 Zoll ausserhalb der
+   * Spielflaeche zu liegen - der Stoss waere nicht zu spielen. Auf die
+   * bandenseitige Backe gezielt geht er auf. Das ist keine Ausweichloesung,
+   * sondern die Art, wie ein Bandenball gespielt wird: an der Bande entlang
+   * in die nahe Backe.
+   */
+  cheat?: number
   side?: 1 | -1
   /** Bande, ueber die der Objektball laeuft (Bandenball). */
   bankRail?: RailSide
@@ -230,7 +245,8 @@ export interface DrillSpec {
 
 export function buildDrill(spec: DrillSpec): Shot {
   const pocket = POCKET_BY_ID[spec.pocket]
-  const pocketAim = pocketAimPoint(pocket, 0)
+  const cheat = spec.cheat ?? 0
+  const pocketAim = pocketAimPoint(pocket, cheat)
   const side = spec.side ?? 1
 
   const object = clampBall(spec.object)
@@ -395,7 +411,7 @@ export function buildDrill(spec: DrillSpec): Shot {
     description: spec.description,
     balls,
     paths,
-    target: { pocketId: spec.pocket, cheat: 0 },
+    target: { pocketId: spec.pocket, cheat },
     attributes: {
       shotType: spec.shotType,
       cutAngle: spec.cut,

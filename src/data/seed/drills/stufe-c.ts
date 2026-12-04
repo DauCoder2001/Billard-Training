@@ -489,4 +489,52 @@ export const STUFE_C: DrillSpec[] = [
       'der Weiße braucht auf den nächsten Ball einen Winkel. Nach der 6 neu auflegen und ' +
       'weiterspielen: die Übung endet erst beim Fehler. Zu leicht? Mehr Bälle nach innen legen.',
   },
+  {
+    slug: 'sechs-an-der-bande',
+    level: 'C',
+    since: 17,
+    name: 'Sechs Bandenbälle, der Reihe nach',
+    description: 'Alle sechs liegen fest an einer Langbande. 1 bis 6 in einem Lauf.',
+    // Je drei Baelle an den beiden Langbanden, festgelegt an der Bande
+    // (Ballmitte 1,125 Zoll von der Bande - naeher kommt sie nicht). Auf
+    // dem Diamantraster: oben 12,5 / 25 / 37,5, unten 62,5 / 75 / 87,5.
+    //
+    // Die Nummern springen nach jedem Ball auf die andere Bande und in die
+    // andere Tischhaelfte: 1 oben links, 2 unten rechts, 3 oben, 4 unten,
+    // 5 oben, 6 unten. Der Weisse muss also jedes Mal quer ueber den Tisch
+    // und findet dort eine Lage, aus der ein Bandenball ueberhaupt zu
+    // spielen ist.
+    object: { x: 12.5, y: 48.875 },
+    pocket: 'tl',
+    // Auf die bandenseitige Backe gezielt, nicht auf die Mitte der
+    // Muendung. Anders geht ein Ball, der an der Langbande festliegt, in
+    // diesem Modell nicht in die Ecke: gerechnet kaeme der Geisterball 0,10
+    // Zoll ausserhalb der Spielflaeche zu liegen (bei Ball 3 0,05, bei Ball
+    // 5 0,03). Siehe DrillSpec.cheat in build.ts.
+    cheat: -0.8,
+    cut: 30,
+    dist: 28,
+    side: -1,
+    extras: [
+      { number: 2, x: 87.5, y: 1.125, kind: 'object' },
+      { number: 3, x: 25, y: 48.875, kind: 'object' },
+      { number: 4, x: 75, y: 1.125, kind: 'object' },
+      { number: 5, x: 37.5, y: 48.875, kind: 'object' },
+      { number: 6, x: 62.5, y: 1.125, kind: 'object' },
+    ],
+    mode: 'run',
+    // Sechs Baelle, sechs Punkte je Ball mehr: der fehlerfreie Durchgang
+    // ist die volle Punktzahl. Anders als beim endlosen Lauf hoert die
+    // Uebung nach der 6 auf.
+    runTarget: 6,
+    skills: ['rail', 'cut', 'position'],
+    shotType: 'cut',
+    difficulty: 8,
+    speed: 1.25,
+    coachNotes:
+      'Start mit Ball in Hand. An der Bande verzeiht kein Ball einen Fehler in der Dicke – ' +
+      'zu dünn, und er läuft die Bande entlang statt in die Tasche. Der nächste Ball liegt ' +
+      'immer an der anderen Bande: den Weißen schon beim Stoß dorthin schicken. ' +
+      'Zu leicht? Alle sechs eine Kugelbreite von der Bande weglegen.',
+  },
 ]

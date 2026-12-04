@@ -6,6 +6,33 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.24.0 – 04.12.2026
+
+**Neue Übung: „Sechs Bandenbälle, der Reihe nach" (Stufe C).** Alle sechs
+Bälle liegen fest an einer Langbande, je drei oben und unten – oben auf
+12,5 / 25 / 37,5, unten auf 62,5 / 75 / 87,5. Gespielt wird 1 bis 6 in
+einem Lauf, Start mit Ball in Hand. Die Nummern springen nach jedem Ball
+auf die andere Bande **und** in die andere Tischhälfte: der Weiße muss
+jedes Mal quer über den Tisch und dort so ankommen, dass der nächste
+Bandenball überhaupt zu spielen ist. Gewertet wird wie beim endlosen
+Lauf die Länge der Serie, volle Punktzahl bei sechs Bällen. Als
+Steigerung steht im Hinweis, alle sechs eine Kugelbreite von der Bande
+wegzulegen.
+
+**Ein Ball an der Bande braucht die Backe, nicht die Taschenmitte.** Auf
+die Mitte der Eckmündung gerechnet ist ein Ball, der an der Langbande
+festliegt, überhaupt nicht in die Ecke zu spielen: Die Mündungsmitte
+liegt 0,47 Zoll unterhalb der Ballmitte, die Ziellinie fällt also leicht
+vom Rand weg, und der Geisterball käme 0,03 bis 0,10 Zoll außerhalb der
+Spielfläche zu liegen. Übungen können den Zielpunkt in der Mündung
+deshalb jetzt selbst angeben (`cheat` in `build.ts`, im Baukasten seit
+jeher als Regler „Tasche anschneiden"). Das ist keine Ausweichlösung,
+sondern die Art, wie ein Bandenball gespielt wird: an der Bande entlang
+in die nahe Backe. Die neue Übung zielt auf -0,8, alle übrigen bleiben
+bei 0 – ihre Fingerabdrücke ändern sich nicht.
+
+Die Sammlung steht damit auf **17** und bei **40 Übungen**.
+
 ## 0.23.2 – 04.12.2026
 
 **Die Korrektur von 0.23.1 kam auf dem Gerät nicht an.** Die Übung lag

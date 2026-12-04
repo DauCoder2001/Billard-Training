@@ -250,9 +250,13 @@ describe('mitgelieferte Uebungen', () => {
     //
     // 0.23.0 bringt "Der endlose Lauf" in die Stufe C: sechs Baelle in
     // fester Reihenfolge, gewertet wird die Laenge der Serie.
+    //
+    // 0.24.0 bringt "Sechs Bandenbaelle, der Reihe nach" dazu, ebenfalls in
+    // Stufe C: wieder eine Serie, diesmal mit sechs Baellen an den
+    // Langbanden.
     const zahl = (l: Level) => shots.filter((s) => s.level === l).length
-    expect(LEVELS.map(zahl)).toEqual([21, 5, 13, 0])
-    expect(shots).toHaveLength(39)
+    expect(LEVELS.map(zahl)).toEqual([21, 5, 14, 0])
+    expect(shots).toHaveLength(40)
   })
 
   it('haelt die Schwierigkeit der Stufe A im vorgesehenen Band', () => {
@@ -372,7 +376,7 @@ describe('mitgelieferte Uebungen', () => {
     expect(pocketCounts(safe)).toBe(false)
   })
 
-  it('kennt genau drei Uebungen, bei denen das Einlochen keine Punkte gibt', () => {
+  it('kennt genau vier Uebungen, bei denen das Einlochen keine Punkte gibt', () => {
     // Die Sonderwertungen sind fuer die Safe, den Kick und den Lauf
     // gedacht. Kaeme eine davon bei einer Uebung dazu, die eigentlich
     // einlochen will, waere das kein neues Feld, sondern ein Fehler im
@@ -386,6 +390,7 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-kick-eine-bande: contact',
       'builtin-safe-hinter-ball: position',
       'builtin-endloser-lauf: run',
+      'builtin-sechs-an-der-bande: run',
     ])
   })
 
@@ -511,6 +516,8 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-lange-gerade': '51cfaee6',
       // Neu in 0.23.0, Aufbau berichtigt in 0.23.1.
       'builtin-endloser-lauf': '1795d0f7',
+      // Neu in 0.24.0.
+      'builtin-sechs-an-der-bande': '60d95628',
     }
     expect(Object.fromEntries(shots.map((s) => [s.id, s.seedStamp]))).toEqual(erwartet)
   })
@@ -877,7 +884,7 @@ describe('mitgelieferte Uebungen', () => {
     expect(seedIdsSince(SEED_VERSION).size).toBe(0)
     expect(seedIdsSince(0).size).toBe(shots.length)
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(15)
+    expect(neuMitDrei.size).toBe(16)
     expect([...neuMitDrei].every((id) => shots.some((s) => s.id === id))).toBe(true)
   })
 
@@ -939,5 +946,50 @@ describe('mitgelieferte Uebungen', () => {
     expect(shotMode(lauf)).toBe('run')
     expect(lauf.scoring.runTarget).toBe(12)
     expect(needsCueBallEnd(lauf)).toBe(false)
+  })
+
+  it('legt die sechs Bandenbaelle fest an die Langbanden, im Wechsel', () => {
+    // Auch hier ist der Aufbau die Uebung: alle sechs liegen an einer
+    // Langbande, so dicht wie eine Ballmitte ueberhaupt kommt (1,125 Zoll),
+    // und zwar oben auf 12,5 / 25 / 37,5 und unten auf 62,5 / 75 / 87,5.
+    // Die Nummern springen nach jedem Ball auf die andere Bande und in die
+    // andere Tischhaelfte.
+    const uebung = shots.find((s) => s.id === 'builtin-sechs-an-der-bande')
+    if (!uebung) throw new Error('Die sechs Bandenbaelle fehlen in der Sammlung')
+
+    const reihe = uebung.balls
+      .filter((b) => b.kind === 'object')
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    expect(reihe.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(reihe.map((b) => [b.x, b.y])).toEqual([
+      [12.5, 48.875],
+      [87.5, 1.125],
+      [25, 48.875],
+      [75, 1.125],
+      [37.5, 48.875],
+      [62.5, 1.125],
+    ])
+
+    // An der Bande heisst: die Ballmitte liegt genau einen Radius davor.
+    for (const b of reihe) {
+      const abstand = b.y > 25 ? TABLE.width - b.y : b.y
+      expect(`${b.number}: ${abstand}`).toBe(`${b.number}: ${TABLE.ballRadius}`)
+    }
+
+    // Jeder Stoss wechselt die Bande und die Tischhaelfte.
+    for (let i = 1; i < reihe.length; i++) {
+      expect(`${i}: oben ${reihe[i].y > 25}`).toBe(`${i}: oben ${!(reihe[i - 1].y > 25)}`)
+      expect(`${i}: rechts ${reihe[i].x > 50}`).toBe(`${i}: rechts ${!(reihe[i - 1].x > 50)}`)
+    }
+
+    // Sechs Baelle, sechs fuer die volle Punktzahl: der fehlerfreie
+    // Durchgang ist die 10.
+    expect(shotMode(uebung)).toBe('run')
+    expect(uebung.scoring.runTarget).toBe(6)
+
+    // Und der Grund, warum diese Uebung ueberhaupt rechnet: auf die Mitte
+    // der Eckmuendung gezielt laege der Geisterball ausserhalb der
+    // Spielflaeche (siehe DrillSpec.cheat).
+    expect(uebung.target.cheat).toBe(-0.8)
   })
 })

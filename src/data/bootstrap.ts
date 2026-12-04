@@ -96,8 +96,12 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    fuer immer die falsche Fassung: sechs Baelle in zwei Reihen laengs des
  *    Tisches statt je drei an den beiden Enden. Das sind andere Baelle auf
  *    dem Tisch, dazu ein anderer Name und kuerzere Texte.
+ * 17: "Sechs Bandenbälle, der Reihe nach" kommt dazu (0.24.0) - wieder eine
+ *    Serie, diesmal mit sechs Baellen, die an den Langbanden festliegen.
+ *    Ohne diese Erhoehung bekaeme sie niemand, der die App schon einmal
+ *    gestartet hat.
  */
-export const SEED_VERSION = 16
+export const SEED_VERSION = 17
 
 let running: Promise<void> | null = null
 
