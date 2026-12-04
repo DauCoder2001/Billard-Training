@@ -190,10 +190,27 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
               )}
             </g>
 
-            {/* Bandenkante entlang der Spielflaeche, an den Taschen auf Gehrung. */}
+            {/* Bandenkante entlang der Spielflaeche, an den Taschen auf
+                Gehrung. Die feine dunkle Linie ist der Schatten an der
+                Bandennase - ohne sie geht der Uebergang vom Tuch zur Bande
+                bei hellen Farben fast verloren. */}
             <g fill={cushionColor}>
               {CUSHIONS.map((seg, i) => (
                 <polygon key={i} points={cushionPoints(seg)} />
+              ))}
+            </g>
+            {/* Der Schatten an der Bandennase. Nur diese eine Kante: Tuch und
+                Bande trennen sich sonst kaum, und eine Linie rundherum
+                machte aus der Bande einen dunklen Rahmen. */}
+            <g stroke={markingColor} strokeWidth={0.18} opacity={0.45}>
+              {CUSHIONS.map((seg, i) => (
+                <line
+                  key={i}
+                  x1={seg.a.x}
+                  y1={flipY(seg.a.y)}
+                  x2={seg.b.x}
+                  y2={flipY(seg.b.y)}
+                />
               ))}
             </g>
 
@@ -270,24 +287,35 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
 
 /**
  * Ecktasche als gerundete Raute: ein um 45 Grad gedrehtes Quadrat um den
- * Tischeckpunkt. Seine dem Tisch zugewandte Seite liegt parallel zur
- * Muendung und ragt eine halbe Zoll darueber hinaus, damit die Tasche
- * zwischen den Backen offen wirkt statt buendig abzuschliessen.
+ * Tischeckpunkt. Seine dem Tisch zugewandte Seite ist genau die
+ * Muendungslinie zwischen den beiden Backen - die Tasche schneidet also die
+ * Tuchecke so weit ab, wie sie offen ist, und keinen Zoll weiter. Bis
+ * 0.24.1 ragte sie eine halbe Zoll darueber hinaus; das fiel nicht auf,
+ * solange die Bande darueber lag.
  */
 function CornerPocket({ pocket }: { pocket: Pocket }) {
   // jaws[0] liegt auf der Laengsbande, jaws[1] auf der Querbande - ihr
   // Schnittpunkt ist die Tischecke.
   const cx = pocket.jaws[1].x
   const cy = flipY(pocket.jaws[0].y)
-  const size = TABLE.cornerMouth + 0.5
+  const size = TABLE.cornerMouth + 2.5
+
+  // Gewachsen ist das Quadrat nur nach aussen: Seine Mitte rutscht um die
+  // halbe Zunahme aus der Ecke heraus, damit die dem Tuch zugewandte Kante
+  // die Muendungslinie bleibt. Sonst stuende die Tasche als kleine Raute in
+  // einer hellen Ecke - am Tisch reicht die Oeffnung bis unter die Bande.
+  const versatz = (size - TABLE.cornerMouth) / 2 / Math.SQRT2
+  const mx = cx - Math.sign(pocket.inward.x) * versatz
+  const my = cy + Math.sign(pocket.inward.y) * versatz
+
   return (
     <rect
-      x={cx - size / 2}
-      y={cy - size / 2}
+      x={mx - size / 2}
+      y={my - size / 2}
       width={size}
       height={size}
       rx={1.2}
-      transform={`rotate(45 ${cx} ${cy})`}
+      transform={`rotate(45 ${mx} ${my})`}
     />
   )
 }

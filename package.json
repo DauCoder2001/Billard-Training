@@ -1,7 +1,7 @@
 {
   "name": "billard-training",
   "private": true,
-  "version": "0.25.0",
+  "version": "0.25.1",
   "license": "MIT",
   "author": "Matthias Haas",
   "type": "module",

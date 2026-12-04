@@ -87,6 +87,47 @@ describe('Der gezeichnete Tisch', () => {
     expect(zuNah).toEqual([])
   })
 
+  it('haelt die Taschen hinter der Muendungslinie', () => {
+    // Eine Tasche darf das Tuch nur dort anschneiden, wo sie offen ist: an
+    // der Ecke zwischen ihren beiden Backen. Die Mitteltasche schneidet gar
+    // nichts an - ihre Muendung liegt auf der Bandenlinie.
+    //
+    // Bis 0.24.1 lag das Loch der Mitteltasche 1,6 Zoll im Tuch und die
+    // Ecktasche eine halbe Zoll ueber ihrer Muendung. Verdeckt hat das die
+    // Bande, solange sie nach innen gezeichnet wurde.
+    const { container } = render(<TableSvg />)
+
+    const mitte = [...container.querySelectorAll('circle')].filter(
+      (c) => Number(c.getAttribute('r')) === TABLE.sideMouth / 2,
+    )
+    expect(mitte.length).toBe(2)
+    for (const c of mitte) {
+      const cy = Number(c.getAttribute('cy'))
+      const r = Number(c.getAttribute('r'))
+      const oben = cy < TABLE.width / 2
+      // Die dem Tuch zugewandte Kante des Kreises liegt genau auf der
+      // Bandenlinie - sie beruehrt sie, mehr nicht.
+      expect(oben ? cy + r : cy - r).toBeCloseTo(oben ? 0 : TABLE.width, 9)
+    }
+
+    // Die Ecktasche ist ein um 45 Grad gedrehtes Quadrat. Es reicht nach
+    // aussen bis unter die Bande, seine dem Tuch zugewandte Kante liegt
+    // aber genau auf der Muendungslinie zwischen den beiden Backen - und
+    // die hat von der Tischecke den Abstand cornerMouth / 2.
+    const ecken = [...container.querySelectorAll('rect')].filter(
+      (r) => r.getAttribute('rx') === '1.2',
+    )
+    expect(ecken.length).toBe(4)
+    for (const e of ecken) {
+      const seite = Number(e.getAttribute('width'))
+      const mx = Number(e.getAttribute('x')) + seite / 2
+      const my = Number(e.getAttribute('y')) + seite / 2
+      const ex = mx < TABLE.length / 2 ? 0 : TABLE.length
+      const ey = my < TABLE.width / 2 ? 0 : TABLE.width
+      expect(seite / 2 - Math.hypot(mx - ex, my - ey)).toBeCloseTo(TABLE.cornerMouth / 2, 9)
+    }
+  })
+
   it('setzt die Diamanten in den Bandenspiegel, nicht auf das Tuch', () => {
     // Die Norm verlangt 70 bis 90 mm von der Bandeninnenkante, das sind
     // 2,76 bis 3,54 Zoll. Gezeichnet werden 3 Zoll (76 mm).

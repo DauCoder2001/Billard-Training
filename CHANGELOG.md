@@ -6,6 +6,37 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.25.1 – 04.12.2026
+
+**Die Taschen lagen auf dem Tuch.** Seit die Bande nach außen gezeichnet
+wird, deckt sie die Taschen nicht mehr zu – und damit wurde sichtbar, dass
+beide zu weit in die Spielfläche ragten. Nachgemessen an der
+Vorlagengrafik: dort endet die Mitteltasche genau an der Bandenlinie und
+die Ecktasche schneidet die Tuchecke nur so weit an, wie ihre Mündung
+breit ist. In der App war es anders:
+
+- **Mitteltasche:** Das gezeichnete Loch saß 1 Zoll hinter der Bandenlinie
+  bei 2,6 Zoll Radius – es ragte also 1,6 Zoll ins Tuch. Jetzt liegt sein
+  Mittelpunkt eine halbe Mündungsbreite dahinter und es berührt die
+  Bandenlinie, mehr nicht.
+- **Ecktasche:** Die Raute ragte eine halbe Zoll über ihre Mündung hinaus.
+  Jetzt ist ihre dem Tuch zugewandte Kante genau die Mündungslinie zwischen
+  den beiden Backen. Dafür reicht sie weiter nach außen, bis unter die
+  Bande – vorher stand sie als kleine Raute in einer hellen Ecke, am Tisch
+  reicht die Öffnung aber hinter die Bande.
+
+**Der Schatten an der Bandennase.** Eine feine dunkle Linie auf der
+Bandenlinie, wie in der Vorlage. Ohne sie gehen Tuch und Bande bei hellen
+Farben ineinander über.
+
+**Gemessen statt geschätzt:** Die Vorlagengrafik wurde Pixel für Pixel
+ausgewertet – Bandenbreite 1,05 Zoll (App: 1,14), Bandenspiegel 3,95 Zoll
+bis zum Diamanten-Ende (App: 3,54), Diamanten 3,07 Zoll von der Nase
+(App: 3,0), Mitteltasche ohne Überstand (App jetzt ebenso).
+
+**Innen:** eine weitere Prüfung in `TableSvg.test.tsx` hält die Taschen
+hinter der Mündungslinie fest.
+
 ## 0.25.0 – 04.12.2026
 
 **Feinere Rasterweite im Baukasten.** Zur Auswahl steht jetzt auch

@@ -107,8 +107,13 @@ function sidePocket(id: PocketId, label: string, cx: number, cy: number): Pocket
     center: { x: cx, y: cy },
     along: { x: 1, y: 0 },
     inward: { x: 0, y: sy },
-    hole: { x: cx, y: cy - sy * 1.0 },
-    holeRadius: 2.6,
+    // Das gezeichnete Loch liegt **hinter** der Muendung, nicht auf dem
+    // Tuch: Der Kreis beruehrt die Bandenlinie von aussen und ist so breit
+    // wie die Muendung. Bis 0.24.1 lag seine Mitte nur 1 Zoll dahinter, er
+    // ragte also 1,6 Zoll in die Spielflaeche - sichtbar wurde das erst,
+    // als die Bande nach aussen rueckte und ihn nicht mehr verdeckte.
+    hole: { x: cx, y: cy - sy * (TABLE.sideMouth / 2) },
+    holeRadius: TABLE.sideMouth / 2,
   }
 }
 
