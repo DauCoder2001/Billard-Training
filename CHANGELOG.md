@@ -6,6 +6,29 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.25.3 – 05.12.2026
+
+**Ein Ball an der Bande liegt jetzt sichtbar an der Bande.** Bisher lag
+die Bande als 1,35 Zoll breiter Streifen auf der Spielfläche, und ein Ball
+an der Bande verschwand zu 1,35 von 2,25 Zoll darunter – Ball 3 der
+Karambolage und alle sechs Bälle in „Sechs Bandenbälle, der Reihe nach"
+sahen aus, als lägen sie in der Bande. An den Übungen war nichts falsch:
+Diese Bälle liegen mit ihrem Rand genau an der Bandennase.
+
+Jetzt liegt die Bande **neben** der Spielfläche, so wie am echten Tisch,
+wo die 254 × 127 cm zwischen den Bandennasen gemessen werden. Sie ist so
+breit wie das Bandengummi im Profil K-55 (26,2 mm, 1,03 Zoll). Taschen,
+Diamanten und Holzrahmen rücken um dieselbe Breite nach außen; der Tisch
+wird im Bild dadurch etwas größer, sieht aber aus wie bisher: Die Bande
+läuft mit derselben Abschrägung in die Taschen, und ihre Enden hören am
+Rand der Taschen auf. Die Ecktasche ist zwischen den Bandennasen 4,5 Zoll
+weit, die Diamanten sitzen 90 mm hinter der Nase. Die Mitteltasche bleibt
+gezeichnet, wie sie war.
+
+Bälle, Wege, Zielpunkte und Wertungen ändern sich nicht. Eine neue
+Prüfung hält fest, dass die Bande nirgends auf der Spielfläche und
+nirgends in einer Tasche liegt.
+
 ## 0.25.2 – 04.12.2026
 
 **Die Tischzeichnung ist wieder die von 0.24.0.** `TableSvg.tsx` und

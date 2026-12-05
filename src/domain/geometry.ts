@@ -12,8 +12,15 @@ export const TABLE = {
   length: 100,
   /** Breite der Spielflaeche in Zoll. */
   width: 50,
-  /** Sichtbare Bandenbreite im Diagramm. */
+  /** Breite des Holzrahmens im Diagramm, hinter der Bande. */
   rail: 5,
+  /**
+   * Breite der Bande von oben gesehen, von der Nase bis zum Holz: das
+   * Bandengummi im Profil K-55 ist 26,2 mm tief. Die Bande liegt neben der
+   * Spielflaeche, denn die 100 x 50 Zoll gelten zwischen den Bandennasen.
+   * Ein Ball an der Bande beruehrt mit seinem Rand genau die Nase.
+   */
+  cushion: 1.03,
   ballRadius: 1.125,
   ballDiameter: 2.25,
   /** Muendungsbreite der Eckentaschen. */
@@ -41,11 +48,11 @@ export const TABLE = {
   centerSpot: { x: 50, y: 25 } as Point,
 } as const
 
-/** Groesse des Diagramms inklusive Banden. */
+/** Groesse des Diagramms: die Spielflaeche, rundherum Bande und Holzrahmen. */
 export const DIAGRAM = {
-  width: TABLE.length + 2 * TABLE.rail,
-  height: TABLE.width + 2 * TABLE.rail,
-  offset: TABLE.rail,
+  width: TABLE.length + 2 * (TABLE.cushion + TABLE.rail),
+  height: TABLE.width + 2 * (TABLE.cushion + TABLE.rail),
+  offset: TABLE.cushion + TABLE.rail,
 } as const
 
 export interface Pocket {

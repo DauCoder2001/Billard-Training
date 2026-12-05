@@ -8,8 +8,14 @@ import type { Markings, Point } from '@/domain/types'
 import { contrastInk, shade } from './colors'
 import { OrientationContext, flipY, rotationFor, viewBoxFor, type Orientation } from './space'
 
-/** Breite der sichtbaren Bandenkante am Tuchrand. */
-const CUSHION = 1.35
+/**
+ * Breite der Bande. Sie liegt neben der Spielflaeche, nicht auf ihr: Bis
+ * 0.25.2 lag ein 1,35 Zoll breiter Streifen auf dem Tuch, und ein Ball an
+ * der Bande verschwand zu 1,35 von 2,25 Zoll darunter. Taschen, Diamanten
+ * und Rahmen ruecken um dieselbe Breite nach aussen, damit Bande und
+ * Taschen so zueinander stehen wie zuvor.
+ */
+const CUSHION = TABLE.cushion
 
 /**
  * Das ruhige Bild eines festen Diagramms: ein Tisch mit seinen eigenen
@@ -32,6 +38,9 @@ interface CushionSegment {
   b: Point
   /** Einheitsvektor in den Tisch hinein. */
   n: Point
+  /** Liegt das Ende an einer Ecktasche (sonst an einer Mitteltasche)? */
+  aCorner: boolean
+  bCorner: boolean
 }
 
 /**
@@ -41,18 +50,21 @@ interface CushionSegment {
  * jaws[0] liegt an der Laengsbande, jaws[1] an der Kurzbande.
  */
 const CUSHIONS: CushionSegment[] = [
-  { a: POCKET_BY_ID.bl.jaws[0], b: POCKET_BY_ID.bm.jaws[0], n: { x: 0, y: 1 } },
-  { a: POCKET_BY_ID.bm.jaws[1], b: POCKET_BY_ID.br.jaws[0], n: { x: 0, y: 1 } },
-  { a: POCKET_BY_ID.tl.jaws[0], b: POCKET_BY_ID.tm.jaws[0], n: { x: 0, y: -1 } },
-  { a: POCKET_BY_ID.tm.jaws[1], b: POCKET_BY_ID.tr.jaws[0], n: { x: 0, y: -1 } },
-  { a: POCKET_BY_ID.bl.jaws[1], b: POCKET_BY_ID.tl.jaws[1], n: { x: 1, y: 0 } },
-  { a: POCKET_BY_ID.br.jaws[1], b: POCKET_BY_ID.tr.jaws[1], n: { x: -1, y: 0 } },
+  { a: POCKET_BY_ID.bl.jaws[0], b: POCKET_BY_ID.bm.jaws[0], n: { x: 0, y: 1 }, aCorner: true, bCorner: false },
+  { a: POCKET_BY_ID.bm.jaws[1], b: POCKET_BY_ID.br.jaws[0], n: { x: 0, y: 1 }, aCorner: false, bCorner: true },
+  { a: POCKET_BY_ID.tl.jaws[0], b: POCKET_BY_ID.tm.jaws[0], n: { x: 0, y: -1 }, aCorner: true, bCorner: false },
+  { a: POCKET_BY_ID.tm.jaws[1], b: POCKET_BY_ID.tr.jaws[0], n: { x: 0, y: -1 }, aCorner: false, bCorner: true },
+  { a: POCKET_BY_ID.bl.jaws[1], b: POCKET_BY_ID.tl.jaws[1], n: { x: 1, y: 0 }, aCorner: true, bCorner: true },
+  { a: POCKET_BY_ID.br.jaws[1], b: POCKET_BY_ID.tr.jaws[1], n: { x: -1, y: 0 }, aCorner: true, bCorner: true },
 ]
 
 /**
- * Viereck eines Bandenstuecks: aussen auf der Bandenlinie, innen um die
- * Bandenbreite versetzt und an beiden Enden um dasselbe Mass eingezogen.
- * Daraus ergibt sich die Gehrung, mit der die Bande in die Tasche laeuft.
+ * Viereck eines Bandenstuecks: die Nase auf der Bandenlinie, der Ruecken
+ * um die Bandenbreite nach aussen versetzt. Die Gehrung bleibt die alte -
+ * die Nase ist kuerzer als der Ruecken. An einer Ecktasche endet die Nase
+ * an der Backe (Muendung 4,5 Zoll) und der Ruecken laeuft weiter zur Ecke,
+ * die mit der Tasche um die Bandenbreite nach aussen gerueckt ist. An der
+ * Mitteltasche endet der Ruecken an der Backe und die Nase davor.
  */
 function cushionPoints(seg: CushionSegment): string {
   const dx = seg.b.x - seg.a.x
@@ -60,11 +72,16 @@ function cushionPoints(seg: CushionSegment): string {
   const len = Math.hypot(dx, dy) || 1
   const ux = (dx / len) * CUSHION
   const uy = (dy / len) * CUSHION
-  const inner: Point[] = [
-    { x: seg.b.x + seg.n.x * CUSHION - ux, y: seg.b.y + seg.n.y * CUSHION - uy },
-    { x: seg.a.x + seg.n.x * CUSHION + ux, y: seg.a.y + seg.n.y * CUSHION + uy },
+  const ka = seg.aCorner ? 0 : 1
+  const kb = seg.bCorner ? 0 : 1
+  const back = { x: -seg.n.x * CUSHION, y: -seg.n.y * CUSHION }
+  const points: Point[] = [
+    { x: seg.a.x + ka * ux, y: seg.a.y + ka * uy },
+    { x: seg.b.x - kb * ux, y: seg.b.y - kb * uy },
+    { x: seg.b.x + back.x + (1 - kb) * ux, y: seg.b.y + back.y + (1 - kb) * uy },
+    { x: seg.a.x + back.x - (1 - ka) * ux, y: seg.a.y + back.y - (1 - ka) * uy },
   ]
-  return [seg.a, seg.b, ...inner].map((p) => `${p.x},${flipY(p.y)}`).join(' ')
+  return points.map((p) => `${p.x},${flipY(p.y)}`).join(' ')
 }
 
 interface TableSvgProps {
@@ -140,7 +157,9 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
           <g transform={`translate(${DIAGRAM.offset} ${DIAGRAM.offset})`}>
             {/* Diamanten sitzen auf der Bande, also ausserhalb der Spielflaeche. */}
             {diamondList.map((d, i) => {
-              const inset = 2.5
+              // Gemessen vom Ruecken der Bande; von der Nase sind es
+              // 3,53 Zoll (90 mm).
+              const inset = 2.5 + CUSHION
               const x = d.rail === 'left' ? -inset : d.rail === 'right' ? TABLE.length + inset : d.x
               const y =
                 d.rail === 'bottom'
@@ -153,7 +172,14 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
           </g>
 
           <g ref={ref} transform={`translate(${DIAGRAM.offset} ${DIAGRAM.offset})`}>
-            <rect x={0} y={0} width={TABLE.length} height={TABLE.width} fill={clothColor} />
+            {/* Das Tuch reicht unter die Bande; die Spielflaeche endet an der Nase. */}
+            <rect
+              x={-CUSHION}
+              y={-CUSHION}
+              width={TABLE.length + 2 * CUSHION}
+              height={TABLE.width + 2 * CUSHION}
+              fill={clothColor}
+            />
 
             {/* Taschen liegen unter der Bande: die Ecktasche reicht ein Stueck
                 ueber die Muendungslinie ins Tuch, und erst die darueber
@@ -165,7 +191,12 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
                 p.kind === 'corner' ? (
                   <CornerPocket key={p.id} pocket={p} />
                 ) : (
-                  <circle key={p.id} cx={p.hole.x} cy={flipY(p.hole.y)} r={p.holeRadius} />
+                  <circle
+                    key={p.id}
+                    cx={p.hole.x}
+                    cy={flipY(p.hole.y - p.inward.y * CUSHION)}
+                    r={p.holeRadius}
+                  />
                 ),
               )}
             </g>
@@ -257,8 +288,9 @@ export const TableSvg = forwardRef<SVGGElement, TableSvgProps>(function TableSvg
 function CornerPocket({ pocket }: { pocket: Pocket }) {
   // jaws[0] liegt auf der Laengsbande, jaws[1] auf der Querbande - ihr
   // Schnittpunkt ist die Tischecke.
-  const cx = pocket.jaws[1].x
-  const cy = flipY(pocket.jaws[0].y)
+  // Die Tasche rueckt mit der Bande schraeg nach aussen.
+  const cx = pocket.jaws[1].x - Math.sign(pocket.inward.x) * CUSHION
+  const cy = flipY(pocket.jaws[0].y - Math.sign(pocket.inward.y) * CUSHION)
   const size = TABLE.cornerMouth + 0.5
   return (
     <rect
