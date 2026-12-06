@@ -327,3 +327,29 @@ describe('Der Kick auf der Stossseite', () => {
     expect(quote?.textContent).toBe('Trefferquote–Einlochen zählt nicht')
   })
 })
+
+describe('Die Legende unter dem Tisch (Befund 86)', () => {
+  function legende(): string[] {
+    const el = screen.getByLabelText('Legende')
+    return [...el.querySelectorAll('span')].map((s) => s.textContent ?? '')
+  }
+
+  it('nennt bei einem gerechneten Stoss Weisse, beide Wege und die Zielzone', async () => {
+    await db.shots.put({ ...seedShotById('builtin-nachlauf-mittel')!, id: 's1' })
+    zeige(<ShotDetailPage />, ORT)
+    await screen.findByLabelText('Legende')
+    expect(legende()).toEqual([
+      '◍ Weiße',
+      '— Weg der Objektkugel',
+      '--- Weg der Weißen',
+      '◎ Zielzone',
+    ])
+  })
+
+  it('nennt nur, was die Uebung zeigt: ohne Weisse keine Weisse und keine Wege', async () => {
+    await db.shots.put({ ...seedShotById('builtin-tempo-vier-felder')!, id: 's1' })
+    zeige(<ShotDetailPage />, ORT)
+    await screen.findByLabelText('Legende')
+    expect(legende()).toEqual(['→ Laufweg', '▭ Zielfelder'])
+  })
+})

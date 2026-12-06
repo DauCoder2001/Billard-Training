@@ -14,6 +14,7 @@ import {
 import { seedShotById } from '@/data/seed/drills'
 import { POCKET_BY_ID } from '@/domain/geometry'
 import { hasNewerTemplate } from '@/domain/seedStamp'
+import { cueApproachPoint, objectAimPoint, objectBalls } from '@/domain/shot'
 import { speedLabel, speedName } from '@/domain/tempo'
 import {
   hasObjectBall,
@@ -32,6 +33,7 @@ import {
   SHOT_TYPE_LABELS,
   type ScoringMode,
   type SessionFormat,
+  type Shot,
 } from '@/domain/types'
 import { ProficiencyBadge, SkillChips, Stat } from '@/ui/bits'
 import { useDialogs } from '@/ui/Dialogs'
@@ -59,6 +61,26 @@ const ShareDialog = lazyChunk(() =>
  * meldet das Typpruefen eine neue Wertungsart, statt sie unter den
  * letzten Zweig fallen zu lassen.
  */
+/**
+ * Was die Legende unter dem Tisch nennt: nur, was das Bild auch zeigt.
+ *
+ * Die Ziellinie (AimLayer) zeichnet den Weg der Objektkugel und den Anlauf
+ * der Weissen gestrichelt, sobald es Weisse, Objektkugel und Ziel gibt -
+ * auch ohne gezeichneten Weg. Deshalb zaehlt sie hier mit.
+ */
+function legende(shot: Shot) {
+  const ziellinie = Boolean(cueApproachPoint(shot) && objectBalls(shot)[0] && objectAimPoint(shot))
+  const weg = (rolle: string) => shot.paths.some((p) => p.role === rolle)
+  return {
+    weisse: shot.balls.some((b) => b.kind === 'cue'),
+    objektWeg: weg('object') || ziellinie,
+    weissenWeg: weg('cue') || ziellinie,
+    laufweg: weg('route'),
+    felder: Boolean(shot.fields?.length),
+    zielzone: Boolean(shot.scoring.targetZone),
+  }
+}
+
 const WERTUNG_TEXT: Record<ScoringMode, string> = {
   pocket: 'Gewertet wird nur, ob die Kugel fällt.',
   contact: 'Gewertet wird nur, ob die Objektkugel getroffen wird.',
@@ -115,6 +137,7 @@ export function ShotDetailPage() {
   // hat nichts einzulochen, bei einer Safe soll der Ball gerade nicht
   // fallen. In beiden Faellen waeren 0 Prozent kein schlechtes Ergebnis.
   const zaehltEinlochen = pocketCounts(shot)
+  const zeichen = legende(shot)
   const lauf = shotMode(shot) === 'run'
   const grund = !hasObjectBall(shot)
     ? 'nichts einzulochen'
@@ -264,13 +287,13 @@ export function ShotDetailPage() {
             railColor={settings.railColor}
             showAim
           />
-          <div className="row row--tight small muted">
-            <span>◍ Weiße</span>
-            <span style={{ color: 'var(--accent)' }}>— Weg der Objektkugel</span>
-            <span>--- Weg der Weißen</span>
-            {shot.paths.some((p) => p.role === 'route') && <span>→ Laufweg</span>}
-            {shot.fields?.length ? <span>▭ Zielfelder</span> : null}
-            {shot.scoring.targetZone && <span style={{ color: 'var(--accent)' }}>◎ Zielzone</span>}
+          <div className="row row--tight small muted" aria-label="Legende">
+            {zeichen.weisse && <span>◍ Weiße</span>}
+            {zeichen.objektWeg && <span style={{ color: 'var(--accent)' }}>— Weg der Objektkugel</span>}
+            {zeichen.weissenWeg && <span>--- Weg der Weißen</span>}
+            {zeichen.laufweg && <span>→ Laufweg</span>}
+            {zeichen.felder && <span>▭ Zielfelder</span>}
+            {zeichen.zielzone && <span style={{ color: 'var(--accent)' }}>◎ Zielzone</span>}
           </div>
         </div>
 

@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.30.1 – 06.12.2026
+
+**Legende nur mit dem, was zu sehen ist.** Unter dem Tisch auf der
+Übungsseite standen immer „Weiße“, „Weg der Objektkugel“ und „Weg der
+Weißen“ – auch bei Übungen ohne Weiße wie der Geschwindigkeits-Kontrolle.
+Jetzt nennt die Legende nur, was das Bild zeigt (Befund 86).
+
 ## 0.30.0 – 06.12.2026
 
 **Kugel statt Ball.** Die App spricht jetzt von Kugeln: die Weiße,
