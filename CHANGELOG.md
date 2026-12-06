@@ -6,6 +6,27 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.26.0 – 06.12.2026
+
+**Sechs mitgelieferte Workouts.** Die Seite Workouts zeigt jetzt oben die
+Gruppe „SFA – Spieler-Fähigkeits-Aufbau“ mit SFA-Teil0 bis SFA-Teil3, die
+aufeinander aufbauen und darum immer in dieser Reihenfolge stehen.
+Darunter stehen unter „Weitere Workouts“ Referenz-Linien und
+Banden-Systeme, ganz unten wie bisher die eigenen Workouts mit dem Knopf
+„Neues Workout“.
+
+Die sechs kommen mit der App und werden nach und nach mit Beschreibung
+und Übungen gefüllt; jede Füllung erreicht das Gerät mit dem nächsten
+Update. In der App lassen sie sich nur starten, nicht bearbeiten oder
+löschen. Solange eines leer ist, steht dort „Übungen folgen.“ und
+„Starten“ ist gesperrt. Sie liegen nicht in der Datenbank, stehen darum
+nicht in Sicherungen und bleiben bei „Alles löschen“ erhalten.
+
+**Beschreibungen mit Absätzen.** Die Beschreibung eines eigenen Workouts
+wird jetzt in einem mehrzeiligen Feld eingegeben, und die Karte zeigt
+die Absätze so an. Fehlt eine Übung, die ein Workout aufführt, steht auf
+der Karte „nicht mehr in deiner Sammlung“ statt „Unbekannte Übung“.
+
 ## 0.25.3 – 05.12.2026
 
 **Ein Ball an der Bande liegt jetzt sichtbar an der Bande.** Bisher lag

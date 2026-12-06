@@ -33,7 +33,9 @@ Ruheposition des Weißen angetippt und dann *Eingelocht*, *Verfehlt* oder
 lange nicht geübte, schwache Ergebnisse, schwache Fähigkeiten, passend zum
 Niveau. Jeder Vorschlag nennt seinen Grund.
 
-**Workouts** — mehrere Übungen in fester Reihenfolge als eine Einheit.
+**Workouts** — mehrere Übungen in fester Reihenfolge als eine Einheit. Sechs
+kommen mit der App: SFA-Teil0 bis SFA-Teil3 (Spieler-Fähigkeits-Aufbau, bauen
+aufeinander auf), Referenz-Linien und Banden-Systeme. Dazu eigene Workouts.
 
 **Erfolge** — 16 Meilensteine, aus der Historie berechnet.
 

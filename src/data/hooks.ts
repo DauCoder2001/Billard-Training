@@ -4,6 +4,7 @@
 import { useMemo } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from './db'
+import { builtinWorkout } from './seed/workouts'
 import { statsByShot } from '@/domain/coach'
 import type { Player, Session, Shot, Workout } from '@/domain/types'
 
@@ -38,6 +39,7 @@ export function useShotStats(playerId: string | null) {
   return useMemo(() => statsByShot(sessions ?? []), [sessions])
 }
 
+/** Die eigenen Workouts aus der Datenbank, alphabetisch. Die mitgelieferten stehen in seed/workouts.ts. */
 export function useWorkouts(): Workout[] | undefined {
   return useLiveQuery(async () => {
     const rows = await db.workouts.toArray()
@@ -45,8 +47,14 @@ export function useWorkouts(): Workout[] | undefined {
   }, [])
 }
 
+/** Ein Workout, mitgeliefert oder eigenes. */
 export function useWorkout(id: string | undefined): Workout | undefined | null {
-  return useLiveQuery(async () => (id ? ((await db.workouts.get(id)) ?? null) : null), [id])
+  const builtin = id ? builtinWorkout(id) : undefined
+  const stored = useLiveQuery(
+    async () => (id && !builtin ? ((await db.workouts.get(id)) ?? null) : null),
+    [id, builtin],
+  )
+  return builtin ?? stored
 }
 
 export function useSession(id: string | undefined): Session | undefined | null {

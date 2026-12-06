@@ -1,4 +1,5 @@
 import { db } from '../db'
+import { builtinWorkout } from '../seed/workouts'
 import { newId } from '@/domain/shot'
 import type { Workout } from '@/domain/types'
 
@@ -7,8 +8,9 @@ export async function allWorkouts(): Promise<Workout[]> {
   return rows.sort((a, b) => a.name.localeCompare(b.name, 'de'))
 }
 
-export function getWorkout(id: string): Promise<Workout | undefined> {
-  return db.workouts.get(id)
+/** Ein Workout, mitgeliefert oder eigenes. */
+export async function getWorkout(id: string): Promise<Workout | undefined> {
+  return builtinWorkout(id) ?? db.workouts.get(id)
 }
 
 export function createWorkout(name = 'Neues Workout'): Workout {

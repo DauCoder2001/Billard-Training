@@ -4,7 +4,8 @@ import { storageErrorText } from '@/data/errors'
 import { useShots, useWorkouts } from '@/data/hooks'
 import { createWorkout, deleteWorkout, saveWorkout } from '@/data/repositories/workouts'
 import { plural } from '@/domain/text'
-import type { Workout } from '@/domain/types'
+import type { Shot, Workout } from '@/domain/types'
+import { BUILTIN_WORKOUTS, WORKOUT_GROUPS } from '@/data/seed/workouts'
 import { EmptyState } from '@/ui/bits'
 import { useDialogs } from '@/ui/Dialogs'
 import { Modal } from '@/ui/Modal'
@@ -13,7 +14,6 @@ export function WorkoutsPage() {
   const workouts = useWorkouts()
   const shots = useShots()
   const dialogs = useDialogs()
-  const navigate = useNavigate()
   const [editing, setEditing] = useState<Workout | null>(null)
 
   const add = async () => {
@@ -47,63 +47,59 @@ export function WorkoutsPage() {
           <h1>Workouts</h1>
           <p className="page__sub">Mehrere Übungen hintereinander als eine Einheit.</p>
         </div>
-        <button className="btn btn--primary" onClick={() => void add()}>
-          Neues Workout
-        </button>
       </div>
 
-      {workouts && workouts.length === 0 ? (
-        <EmptyState title="Noch kein Workout angelegt">
-          <span className="small muted">
-            Ein Workout bündelt Übungen in fester Reihenfolge, etwa zum Aufwärmen.
-          </span>
-        </EmptyState>
-      ) : (
-        <div className="grid">
-          {(workouts ?? []).map((workout) => {
-            const total = workout.entries.reduce((a, e) => a + e.attempts, 0)
-            return (
-              <div key={workout.id} className="card stack">
-                <strong>{workout.name}</strong>
-                <span className="small muted">
-                  {plural(workout.entries.length, 'Übung', 'Übungen')} ·{' '}
-                  {plural(total, 'Versuch', 'Versuche')}
-                </span>
-                {workout.description && <span className="small">{workout.description}</span>}
-                <ol className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
-                  {workout.entries.slice(0, 4).map((entry, i) => (
-                    <li key={i}>
-                      {shots?.find((s) => s.id === entry.shotId)?.name ?? 'Unbekannte Übung'} ·{' '}
-                      {entry.attempts}
-                    </li>
-                  ))}
-                  {workout.entries.length > 4 && <li>…</li>}
-                </ol>
-                {workout.entries.length === 0 && (
-                  <span className="small muted">
-                    Noch keine Übung hinzugefügt – über „Bearbeiten“ eine auswählen.
-                  </span>
-                )}
-                <div className="row row--tight">
-                  <button
-                    className="btn btn--sm btn--primary"
-                    disabled={workout.entries.length === 0}
-                    onClick={() => navigate(`/workout/${workout.id}/run`)}
-                  >
-                    Starten
-                  </button>
-                  <button className="btn btn--sm" onClick={() => setEditing(workout)}>
-                    Bearbeiten
-                  </button>
-                  <button className="btn btn--sm btn--danger" onClick={() => void remove(workout)}>
-                    Löschen
-                  </button>
-                </div>
-              </div>
-            )
-          })}
+      <section className="stack" aria-labelledby="w-sfa">
+        <div>
+          <h2 id="w-sfa">{WORKOUT_GROUPS.sfa.title}</h2>
+          <p className="small muted" style={{ margin: 0 }}>
+            {WORKOUT_GROUPS.sfa.sub}
+          </p>
         </div>
-      )}
+        <div className="grid">
+          {BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa').map((w) => (
+            <WorkoutCard key={w.id} workout={w} shots={shots} />
+          ))}
+        </div>
+      </section>
+
+      <section className="stack" aria-labelledby="w-weitere">
+        <h2 id="w-weitere">Weitere Workouts</h2>
+        <div className="grid">
+          {BUILTIN_WORKOUTS.filter((w) => w.group === null).map((w) => (
+            <WorkoutCard key={w.id} workout={w} shots={shots} />
+          ))}
+        </div>
+      </section>
+
+      <section className="stack" aria-labelledby="w-eigene">
+        <div className="row">
+          <h2 id="w-eigene">Eigene Workouts</h2>
+          <span className="spacer" />
+          <button className="btn btn--primary" onClick={() => void add()}>
+            Neues Workout
+          </button>
+        </div>
+        {workouts && workouts.length === 0 ? (
+          <EmptyState title="Noch kein eigenes Workout angelegt">
+            <span className="small muted">
+              Ein Workout bündelt Übungen in fester Reihenfolge, etwa zum Aufwärmen.
+            </span>
+          </EmptyState>
+        ) : (
+          <div className="grid">
+            {(workouts ?? []).map((workout) => (
+              <WorkoutCard
+                key={workout.id}
+                workout={workout}
+                shots={shots}
+                onEdit={() => setEditing(workout)}
+                onRemove={() => void remove(workout)}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
       {editing && (
         <WorkoutEditor
@@ -123,6 +119,74 @@ export function WorkoutsPage() {
           }}
         />
       )}
+    </div>
+  )
+}
+
+interface CardProps {
+  workout: Workout
+  shots: Shot[] | undefined
+  /** Nur eigene Workouts lassen sich bearbeiten und loeschen. */
+  onEdit?: () => void
+  onRemove?: () => void
+}
+
+function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
+  const navigate = useNavigate()
+  const total = workout.entries.reduce((a, e) => a + e.attempts, 0)
+  const eigen = onEdit !== undefined
+  const leer = workout.entries.length === 0
+  const name = (shotId: string) =>
+    shots === undefined
+      ? '…'
+      : (shots.find((s) => s.id === shotId)?.name ?? 'nicht mehr in deiner Sammlung')
+  return (
+    <div className="card stack">
+      <strong>{workout.name}</strong>
+      {!leer && (
+        <span className="small muted">
+          {plural(workout.entries.length, 'Übung', 'Übungen')} · {plural(total, 'Versuch', 'Versuche')}
+        </span>
+      )}
+      {workout.description && (
+        <span className="small" style={{ whiteSpace: 'pre-line' }}>
+          {workout.description}
+        </span>
+      )}
+      {!leer && (
+        <ol className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
+          {workout.entries.slice(0, 4).map((entry, i) => (
+            <li key={i}>
+              {name(entry.shotId)} · {entry.attempts}
+            </li>
+          ))}
+          {workout.entries.length > 4 && <li>…</li>}
+        </ol>
+      )}
+      {leer && (
+        <span className="small muted">
+          {eigen ? 'Noch keine Übung hinzugefügt – über „Bearbeiten“ eine auswählen.' : 'Übungen folgen.'}
+        </span>
+      )}
+      <div className="row row--tight">
+        <button
+          className="btn btn--sm btn--primary"
+          disabled={leer}
+          onClick={() => navigate(`/workout/${workout.id}/run`)}
+        >
+          Starten
+        </button>
+        {onEdit && (
+          <button className="btn btn--sm" onClick={onEdit}>
+            Bearbeiten
+          </button>
+        )}
+        {onRemove && (
+          <button className="btn btn--sm btn--danger" onClick={onRemove}>
+            Löschen
+          </button>
+        )}
+      </div>
     </div>
   )
 }
@@ -163,9 +227,9 @@ function WorkoutEditor({ workout, onClose, onSave }: EditorProps) {
         </div>
         <div className="field">
           <label htmlFor="w-desc">Beschreibung</label>
-          <input
+          <textarea
             id="w-desc"
-            className="input"
+            className="textarea"
             value={draft.description}
             onChange={(e) => setDraft({ ...draft, description: e.target.value })}
           />
