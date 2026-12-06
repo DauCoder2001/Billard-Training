@@ -9,6 +9,7 @@ import {
   AimLayer,
   AvoidZoneLayer,
   BallLayer,
+  FieldLayer,
   PathLayer,
   TargetZoneLayer,
 } from '@/components/table/Layers'
@@ -174,6 +175,7 @@ export function TrainerView({
           >
             <TargetZoneLayer zone={shot.scoring.targetZone} />
             <AvoidZoneLayer zone={shot.scoring.avoidZone} />
+            <FieldLayer fields={shot.fields} />
             <PathLayer paths={shot.paths} balls={shot.balls} />
             <AimLayer shot={shot} />
             <BallLayer balls={shot.balls} />

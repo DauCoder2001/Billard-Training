@@ -20,6 +20,8 @@ Diamantenraster), Zieltasche antippen und in der Mündung „anschneiden",
 Ballwege aus Segmenten zeichnen und über einen Griff zu Kurven biegen,
 Bandenreflexionen anhängen. Dazu Stoßart, Schwierigkeit, Tempo, Treffpunkt
 auf dem Weißen, Fähigkeiten, Bewertungsmodus, Schwellen und Coach-Hinweis.
+Für Übungen ohne Objektball: mehrere nummerierte Weiße, Abstand zur Bande in
+Bällen, beschriftete Zielfelder und dünne Laufwege mit Pfeil.
 Undo/Redo über den gesamten Editor, Spiegeln, Duplizieren.
 
 **Training** — vier Formate (10 / 20 / 30 / frei). Pro Versuch wird die

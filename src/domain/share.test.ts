@@ -319,3 +319,46 @@ describe('Die Stufe beim Teilen', () => {
     expect('level' in decodeShot(payload)).toBe(false)
   })
 })
+
+describe('Zielfelder, mehrere Weisse und Laufwege beim Teilen', () => {
+  it('kommen mit: Felder mit Beschriftung, Nummer und Bandenabstand der Weissen, der Laufweg', () => {
+    const basis = createShot({ balls: [], paths: [] })
+    const original = {
+      ...basis,
+      balls: [
+        { id: 'w1', kind: 'cue' as const, x: 62.5, y: 5.625, mark: 1, railGap: 2 },
+        { id: 'w2', kind: 'cue' as const, x: 37.5, y: 5.625, mark: 2, railGap: 2 },
+      ],
+      paths: [
+        { id: 'p', ballId: 'w1', role: 'route' as const, segments: [{ to: { x: 62, y: 48.9 } }] },
+      ],
+      fields: [{ id: 'f', x: 50, y: 37.5, w: 25, h: 12.5, label: 'Speed 0,5' }],
+    }
+    const zurueck = decodeShot(encodeShot(original))
+    expect(zurueck.balls.map((b) => [b.mark, b.railGap])).toEqual([
+      [1, 2],
+      [2, 2],
+    ])
+    expect(zurueck.paths[0].role).toBe('route')
+    expect(zurueck.paths[0].ballId).toBe(zurueck.balls[0].id)
+    expect(zurueck.fields).toMatchObject([{ x: 50, y: 37.5, w: 25, h: 12.5, label: 'Speed 0,5' }])
+  })
+
+  it('erfindet keine Felder und haelt fremde auf dem Tisch', () => {
+    expect('fields' in decodeShot(encodeShot(createShot()))).toBe(false)
+    const fremd = decodeShot(
+      payloadOf({ v: 1, shot: { fields: [{ x: 99, y: 49, w: 500, h: 3, label: 7 }] } }),
+    )
+    expect(fremd.fields?.[0]).toMatchObject({ x: 0, w: 100, h: 3, label: '' })
+    expect(fremd.fields![0].y).toBeLessThanOrEqual(47)
+  })
+
+  it('spiegelt Felder mit und gibt der Kopie eigene Kennungen', () => {
+    const s = { ...createShot(), fields: [{ id: 'f', x: 0, y: 0, w: 25, h: 12.5, label: 'A' }] }
+    expect(mirrorShot(s, 'horizontal').fields?.[0]).toMatchObject({ x: 0, y: 37.5 })
+    expect(mirrorShot(s, 'vertical').fields?.[0]).toMatchObject({ x: 75, y: 0 })
+    const kopie = duplicateShot(s)
+    expect(kopie.fields?.[0].id).not.toBe('f')
+    expect(kopie.fields?.[0].label).toBe('A')
+  })
+})

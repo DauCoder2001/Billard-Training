@@ -1,7 +1,7 @@
 /** Fertiges Diagramm eines Stosses, zum Ansehen. */
 
 import type { Shot } from '@/domain/types'
-import { AimLayer, AvoidZoneLayer, BallLayer, PathLayer, TargetZoneLayer } from './Layers'
+import { AimLayer, AvoidZoneLayer, BallLayer, FieldLayer, PathLayer, TargetZoneLayer } from './Layers'
 import { TableSvg } from './TableSvg'
 import type { Orientation } from './space'
 
@@ -40,6 +40,7 @@ export function ShotDiagram({
     >
       {showZone && <TargetZoneLayer zone={shot.scoring.targetZone} />}
       {showZone && <AvoidZoneLayer zone={shot.scoring.avoidZone} />}
+      {showZone && <FieldLayer fields={shot.fields} />}
       {showPaths && <PathLayer paths={shot.paths} balls={shot.balls} />}
       {showAim && <AimLayer shot={shot} />}
       <BallLayer balls={shot.balls} />

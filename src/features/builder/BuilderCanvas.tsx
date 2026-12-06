@@ -3,11 +3,13 @@
 
 import { memo, useCallback, useMemo, useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { POCKETS, TABLE, clampBall, midpoint, resolveOverlaps, snapToGrid } from '@/domain/geometry'
-import type { Ball, Point, TargetZone } from '@/domain/types'
+import { newId } from '@/domain/shot'
+import type { Ball, Point, TargetField, TargetZone } from '@/domain/types'
 import {
   AimLayer,
   AvoidZoneLayer,
   BallLayer,
+  FieldLayer,
   PathLayer,
   TargetZoneLayer,
   pathStart,
@@ -15,7 +17,31 @@ import {
 import { TableSvg } from '@/components/table/TableSvg'
 import { clientToTable, flipY, type Orientation } from '@/components/table/space'
 import { useApp } from '@/app/store'
-import { useBuilder } from './store'
+import { clampField, useBuilder } from './store'
+
+/**
+ * Ein angetipptes statt aufgezogenes Zielfeld bekommt diese Groesse: zwei
+ * Diamanten breit, einer tief - das Feld des SFA-Bogens.
+ */
+const FIELD_DEFAULT = { w: TABLE.length / 4, h: TABLE.width / 4 }
+
+/** Rechteck zwischen zwei Ecken, in Zoll. */
+function spanne(a: Point, b: Point): { x: number; y: number; w: number; h: number } {
+  return {
+    x: Math.min(a.x, b.x),
+    y: Math.min(a.y, b.y),
+    w: Math.abs(a.x - b.x),
+    h: Math.abs(a.y - b.y),
+  }
+}
+
+/** Ein Punkt auf der Spielflaeche, ohne Ballradius: Felder reichen bis an die Bande. */
+function aufFlaeche(p: Point): Point {
+  return {
+    x: Math.min(Math.max(p.x, 0), TABLE.length),
+    y: Math.min(Math.max(p.y, 0), TABLE.width),
+  }
+}
 
 interface BuilderCanvasProps {
   orientation: Orientation
@@ -32,6 +58,7 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
   const selectedBallId = useBuilder((s) => s.selectedBallId)
   const selectedPathId = useBuilder((s) => s.selectedPathId)
   const selectedZone = useBuilder((s) => s.selectedZone)
+  const selectedFieldId = useBuilder((s) => s.selectedFieldId)
 
   const { select, setDrag, beginChange, apply, change, addBall, appendPathPoint } =
     useBuilder.getState()
@@ -59,11 +86,27 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
 
     switch (mode) {
       case 'addCue':
-        // Nur einer: cueBall() nimmt den ersten, ein zweiter waere da und
-        // taete doch nichts.
-        if (shot.balls.some((b) => b.kind === 'cue')) return
+        // Mehrere Weisse sind erlaubt: eine Uebung kann mehrere Startpunkte
+        // haben, etwa vier Stoesse in vier Tempi. Sie werden dann
+        // durchnummeriert (numberCueBalls). Ziellinie und Machbarkeit
+        // rechnen weiter mit dem ersten.
         addBall('cue', clampBall(snap(p)))
         return
+      case 'field': {
+        // Aufziehen: die erste Ecke liegt hier, die zweite folgt dem Finger.
+        // Bleibt es beim Antippen, bekommt das Feld die Standardgroesse.
+        const ecke = aufFlaeche(snap(p))
+        const id = newId()
+        beginChange()
+        apply((s) => ({
+          ...s,
+          fields: [...(s.fields ?? []), { id, ...ecke, w: 0, h: 0, label: '' }],
+        }))
+        useBuilder.getState().selectField(id)
+        setDrag({ kind: 'fieldNew', fieldId: id, anchor: ecke, offset: { x: 0, y: 0 } })
+        capture(e.pointerId)
+        return
+      }
       case 'addObject':
         addBall('object', clampBall(snap(p)))
         return
@@ -153,6 +196,16 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
     capture(e.pointerId)
   }
 
+  const onFieldDown = (field: TargetField, e: ReactPointerEvent<SVGRectElement>) => {
+    e.stopPropagation()
+    useBuilder.getState().selectField(field.id)
+    const p = pointAt(e)
+    if (!p) return
+    beginChange()
+    setDrag({ kind: 'field', fieldId: field.id, offset: { x: field.x - p.x, y: field.y - p.y } })
+    capture(e.pointerId)
+  }
+
   const onAvoidDown = (e: ReactPointerEvent<SVGCircleElement>) => {
     e.stopPropagation()
     const sperre = shot.scoring.avoidZone
@@ -178,7 +231,33 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
       const next = resolveOverlaps(snap(target), others)
       apply((s) => ({
         ...s,
-        balls: s.balls.map((b) => (b.id === drag.ballId ? { ...b, x: next.x, y: next.y } : b)),
+        balls: s.balls.map((b) => {
+          if (b.id !== drag.ballId) return b
+          // Wer den Ball wegzieht, hebt den vorgegebenen Bandenabstand auf -
+          // die gestrichelten Baelle stimmten sonst nicht mehr.
+          const { railGap: _weg, ...rest } = b
+          return { ...rest, x: next.x, y: next.y }
+        }),
+      }))
+      return
+    }
+
+    if (drag.kind === 'fieldNew' && drag.anchor) {
+      const r = spanne(drag.anchor, aufFlaeche(snap(raw)))
+      apply((s) => ({
+        ...s,
+        fields: (s.fields ?? []).map((f) => (f.id === drag.fieldId ? { ...f, ...r } : f)),
+      }))
+      return
+    }
+
+    if (drag.kind === 'field') {
+      const ziel = snap(target)
+      apply((s) => ({
+        ...s,
+        fields: (s.fields ?? []).map((f) =>
+          f.id === drag.fieldId ? clampField({ ...f, x: ziel.x, y: ziel.y }) : f,
+        ),
       }))
       return
     }
@@ -230,7 +309,23 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
     }))
   }
 
-  const onUp = () => setDrag(null)
+  const onUp = () => {
+    if (drag?.kind === 'fieldNew') {
+      // Ein nur angetipptes Feld waere ein Strich. Dann die Standardgroesse,
+      // mit der Ecke dort, wo getippt wurde.
+      apply((s) => ({
+        ...s,
+        fields: (s.fields ?? []).map((f) => {
+          if (f.id !== drag.fieldId) return f
+          const klein = f.w < 1 || f.h < 1
+          return clampField(klein ? { ...f, ...FIELD_DEFAULT } : f)
+        }),
+      }))
+      useBuilder.getState().setMode('select')
+      useBuilder.getState().selectField(drag.fieldId ?? null)
+    }
+    setDrag(null)
+  }
 
   // ------------------------------------------------------------ Zeichnen
 
@@ -266,6 +361,12 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
           style={{ cursor: 'move' }}
         />
       )}
+
+      <FieldLayer
+        fields={shot.fields}
+        selectedId={selectedFieldId}
+        onFieldPointerDown={mode === 'select' ? onFieldDown : undefined}
+      />
 
       <AvoidZoneLayer zone={sperre} />
       {sperre && selectedZone === 'avoid' && <ZoneSelection zone={sperre} />}

@@ -6,6 +6,27 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.28.0 – 06.12.2026
+
+**Zielfelder im Baukasten.** Das neue Werkzeug „Zielfeld“ legt ein
+durchscheinendes, gestricheltes Rechteck auf den Tisch, zum Beispiel für
+Tempo-Übungen wie „Speed 1“ bis „Speed 2“. Antippen setzt ein Feld von
+2 × 1 Diamanten, Aufziehen eine eigene Größe. Unter dem Tisch stehen
+Beschriftung, Breite und Tiefe in Diamanten; verschieben durch Ziehen,
+entfernen mit der Entf-Taste. Die Felder erscheinen auch beim Trainieren,
+auf der Übungsseite, beim Teilen und beim Spiegeln.
+
+**Mehrere Weiße.** Eine Übung kann jetzt mehrere Weiße haben. Ab dem
+zweiten tragen sie Nummern (1, 2, 3 …), damit die Reihenfolge klar ist.
+
+**Abstand zur Bande.** Für einen gewählten Ball gibt es „frei“, „1 Ball“,
+„2 Bälle“ und „3 Bälle“. Der Ball rückt dann genau so weit an die nächste
+Bande, und die Bälle dazwischen sind gestrichelt gezeichnet.
+
+**Laufweg mit Pfeil.** Neue Art für gezeichnete Wege: eine dünne schwarze
+Linie mit Pfeilspitze, gedacht für den Weg des Weißen hin und zurück. In
+der Legende der Übungsseite stehen Laufweg und Zielfelder, sobald es sie gibt.
+
 ## 0.27.1 – 06.12.2026
 
 **Serie behält ihre Zielmarke.** Beim Teilen einer Übung und beim

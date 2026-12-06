@@ -30,6 +30,7 @@ import type {
   Ball,
   BallPath,
   PathSegment,
+  TargetField,
   Point,
   PocketId,
   Shot,
@@ -139,7 +140,33 @@ function sanitizeBall(raw: unknown, index: number): Ball {
   }
   if (kind === 'object') ball.order = Math.round(num(b.order, 1, MAX_BALLS, index + 1))
   if (bool(b.locked, false)) ball.locked = true
+  // Nummer eines Weissen bei mehreren Startpunkten, und der vorgegebene
+  // Bandenabstand. Beide nur, wo sie stehen - wie alle optionalen Felder.
+  if (kind === 'cue' && b.mark !== undefined) ball.mark = Math.round(num(b.mark, 1, MAX_BALLS, 1))
+  if (b.railGap !== undefined) {
+    const gap = Math.round(num(b.railGap, 0, 6, 0))
+    if (gap > 0) ball.railGap = gap
+  }
   return ball
+}
+
+/** Zielfelder: hoechstens so viele wie Baelle, jedes ganz auf dem Tisch. */
+function sanitizeFields(raw: unknown): TargetField[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const felder = raw.slice(0, MAX_BALLS).map((entry) => {
+    const f = fields(entry)
+    const w = num(f.w, 0.5, TABLE.length, TABLE.length / 4)
+    const h = num(f.h, 0.5, TABLE.width, TABLE.width / 4)
+    return {
+      id: newId(),
+      x: num(f.x, 0, TABLE.length - w, 0),
+      y: num(f.y, 0, TABLE.width - h, 0),
+      w,
+      h,
+      label: str(f.label, 40),
+    }
+  })
+  return felder.length > 0 ? felder : undefined
 }
 
 /** Baelle samt Zuordnung alter auf neue Ids, fuer die Wege. */
@@ -294,10 +321,12 @@ export function sanitizeShot(raw: unknown, fassung = SHARE_VERSION): Shot {
   // statt oneOf, weil oneOf einen Rueckfallwert braucht und es hier keinen
   // gibt: die Stufe ist absichtlich optional.
   const level = LEVELS.find((l) => l === s.level)
+  const zielfelder = sanitizeFields(s.fields)
 
   return {
     ...base,
     ...(level ? { level } : {}),
+    ...(zielfelder ? { fields: zielfelder } : {}),
     name: str(s.name, MAX_NAME, base.name).trim() || base.name,
     description: str(s.description, MAX_DESCRIPTION),
     coachNotes: str(s.coachNotes, MAX_NOTES),

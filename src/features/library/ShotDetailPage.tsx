@@ -268,6 +268,8 @@ export function ShotDetailPage() {
             <span>◍ Weißer</span>
             <span style={{ color: 'var(--accent)' }}>— Weg des Objektballs</span>
             <span>--- Weg des Weißen</span>
+            {shot.paths.some((p) => p.role === 'route') && <span>→ Laufweg</span>}
+            {shot.fields?.length ? <span>▭ Zielfelder</span> : null}
             {shot.scoring.targetZone && <span style={{ color: 'var(--accent)' }}>◎ Zielzone</span>}
           </div>
         </div>

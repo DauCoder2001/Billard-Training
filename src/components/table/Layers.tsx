@@ -3,7 +3,7 @@
 import { useId, type PointerEvent as ReactPointerEvent } from 'react'
 import { TABLE, controlThrough, ghostBall } from '@/domain/geometry'
 import { cueApproachPoint, objectAimPoint, objectBalls } from '@/domain/shot'
-import type { Ball, BallPath, Point, Shot, TargetZone } from '@/domain/types'
+import type { Ball, BallPath, Point, Shot, TargetField, TargetZone } from '@/domain/types'
 import { CUE_FILL, GHOST_STROKE, ballStyle } from './balls'
 import { flipY, uprightTransform, useTableOrientation } from './space'
 
@@ -36,6 +36,9 @@ export function BallLayer({
         const isCue = ball.kind === 'cue'
         const isGhost = ball.kind === 'ghost'
         const clipId = `stripe-${uid}-${ball.id}`
+        // Die Nummer eines Weissen steht in `mark`, die eines Objektballs
+        // in `number` - gezeichnet werden beide gleich.
+        const nummer = isCue ? ball.mark : ball.number
 
         return (
           <g
@@ -43,6 +46,7 @@ export function BallLayer({
             onPointerDown={(e) => onBallPointerDown?.(ball, e)}
             style={{ cursor: onBallPointerDown ? 'grab' : undefined }}
           >
+            {ball.railGap ? <RailGap ball={ball} /> : null}
             {/* Hier lag bis 0.21.1 ein Schatten: eine Scheibe mit r + 0,5
                 in Schwarz auf 28 %. Weil sie eine harte Kante hat, sah sie
                 nicht nach Schatten aus, sondern nach einem Rahmen um jeden
@@ -86,7 +90,7 @@ export function BallLayer({
               <circle cx={cx} cy={cy} r={r} fill={style.fill} stroke="#c9c3b2" strokeWidth={0.12} />
             )}
 
-            {showNumbers && ball.number && !isGhost && (
+            {showNumbers && nummer && !isGhost && (
               <>
                 <circle cx={cx} cy={cy} r={r * 0.52} fill="#f7f4ea" opacity={style.striped ? 1 : 0.95} />
                 {/* Groesse und Ausrichtung stehen am Element selbst, nicht in
@@ -105,7 +109,7 @@ export function BallLayer({
                   pointerEvents="none"
                   transform={uprightTransform(orientation, cx, cy)}
                 >
-                  {ball.number}
+                  {nummer}
                 </text>
               </>
             )}
@@ -127,12 +131,122 @@ export function BallLayer({
   )
 }
 
+/** Die Richtung von einem Punkt zur naechsten Bande, als Einheitsvektor. */
+export function nearestRailDirection(p: Point): Point {
+  const abstaende: [number, Point][] = [
+    [p.x, { x: -1, y: 0 }],
+    [TABLE.length - p.x, { x: 1, y: 0 }],
+    [p.y, { x: 0, y: -1 }],
+    [TABLE.width - p.y, { x: 0, y: 1 }],
+  ]
+  abstaende.sort((a, b) => a[0] - b[0])
+  return abstaende[0][1]
+}
+
+/**
+ * Der vorgegebene Abstand zur Bande: so viele gestrichelte Baelle zwischen
+ * Ball und Bande, wie der Papierbogen sie zeichnet.
+ */
+function RailGap({ ball }: { ball: Ball }) {
+  const r = TABLE.ballRadius
+  const dir = nearestRailDirection(ball)
+  const n = Math.max(0, Math.min(6, Math.round(ball.railGap ?? 0)))
+  return (
+    <g data-ebene="bandenabstand" pointerEvents="none">
+      {Array.from({ length: n }, (_, i) => {
+        const k = 2 * r * (i + 1)
+        return (
+          <circle
+            key={i}
+            cx={ball.x + dir.x * k}
+            cy={flipY(ball.y + dir.y * k)}
+            r={r}
+            fill="none"
+            stroke={GHOST_STROKE}
+            strokeWidth={0.2}
+            strokeDasharray="0.7 0.6"
+          />
+        )
+      })}
+    </g>
+  )
+}
+
+// ------------------------------------------------------------- Zielfelder
+
+interface FieldLayerProps {
+  fields: TargetField[] | undefined
+  selectedId?: string | null
+  onFieldPointerDown?: (field: TargetField, e: ReactPointerEvent<SVGRectElement>) => void
+}
+
+/**
+ * Rechteckige Zielfelder: durchscheinend mit gestricheltem Rand, damit Tuch
+ * und Raster darunter sichtbar bleiben. Die Beschriftung steht an der Seite
+ * zur Tischmitte - an der Bandenseite laege sie unter den Diamanten.
+ */
+export function FieldLayer({ fields, selectedId, onFieldPointerDown }: FieldLayerProps) {
+  const orientation = useTableOrientation()
+  if (!fields || fields.length === 0) return null
+  return (
+    <g data-ebene="zielfelder">
+      {fields.map((f) => {
+        const oben = flipY(f.y + f.h)
+        const mitteX = f.x + f.w / 2
+        const mitteY = f.y + f.h / 2
+        const nachInnen = mitteY > TABLE.width / 2 ? -1 : 1
+        const ty =
+          f.h >= 5 ? flipY(mitteY + nachInnen * (f.h / 2 - 1.9)) : flipY(mitteY)
+        const selected = f.id === selectedId
+        return (
+          <g key={f.id}>
+            <rect
+              x={f.x + 0.15}
+              y={oben + 0.15}
+              width={Math.max(0, f.w - 0.3)}
+              height={Math.max(0, f.h - 0.3)}
+              fill="#ffffff"
+              fillOpacity={0.22}
+              stroke={selected ? 'var(--accent)' : '#ffffff'}
+              strokeWidth={selected ? 0.4 : 0.3}
+              strokeDasharray={selected ? undefined : '1.2 0.7'}
+              onPointerDown={onFieldPointerDown ? (e) => onFieldPointerDown(f, e) : undefined}
+              style={{ cursor: onFieldPointerDown ? 'move' : undefined }}
+              pointerEvents={onFieldPointerDown ? 'all' : 'none'}
+            />
+            {f.label && (
+              <text
+                x={mitteX}
+                y={ty}
+                fill="#ffffff"
+                fontFamily="system-ui, -apple-system, Segoe UI, sans-serif"
+                fontSize={1.7}
+                fontWeight={700}
+                textAnchor="middle"
+                dominantBaseline="central"
+                pointerEvents="none"
+                transform={uprightTransform(orientation, mitteX, ty)}
+              >
+                {f.label}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </g>
+  )
+}
+
 // ------------------------------------------------------------------- Wege
 
-const PATH_STYLE: Record<BallPath['role'], { stroke: string; dash?: string }> = {
+const PATH_STYLE: Record<BallPath['role'], { stroke: string; dash?: string; width?: number }> = {
   cue: { stroke: '#f4f1e8', dash: '2.4 1.6' },
   object: { stroke: '#e8b530' },
   secondary: { stroke: '#4ea8de', dash: '1.4 1.2' },
+  // Duenn und durchgezogen wie auf dem Papierbogen: die Abschnitte eines
+  // Laufwegs liegen dicht beieinander, eine Strichelung liesse sie ineinander
+  // fliessen.
+  route: { stroke: '#1b1f22', width: 0.3 },
 }
 
 /** SVG-Pfad aus Startpunkt und Segmenten. */
@@ -181,8 +295,9 @@ export function PathLayer({ paths, balls, selectedPathId, onPathPointerDown }: P
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
-            markerWidth="4"
-            markerHeight="4"
+            // Der Laufweg ist duenner; seine Spitze waere sonst kaum zu sehen.
+            markerWidth={role === 'route' ? 6 : 4}
+            markerHeight={role === 'route' ? 6 : 4}
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 9 5 L 0 9 z" fill={style.stroke} />
@@ -214,7 +329,7 @@ export function PathLayer({ paths, balls, selectedPathId, onPathPointerDown }: P
               d={pathD(start, path)}
               fill="none"
               stroke={style.stroke}
-              strokeWidth={selected ? 0.62 : 0.45}
+              strokeWidth={(style.width ?? 0.45) + (selected ? 0.17 : 0)}
               strokeDasharray={style.dash}
               strokeLinecap="round"
               strokeLinejoin="round"

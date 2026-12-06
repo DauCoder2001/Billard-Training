@@ -46,6 +46,9 @@ function templatePart(shot: Shot): Record<string, unknown> {
     target: shot.target,
     attributes: shot.attributes,
     scoring: shot.scoring,
+    // Nur, wo es Felder gibt: ein `fields: null` in jedem Abdruck haette
+    // jede mitgelieferte Uebung als ueberarbeitet gemeldet.
+    ...(shot.fields ? { fields: shot.fields } : {}),
   }
 }
 

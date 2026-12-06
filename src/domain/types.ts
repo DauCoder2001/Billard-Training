@@ -27,6 +27,37 @@ export interface Ball {
   locked?: boolean
   /** Reihenfolge bei Kombinationen: 1 = zuerst getroffen. */
   order?: number
+  /**
+   * Nummer eines Weissen, wenn die Uebung mehrere Startpunkte hat - etwa
+   * vier Stoesse in vier Tempi. Eigenes Feld statt `number`: die Nummern
+   * 1 bis 15 gehoeren den Objektbaellen, und die Ballleiste findet einen
+   * Ball ueber seine Nummer. Fehlt bei einem einzelnen Weissen.
+   */
+  mark?: number
+  /**
+   * Abstand zur naechsten Bande in Ballbreiten. Gezeichnet als gestrichelte
+   * Baelle zwischen Ball und Bande, wie auf dem Papierbogen. Fehlt, wo
+   * kein Abstand vorgegeben ist.
+   */
+  railGap?: number
+}
+
+// ------------------------------------------------------------- Zielfelder --
+
+/**
+ * Ein rechteckiges Zielfeld: dort soll ein Ball liegen bleiben.
+ *
+ * Nur gezeichnet, nicht gewertet - die Treffer zaehlt der Spieler selbst
+ * (Wertungsart `count`). x und y sind die untere linke Ecke in Zoll.
+ */
+export interface TargetField {
+  id: string
+  x: number
+  y: number
+  w: number
+  h: number
+  /** Beschriftung im Feld, etwa "Speed 1". Darf leer sein. */
+  label: string
 }
 
 // --------------------------------------------------------------- Taschen ---
@@ -43,7 +74,13 @@ export interface ShotTarget {
 
 // ---------------------------------------------------------------- Pfade ----
 
-export const PATH_ROLES = ['cue', 'object', 'secondary'] as const
+/**
+ * `route` ist der Laufweg eines Balls ueber mehrere Banden, duenn und
+ * schwarz mit Pfeil am Ende - so, wie ihn ein Papierbogen zeichnet. Wo
+ * mehrere Abschnitte dicht nebeneinander laufen, haelt das Auffaechern der
+ * Wendepunkte sie auseinander.
+ */
+export const PATH_ROLES = ['cue', 'object', 'secondary', 'route'] as const
 
 export type PathRole = (typeof PATH_ROLES)[number]
 
@@ -290,6 +327,12 @@ export interface Shot {
   paths: BallPath[]
   attributes: ShotAttributes
   scoring: ShotScoring
+  /**
+   * Rechteckige Zielfelder. Fehlt das Feld, gibt es keine - absichtlich
+   * nicht `[]`, sonst aenderte sich der Fingerabdruck jeder mitgelieferten
+   * Uebung (seedStamp.ts).
+   */
+  fields?: TargetField[]
   coachNotes: string
   tags: string[]
   favorite: boolean

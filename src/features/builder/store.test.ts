@@ -9,7 +9,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createShot } from '@/domain/shot'
-import { useBuilder } from './store'
+import { atRailGap, clampField, useBuilder } from './store'
 
 beforeEach(() => {
   useBuilder.getState().init(createShot({ balls: [], paths: [] }), true)
@@ -150,5 +150,69 @@ describe('Einen Ball in der Leiste waehlen', () => {
 
     const neu = useBuilder.getState().shot.balls[1]
     expect(neu.number).toBe(1)
+  })
+})
+
+describe('Mehrere Weisse', () => {
+  it('nummeriert die Weissen, sobald es zwei gibt, und nimmt die Nummer beim letzten wieder weg', () => {
+    const laden = useBuilder.getState()
+    laden.addBall('cue', { x: 12.5, y: 5.625 })
+    expect(useBuilder.getState().shot.balls[0].mark).toBeUndefined()
+
+    laden.addBall('cue', { x: 37.5, y: 5.625 })
+    laden.addBall('cue', { x: 62.5, y: 5.625 })
+    expect(useBuilder.getState().shot.balls.map((b) => b.mark)).toEqual([1, 2, 3])
+
+    // Die mittlere weg: die anderen ruecken nach, ohne Luecke.
+    const mitte = useBuilder.getState().shot.balls[1].id
+    useBuilder.getState().removeBall(mitte)
+    expect(useBuilder.getState().shot.balls.map((b) => b.mark)).toEqual([1, 2])
+
+    useBuilder.getState().removeBall(useBuilder.getState().shot.balls[0].id)
+    expect('mark' in useBuilder.getState().shot.balls[0]).toBe(false)
+  })
+
+  it('laesst die Nummern der Objektbaelle in Ruhe', () => {
+    const laden = useBuilder.getState()
+    laden.addBall('object', { x: 50, y: 25 })
+    laden.addBall('cue', { x: 20, y: 20 })
+    laden.addBall('cue', { x: 30, y: 20 })
+    const [objekt] = useBuilder.getState().shot.balls
+    expect(objekt.number).toBe(1)
+    expect(objekt.mark).toBeUndefined()
+  })
+})
+
+describe('Abstand zur Bande', () => {
+  it('legt den Ball zwei Ballbreiten vor die naechste Bande und hebt es mit "frei" wieder auf', () => {
+    expect(atRailGap({ x: 12.5, y: 6 }, 2)).toEqual({ x: 12.5, y: 1.125 + 2 * 2.25 })
+    expect(atRailGap({ x: 97, y: 30 }, 1)).toEqual({ x: 100 - 1.125 - 2.25, y: 30 })
+
+    useBuilder.getState().addBall('cue', { x: 12.5, y: 8 })
+    const id = useBuilder.getState().shot.balls[0].id
+    useBuilder.getState().setRailGap(id, 2)
+    expect(useBuilder.getState().shot.balls[0]).toMatchObject({ y: 5.625, railGap: 2 })
+    useBuilder.getState().setRailGap(id, 0)
+    expect('railGap' in useBuilder.getState().shot.balls[0]).toBe(false)
+  })
+})
+
+describe('Zielfelder', () => {
+  it('haelt ein Feld ganz auf der Spielflaeche', () => {
+    expect(clampField({ id: 'f', x: 90, y: 45, w: 25, h: 12.5, label: '' })).toMatchObject({
+      x: 75,
+      y: 37.5,
+    })
+  })
+
+  it('nimmt mit dem letzten Feld auch die Liste weg', () => {
+    useBuilder.getState().change((s) => ({
+      ...s,
+      fields: [{ id: 'f1', x: 0, y: 0, w: 25, h: 12.5, label: 'Speed 2' }],
+    }))
+    useBuilder.getState().selectField('f1')
+    useBuilder.getState().removeField('f1')
+    expect('fields' in useBuilder.getState().shot).toBe(false)
+    expect(useBuilder.getState().selectedFieldId).toBeNull()
   })
 })

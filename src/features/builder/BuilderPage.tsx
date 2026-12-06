@@ -18,6 +18,7 @@ import { useToolFit } from '@/ui/toolFit'
 import { AttributesPanel } from './AttributesPanel'
 import { BallStrip } from './BallStrip'
 import { FeasibilityHints } from './FeasibilityHints'
+import { SelectionBar } from './SelectionBar'
 import { SeriesDialog } from './SeriesDialog'
 import { BuilderCanvas } from './BuilderCanvas'
 import { useBuilder } from './store'
@@ -41,6 +42,7 @@ function entferneGewaehltes(store: ReturnType<typeof useBuilder.getState>) {
   if (store.selectedBallId) store.removeBall(store.selectedBallId)
   else if (store.selectedPathId) store.removePath(store.selectedPathId)
   else if (store.selectedZone) store.removeZone(store.selectedZone)
+  else if (store.selectedFieldId) store.removeField(store.selectedFieldId)
 }
 
 export function BuilderPage() {
@@ -58,6 +60,7 @@ export function BuilderPage() {
   const selectedBallId = useBuilder((s) => s.selectedBallId)
   const selectedPathId = useBuilder((s) => s.selectedPathId)
   const selectedZone = useBuilder((s) => s.selectedZone)
+  const selectedFieldId = useBuilder((s) => s.selectedFieldId)
   const canUndo = useBuilder((s) => s.past.length > 0)
   const canRedo = useBuilder((s) => s.future.length > 0)
 
@@ -249,7 +252,8 @@ export function BuilderPage() {
   }
 
   // Ein Stoss darf ohne Weissen sein - es gibt Uebungen, die aus nur einer
-  // Kugel bestehen. Nur zwei duerfen es nicht werden.
+  // Kugel bestehen. Seit 0.28.0 auch mit mehreren: jeder weitere ist ein
+  // weiterer Startpunkt und bekommt eine Nummer.
   const hatWeissen = shot.balls.some((b) => b.kind === 'cue')
 
   // Ohne Objektbaelle gaebe es nichts zu mischen. Der Knopf bleibt trotzdem
@@ -276,20 +280,23 @@ export function BuilderPage() {
     const ok = await dialogs.confirm({
       title: 'Alles zurücksetzen?',
       message:
-        'Der Tisch wird leer geräumt: Bälle, Wege, Zielzone und Sperrzone werden entfernt. ' +
+        'Der Tisch wird leer geräumt: Bälle, Wege, Zielzone, Sperrzone und Zielfelder werden entfernt. ' +
         'Die Zieltasche geht zurück auf die Ecke unten rechts.',
       confirmLabel: 'Zurücksetzen',
       danger: true,
     })
     if (!ok) return
     const store = useBuilder.getState()
-    store.change((s) => ({
-      ...s,
-      balls: [],
-      paths: [],
-      target: createShot().target,
-      scoring: { ...s.scoring, targetZone: null, avoidZone: undefined },
-    }))
+    store.change((s) => {
+      const { fields: _weg, ...ohneFelder } = s
+      return {
+        ...ohneFelder,
+        balls: [],
+        paths: [],
+        target: createShot().target,
+        scoring: { ...s.scoring, targetZone: null, avoidZone: undefined },
+      }
+    })
     // Was gewaehlt war, liegt nicht mehr da.
     store.select(null, null, null)
   }
@@ -428,10 +435,9 @@ export function BuilderPage() {
               icon="◉"
               title={
                 hatWeissen
-                  ? 'Es gibt schon einen Weißen. Zum Verschieben antippen und ziehen.'
+                  ? 'Einen weiteren Weißen setzen – für Übungen mit mehreren Startpunkten. Die Weißen werden dann durchnummeriert.'
                   : 'Den Weißen aufs Tuch setzen'
               }
-              disabled={hatWeissen}
               onClick={() => useBuilder.getState().setMode('addCue')}
             />
             <Tool active={mode === 'addObject'} label="Objektball" icon="●" onClick={() => useBuilder.getState().setMode('addObject')} />
@@ -445,6 +451,13 @@ export function BuilderPage() {
               icon="⊘"
               title="Bereich, in dem der Weiße nicht liegenbleiben darf"
               onClick={() => useBuilder.getState().setMode('avoid')}
+            />
+            <Tool
+              active={mode === 'field'}
+              label="Zielfeld"
+              icon="▭"
+              title="Rechteckiges Zielfeld aufziehen – oder antippen für ein Feld von 2 × 1 Diamanten. Nur gezeichnet, nicht gewertet."
+              onClick={() => useBuilder.getState().setMode('field')}
             />
             <div className="builder__sep" />
             <Tool
@@ -465,9 +478,9 @@ export function BuilderPage() {
             <div className="builder__sep" />
             <Tool
               label="Entfernen"
-              title="Markiertes entfernen: erst einen Ball, einen Weg, die Zielzone oder die Sperrzone antippen, dann hier oder mit der Entf-Taste. Zonen gehen auch über die eingeblendeten Angaben unter „Bewertung“ weg."
+              title="Markiertes entfernen: erst einen Ball, einen Weg, ein Zielfeld, die Zielzone oder die Sperrzone antippen, dann hier oder mit der Entf-Taste. Zonen gehen auch über die eingeblendeten Angaben unter „Bewertung“ weg."
               icon="✕"
-              disabled={!selectedBallId && !selectedPathId && !selectedZone}
+              disabled={!selectedBallId && !selectedPathId && !selectedZone && !selectedFieldId}
               onClick={removeSelected}
             />
           </div>
@@ -496,6 +509,7 @@ export function BuilderPage() {
               <option value="cue">Weg des Weißen</option>
               <option value="object">Weg des Objektballs</option>
               <option value="secondary">Weiterer Weg</option>
+              <option value="route">Laufweg mit Pfeil</option>
             </select>
             <button className="btn btn--sm" onClick={addRailBounce}>
               Bande anhängen
@@ -590,6 +604,8 @@ export function BuilderPage() {
           </>
         )}
       </div>
+
+      <SelectionBar />
 
       <FeasibilityHints shot={shot} />
 

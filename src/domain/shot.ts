@@ -177,6 +177,7 @@ export function duplicateShot(shot: Shot, name?: string): Shot {
     name: name ?? `${shot.name} (Kopie)`,
     balls,
     paths,
+    ...(shot.fields ? { fields: shot.fields.map((f) => ({ ...f, id: newId() })) } : {}),
     builtIn: false,
     createdAt: now,
     updatedAt: now,
@@ -204,6 +205,17 @@ export function mirrorShot(shot: Shot, axis: Axis): Shot {
   return touchShot({
     ...shot,
     balls: shot.balls.map((b) => ({ ...b, ...clampBall(mirrorPoint(b, axis)) })),
+    // Ein Feld spiegelt sich an seiner Ecke: die untere linke wird zur
+    // oberen linken (bzw. unteren rechten), deshalb die Breite mit abziehen.
+    ...(shot.fields
+      ? {
+          fields: shot.fields.map((f) =>
+            axis === 'horizontal'
+              ? { ...f, y: TABLE.width - f.y - f.h }
+              : { ...f, x: TABLE.length - f.x - f.w },
+          ),
+        }
+      : {}),
     paths: shot.paths.map((p) => ({
       ...p,
       from: p.from ? mirrorPoint(p.from, axis) : undefined,
