@@ -3,7 +3,11 @@ import { plural, transliterate } from './text'
 import { seedShots } from '@/data/seed/drills'
 
 /** Namen der mitgelieferten Stoesse, wie sie vor der Umstellung gespeichert
- *  wurden. Die Migration erkennt daran, dass ein Text noch der alte ist. */
+ *  wurden. Die Migration erkennt daran, dass ein Text noch der alte ist.
+ *
+ *  "Kombination aus zwei Baellen" steht nicht mehr hier: seit 0.30.0 heisst
+ *  die Uebung "Kombination aus zwei Kugeln". Eine unberuehrte alte Fassung
+ *  ersetzt die Einspielung mit SEED_VERSION 19 ohnehin ganz. */
 const ALTE_NAMEN = [
   'Rueckzieher kurz',
   'Rueckzieher lang',
@@ -12,7 +16,6 @@ const ALTE_NAMEN = [
   'Bandenball ueber die Langbande',
   'Bandenball ueber die Kurzbande',
   'Kick ueber eine Bande',
-  'Kombination aus zwei Baellen',
   'Cluster oeffnen',
 ]
 

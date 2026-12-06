@@ -6,6 +6,28 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.30.0 – 06.12.2026
+
+**Kugel statt Ball.** Die App spricht jetzt von Kugeln: die Weiße,
+Objektkugel, Störkugel, Geisterkugel, „Kugel 3“, „Kugeln am Stück“. Das gilt
+in Baukasten, Training, Auswertung, Einstellungen und in den Texten der
+mitgelieferten Übungen. Fünf Übungen heißen deshalb anders: „Kugel an der
+Bande“, „Kugel an der Bande gerade“, „Kombination aus zwei Kugeln“, „Safe
+hinter die Kugel“ und „Sechs Kugeln an der Bande, der Reihe nach“. Die
+festen Fachbegriffe bleiben: Schnittball, Bandenball, „Ball in Hand“ und
+gerader, halber oder dünner Ball.
+
+Mitgelieferte Übungen, die du nicht selbst geändert hast, bekommen die neuen
+Texte beim nächsten Start. Hast du eine davon im Baukasten gespeichert,
+bleibt deine Fassung; die Übungsseite meldet dann, dass die Vorlage
+überarbeitet wurde.
+
+**Übung 01 nach den Regeln.** Die Geschwindigkeits-Kontrolle spielt jetzt
+vier nummerierte Objektkugeln direkt mit dem Queue, ohne Weiße. Der
+Coach-Hinweis nennt die Regeln: Bandenberührungen für Kugel 2 bis 4, was als
+Foul zählt, dass gespielte Kugeln liegen bleiben und wie weit die Kugeln
+verlegt werden dürfen. Es bleibt bei 5 Durchgängen.
+
 ## 0.29.0 – 06.12.2026
 
 **SFA-Teil 0: Übung 01 ist da.** „Geschwindigkeits-Kontrolle“ kommt mit

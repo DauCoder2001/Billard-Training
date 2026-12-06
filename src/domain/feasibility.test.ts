@@ -82,7 +82,7 @@ describe('Baelle getrennt', () => {
   it('meldet zwei Baelle, die ineinander liegen, und nennt beide', () => {
     const shot = aufbau([weisser(25, 25), objekt(26, 25), stoerer(60, 40)])
     expect(checks(shot)).toContain('overlap')
-    expect(text(shot, 'overlap')).toBe('Der Weiße und Ball 1 liegen ineinander.')
+    expect(text(shot, 'overlap')).toBe('Die Weiße und Kugel 1 liegen ineinander.')
   })
 
   it('laesst zwei Baelle gelten, die sich gerade beruehren', () => {
@@ -144,7 +144,7 @@ describe('Sichtlinie', () => {
     const mitte = { x: (cue.x + ghost.x) / 2, y: (cue.y + ghost.y) / 2 }
     const shot = aufbau([weisser(cue.x, cue.y), objekt(62.5, 25), stoerer(mitte.x, mitte.y)])
     expect(checks(shot)).toContain('sightLine')
-    expect(text(shot, 'sightLine')).toBe('Störball 9 steht im Weg des Weißen.')
+    expect(text(shot, 'sightLine')).toBe('Störkugel 9 steht im Weg der Weißen.')
   })
 
   it('schweigt, wenn der Ball weit neben der Linie liegt', () => {
@@ -192,7 +192,7 @@ describe('Sichtlinie', () => {
       ],
     })
     expect(checks(shot)).toContain('sightLine')
-    expect(text(shot, 'sightLine')).toBe('Ball 1 steht im Weg des Weißen.')
+    expect(text(shot, 'sightLine')).toBe('Kugel 1 steht im Weg der Weißen.')
   })
 })
 
@@ -203,7 +203,7 @@ describe('Weg des Objektballs und Tasche', () => {
     const mitte = { x: (ball.x + ziel.x) / 2, y: (ball.y + ziel.y) / 2 }
     const shot = aufbau([weisser(25, 25), objekt(ball.x, ball.y), stoerer(mitte.x, mitte.y)])
     expect(checks(shot)).toContain('pocketBlocked')
-    expect(text(shot, 'pocketBlocked')).toBe('Störball 9 verdeckt die Tasche.')
+    expect(text(shot, 'pocketBlocked')).toBe('Störkugel 9 verdeckt die Tasche.')
   })
 
   it('haelt den zweiten Ball einer Kombination nicht fuer ein Hindernis', () => {
@@ -236,7 +236,7 @@ describe('Weg des Objektballs und Tasche', () => {
       ],
     })
     expect(checks(shot)).toContain('objectPath')
-    expect(text(shot, 'objectPath')).toBe('Störball 9 steht im Weg des Objektballs.')
+    expect(text(shot, 'objectPath')).toBe('Störkugel 9 steht im Weg der Objektkugel.')
   })
 })
 

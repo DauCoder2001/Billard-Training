@@ -114,16 +114,16 @@ export function BallStrip() {
   )
 
   return (
-    <div className="builder__balls" role="group" aria-label="Bälle">
-      {/* Der Name sagt, was das Tippen tut, nicht bloss welcher Ball es ist:
-          beides steht in derselben Leiste nebeneinander, und "Weißer" heisst
+    <div className="builder__balls" role="group" aria-label="Kugeln">
+      {/* Der Name sagt, was das Tippen tut, nicht bloss welche Kugel es ist:
+          beides steht in derselben Leiste nebeneinander, und "Weiße" heisst
           links in der Werkzeugleiste schon ein Knopf. */}
       {knopf(
         'cue',
-        weisser ? 'Weißen auswählen' : 'Weißen legen',
+        weisser ? 'Weiße auswählen' : 'Weiße legen',
         weisser
-          ? 'Der Weiße liegt auf dem Tisch – antippen wählt ihn aus'
-          : 'Den Weißen als Nächstes aufs Tuch setzen',
+          ? 'Die Weiße liegt auf dem Tisch – antippen wählt sie aus'
+          : 'Die Weiße als Nächstes aufs Tuch setzen',
         weisserAn,
         Boolean(weisser),
         null,
@@ -135,10 +135,10 @@ export function BallStrip() {
         const an = liegt ? liegt.id === selectedBallId : pendingNumber === n
         return knopf(
           `n${n}`,
-          liegt ? `Ball ${n} auswählen` : `Ball ${n} legen`,
+          liegt ? `Kugel ${n} auswählen` : `Kugel ${n} legen`,
           liegt
-            ? `Ball ${n} liegt auf dem Tisch – antippen wählt ihn aus`
-            : `Ball ${n} als Nächstes aufs Tuch setzen`,
+            ? `Kugel ${n} liegt auf dem Tisch – antippen wählt sie aus`
+            : `Kugel ${n} als Nächstes aufs Tuch setzen`,
           an,
           Boolean(liegt),
           n,

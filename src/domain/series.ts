@@ -27,7 +27,7 @@ export type SeriesAxis = (typeof SERIES_AXES)[number]
 
 export const SERIES_AXIS_LABELS: Record<SeriesAxis, string> = {
   cutAngle: 'Schnittwinkel',
-  distance: 'Abstand des Weißen',
+  distance: 'Abstand der Weißen',
 }
 
 /** Die Einheit hinter dem Wert, fuer Beschriftung und Namen. */
@@ -75,11 +75,11 @@ export interface SeriesSpec {
 export type SeriesProblem = 'noCue' | 'noObject' | 'noAim' | 'cuePath'
 
 export const SERIES_PROBLEM_TEXTS: Record<SeriesProblem, string> = {
-  noCue: 'Ohne Weißen gibt es nichts zu verschieben.',
-  noObject: 'Eine Reihe braucht einen Objektball.',
-  noAim: 'Eine Reihe braucht eine Zieltasche oder einen gezeichneten Weg des Objektballs.',
+  noCue: 'Ohne Weiße gibt es nichts zu verschieben.',
+  noObject: 'Eine Reihe braucht eine Objektkugel.',
+  noAim: 'Eine Reihe braucht eine Zieltasche oder einen gezeichneten Weg der Objektkugel.',
   cuePath:
-    'Für den Weißen ist ein eigener Weg gezeichnet (Kick oder Karambolage). ' +
+    'Für die Weiße ist ein eigener Weg gezeichnet (Kick oder Karambolage). ' +
     'Der würde beim Verschieben nicht mitwandern. Eine Reihe gibt es nur für den direkten Stoß.',
 }
 

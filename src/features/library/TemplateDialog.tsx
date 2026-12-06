@@ -15,7 +15,7 @@ import type { Shot } from '@/domain/types'
 import { Modal } from '@/ui/Modal'
 
 const AREA_LABELS: Record<TemplateArea, string> = {
-  layout: 'Ballpositionen und Wege',
+  layout: 'Kugelpositionen und Wege',
   name: 'Name',
   description: 'Beschreibung',
   coachNotes: 'Hinweis',

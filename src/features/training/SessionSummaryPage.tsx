@@ -120,11 +120,11 @@ export function SessionSummaryPage() {
           <>
             <Stat
               label="Längster Lauf"
-              value={plural(longestRun(session.results), 'Ball', 'Bälle')}
+              value={plural(longestRun(session.results), 'Kugel', 'Kugeln')}
             />
             <Stat
-              label="Bälle gesamt"
-              value={plural(totalRunBalls(session.results), 'Ball', 'Bälle')}
+              label="Kugeln gesamt"
+              value={plural(totalRunBalls(session.results), 'Kugel', 'Kugeln')}
             />
           </>
         ) : gezaehlt ? (

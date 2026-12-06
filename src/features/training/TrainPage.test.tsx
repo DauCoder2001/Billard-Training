@@ -126,7 +126,7 @@ describe('Eine Uebung mit Sperrzone', () => {
     expect(document.querySelector('[data-ebene="sperrzone"]')).toBeTruthy()
     // Ohne die Lage des Weissen liesse sich die Sperre nicht pruefen.
     expect(
-      screen.getByText('Auf den Tisch tippen, wo der Weiße liegen geblieben ist.'),
+      screen.getByText('Auf den Tisch tippen, wo die Weiße liegen geblieben ist.'),
     ).toBeTruthy()
     expect((screen.getByRole('button', { name: 'Eingelocht' }) as HTMLButtonElement).disabled).toBe(
       true,
@@ -161,7 +161,7 @@ describe('Die Knoepfe, wenn nur die Beruehrung zaehlt', () => {
     expect(await screen.findByRole('button', { name: 'Getroffen' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Verfehlt' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Eingelocht' })).toBe(null)
-    expect(screen.queryByRole('button', { name: 'Ball liegt' })).toBe(null)
+    expect(screen.queryByRole('button', { name: 'Kugel liegt' })).toBe(null)
   })
 
   it('verlangt keine Lage des Weissen', async () => {
@@ -224,8 +224,8 @@ describe('Die Knoepfe einer Safe', () => {
 
   it('fragt nach dem Ball, nicht nach der Tasche', async () => {
     zeige(<TrainPage />, ORT)
-    expect(await screen.findByRole('button', { name: 'Ball liegt' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Ball gefallen' })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Kugel liegt' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Kugel gefallen' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Nicht getroffen' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Eingelocht' })).toBe(null)
     expect(screen.queryByRole('button', { name: 'Verfehlt' })).toBe(null)
@@ -237,8 +237,8 @@ describe('Die Knoepfe einer Safe', () => {
     zeige(<TrainPage />, ORT)
     const knopf = async (name: string) =>
       ((await screen.findByRole('button', { name })) as HTMLButtonElement).disabled
-    expect(await knopf('Ball liegt')).toBe(true)
-    expect(await knopf('Ball gefallen')).toBe(false)
+    expect(await knopf('Kugel liegt')).toBe(true)
+    expect(await knopf('Kugel gefallen')).toBe(false)
     expect(await knopf('Nicht getroffen')).toBe(false)
   })
 })
@@ -271,7 +271,7 @@ describe('Eine Einheit aus Läufen', () => {
     await db.shots.put(laufStoss())
     const { adresse } = zeige(<TrainPage />, ORT)
 
-    const plus = await screen.findByRole('button', { name: 'Ball gefallen' })
+    const plus = await screen.findByRole('button', { name: 'Kugel gefallen' })
     // Statt "Eingelocht" und "Kratzer" steht hier der Zaehler: ein Lauf
     // kennt kein Ja oder Nein.
     expect(screen.queryByRole('button', { name: 'Eingelocht' })).toBeNull()
@@ -283,7 +283,7 @@ describe('Eine Einheit aus Läufen', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Lauf mit 3 eintragen' }))
 
     // Zweiter Lauf: einmal zu viel getippt, dann zurueckgenommen.
-    const plus2 = screen.getByRole('button', { name: 'Ball gefallen' })
+    const plus2 = screen.getByRole('button', { name: 'Kugel gefallen' })
     await userEvent.click(plus2)
     await userEvent.click(plus2)
     await userEvent.click(plus2)
@@ -304,13 +304,13 @@ describe('Eine Einheit aus Läufen', () => {
     await db.shots.put(laufStoss())
     zeige(<TrainPage />, ORT)
 
-    const plus = await screen.findByRole('button', { name: 'Ball gefallen' })
+    const plus = await screen.findByRole('button', { name: 'Kugel gefallen' })
     await userEvent.click(plus)
     await userEvent.click(plus)
     await userEvent.click(screen.getByRole('button', { name: 'Lauf mit 2 eintragen' }))
 
     // Der naechste Lauf faengt bei null an - sonst zaehlte der vorige weiter.
-    expect(screen.getByRole('button', { name: 'Lauf ohne Ball eintragen' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Lauf ohne Kugel eintragen' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Einen zurück' })).toHaveProperty('disabled', true)
   })
 })

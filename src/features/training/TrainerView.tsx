@@ -250,7 +250,7 @@ export function TrainerView({
           <div className="train__run">
             <span className="train__run-count">{balls}</span>
             <span className="small muted">
-              {balls === 1 ? 'Ball am Stück' : 'Bälle am Stück'} · volle Punkte ab{' '}
+              {balls === 1 ? 'Kugel am Stück' : 'Kugeln am Stück'} · volle Punkte ab{' '}
               {runTarget(shot.scoring)}
             </span>
           </div>
@@ -262,7 +262,7 @@ export function TrainerView({
             disabled={busy || done}
             onClick={() => setBalls((b) => b + 1)}
           >
-            Ball gefallen
+            Kugel gefallen
           </button>
           <button
             className="btn btn--wide"
@@ -279,7 +279,7 @@ export function TrainerView({
             disabled={busy || done}
             onClick={() => void record(false, false, undefined, undefined, balls)}
           >
-            {balls === 0 ? 'Lauf ohne Ball eintragen' : `Lauf mit ${balls} eintragen`}
+            {balls === 0 ? 'Lauf ohne Kugel eintragen' : `Lauf mit ${balls} eintragen`}
           </button>
         </div>
       ) : (
@@ -288,7 +288,7 @@ export function TrainerView({
             <span className="small muted train__hint">
               {end
                 ? 'Position erfasst. Jetzt das Ergebnis wählen.'
-                : 'Auf den Tisch tippen, wo der Weiße liegen geblieben ist.'}
+                : 'Auf den Tisch tippen, wo die Weiße liegen geblieben ist.'}
             </span>
           )}
           {/* Zaehlt die Position mit, waere ein Treffer ohne erfasste Position
@@ -316,7 +316,7 @@ export function TrainerView({
             {kontakt
               ? 'Getroffen'
               : safe
-                ? 'Ball liegt'
+                ? 'Kugel liegt'
                 : cluster
                   ? 'Gelocht, Cluster offen'
                   : mitObjektball
@@ -330,7 +330,7 @@ export function TrainerView({
                 disabled={busy || done}
                 onClick={() => void record(true, false, true)}
               >
-                Ball gefallen
+                Kugel gefallen
               </button>
               <button
                 className="btn btn--wide"

@@ -29,10 +29,10 @@ const TABS: { id: Tab; label: string }[] = [
 const SCORING_LABELS: Record<ScoringMode, string> = {
   pocket: 'Nur Einlochen',
   contact: 'Nur Berührung',
-  position: 'Nur Position des Weißen',
+  position: 'Nur Position der Weißen',
   'pocket+position': 'Einlochen und Position',
   'pocket+breakout': 'Einlochen und Cluster öffnen',
-  run: 'Serie: Bälle am Stück',
+  run: 'Serie: Kugeln am Stück',
   count: 'Treffer zählen je Durchgang',
 }
 
@@ -181,7 +181,7 @@ export function AttributesPanel() {
             </div>
 
             <div className="stack">
-              <span className="tiny">Treffpunkt auf dem Weißen</span>
+              <span className="tiny">Treffpunkt auf der Weißen</span>
               <div className="row">
                 <SpinPicker
                   value={attrs.spin}
@@ -208,8 +208,8 @@ export function AttributesPanel() {
                 <span className="tiny">Schnittwinkel</span>
                 <strong>{computeCutAngle(shot).toFixed(1)}°</strong>
                 <span className="small muted">
-                  Ergibt sich aus der Lage von Weißem und Objektball und daraus, wohin der
-                  Objektball läuft – beim Bandenball also zur Bande, nicht zur Tasche.
+                  Ergibt sich aus der Lage der Weißen und der Objektkugel und daraus, wohin
+                  die Objektkugel läuft – beim Bandenball also zur Bande, nicht zur Tasche.
                 </span>
               </div>
             </div>
@@ -265,7 +265,7 @@ export function AttributesPanel() {
               {scoring.mode === 'run' && (
                 <>
                   <Range
-                    label={`Volle Punktzahl ab ${runTarget(scoring)} Bällen am Stück`}
+                    label={`Volle Punktzahl ab ${runTarget(scoring)} Kugeln am Stück`}
                     value={runTarget(scoring)}
                     min={2}
                     max={30}
@@ -278,7 +278,7 @@ export function AttributesPanel() {
                     }
                   />
                   <p className="small muted">
-                    Ein Versuch ist ein ganzer Lauf: gespielt wird, bis ein Ball danebengeht.
+                    Ein Versuch ist ein ganzer Lauf: gespielt wird, bis eine Kugel danebengeht.
                     Gezählt wird, wie viele vorher gefallen sind.
                   </p>
                 </>
@@ -339,10 +339,10 @@ export function AttributesPanel() {
                   {scoring.mode === 'count'
                     ? 'Beim Zählen wird keine Zone gewertet – die Treffer je Durchgang trägt der Spieler selbst ein.'
                     : scoring.mode === 'run'
-                    ? 'Bei der Serie wird keine Zone gewertet – weder Ziel- noch Sperrzone. Der Weiße bleibt innerhalb eines Laufs mehrfach liegen, und keine dieser Lagen ist die eine, an der sich der Versuch misst.'
+                    ? 'Bei der Serie wird keine Zone gewertet – weder Ziel- noch Sperrzone. Die Weiße bleibt innerhalb eines Laufs mehrfach liegen, und keine dieser Lagen ist die eine, an der sich der Versuch misst.'
                     : hatObjektball
                       ? 'Ohne Zielzone zählt nur das Einlochen. Zielzone im Werkzeug links setzen.'
-                      : 'Ohne Objektball und ohne Zielzone gibt es nichts zu bewerten – das Training nimmt diese Übung nicht an. Zielzone im Werkzeug links setzen.'}
+                      : 'Ohne Objektkugel und ohne Zielzone gibt es nichts zu bewerten – das Training nimmt diese Übung nicht an. Zielzone im Werkzeug links setzen.'}
                 </p>
               )}
 
@@ -378,8 +378,8 @@ export function AttributesPanel() {
                 </>
               ) : scoring.mode === 'run' || scoring.mode === 'count' ? null : (
                 <p className="small muted">
-                  Eine Sperrzone kostet den ganzen Versuch, wenn der Weiße darin liegen bleibt –
-                  auch bei gefallenem Ball. Im Werkzeug links setzen.
+                  Eine Sperrzone kostet den ganzen Versuch, wenn die Weiße darin liegen bleibt –
+                  auch bei gefallener Kugel. Im Werkzeug links setzen.
                 </p>
               )}
 

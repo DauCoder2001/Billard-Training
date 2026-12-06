@@ -184,7 +184,7 @@ export function WorkoutRunPage() {
       <div className="page stack">
         <h1>Abschnitt {step + 1} lässt sich nicht bewerten</h1>
         <p className="muted">
-          „{shot.name}" hat weder einen Objektball noch eine Zielzone. Ohne Objektball
+          „{shot.name}" hat weder eine Objektkugel noch eine Zielzone. Ohne Objektkugel
           gibt es nichts einzulochen, ohne Zielzone nichts zu messen. Im Baukasten lässt
           sich das nachholen; die übrigen Abschnitte sind davon nicht betroffen.
         </p>

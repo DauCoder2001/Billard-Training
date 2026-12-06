@@ -280,7 +280,7 @@ export function BuilderPage() {
     const ok = await dialogs.confirm({
       title: 'Alles zurücksetzen?',
       message:
-        'Der Tisch wird leer geräumt: Bälle, Wege, Zielzone, Sperrzone und Zielfelder werden entfernt. ' +
+        'Der Tisch wird leer geräumt: Kugeln, Wege, Zielzone, Sperrzone und Zielfelder werden entfernt. ' +
         'Die Zieltasche geht zurück auf die Ecke unten rechts.',
       confirmLabel: 'Zurücksetzen',
       danger: true,
@@ -431,25 +431,25 @@ export function BuilderPage() {
             <Tool active={mode === 'select'} label="Auswahl" icon="↖" onClick={() => useBuilder.getState().setMode('select')} />
             <Tool
               active={mode === 'addCue'}
-              label="Weißer"
+              label="Weiße"
               icon="◉"
               title={
                 hatWeissen
-                  ? 'Einen weiteren Weißen setzen – für Übungen mit mehreren Startpunkten. Die Weißen werden dann durchnummeriert.'
-                  : 'Den Weißen aufs Tuch setzen'
+                  ? 'Eine weitere Weiße setzen – für Übungen mit mehreren Startpunkten. Die Weißen werden dann durchnummeriert.'
+                  : 'Die Weiße aufs Tuch setzen'
               }
               onClick={() => useBuilder.getState().setMode('addCue')}
             />
-            <Tool active={mode === 'addObject'} label="Objektball" icon="●" onClick={() => useBuilder.getState().setMode('addObject')} />
-            <Tool active={mode === 'addObstacle'} label="Störball" icon="◍" onClick={() => useBuilder.getState().setMode('addObstacle')} />
-            <Tool active={mode === 'addGhost'} label="Geisterball" icon="○" onClick={() => useBuilder.getState().setMode('addGhost')} />
+            <Tool active={mode === 'addObject'} label="Objektkugel" icon="●" onClick={() => useBuilder.getState().setMode('addObject')} />
+            <Tool active={mode === 'addObstacle'} label="Störkugel" icon="◍" onClick={() => useBuilder.getState().setMode('addObstacle')} />
+            <Tool active={mode === 'addGhost'} label="Geisterkugel" icon="○" onClick={() => useBuilder.getState().setMode('addGhost')} />
             <Tool active={mode === 'path'} label="Weg" icon="↗" onClick={() => useBuilder.getState().setMode('path')} />
             <Tool active={mode === 'zone'} label="Zielzone" icon="◎" onClick={() => useBuilder.getState().setMode('zone')} />
             <Tool
               active={mode === 'avoid'}
               label="Sperrzone"
               icon="⊘"
-              title="Bereich, in dem der Weiße nicht liegenbleiben darf"
+              title="Bereich, in dem die Weiße nicht liegenbleiben darf"
               onClick={() => useBuilder.getState().setMode('avoid')}
             />
             <Tool
@@ -478,7 +478,7 @@ export function BuilderPage() {
             <div className="builder__sep" />
             <Tool
               label="Entfernen"
-              title="Markiertes entfernen: erst einen Ball, einen Weg, ein Zielfeld, die Zielzone oder die Sperrzone antippen, dann hier oder mit der Entf-Taste. Zonen gehen auch über die eingeblendeten Angaben unter „Bewertung“ weg."
+              title="Markiertes entfernen: erst eine Kugel, einen Weg, ein Zielfeld, die Zielzone oder die Sperrzone antippen, dann hier oder mit der Entf-Taste. Zonen gehen auch über die eingeblendeten Angaben unter „Bewertung“ weg."
               icon="✕"
               disabled={!selectedBallId && !selectedPathId && !selectedZone && !selectedFieldId}
               onClick={removeSelected}
@@ -497,7 +497,7 @@ export function BuilderPage() {
             <span className="small muted">
               {selectedPathId
                 ? 'Auf den Tisch tippen setzt weitere Punkte.'
-                : 'Auf einen Ball tippen startet den Weg.'}
+                : 'Auf eine Kugel tippen startet den Weg.'}
             </span>
             <span className="spacer" />
             <select
@@ -506,8 +506,8 @@ export function BuilderPage() {
               value={useBuilder.getState().pathRole}
               onChange={(e) => useBuilder.getState().setPathRole(e.target.value as BallPath['role'])}
             >
-              <option value="cue">Weg des Weißen</option>
-              <option value="object">Weg des Objektballs</option>
+              <option value="cue">Weg der Weißen</option>
+              <option value="object">Weg der Objektkugel</option>
               <option value="secondary">Weiterer Weg</option>
               <option value="route">Laufweg mit Pfeil</option>
             </select>
@@ -545,8 +545,8 @@ export function BuilderPage() {
               disabled={!hatObjektbaelle}
               title={
                 hatObjektbaelle
-                  ? 'Objektbälle zufällig über den Tisch verteilen'
-                  : 'Diese Übung hat keine Objektbälle'
+                  ? 'Objektkugeln zufällig über den Tisch verteilen'
+                  : 'Diese Übung hat keine Objektkugeln'
               }
               onClick={() => useBuilder.getState().change((s) => shuffleObjectBalls(s))}
             >

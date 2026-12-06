@@ -89,17 +89,18 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
 describe('Geschwindigkeits-Kontrolle', () => {
   const s = layouts.find((x) => x.id === 'builtin-tempo-vier-felder')!
 
-  it('legt vier Weisse zwei Baelle vor die untere Bande, jeden in sein Feld', () => {
-    const weisse = s.balls.filter((b) => b.kind === 'cue')
-    expect(weisse.map((b) => [b.mark, b.x, b.y])).toEqual([
-      [1, 62.5, R + 4 * R],
-      [2, 37.5, R + 4 * R],
-      [3, 87.5, R + 4 * R],
-      [4, 12.5, R + 4 * R],
+  it('legt vier Objektkugeln zwei Kugeln vor die untere Bande, jede in ihr Feld', () => {
+    // Gespielt wird ohne Weisse: der Queue trifft die Kugeln selbst.
+    expect(s.balls.some((b) => b.kind === 'cue')).toBe(false)
+    expect(s.balls.map((b) => [b.kind, b.number, b.x, b.y])).toEqual([
+      ['object', 1, 62.5, R + 4 * R],
+      ['object', 2, 37.5, R + 4 * R],
+      ['object', 3, 87.5, R + 4 * R],
+      ['object', 4, 12.5, R + 4 * R],
     ])
     // Wohin jeder Weisse soll: das Feld, in dem sein Laufweg endet.
     const ziel = (nr: number) => {
-      const weg = s.paths.find((p) => p.ballId === `w${nr}`)!
+      const weg = s.paths.find((p) => p.ballId === `k${nr}`)!
       const e = weg.segments[weg.segments.length - 1].to
       return s.fields!.find((f) => e.x >= f.x && e.x <= f.x + f.w && e.y >= f.y && e.y <= f.y + f.h)
         ?.label

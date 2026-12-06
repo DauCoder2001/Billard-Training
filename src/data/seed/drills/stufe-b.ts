@@ -45,13 +45,13 @@ export const STUFE_B: DrillSpec[] = [
     difficulty: 5,
     speed: 3,
     coachNotes:
-      'Über die Distanz braucht der Weiße etwas Rückwärtsdrall, damit der Rolldrall bis zum Treffer aufgebraucht ist.',
+      'Über die Distanz braucht die Weiße etwas Rückwärtsdrall, damit der Rolldrall bis zum Treffer aufgebraucht ist.',
   },
   {
     slug: 'bande-lang',
     level: 'B',
     name: 'Bandenball über die Langbande',
-    description: 'Der Objektball geht über die obere Bande in die Ecke.',
+    description: 'Die Objektkugel geht über die obere Bande in die Ecke.',
     // Der Ball lag bis 0.20.0 auf (60 / 36). Dort ging die Uebung bei
     // fehlerfreiem Stoss nicht auf: Ihr Trefferfenster lag bei -0,19 bis
     // -0,02 Grad, die gezeichnete Ziellinie bei 0 Grad - also knapp
@@ -85,13 +85,13 @@ export const STUFE_B: DrillSpec[] = [
     difficulty: 5,
     speed: 2.25,
     coachNotes:
-      'Die Bande spiegelt nur bei mittlerem Tempo und flachem Einfall sauber. Mehr Kraft lässt den Ball kürzer herauskommen, weniger länger.',
+      'Die Bande spiegelt nur bei mittlerem Tempo und flachem Einfall sauber. Mehr Kraft lässt die Kugel kürzer herauskommen, weniger länger.',
   },
   {
     slug: 'kombination-zwei',
     level: 'B',
-    name: 'Kombination aus zwei Bällen',
-    description: 'Der erste Ball schiebt den zweiten in die Ecke.',
+    name: 'Kombination aus zwei Kugeln',
+    description: 'Die erste Kugel schiebt die zweite in die Ecke.',
     object: { x: 52, y: 30 },
     pocket: 'br',
     cut: 0,
@@ -103,13 +103,13 @@ export const STUFE_B: DrillSpec[] = [
     difficulty: 6,
     speed: 3,
     coachNotes:
-      'Fehler verdoppeln sich bei jeder Berührung. Zuerst die Linie des zweiten Balls festlegen, dann rückwärts denken.',
+      'Fehler verdoppeln sich bei jeder Berührung. Zuerst die Linie der zweiten Kugel festlegen, dann rückwärts denken.',
   },
   {
     slug: 'bandenball-fest',
     level: 'B',
-    name: 'Ball an der Bande',
-    description: 'Der Objektball liegt dicht an der Langbande und muss im Schnitt entlang laufen.',
+    name: 'Kugel an der Bande',
+    description: 'Die Objektkugel liegt dicht an der Langbande und muss im Schnitt entlang laufen.',
     // Bis 0.19.1 lag er auf 48,9 - weiter an der Bande, als eine Ballmitte
     // ueberhaupt kommt (48,875). Dort war die Uebung nicht spielbar: Die
     // Anspiellinie zur Ecke oben rechts faellt leicht ab, also haette der
@@ -127,13 +127,13 @@ export const STUFE_B: DrillSpec[] = [
     difficulty: 4,
     speed: 1.75,
     coachNotes:
-      'Bandenbälle wirken voller, als sie sind. Lieber einen Hauch dünner anvisieren und ohne Effet spielen.',
+      'Kugeln an der Bande wirken voller, als sie sind. Lieber einen Hauch dünner anvisieren und ohne Effet spielen.',
   },
   {
     slug: 'position-kitchen',
     level: 'B',
     name: 'Position in die Kitchen',
-    description: 'Einlochen und den Weißen kontrolliert hinter die Kopflinie bringen.',
+    description: 'Einlochen und die Weiße kontrolliert hinter die Kopflinie bringen.',
     object: { x: 72, y: 30 },
     pocket: 'tr',
     cut: 20,

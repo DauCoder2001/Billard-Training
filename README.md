@@ -8,24 +8,24 @@ Die App läuft vollständig im Browser. Es gibt keinen Server, kein Konto und
 keine Cloud — alle Daten liegen in der lokalen Datenbank des Browsers
 (IndexedDB) und lassen sich als JSON-Datei sichern.
 
-Die mitgelieferten Übungen sind Standarddrills, deren Ballpositionen aus der
-Tischgeometrie berechnet werden — aus Objektball, Zieltasche und gewünschtem
-Schnittwinkel folgt die Lage des Weißen. Dadurch stimmen die Winkel exakt und
+Die mitgelieferten Übungen sind Standarddrills, deren Kugelpositionen aus der
+Tischgeometrie berechnet werden — aus Objektkugel, Zieltasche und gewünschtem
+Schnittwinkel folgt die Lage der Weißen. Dadurch stimmen die Winkel exakt und
 bleiben beim Anpassen nachvollziehbar.
 
 ## Was die App kann
 
-**Shot Builder** — Bälle setzen und mit dem Finger ziehen (Einrasten auf das
+**Shot Builder** — Kugeln setzen und mit dem Finger ziehen (Einrasten auf das
 Diamantenraster), Zieltasche antippen und in der Mündung „anschneiden",
-Ballwege aus Segmenten zeichnen und über einen Griff zu Kurven biegen,
+Kugelwege aus Segmenten zeichnen und über einen Griff zu Kurven biegen,
 Bandenreflexionen anhängen. Dazu Stoßart, Schwierigkeit, Tempo, Treffpunkt
-auf dem Weißen, Fähigkeiten, Bewertungsmodus, Schwellen und Coach-Hinweis.
-Für Übungen ohne Objektball: mehrere nummerierte Weiße, Abstand zur Bande in
-Bällen, beschriftete Zielfelder und dünne Laufwege mit Pfeil.
+auf der Weißen, Fähigkeiten, Bewertungsmodus, Schwellen und Coach-Hinweis.
+Dazu mehrere nummerierte Weiße, der Abstand einer Kugel zur Bande in
+Kugeln, beschriftete Zielfelder und dünne Laufwege mit Pfeil.
 Undo/Redo über den gesamten Editor, Spiegeln, Duplizieren.
 
 **Training** — vier Formate (10 / 20 / 30 / frei). Pro Versuch wird die
-Ruheposition des Weißen angetippt und dann *Eingelocht*, *Verfehlt* oder
+Ruheposition der Weißen angetippt und dann *Eingelocht*, *Verfehlt* oder
 *Kratzer* gewählt. Bewertet wird nach Treffer und Nähe zur Zielzone.
 
 **Statistik** — Verlauf je Übung, Fähigkeitsprofil als Netz, Tabelle aller

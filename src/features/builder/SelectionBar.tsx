@@ -93,9 +93,9 @@ export function SelectionBar() {
         <span className="tiny">
           {ball.kind === 'cue'
             ? ball.mark
-              ? `Weißer ${ball.mark}`
-              : 'Weißer'
-            : `Ball ${ball.number ?? ''}`}
+              ? `Weiße ${ball.mark}`
+              : 'Weiße'
+            : `Kugel ${ball.number ?? ''}`}
         </span>
         <span className="small muted">Abstand zur Bande</span>
         <div className="row row--tight">
@@ -106,12 +106,12 @@ export function SelectionBar() {
               aria-pressed={n === k}
               onClick={() => setRailGap(ball.id, k)}
             >
-              {k === 0 ? 'frei' : k === 1 ? '1 Ball' : `${k} Bälle`}
+              {k === 0 ? 'frei' : k === 1 ? '1 Kugel' : `${k} Kugeln`}
             </button>
           ))}
         </div>
         <span className="small muted">
-          Legt den Ball so weit an die nächste Bande und zeichnet die Bälle dazwischen gestrichelt.
+          Legt die Kugel so weit an die nächste Bande und zeichnet die Kugeln dazwischen gestrichelt.
         </span>
       </div>
     )

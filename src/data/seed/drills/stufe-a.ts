@@ -15,7 +15,7 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'stop-kurz',
     level: 'A',
     name: 'Stop-Shot kurz',
-    description: 'Gerader Ball aus kurzer Distanz. Der Weiße bleibt stehen.',
+    description: 'Gerader Ball aus kurzer Distanz. Die Weiße bleibt stehen.',
     object: { x: 75, y: 25 },
     pocket: 'br',
     cut: 0,
@@ -41,13 +41,13 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 2,
     speed: 2.25,
     coachNotes:
-      'Ganz leicht unter der Mitte treffen, mit gleichmäßigem Tempo durchstoßen. Der Weiße darf weder vor noch zurück.',
+      'Ganz leicht unter der Mitte treffen, mit gleichmäßigem Tempo durchstoßen. Die Weiße darf weder vor noch zurück.',
   },
   {
     slug: 'nachlauf-mittel',
     level: 'A',
     name: 'Nachlauf mittel',
-    description: 'Gerader Ball, der Weiße läuft anschließend weiter nach vorn.',
+    description: 'Gerader Ball, die Weiße läuft anschließend weiter nach vorn.',
     object: { x: 62, y: 38 },
     pocket: 'tr',
     cut: 0,
@@ -58,13 +58,13 @@ export const STUFE_A: DrillSpec[] = [
     shotType: 'position',
     difficulty: 3,
     speed: 1.25,
-    coachNotes: 'Oberhalb der Mitte treffen. Das Tempo bestimmt, wie weit der Weiße läuft.',
+    coachNotes: 'Oberhalb der Mitte treffen. Das Tempo bestimmt, wie weit die Weiße läuft.',
   },
   {
     slug: 'rueckzieher-kurz',
     level: 'A',
     name: 'Rückzieher kurz',
-    description: 'Gerader Ball, der Weiße kommt zurück zur Kopfseite.',
+    description: 'Gerader Ball, die Weiße kommt zurück zur Kopfseite.',
     object: { x: 70, y: 25 },
     pocket: 'br',
     cut: 0,
@@ -131,16 +131,16 @@ export const STUFE_A: DrillSpec[] = [
     shotType: 'cut',
     difficulty: 3,
     speed: 2,
-    coachNotes: 'Den Geisterball vor dem Objektball sehen, nicht den Objektball selbst anvisieren. ' +
-      'Zwei Tischlängen: Der Weiße läuft an die kurze Bande und von dort zurück in die Zone – ' +
-      'ein Viertel mehr, und er landet an der oberen Bande. ' +
+    coachNotes: 'Die Geisterkugel vor der Objektkugel sehen, nicht die Objektkugel selbst anvisieren. ' +
+      'Zwei Tischlängen: Die Weiße läuft an die kurze Bande und von dort zurück in die Zone – ' +
+      'ein Viertel mehr, und sie landet an der oberen Bande. ' +
       ANDERE_SEITE,
   },
   {
     slug: 'schnitt-30',
     level: 'A',
     name: 'Schnittball 30 Grad',
-    description: 'Halber Ball. Der Weiße läuft im rechten Winkel weiter.',
+    description: 'Halber Ball. Die Weiße läuft im rechten Winkel weiter.',
     object: { x: 70, y: 32 },
     pocket: 'tr',
     cut: 30,
@@ -154,7 +154,7 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 4,
     speed: 2,
     coachNotes:
-      'Bei Stun läuft der Weiße exakt 90 Grad zur Laufrichtung des Objektballs. Das ist die wichtigste Linie im Positionsspiel. ' +
+      'Bei Stun läuft die Weiße exakt 90 Grad zur Laufrichtung der Objektkugel. Das ist die wichtigste Linie im Positionsspiel. ' +
       ANDERE_SEITE,
   },
   {
@@ -198,7 +198,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Gerader Ball nah',
-    description: 'Der leichteste Ball am Tisch. Nur einlochen, der Weiße darf laufen.',
+    description: 'Die leichteste Kugel am Tisch. Nur einlochen, die Weiße darf laufen.',
     object: { x: 85, y: 12 },
     pocket: 'br',
     cut: 0,
@@ -236,7 +236,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Stop-Shot nah',
-    description: 'Gerader Ball aus kurzer Entfernung. Der Weiße bleibt auf der Stelle.',
+    description: 'Gerader Ball aus kurzer Entfernung. Die Weiße bleibt auf der Stelle.',
     object: { x: 80, y: 25 },
     pocket: 'br',
     cut: 0,
@@ -249,14 +249,14 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 2,
     speed: 2.75,
     coachNotes:
-      'Auf kurze Entfernung genügt mittig und ohne Kraft. Je weiter der Weiße läuft, desto mehr Rückwärtsdrall braucht er zum Stehenbleiben.',
+      'Auf kurze Entfernung genügt mittig und ohne Kraft. Je weiter die Weiße läuft, desto mehr Rückwärtsdrall braucht sie zum Stehenbleiben.',
   },
   {
     slug: 'stop-mittel',
     level: 'A',
     since: 3,
     name: 'Stop-Shot mittel',
-    description: 'Derselbe Stop-Shot, aber der Weiße hat einen weiten Anlauf.',
+    description: 'Derselbe Stop-Shot, aber die Weiße hat einen weiten Anlauf.',
     object: { x: 70, y: 30 },
     pocket: 'tr',
     cut: 0,
@@ -273,14 +273,14 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 4,
     speed: 2.75,
     coachNotes:
-      'Über die Entfernung nimmt der Weiße von selbst Rolldrall an. Etwas unter der Mitte treffen, damit er beim Kontakt genau ausgerollt ist.',
+      'Über die Entfernung nimmt die Weiße von selbst Rolldrall an. Etwas unter der Mitte treffen, damit sie beim Kontakt genau ausgerollt ist.',
   },
   {
     slug: 'nachlauf-20',
     level: 'A',
     since: 3,
     name: 'Nachlauf 20 cm',
-    description: 'Einlochen und den Weißen nur eine Handbreit weiterlaufen lassen.',
+    description: 'Einlochen und die Weiße nur eine Handbreit weiterlaufen lassen.',
     object: { x: 72, y: 22 },
     pocket: 'br',
     cut: 0,
@@ -300,7 +300,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Nachlauf 50 cm',
-    description: 'Einlochen und den Weißen einen halben Meter weiterschicken.',
+    description: 'Einlochen und die Weiße einen halben Meter weiterschicken.',
     object: { x: 62, y: 20 },
     pocket: 'br',
     cut: 0,
@@ -313,14 +313,14 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 1,
     coachNotes:
-      'Dieselbe Stelle am Ball wie eben, nur mehr Tempo. Wer stattdessen höher ansetzt, verliert die Kontrolle über die Richtung.',
+      'Dieselbe Stelle an der Kugel wie eben, nur mehr Tempo. Wer stattdessen höher ansetzt, verliert die Kontrolle über die Richtung.',
   },
   {
     slug: 'rueckzieher-30',
     level: 'A',
     since: 3,
     name: 'Rückzieher 30 cm',
-    description: 'Der erste Rückzieher: der Weiße kommt eine Handbreit zurück.',
+    description: 'Der erste Rückzieher: die Weiße kommt eine Handbreit zurück.',
     object: { x: 74, y: 25 },
     pocket: 'br',
     cut: 0,
@@ -345,7 +345,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Rückzieher 55 cm',
-    description: 'Derselbe Rückzieher, der Weiße kommt gut einen halben Meter zurück.',
+    description: 'Derselbe Rückzieher, die Weiße kommt gut einen halben Meter zurück.',
     object: { x: 72, y: 20 },
     pocket: 'br',
     cut: 0,
@@ -358,7 +358,7 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 2,
     coachNotes:
-      'Die Queuespitze bleibt waagerecht und geht durch den Ball hindurch. Der Weiße kommt auf derselben Linie zurück, auf der er hingelaufen ist.',
+      'Die Queuespitze bleibt waagerecht und geht durch die Kugel hindurch. Die Weiße kommt auf derselben Linie zurück, auf der sie hingelaufen ist.',
   },
   {
     slug: 'schnitt-10-rechts',
@@ -379,7 +379,7 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 2,
     speed: 1,
     coachNotes:
-      'Den Geisterball vor dem Objektball sehen, nicht den Objektball selbst. Bei 10 Grad liegt er noch fast dahinter. ' +
+      'Die Geisterkugel vor der Objektkugel sehen, nicht die Objektkugel selbst. Bei 10 Grad liegt sie noch fast dahinter. ' +
       ANDERE_SEITE,
   },
   {
@@ -387,7 +387,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Schnittball 20 Grad',
-    description: 'Ein Viertel Ball weniger. Der Objektball läuft deutlich zur Seite.',
+    description: 'Ein Viertel Ball weniger. Die Objektkugel läuft deutlich zur Seite.',
     object: { x: 72, y: 26 },
     pocket: 'br',
     cut: 20,
@@ -399,7 +399,7 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 1,
     coachNotes:
-      'Je dünner der Anschnitt, desto weiter wandert der Geisterball zur Seite. Vom Ziel aus denken, nicht vom Ball aus. ' +
+      'Je dünner der Anschnitt, desto weiter wandert die Geisterkugel zur Seite. Vom Ziel aus denken, nicht von der Kugel aus. ' +
       ANDERE_SEITE,
   },
   {
@@ -407,7 +407,7 @@ export const STUFE_A: DrillSpec[] = [
     level: 'A',
     since: 3,
     name: 'Mitteltasche aus der Entfernung',
-    description: 'Gerader Ball in die Mitteltasche, der Weiße steht weit weg.',
+    description: 'Gerader Ball in die Mitteltasche, die Weiße steht weit weg.',
     object: { x: 50, y: 14 },
     pocket: 'bm',
     cut: 0,
@@ -438,7 +438,7 @@ export const STUFE_A: DrillSpec[] = [
     // kommt er 11,7 Zoll vor der Tasche zur Ruhe, bei 1,0 nur noch 4,9.
     speed: 0.75,
     coachNotes:
-      'Die Mündung der Mitteltasche ist nur zwei Bälle breit und steht quer zum Stoß. Über diese Entfernung verzeiht sie seitlich fast nichts.',
+      'Die Mündung der Mitteltasche ist nur zwei Kugeln breit und steht quer zum Stoß. Über diese Entfernung verzeiht sie seitlich fast nichts.',
   },
   {
     slug: 'mitteltasche-schnitt',
@@ -506,9 +506,9 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'bande-gerade',
     level: 'A',
     since: 3,
-    name: 'Ball an der Bande gerade',
+    name: 'Kugel an der Bande gerade',
     description:
-      'Der Objektball liegt dicht an der Langbande und läuft an ihr entlang in die Ecke.',
+      'Die Objektkugel liegt dicht an der Langbande und läuft an ihr entlang in die Ecke.',
     // Dicht, nicht fest: die Muendung der Ecktasche liegt gut einen Zoll von
     // der Bande weg, und darum zeigt die Anspiellinie eines bandennahen
     // Balles schraeg in die Bande hinein. Bei einem festliegenden Ball bliebe
@@ -539,14 +539,14 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 1,
     coachNotes:
-      'Bandenbälle wirken voller, als sie sind. Hier hilft die Bande: liegt das Queue parallel zu ihr, stimmt die Richtung meist schon.',
+      'Kugeln an der Bande wirken voller, als sie sind. Hier hilft die Bande: liegt das Queue parallel zu ihr, stimmt die Richtung meist schon.',
   },
   {
     slug: 'luecke-breit',
     level: 'A',
     since: 3,
     name: 'Durch die Lücke',
-    description: 'Zwei Störbälle stehen im Weg. Der Weiße muss zwischen ihnen durch.',
+    description: 'Zwei Störkugeln stehen im Weg. Die Weiße muss zwischen ihnen durch.',
     object: { x: 75, y: 25 },
     pocket: 'br',
     cut: 0,
@@ -560,8 +560,8 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 1,
     coachNotes:
-      'Nicht auf die Lücke schauen, sondern auf den Geisterball. Wer das Hindernis anvisiert, spielt darauf zu. ' +
-      'Mögliche Variante: Klappt das sicher, die beiden Störbälle enger zusammenstellen – ' +
+      'Nicht auf die Lücke schauen, sondern auf die Geisterkugel. Wer das Hindernis anvisiert, spielt darauf zu. ' +
+      'Mögliche Variante: Klappt das sicher, die beiden Störkugeln enger zusammenstellen – ' +
       'dann zeigt sich jeder krumme Stoß.',
   },
   {
@@ -570,7 +570,7 @@ export const STUFE_A: DrillSpec[] = [
     since: 3,
     name: 'Wachsende Linie',
     description:
-      'Gerader Ball, der mit jedem Treffer länger wird: den Weißen nach jedem Erfolg einen Diamanten weiter zurücklegen.',
+      'Gerader Ball, der mit jedem Treffer länger wird: die Weiße nach jedem Erfolg einen Diamanten weiter zurücklegen.',
     // Die Uebung waechst, das Datenmodell nicht: ein Aufbau hat eine Lage,
     // keine Folge von Lagen (Konzept 12, "Progressive Uebungen"). Gespeichert
     // ist deshalb der kuerzeste Stand, und die Trainerhinweise sagen, wie es
@@ -586,6 +586,6 @@ export const STUFE_A: DrillSpec[] = [
     difficulty: 3,
     speed: 1,
     coachNotes:
-      'Fällt der Ball, den Weißen einen Diamanten (etwa 32 cm) weiter nach hinten legen – immer auf derselben Linie. Fällt er nicht, einen Diamanten zurück. Vier Diamanten sind das Ziel.',
+      'Fällt die Kugel, die Weiße einen Diamanten (etwa 32 cm) weiter nach hinten legen – immer auf derselben Linie. Fällt sie nicht, einen Diamanten zurück. Vier Diamanten sind das Ziel.',
   },
 ]

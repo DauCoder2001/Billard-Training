@@ -4,8 +4,8 @@
  * Die Uebungen in stufe-a.ts bis stufe-c.ts werden aus einem Stoss
  * gerechnet: Objektball, Tasche, Schnittwinkel - daraus folgt, wo der
  * Weisse liegt. Manche Uebung hat gar keinen Objektball, etwa die
- * Tempo-Kontrolle aus SFA-Teil 0: mehrere Weisse vor der Bande, Laufwege
- * und Zielfelder. Dort gibt es nichts zu rechnen, also stehen Baelle, Wege
+ * Tempo-Kontrolle aus SFA-Teil 0: vier Objektkugeln vor der Bande, die
+ * direkt mit dem Queue gespielt werden, dazu Laufwege und Zielfelder. Dort gibt es nichts zu rechnen, also stehen Baelle, Wege
  * und Felder hier so, wie sie auf dem Tisch liegen sollen.
  *
  * Gezaehlt wird von Hand (Wertungsart `count`): ohne Objektball und ohne
@@ -49,7 +49,7 @@ const R = TABLE.ballRadius
 /** Ein Diamant in Zoll. */
 const DIA = TABLE.length / 8
 
-/** Mittelpunkt eines Balls, der `n` Ballbreiten vor der unteren Bande liegt. */
+/** Mittelpunkt einer Kugel, die `n` Kugelbreiten vor der unteren Bande liegt. */
 function vorUntererBande(x: number, n: number): Point {
   return { x, y: R + n * 2 * R }
 }
@@ -57,16 +57,16 @@ function vorUntererBande(x: number, n: number): Point {
 const OBEN = TABLE.width - R
 const UNTEN = R
 
-/** Ein Weisser mit Nummer, `luecke` Baelle vor der Bande. */
-function weisser(nr: number, x: number, luecke: number): Ball {
-  return { id: `w${nr}`, kind: 'cue', ...vorUntererBande(x, luecke), mark: nr, railGap: luecke }
+/** Eine Objektkugel mit Nummer, `luecke` Kugeln vor der Bande. */
+function kugel(nr: number, x: number, luecke: number): Ball {
+  return { id: `k${nr}`, kind: 'object', number: nr, ...vorUntererBande(x, luecke), railGap: luecke }
 }
 
-/** Ein Laufweg mit Pfeil fuer den Weissen `nr`, Punkt fuer Punkt. */
+/** Ein Laufweg mit Pfeil fuer Kugel `nr`, Punkt fuer Punkt. */
 function laufweg(nr: number, punkte: [number, number][]): BallPath {
   return {
     id: `weg${nr}`,
-    ballId: `w${nr}`,
+    ballId: `k${nr}`,
     role: 'route',
     segments: punkte.map(([x, y]) => ({ to: { x, y } })),
   }
@@ -79,15 +79,12 @@ export const AUFBAUTEN: LayoutSpec[] = [
     since: 18,
     name: 'Geschwindigkeits-Kontrolle',
     description:
-      'Vier Weiße liegen zwei Bälle vor der unteren Bande. Jeder läuft senkrecht über den Tisch und soll in seinem Feld liegen bleiben.',
-    // Je Weisser eine Diamantenbreite Feld darueber oder darunter: 1 und 3
-    // enden oben, 2 und 4 kommen zurueck nach unten.
-    balls: [
-      weisser(1, 5 * DIA, 2),
-      weisser(2, 3 * DIA, 2),
-      weisser(3, 7 * DIA, 2),
-      weisser(4, 1 * DIA, 2),
-    ],
+      'Vier Kugeln liegen zwei Kugelbreiten vor der langen Bande. Jede wird direkt mit dem Queue ' +
+      'gerade über den Tisch gestoßen und soll mit ihrem Tempo in ihrem Zielfeld liegen bleiben. ' +
+      'Speed 1 ist eine Tischlänge.',
+    // Gespielt wird ohne Weisse: der Queue trifft die Objektkugel selbst.
+    // 1 und 3 enden oben, 2 und 4 kommen zurueck nach unten.
+    balls: [kugel(1, 5 * DIA, 2), kugel(2, 3 * DIA, 2), kugel(3, 7 * DIA, 2), kugel(4, 1 * DIA, 2)],
     // Die Wege sind leicht gefaechert, damit Hin- und Rueckweg getrennt zu
     // sehen sind. Sie enden mitten im jeweiligen Feld.
     paths: [
@@ -123,7 +120,13 @@ export const AUFBAUTEN: LayoutSpec[] = [
     difficulty: 3,
     speed: 1.5,
     coachNotes:
-      'Weiß 1 bis 4 der Reihe nach spielen, ohne Effet, gerade über den Tisch. Nach dem Durchgang eintragen, wie viele Weiße in ihrem Feld liegen geblieben sind.',
+      'Kugel 1 bis 4 der Reihe nach direkt anspielen, ein klein wenig über der Mitte und ohne Effet. ' +
+      'Kugel 2 und 3 müssen die gegenüberliegende Bande mindestens einmal berühren, Kugel 4 zweimal. ' +
+      'Foul ohne Punkt: eine andere Kugel oder eine kurze Bande berührt, Kugel gefallen oder ihre ' +
+      'Mitte außerhalb des Feldes. Gespielte Kugeln bleiben liegen und werden nicht berührt. ' +
+      'Erlaubt: die Kugeln bis einen Diamanten näher an die Bande oder weiter weg legen, und eine ' +
+      'Kugel, deren Weg eine liegende versperrt, bis einen Diamanten zur Seite. ' +
+      'Nach dem Durchgang die Punkte eintragen: einer je Kugel, die sauber in ihrem Feld liegt.',
   },
 ]
 

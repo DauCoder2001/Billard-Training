@@ -135,7 +135,7 @@ export const SKILL_LABELS: Record<SkillTag, string> = {
   kick: 'Kick',
   combination: 'Kombination',
   carom: 'Karambolage',
-  rail: 'Ball an der Bande',
+  rail: 'Kugel an der Bande',
   breakout: 'Cluster öffnen',
   safety: 'Safe',
   position: 'Position',
@@ -178,7 +178,7 @@ export type Level = (typeof LEVELS)[number]
  */
 export const LEVEL_LABELS: Record<Level, string> = {
   A: 'Grundschläge',
-  B: 'Kontrolle des Weißen',
+  B: 'Kontrolle der Weißen',
   C: 'Spielsituationen',
   D: 'Spezialtechniken',
 }

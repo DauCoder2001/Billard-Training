@@ -372,7 +372,7 @@ describe('mitgelieferte Uebungen', () => {
     // App dafuer null Punkte und fuer den gefallenen Ball die volle Zahl -
     // nachgerechnet am 27.11.2026 mit genau diesem Aufbau.
     const safe = shots.find((s) => s.id === 'builtin-safe-hinter-ball')
-    if (!safe) throw new Error('Safe hinter den Ball fehlt in der Sammlung')
+    if (!safe) throw new Error('Safe hinter die Kugel fehlt in der Sammlung')
     const zone = safe.scoring.targetZone
     if (!zone) throw new Error('Safe ohne Zielzone')
     const mitte = { x: zone.x, y: zone.y }
@@ -428,7 +428,7 @@ describe('mitgelieferte Uebungen', () => {
     // 4,0 Zoll weit auf (63,5/23,0), Streuung 1,8 Zoll. Gezeichnet waren
     // vorher 44 Zoll bis in die Ecke unten rechts.
     const safe = shots.find((s) => s.id === 'builtin-safe-hinter-ball')
-    if (!safe) throw new Error('Safe hinter den Ball fehlt in der Sammlung')
+    if (!safe) throw new Error('Safe hinter die Kugel fehlt in der Sammlung')
     const weg = safe.paths.find((p) => p.role === 'object')
     if (!weg) throw new Error('Safe ohne Weg des Objektballs')
     const ende = weg.segments[weg.segments.length - 1].to
@@ -484,49 +484,52 @@ describe('mitgelieferte Uebungen', () => {
     // fuenf neuen Schwierigkeiten der Stufe B und die des Safes. Am Aufbau
     // aendert sich dort nichts - nur die Zahl, mit der der Coach die Uebung
     // einem Niveau zuordnet und mit der sie das Rating hebt.
+
+    // Zu 0.30.0 haben sich 33 geaendert, gewollt: die Texte sagen "Kugel"
+    // statt "Ball" (SEED_VERSION 19). Am Aufbau aendert sich nichts.
     const erwartet: Record<string, string | undefined> = {
-      'builtin-stop-kurz': 'a0bd59ab',
-      'builtin-nachlauf-mittel': '9e61cdf5',
-      'builtin-rueckzieher-kurz': '051dd281',
-      'builtin-schnitt-15': '49ffffab',
-      'builtin-schnitt-30': '08228277',
+      'builtin-stop-kurz': 'f23a81dd',
+      'builtin-nachlauf-mittel': 'b86d58ab',
+      'builtin-rueckzieher-kurz': 'a0b151ee',
+      'builtin-schnitt-15': '22b635a2',
+      'builtin-schnitt-30': '36991d98',
       'builtin-mitteltasche-gerade': '96c79fb6',
-      'builtin-gerade-nah': '906dccc6',
+      'builtin-gerade-nah': '1e9129df',
       'builtin-gerade-mittel': 'b426eb55',
-      'builtin-stop-nah': 'c4b546ec',
-      'builtin-stop-mittel': 'beea3ada',
-      'builtin-nachlauf-20': 'e20b0852',
-      'builtin-nachlauf-50': 'b4483107',
-      'builtin-rueckzieher-30': '598fc92b',
-      'builtin-rueckzieher-55': 'ccbce956',
-      'builtin-schnitt-10-rechts': 'e5df0e63',
-      'builtin-schnitt-20-rechts': '888145ca',
-      'builtin-mitteltasche-weit': '2d9a72ae',
-      'builtin-bande-gerade': '931cdd99',
-      'builtin-luecke-breit': 'f71ab4cd',
-      'builtin-wachsende-linie': 'cf4c4a54',
-      'builtin-stop-lang': '0b1e6a69',
-      'builtin-schnitt-45': 'fcb70158',
+      'builtin-stop-nah': '3e72682e',
+      'builtin-stop-mittel': '9d1ccec2',
+      'builtin-nachlauf-20': '6fd14eff',
+      'builtin-nachlauf-50': '883d45c9',
+      'builtin-rueckzieher-30': '930898b8',
+      'builtin-rueckzieher-55': '5b7e9e94',
+      'builtin-schnitt-10-rechts': '34fece7f',
+      'builtin-schnitt-20-rechts': 'e9b21de1',
+      'builtin-mitteltasche-weit': '54dbea84',
+      'builtin-bande-gerade': '41ee0ce5',
+      'builtin-luecke-breit': '7f7783a4',
+      'builtin-wachsende-linie': 'ecb152dc',
+      'builtin-stop-lang': 'c44be980',
+      'builtin-schnitt-45': 'fe64bf37',
       'builtin-mitteltasche-schnitt': '8f513b69',
-      'builtin-bande-lang': 'd4e4fc19',
-      'builtin-kombination-zwei': 'fdc0d3c1',
-      'builtin-bandenball-fest': '048d5cac',
-      'builtin-position-kitchen': 'c1860cc1',
+      'builtin-bande-lang': 'e08f0adf',
+      'builtin-kombination-zwei': '67cd7008',
+      'builtin-bandenball-fest': 'a9137fb2',
+      'builtin-position-kitchen': '284a5d88',
       'builtin-rueckzieher-lang': '880edf07',
       'builtin-schnitt-60': '144fc27c',
-      'builtin-schnitt-75': '2a73eed1',
+      'builtin-schnitt-75': 'c2322941',
       'builtin-bande-kurz': 'de9d7b5b',
-      'builtin-kick-eine-bande': '83c65fe0',
-      'builtin-karambolage': '9ae963b9',
-      'builtin-seiteneffet-links': '49a276d7',
-      'builtin-position-eng': 'eed07402',
-      'builtin-cluster-oeffnen': '1894d0be',
-      'builtin-safe-hinter-ball': '70960842',
+      'builtin-kick-eine-bande': '7ae43589',
+      'builtin-karambolage': '838a82b5',
+      'builtin-seiteneffet-links': 'e54af278',
+      'builtin-position-eng': 'bf472835',
+      'builtin-cluster-oeffnen': '17f0fee2',
+      'builtin-safe-hinter-ball': 'c4abc5f6',
       'builtin-lange-gerade': '51cfaee6',
       // Neu in 0.23.0, Aufbau berichtigt in 0.23.1.
-      'builtin-endloser-lauf': '1795d0f7',
+      'builtin-endloser-lauf': '28d038b1',
       // Neu in 0.24.0.
-      'builtin-sechs-an-der-bande': '60d95628',
+      'builtin-sechs-an-der-bande': '90e629a0',
     }
     expect(Object.fromEntries(shots.map((s) => [s.id, s.seedStamp]))).toEqual(erwartet)
   })

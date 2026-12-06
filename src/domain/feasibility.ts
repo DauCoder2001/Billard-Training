@@ -78,17 +78,17 @@ function at(b: Ball): Point {
   return { x: b.x, y: b.y }
 }
 
-/** 'der Weisse', 'Ball 3' - so, wie ein Satz den Ball nennt. */
+/** 'die Weisse', 'Kugel 3' - so, wie ein Satz die Kugel nennt. */
 function label(ball: Ball): string {
   switch (ball.kind) {
     case 'cue':
-      return 'der Weiße'
+      return 'die Weiße'
     case 'obstacle':
-      return ball.number ? `Störball ${ball.number}` : 'ein Störball'
+      return ball.number ? `Störkugel ${ball.number}` : 'eine Störkugel'
     case 'ghost':
-      return 'der Geisterball'
+      return 'die Geisterkugel'
     default:
-      return ball.number ? `Ball ${ball.number}` : 'der Objektball'
+      return ball.number ? `Kugel ${ball.number}` : 'die Objektkugel'
   }
 }
 
@@ -337,7 +337,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
       check: 'scorable',
       level: 'blocker',
       text:
-        'Ohne Objektball und ohne Zielzone gibt es nichts zu bewerten – ' +
+        'Ohne Objektkugel und ohne Zielzone gibt es nichts zu bewerten – ' +
         'das Training nimmt diese Übung nicht an.',
     })
   }
@@ -360,7 +360,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
       hints.push({
         check: 'cueRoom',
         level: 'warn',
-        text: `Der Weiße liegt zu dicht an der ${bande}, um das Queue für diesen Stoß flach anzusetzen.`,
+        text: `Die Weiße liegt zu dicht an der ${bande}, um das Queue für diesen Stoß flach anzusetzen.`,
       })
     }
   }
@@ -373,8 +373,8 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
         check: 'ghostOnTable',
         level: 'warn',
         text:
-          `Der Weiße müsste beim Treffen ${ueber.toFixed(2)}" außerhalb der Spielfläche stehen. ` +
-          'So ist der Ball nicht in diese Tasche zu spielen.',
+          `Die Weiße müsste beim Treffen ${ueber.toFixed(2)}" außerhalb der Spielfläche stehen. ` +
+          'So ist die Kugel nicht in diese Tasche zu spielen.',
       })
     }
   }
@@ -404,7 +404,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
       hints.push({
         check: 'sightLine',
         level: 'warn',
-        text: `${gross(label(stoerer))} steht im Weg des Weißen.`,
+        text: `${gross(label(stoerer))} steht im Weg der Weißen.`,
       })
     }
   }
@@ -418,7 +418,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
         level: 'warn',
         text:
           `Der Schnittwinkel beträgt ${winkel.toFixed(0)}°. ` +
-          `Über ${MAX_CUT_ANGLE}° trägt der Objektball praktisch nicht mehr.`,
+          `Über ${MAX_CUT_ANGLE}° trägt die Objektkugel praktisch nicht mehr.`,
       })
     }
   }
@@ -435,7 +435,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
       level: 'warn',
       text: letztes
         ? `${gross(label(stoerer))} verdeckt die Tasche.`
-        : `${gross(label(stoerer))} steht im Weg des Objektballs.`,
+        : `${gross(label(stoerer))} steht im Weg der Objektkugel.`,
     })
     break
   }

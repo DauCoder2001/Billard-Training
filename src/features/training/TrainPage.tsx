@@ -76,11 +76,11 @@ export function TrainPage() {
       <div className="page stack">
         <h1>Diese Übung lässt sich nicht bewerten</h1>
         <p className="muted">
-          „{shot.name}" hat weder einen Objektball noch eine Zielzone. Ohne Objektball
+          „{shot.name}" hat weder eine Objektkugel noch eine Zielzone. Ohne Objektkugel
           gibt es nichts einzulochen, ohne Zielzone nichts zu messen.
         </p>
         <p className="muted">
-          Setz im Baukasten eine Zielzone – oder einen Objektball.
+          Setz im Baukasten eine Zielzone – oder eine Objektkugel.
         </p>
         <div className="row">
           <button className="btn btn--primary" onClick={() => navigate(`/builder/${shot.id}`)}>

@@ -28,7 +28,7 @@ const MARKIERUNGEN: { feld: keyof Markings; text: string; hinweis: string }[] = 
   {
     feld: 'breakBox',
     text: 'Anstoßfeld',
-    hinweis: 'wo der Weiße beim Anstoß liegen darf',
+    hinweis: 'wo die Weiße beim Anstoß liegen darf',
   },
   {
     feld: 'rackOutline',
@@ -341,7 +341,7 @@ export function SettingsPage() {
             checked={settings.snapToGrid}
             onChange={(e) => void einstellen({ snapToGrid: e.target.checked })}
           />
-          <span>Bälle auf das Diamantenraster einrasten</span>
+          <span>Kugeln auf das Diamantenraster einrasten</span>
         </label>
 
         <div className="field">

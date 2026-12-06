@@ -60,12 +60,12 @@ const ShareDialog = lazyChunk(() =>
  * letzten Zweig fallen zu lassen.
  */
 const WERTUNG_TEXT: Record<ScoringMode, string> = {
-  pocket: 'Gewertet wird nur, ob der Ball fällt.',
-  contact: 'Gewertet wird nur, ob der Objektball getroffen wird.',
-  position: 'Gewertet wird nur, wo der Weiße liegen bleibt.',
-  'pocket+position': 'Gewertet werden Treffer und die Lage des Weißen.',
+  pocket: 'Gewertet wird nur, ob die Kugel fällt.',
+  contact: 'Gewertet wird nur, ob die Objektkugel getroffen wird.',
+  position: 'Gewertet wird nur, wo die Weiße liegen bleibt.',
+  'pocket+position': 'Gewertet werden Treffer und die Lage der Weißen.',
   'pocket+breakout': 'Gewertet werden Treffer und der geöffnete Cluster – je zur Hälfte.',
-  run: 'Gewertet wird, wie viele Bälle am Stück fallen – ein Versuch ist ein ganzer Lauf.',
+  run: 'Gewertet wird, wie viele Kugeln am Stück fallen – ein Versuch ist ein ganzer Lauf.',
   count: 'Gewertet werden die Treffer je Durchgang – ein Versuch ist ein ganzer Durchgang.',
 }
 
@@ -265,9 +265,9 @@ export function ShotDetailPage() {
             showAim
           />
           <div className="row row--tight small muted">
-            <span>◍ Weißer</span>
-            <span style={{ color: 'var(--accent)' }}>— Weg des Objektballs</span>
-            <span>--- Weg des Weißen</span>
+            <span>◍ Weiße</span>
+            <span style={{ color: 'var(--accent)' }}>— Weg der Objektkugel</span>
+            <span>--- Weg der Weißen</span>
             {shot.paths.some((p) => p.role === 'route') && <span>→ Laufweg</span>}
             {shot.fields?.length ? <span>▭ Zielfelder</span> : null}
             {shot.scoring.targetZone && <span style={{ color: 'var(--accent)' }}>◎ Zielzone</span>}
@@ -308,7 +308,7 @@ export function ShotDetailPage() {
               <Stat
                 label="Längster Lauf"
                 value={allAttempts.length ? longestRun(allAttempts) : '–'}
-                hint={allAttempts.length ? 'Bälle am Stück' : 'noch nie geübt'}
+                hint={allAttempts.length ? 'Kugeln am Stück' : 'noch nie geübt'}
               />
             ) : (
               <Stat
@@ -347,7 +347,7 @@ export function ShotDetailPage() {
               <span className="muted">Schwierigkeit</span>
               <strong>{shot.attributes.difficulty}/10</strong>
               <span className="muted">Tempo</span>
-              <strong title="So weit würde der Weiße von der Kopflinie aus allein rollen">
+              <strong title="So weit würde die Weiße von der Kopflinie aus allein rollen">
                 {speedLabel(shot.attributes.speed)} · {speedName(shot.attributes.speed)}
               </strong>
               <span className="muted">Schnittwinkel</span>

@@ -103,8 +103,12 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 18: "Geschwindigkeits-Kontrolle" kommt dazu (0.29.0), Uebung 01 von
  *    SFA-Teil 0 - die erste Uebung mit festem Aufbau statt gerechnetem
  *    Stoss (aufbau.ts): vier Weisse, Laufwege, Zielfelder.
+ * 19: Die Oberflaeche sagt "Kugel" statt "Ball" (0.30.0) - die Texte der
+ *    mitgelieferten Uebungen ziehen mit, fuenf Namen eingeschlossen. Die
+ *    Geschwindigkeits-Kontrolle spielt jetzt vier Objektkugeln direkt statt
+ *    vier Weisse, mit den Regeln der Uebung im Hinweis.
  */
-export const SEED_VERSION = 18
+export const SEED_VERSION = 19
 
 let running: Promise<void> | null = null
 

@@ -171,7 +171,7 @@ describe('Stossseite: ueberarbeitete Vorlage', () => {
     expect(dialog.querySelectorAll('svg').length).toBe(2)
     expect(within(dialog).getByText('Name')).toBeTruthy()
     expect(within(dialog).getByText('Hinweis')).toBeTruthy()
-    expect(within(dialog).queryByText('Ballpositionen und Wege')).toBeNull()
+    expect(within(dialog).queryByText('Kugelpositionen und Wege')).toBeNull()
   })
 
   it('holt die Vorlage aus dem Vergleich zurueck und behaelt den Favoriten', async () => {
@@ -301,7 +301,7 @@ describe('Die Zieltasche auf der Stossseite', () => {
 
     zeige(<ShotDetailPage />, ORT)
 
-    expect(await screen.findByRole('heading', { name: 'Safe hinter den Ball' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Safe hinter die Kugel' })).toBeTruthy()
     expect(screen.queryByText(/^Zieltasche:/)).toBeNull()
     // Der Schnittwinkel bleibt stehen: er ist die Ansage, die ohne Tasche
     // sonst niemand mehr findet.
@@ -322,7 +322,7 @@ describe('Der Kick auf der Stossseite', () => {
 
     expect(await screen.findByRole('heading', { name: 'Kick über eine Bande' })).toBeTruthy()
     expect(screen.getByText('Zieltasche: Ecke oben rechts')).toBeTruthy()
-    expect(screen.getByText('Gewertet wird nur, ob der Objektball getroffen wird.')).toBeTruthy()
+    expect(screen.getByText('Gewertet wird nur, ob die Objektkugel getroffen wird.')).toBeTruthy()
     const quote = screen.getByText('Trefferquote').closest('.card')
     expect(quote?.textContent).toBe('Trefferquote–Einlochen zählt nicht')
   })

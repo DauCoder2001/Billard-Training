@@ -89,8 +89,8 @@ export function SeriesDialog({ shot, onCreate, onClose }: SeriesDialogProps) {
 
       <div className="modal__body stack">
         <p className="small muted" style={{ margin: 0 }}>
-          Dieselbe Lage mehrfach, mit einem Wert in Stufen. Der Weiße wird dafür neu
-          berechnet; Objektball, Tasche und alles andere bleiben, wie sie sind. Die
+          Dieselbe Lage mehrfach, mit einem Wert in Stufen. Die Weiße wird dafür neu
+          berechnet; Objektkugel, Tasche und alles andere bleiben, wie sie sind. Die
           Lernstufe bekommen die neuen Übungen nicht mit – eine Reihe verändert gerade
           das, was über die Stufe entscheidet.
         </p>

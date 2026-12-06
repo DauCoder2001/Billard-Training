@@ -44,7 +44,7 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'schnitt-45',
     level: 'C',
     name: 'Schnittball 45 Grad',
-    description: 'Deutlicher Anschnitt, der Objektball verliert Tempo.',
+    description: 'Deutlicher Anschnitt, die Objektkugel verliert Tempo.',
     object: { x: 68, y: 34 },
     pocket: 'tr',
     cut: 45,
@@ -104,8 +104,8 @@ export const STUFE_C: DrillSpec[] = [
     // Mittel 4,8 Zoll vor der Tasche liegen (bei 2,25 sind es 45 Zoll).
     // Er haengt in den Backen. 1,25 liegt eine Stufe ueber dieser Kante.
     speed: 1.25,
-    coachNotes: 'Genug Tempo, damit der Ball ankommt – aber keins darüber: Der Objektball nimmt ' +
-      'bei 45 Grad nur die Hälfte mit, und jede Stufe zu viel schickt den Weißen über die untere ' +
+    coachNotes: 'Genug Tempo, damit die Kugel ankommt – aber keins darüber: Die Objektkugel nimmt ' +
+      'bei 45 Grad nur die Hälfte mit, und jede Stufe zu viel schickt die Weiße über die untere ' +
       'Bande in die Mitteltasche. ' + ANDERE_SEITE,
   },
   {
@@ -135,7 +135,7 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'schnitt-75',
     level: 'C',
     name: 'Sehr dünner Schnitt 75 Grad',
-    description: 'Der Objektball wird nur noch gestreift.',
+    description: 'Die Objektkugel wird nur noch gestreift.',
     object: { x: 84, y: 44 },
     pocket: 'tr',
     cut: 75,
@@ -145,7 +145,7 @@ export const STUFE_C: DrillSpec[] = [
     shotType: 'cut',
     difficulty: 9,
     speed: 2.25,
-    coachNotes: 'Nur das Einlochen zählt. Ein Hauch zu voll und der Ball bleibt an der Bande liegen. ' +
+    coachNotes: 'Nur das Einlochen zählt. Ein Hauch zu voll und die Kugel bleibt an der Bande liegen. ' +
       ANDERE_SEITE,
   },
   {
@@ -169,7 +169,7 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'kick-eine-bande',
     level: 'C',
     name: 'Kick über eine Bande',
-    description: 'Der Weiße geht über die Bande an den Objektball.',
+    description: 'Die Weiße geht über die Bande an die Objektkugel.',
     object: { x: 78, y: 40 },
     pocket: 'tr',
     cut: 20,
@@ -207,14 +207,14 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 8,
     speed: 2.25,
     coachNotes:
-      'Zählt schon als Treffer, wenn der Objektball sauber getroffen wird – ob er dabei fällt, ' +
+      'Zählt schon als Treffer, wenn die Objektkugel sauber getroffen wird – ob sie dabei fällt, ' +
       'entscheidet nach der Bande fast nur der Zufall. Das Diamantensystem hilft beim Zielen.',
   },
   {
     slug: 'karambolage',
     level: 'C',
     name: 'Karambolage',
-    description: 'Der Weiße springt vom ersten Ball ab und trifft den zweiten.',
+    description: 'Die Weiße springt von der ersten Kugel ab und trifft die zweite.',
     object: { x: 55, y: 30 },
     pocket: 'tr',
     cut: 40,
@@ -252,8 +252,8 @@ export const STUFE_C: DrillSpec[] = [
     speed: 2.25,
     spin: { x: 0, y: -0.35 },
     coachNotes:
-      'Nicht ganz mit Stun: Ein Hauch Rückzieher nimmt den Weißen von der Tangente weg, ' +
-      'die sonst knapp an dem zweiten Ball vorbei in die Mitteltasche zeigt.',
+      'Nicht ganz mit Stun: Ein Hauch Rückzieher nimmt die Weiße von der Tangente weg, ' +
+      'die sonst knapp an der zweiten Kugel vorbei in die Mitteltasche zeigt.',
   },
   {
     // Der Slug heisst weiter "links", damit gespeicherte Einheiten und
@@ -261,7 +261,7 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'seiteneffet-links',
     level: 'C',
     name: 'Seiteneffet über die Bande',
-    description: 'Anschnitt mit Effet. Der Weiße läuft über die Bande in die Zone.',
+    description: 'Anschnitt mit Effet. Die Weiße läuft über die Bande in die Zone.',
     object: { x: 68, y: 20 },
     pocket: 'br',
     cut: 25,
@@ -279,17 +279,17 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 7,
     speed: 3.25,
     coachNotes:
-      'Effet verzieht den Weißen beim Abstoß. Die Ablenkung gehört einkalkuliert, nicht wegdiskutiert. ' +
+      'Effet verzieht die Weiße beim Abstoß. Die Ablenkung gehört einkalkuliert, nicht wegdiskutiert. ' +
       'Erst das Tempo, dann das Effet. ' +
       'Mögliche Variante: dieselbe Lage mit dem Effet auf der anderen Seite – ' +
-      'der Weiße kommt an der Bande anders heraus und läuft kürzer. ' +
+      'die Weiße kommt an der Bande anders heraus und läuft kürzer. ' +
       ANDERE_SEITE,
   },
   {
     slug: 'position-eng',
     level: 'C',
     name: 'Enge Position',
-    description: 'Einlochen und den Weißen auf einer kleinen Fläche stoppen.',
+    description: 'Einlochen und die Weiße auf einer kleinen Fläche stoppen.',
     object: { x: 60, y: 20 },
     pocket: 'br',
     cut: 25,
@@ -309,7 +309,7 @@ export const STUFE_C: DrillSpec[] = [
     slug: 'cluster-oeffnen',
     level: 'C',
     name: 'Cluster öffnen',
-    description: 'Ball einlochen und dabei zwei zusammenliegende Bälle trennen.',
+    description: 'Kugel einlochen und dabei zwei zusammenliegende Kugeln trennen.',
     object: { x: 58, y: 18 },
     pocket: 'br',
     cut: 20,
@@ -380,15 +380,15 @@ export const STUFE_C: DrillSpec[] = [
     shotType: 'position',
     difficulty: 8,
     speed: 2.25,
-    coachNotes: 'Zuerst den Ball sicher lochen, dann den Cluster. Nie umgekehrt. ' +
-      'Gewertet wird beides einzeln: Der gefallene Ball und der geöffnete Cluster ' +
+    coachNotes: 'Zuerst die Kugel sicher lochen, dann den Cluster. Nie umgekehrt. ' +
+      'Gewertet wird beides einzeln: Die gefallene Kugel und der geöffnete Cluster ' +
       'geben je die halbe Punktzahl.',
   },
   {
     slug: 'safe-hinter-ball',
     level: 'C',
-    name: 'Safe hinter den Ball',
-    description: 'Kein Einlochen: den Weißen sicher hinter einem fremden Ball ablegen.',
+    name: 'Safe hinter die Kugel',
+    description: 'Kein Einlochen: die Weiße sicher hinter einer fremden Kugel ablegen.',
     object: { x: 60, y: 25 },
     pocket: 'br',
     cut: 55,
@@ -422,7 +422,7 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 6,
     speed: 0.5,
     coachNotes:
-      'Bewertet wird nur die Lage des Weißen. Der Objektball soll leben bleiben, nicht fallen.',
+      'Bewertet wird nur die Lage der Weißen. Die Objektkugel soll leben bleiben, nicht fallen.',
   },
   {
     slug: 'lange-gerade',
@@ -450,7 +450,7 @@ export const STUFE_C: DrillSpec[] = [
     level: 'C',
     since: 15,
     name: 'Endloser Lauf von Ende zu Ende',
-    description: 'Drei Bälle an jedem Ende. Jeder Stoß geht über die ganze Tischlänge.',
+    description: 'Drei Kugeln an jedem Ende. Jeder Stoß geht über die ganze Tischlänge.',
     // Je drei Baelle an den beiden Enden, auf dem Diamantraster: 12,5 Zoll
     // vor der Kopf- und vor der Fussbande, quer auf den drei Diamantlinien
     // 12,5 / 25 / 37,5. Die Reihenfolge wechselt nach jedem Ball das Ende -
@@ -485,15 +485,15 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 7,
     speed: 1.25,
     coachNotes:
-      'Start mit Ball in Hand, dann die Bälle der Reihe nach. Nie gerade stehenbleiben – ' +
-      'der Weiße braucht auf den nächsten Ball einen Winkel. Nach der 6 neu auflegen und ' +
-      'weiterspielen: die Übung endet erst beim Fehler. Zu leicht? Mehr Bälle nach innen legen.',
+      'Start mit Ball in Hand, dann die Kugeln der Reihe nach. Nie gerade stehenbleiben – ' +
+      'die Weiße braucht auf die nächste Kugel einen Winkel. Nach der 6 neu auflegen und ' +
+      'weiterspielen: die Übung endet erst beim Fehler. Zu leicht? Mehr Kugeln nach innen legen.',
   },
   {
     slug: 'sechs-an-der-bande',
     level: 'C',
     since: 17,
-    name: 'Sechs Bandenbälle, der Reihe nach',
+    name: 'Sechs Kugeln an der Bande, der Reihe nach',
     description: 'Alle sechs liegen fest an einer Langbande. 1 bis 6 in einem Lauf.',
     // Je drei Baelle an den beiden Langbanden, festgelegt an der Bande
     // (Ballmitte 1,125 Zoll von der Bande - naeher kommt sie nicht). Auf
@@ -532,9 +532,9 @@ export const STUFE_C: DrillSpec[] = [
     difficulty: 8,
     speed: 1.25,
     coachNotes:
-      'Start mit Ball in Hand. An der Bande verzeiht kein Ball einen Fehler in der Dicke – ' +
-      'zu dünn, und er läuft die Bande entlang statt in die Tasche. Der nächste Ball liegt ' +
-      'immer an der anderen Bande: den Weißen schon beim Stoß dorthin schicken. ' +
+      'Start mit Ball in Hand. An der Bande verzeiht keine Kugel einen Fehler in der Dicke – ' +
+      'zu dünn, und sie läuft die Bande entlang statt in die Tasche. Die nächste Kugel liegt ' +
+      'immer an der anderen Bande: die Weiße schon beim Stoß dorthin schicken. ' +
       'Zu leicht? Alle sechs eine Kugelbreite von der Bande weglegen.',
   },
 ]

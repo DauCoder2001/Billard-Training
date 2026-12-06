@@ -149,7 +149,7 @@ describe('Aufbauen mit einem Griff', () => {
 
     const knopf = (await screen.findByRole('button', { name: 'Mischen' })) as HTMLButtonElement
     expect(knopf.disabled).toBe(true)
-    expect(knopf.title).toBe('Diese Übung hat keine Objektbälle')
+    expect(knopf.title).toBe('Diese Übung hat keine Objektkugeln')
   })
 })
 
@@ -383,7 +383,7 @@ describe('Hinweise zum Aufbau', () => {
     await uebungMitFehler()
     zeige(<BuilderPage />, ORT)
 
-    expect(await screen.findByText('Der Weiße und Ball 1 liegen ineinander.')).toBeTruthy()
+    expect(await screen.findByText('Die Weiße und Kugel 1 liegen ineinander.')).toBeTruthy()
   })
 
   it('bleibt stehen, wenn die Angaben eingeklappt werden', async () => {
@@ -395,7 +395,7 @@ describe('Hinweise zum Aufbau', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Angaben ausblenden ▾' }))
 
     expect(screen.queryByRole('button', { name: 'Bewertung' })).toBeNull()
-    expect(screen.getByText('Der Weiße und Ball 1 liegen ineinander.')).toBeTruthy()
+    expect(screen.getByText('Die Weiße und Kugel 1 liegen ineinander.')).toBeTruthy()
   })
 })
 
@@ -569,11 +569,11 @@ describe('Die Ballleiste', () => {
     await db.shots.add(createShot({ id: 's1', balls: [] }))
     zeige(<BuilderPage />, ORT)
 
-    expect(await screen.findByRole('button', { name: 'Weißen legen' })).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Weiße legen' })).toBeTruthy()
     for (const n of [1, 8, 9, 15]) {
-      expect(screen.getByRole('button', { name: `Ball ${n} legen` })).toBeTruthy()
+      expect(screen.getByRole('button', { name: `Kugel ${n} legen` })).toBeTruthy()
     }
-    expect(screen.queryByRole('button', { name: 'Ball 16 legen' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Kugel 16 legen' })).toBeNull()
   })
 
   it('sagt zu jedem Ball, ob er liegt oder gelegt wird', async () => {
@@ -585,9 +585,9 @@ describe('Die Ballleiste', () => {
     )
     zeige(<BuilderPage />, ORT)
 
-    const drei = await screen.findByRole('button', { name: 'Ball 3 auswählen' })
+    const drei = await screen.findByRole('button', { name: 'Kugel 3 auswählen' })
     expect(drei.getAttribute('title')).toContain('liegt')
-    const vier = screen.getByRole('button', { name: 'Ball 4 legen' })
+    const vier = screen.getByRole('button', { name: 'Kugel 4 legen' })
     expect(vier.getAttribute('title')).toContain('aufs Tuch')
   })
 
@@ -602,11 +602,11 @@ describe('Die Ballleiste', () => {
     const entfernen = await screen.findByRole('button', { name: 'Entfernen' })
     expect((entfernen as HTMLButtonElement).disabled).toBe(true)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Ball 7 auswählen' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Kugel 7 auswählen' }))
 
     expect(useBuilder.getState().selectedBallId).toBe('b7')
     expect(
-      screen.getByRole('button', { name: 'Ball 7 auswählen' }).getAttribute('aria-pressed'),
+      screen.getByRole('button', { name: 'Kugel 7 auswählen' }).getAttribute('aria-pressed'),
     ).toBe('true')
     await waitFor(() =>
       expect((screen.getByRole('button', { name: 'Entfernen' }) as HTMLButtonElement).disabled).toBe(
@@ -619,12 +619,12 @@ describe('Die Ballleiste', () => {
     await db.shots.add(createShot({ id: 's1', balls: [] }))
     zeige(<BuilderPage />, ORT)
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Ball 11 legen' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Kugel 11 legen' }))
 
     expect(useBuilder.getState().pendingNumber).toBe(11)
     expect(useBuilder.getState().mode).toBe('addObject')
     expect(
-      screen.getByRole('button', { name: 'Ball 11 legen' }).getAttribute('aria-pressed'),
+      screen.getByRole('button', { name: 'Kugel 11 legen' }).getAttribute('aria-pressed'),
     ).toBe('true')
   })
 })
