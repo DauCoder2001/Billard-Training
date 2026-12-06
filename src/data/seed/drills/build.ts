@@ -235,6 +235,11 @@ export interface DrillSpec {
    * Punktzahl gibt. Ohne Angabe gilt DEFAULT_RUN_TARGET (scoring.ts).
    */
   runTarget?: number
+  /**
+   * Wertungsart `count`: Hoechstzahl Treffer je Durchgang. Ohne Angabe
+   * gilt DEFAULT_COUNT_MAX (scoring.ts).
+   */
+  countMax?: number
   skills: SkillTag[]
   shotType: ShotType
   difficulty: number
@@ -427,6 +432,7 @@ export function buildDrill(spec: DrillSpec): Shot {
       // Nur schreiben, wo es gebraucht wird: ein Feld in jeder Uebung
       // aenderte jeden Fingerabdruck (seedStamp.ts).
       ...(spec.runTarget === undefined ? {} : { runTarget: spec.runTarget }),
+      ...(spec.countMax === undefined ? {} : { countMax: spec.countMax }),
       thresholds: { ...DEFAULT_THRESHOLDS },
       scratchRisk: spec.skills.includes('thinCut') || spec.shotType === 'break',
     },

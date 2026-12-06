@@ -6,6 +6,39 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.27.0 – 06.12.2026
+
+**SFA-Wertung.** Die vier SFA-Teile rechnen jetzt wie der Papierbogen.
+Jeder Teil hat zehn Übungen, jede mit einem Zielwert, und eine Übung kann
+aus zwei Teilübungen bestehen. Gewertet wird so:
+
+- Nach jedem Durchgang wird eingetragen, wie viele Treffer er gebracht
+  hat – ein Knopf je mögliche Zahl, von 0 bis zum Maximalwert.
+- Schnitt geteilt durch Zielwert ergibt die Prozent, ohne Obergrenze:
+  Bei Zielwert 3,0 bringt der Maximalwert 4,0 also 133.
+- Bei zwei Teilübungen zählen alle Durchgänge beider Teile zusammen.
+- Es zählt der letzte Termin jeder Übung. Eine nicht gespielte Übung
+  zählt 0.
+- Die Summe der zehn Übungen ist die Gesamtwertung; 1.000 Punkte sind
+  der Richtwert, keine Obergrenze.
+- Dazu gibt es das Abzeichen des Levels, von Weiß bis Gold. Über 999
+  bleibt es beim obersten.
+
+**Ergebnisseite je SFA-Teil.** Über „Ergebnis“ auf der Karte zu
+erreichen. Sie zeigt die Gesamtwertung mit Abzeichen und eine Leiste, wo
+man zwischen den Abzeichen steht. Darunter stehen die zehn Übungen mit
+Balken: grün ab 100 %, orange ab 80 %, rot darunter. Die Fieberkurve der
+angetippten Übung zeigt die Linien bei 100 % und 80 %, darunter die
+Tabelle der Durchgänge je Termin. Jede Übung lässt sich dort einzeln
+spielen, oder der ganze Teil am Stück.
+
+**Neue Wertungsart „Treffer zählen je Durchgang“** im Baukasten, mit
+einstellbarem Maximalwert. Gezählte Treffer bleiben beim Teilen und beim
+Einspielen einer Sicherung erhalten.
+
+Die Teile heißen jetzt „SFA-Teil 0“ bis „SFA-Teil 3“, mit Leerzeichen.
+Die Übungen selbst folgen.
+
 ## 0.26.0 – 06.12.2026
 
 **Sechs mitgelieferte Workouts.** Die Seite Workouts zeigt jetzt oben die

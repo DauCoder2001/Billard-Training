@@ -52,6 +52,10 @@ export function effectiveMode(
   scoring: ShotScoring,
   hasObjectBall = true,
 ): ShotScoring['mode'] {
+  // Gezaehlte Treffer brauchen weder Objektball noch Zone: der Spieler
+  // zaehlt selbst, was der Durchgang verlangt - auch dann, wenn die Uebung
+  // nur aus dem Weissen besteht, der in Feldern liegen bleiben soll.
+  if (scoring.mode === 'count') return 'count'
   if (!hasObjectBall) return scoring.targetZone ? 'position' : 'pocket'
   if (scoring.mode === 'pocket') return 'pocket'
   if (scoring.mode === 'contact') return 'contact'
@@ -92,6 +96,29 @@ export function runTarget(scoring: ShotScoring): number {
     : DEFAULT_RUN_TARGET
 }
 
+/** Hoechstzahl Treffer je Durchgang, wenn die Uebung nichts anderes sagt. */
+export const DEFAULT_COUNT_MAX = 4
+
+/** Die Hoechstzahl Treffer je Durchgang bei dieser Uebung. */
+export function countMax(scoring: ShotScoring): number {
+  const wert = scoring.countMax
+  return typeof wert === 'number' && Number.isFinite(wert) && wert >= 1
+    ? Math.round(wert)
+    : DEFAULT_COUNT_MAX
+}
+
+/**
+ * Punkte fuer einen gezaehlten Durchgang: anteilig zur Hoechstzahl.
+ *
+ * Die Einheit bekommt damit wie jede andere einen Wert von 0 bis 100
+ * Prozent. Die SFA-Wertung rechnet daneben mit den Treffern selbst
+ * (domain/sfa.ts), denn sie misst am Zielwert, nicht am Hoechstwert.
+ */
+export function countPoints(hits: number, max: number): number {
+  if (!Number.isFinite(hits) || hits <= 0) return 0
+  return Math.round((MAX_POINTS * Math.min(hits, max)) / Math.max(1, max))
+}
+
 /**
  * Punkte fuer einen Lauf: anteilig zur Zielmarke, nach oben gedeckelt.
  *
@@ -115,7 +142,7 @@ export function attemptPoints(
   scoring: ShotScoring,
   result: Pick<
     Attempt,
-    'pocketed' | 'scratch' | 'cueBallEnd' | 'touched' | 'separated' | 'balls'
+    'pocketed' | 'scratch' | 'cueBallEnd' | 'touched' | 'separated' | 'balls' | 'hits'
   >,
   hasObjectBall = true,
 ): number {
@@ -127,7 +154,9 @@ export function attemptPoints(
   // hat sieben gespielt. Und eine Sperrzone kommt bei einem Lauf nicht vor
   // (effectiveMode), denn es gibt keine eine Ruhelage, an der sie greifen
   // koennte.
-  if (mode !== 'run') {
+  // Beim gezaehlten Durchgang auch nicht: ein Kratzer kostet dort den
+  // einen Stoss, und den hat der Spieler beim Zaehlen schon weggelassen.
+  if (mode !== 'run' && mode !== 'count') {
     if (result.scratch) return 0
 
     // Die Sperrzone ist eine harte Regel: wer dort liegenbleibt, hat den
@@ -193,6 +222,8 @@ export function attemptPoints(
       // es einen vertretbaren Vorgabewert ("beruehrt", "getrennt"), hier
       // waere jede Zahl geraten.
       return runPoints(result.balls ?? 0, runTarget(scoring))
+    case 'count':
+      return countPoints(result.hits ?? 0, countMax(scoring))
   }
 }
 
@@ -260,6 +291,16 @@ export function totalRunBalls(results: Attempt[]): number {
 }
 
 /** Kratzerquote 0..100 ueber die erfassten Versuche. */
+/** Summe der gezaehlten Treffer einer Einheit. */
+export function totalHits(results: Attempt[]): number {
+  return results.reduce((a, r) => a + (r.hits ?? 0), 0)
+}
+
+/** Treffer je Durchgang im Schnitt; 0 ohne Durchgang. */
+export function averageHits(results: Attempt[]): number {
+  return results.length === 0 ? 0 : totalHits(results) / results.length
+}
+
 export function scratchRate(results: Attempt[]): number {
   if (results.length === 0) return 0
   const n = results.filter((r) => r.scratch).length
@@ -277,7 +318,7 @@ export function needsCueBallEnd(shot: Shot): boolean {
   const mode = shotMode(shot)
   // Beim Lauf gibt es keine eine Ruhelage: der Weisse bleibt zwischen den
   // Baellen mehrfach liegen, und keine dieser Lagen wird gewertet.
-  if (mode === 'run') return false
+  if (mode === 'run' || mode === 'count') return false
   if (shot.scoring.avoidZone) return true
   // Wo nur die Beruehrung oder der geoeffnete Cluster zaehlt, aendert die
   // Lage des Weissen an den Punkten nichts. Dann danach zu fragen, hiesse
@@ -299,7 +340,7 @@ export function pocketCounts(shot: Shot): boolean {
   // Beim Lauf auch nicht: Ein Versuch ist dort kein Ball, sondern eine
   // Serie. Eine Trefferquote ueber Versuche waere die Quote der Laeufe, in
   // denen ueberhaupt ein Ball fiel - keine Auskunft, die jemand sucht.
-  return mode !== 'position' && mode !== 'contact' && mode !== 'run'
+  return mode !== 'position' && mode !== 'contact' && mode !== 'run' && mode !== 'count'
 }
 
 /**
@@ -350,6 +391,11 @@ export function needsRunLength(shot: Shot): boolean {
   return shotMode(shot) === 'run'
 }
 
+/** Werden beim Training Treffer je Durchgang gezaehlt? */
+export function needsHitCount(shot: Shot): boolean {
+  return shotMode(shot) === 'count'
+}
+
 /** Hat der Stoss ueberhaupt einen Ball zum Einlochen? */
 export function hasObjectBall(shot: Shot): boolean {
   return shot.balls.some((b) => b.kind === 'object')
@@ -364,6 +410,7 @@ export function hasObjectBall(shot: Shot): boolean {
  * hinterher im Profil des Spielers.
  */
 export function isScorable(shot: Shot): boolean {
+  if (shot.scoring.mode === 'count') return true
   return hasObjectBall(shot) || shot.scoring.targetZone !== null
 }
 
@@ -379,6 +426,7 @@ export function buildAttempt(
     touched?: boolean
     separated?: boolean
     balls?: number
+    hits?: number
   },
 ): Attempt {
   return {
@@ -391,6 +439,7 @@ export function buildAttempt(
     ...(input.touched === undefined ? {} : { touched: input.touched }),
     ...(input.separated === undefined ? {} : { separated: input.separated }),
     ...(input.balls === undefined ? {} : { balls: input.balls }),
+    ...(input.hits === undefined ? {} : { hits: input.hits }),
     points: attemptPoints(shot.scoring, input, hasObjectBall(shot)),
   }
 }

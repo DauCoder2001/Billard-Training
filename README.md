@@ -34,8 +34,13 @@ lange nicht geübte, schwache Ergebnisse, schwache Fähigkeiten, passend zum
 Niveau. Jeder Vorschlag nennt seinen Grund.
 
 **Workouts** — mehrere Übungen in fester Reihenfolge als eine Einheit. Sechs
-kommen mit der App: SFA-Teil0 bis SFA-Teil3 (Spieler-Fähigkeits-Aufbau, bauen
+kommen mit der App: SFA-Teil 0 bis SFA-Teil 3 (Spieler-Fähigkeits-Aufbau, bauen
 aufeinander auf), Referenz-Linien und Banden-Systeme. Dazu eigene Workouts.
+
+**SFA-Wertung** — jeder SFA-Teil hat zehn Übungen mit Zielwert. Gezählt werden
+die Treffer je Durchgang; der Schnitt geteilt durch den Zielwert ergibt die
+Prozent, die Summe der zehn die Gesamtwertung (1.000 = Richtwert) mit Abzeichen
+je Level. Eine eigene Ergebnisseite zeigt dazu die Fieberkurve jeder Übung.
 
 **Erfolge** — 16 Meilensteine, aus der Historie berechnet.
 

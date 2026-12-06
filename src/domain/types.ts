@@ -189,6 +189,12 @@ export interface ShotAttributes {
  * mehreren Baellen in fester Reihenfolge besteht, ist die Laenge der Serie
  * das Mass, und ein einzelner Ball sagt nichts: wer sechs Baelle legt und
  * beim siebten scheitert, hat nicht "einen Versuch verfehlt".
+ *
+ * `count` zaehlt Treffer in einem Durchgang: Ein Versuch ist ein Durchgang
+ * aus mehreren Stoessen, und der Spieler traegt ein, wie viele davon
+ * gelungen sind - 0 bis zum Hoechstwert der Uebung (countMax). So wird im
+ * SFA-System gewertet, und so steht es auf dem Papierbogen: eine Zahl je
+ * Durchgang, keine Entscheidung je Stoss.
  */
 export const SCORING_MODES = [
   'pocket',
@@ -197,6 +203,7 @@ export const SCORING_MODES = [
   'pocket+position',
   'pocket+breakout',
   'run',
+  'count',
 ] as const
 
 export type ScoringMode = (typeof SCORING_MODES)[number]
@@ -259,6 +266,14 @@ export interface ShotScoring {
    * (siehe seedStamp.ts).
    */
   runTarget?: number
+  /**
+   * Wertungsart `count`: wie viele Treffer ein Durchgang hoechstens
+   * bringt, etwa vier bei vier Baellen.
+   *
+   * Fehlt das Feld, gilt DEFAULT_COUNT_MAX (scoring.ts) - aus demselben
+   * Grund wie bei runTarget.
+   */
+  countMax?: number
   thresholds: Thresholds
   /** Markiert Stoesse mit erhoehtem Kratzerrisiko. */
   scratchRisk?: boolean
@@ -367,6 +382,13 @@ export interface Attempt {
    * eine andere Annahme waere geraten.
    */
   balls?: number
+  /**
+   * Wie viele Treffer hat dieser Durchgang gebracht?
+   *
+   * Nur bei der Wertungsart `count` erfasst. `undefined` zaehlt wie
+   * null, wie beim Lauf.
+   */
+  hits?: number
   points: number
 }
 

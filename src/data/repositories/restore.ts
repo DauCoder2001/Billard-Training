@@ -125,6 +125,9 @@ function restoreAttempt(raw: unknown, index: number): Attempt {
     // `touched: false` wuerde einem alten Versuch unterstellen, der
     // Objektball sei verfehlt worden, und ihm die Punkte nehmen.
     ...(typeof a.touched === 'boolean' ? { touched: a.touched } : {}),
+    // Die gezaehlten Treffer tragen die SFA-Wertung und ihre Fieberkurve:
+    // ohne sie hiesse jeder zurueckgespielte Durchgang null Treffer.
+    ...(a.hits === undefined ? {} : { hits: Math.round(num(a.hits, 0, 100, 0)) }),
     points: num(a.points, 0, MAX_POINTS, 0),
   }
 }

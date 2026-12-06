@@ -245,6 +245,15 @@ describe('Stoss umformen', () => {
   })
 })
 
+describe('Die Hoechstzahl Treffer beim Teilen', () => {
+  it('kommt mit, wo sie steht, und entsteht nicht, wo sie fehlt', () => {
+    const original = createShot()
+    original.scoring = { ...original.scoring, mode: 'count', countMax: 6 }
+    expect(decodeShot(encodeShot(original)).scoring).toMatchObject({ mode: 'count', countMax: 6 })
+    expect('countMax' in decodeShot(encodeShot(createShot())).scoring).toBe(false)
+  })
+})
+
 describe('Die Sperrzone beim Teilen', () => {
   it('kommt mit und bleibt an ihrem Platz', () => {
     const original = createShot()

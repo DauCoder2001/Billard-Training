@@ -7,7 +7,10 @@ import { useSession, useSessions, useShot } from '@/data/hooks'
 import {
   MAX_POINTS,
   hasObjectBall,
+  averageHits,
+  countMax,
   longestRun,
+  totalHits,
   pocketCounts,
   pocketRate,
   scratchRate,
@@ -70,11 +73,14 @@ export function SessionSummaryPage() {
   // Strich mit dem Grund daneben.
   const zaehltEinlochen = pocketCounts(shot)
   const lauf = shotMode(shot) === 'run'
+  const gezaehlt = shotMode(shot) === 'count'
   const grund = !hasObjectBall(shot)
     ? 'nichts einzulochen'
     : lauf
       ? 'gezählt wird die Serie'
-      : 'Einlochen zählt nicht'
+      : shotMode(shot) === 'count'
+        ? 'gezählt werden Treffer je Durchgang'
+        : 'Einlochen zählt nicht'
   const previous = history.filter((s) => s.id !== session.id).slice(-1)[0]
   const delta = previous ? session.score - previous.score : null
   const points = session.results.reduce((a, r) => a + r.points, 0)
@@ -120,6 +126,16 @@ export function SessionSummaryPage() {
               label="Bälle gesamt"
               value={plural(totalRunBalls(session.results), 'Ball', 'Bälle')}
             />
+          </>
+        ) : gezaehlt ? (
+          // Beim gezaehlten Durchgang ist die Zahl der Treffer das Ergebnis,
+          // so wie sie auf dem Papierbogen steht.
+          <>
+            <Stat
+              label="Schnitt je Durchgang"
+              value={`${averageHits(session.results).toLocaleString('de-DE', { maximumFractionDigits: 1 })} von ${countMax(shot.scoring)}`}
+            />
+            <Stat label="Treffer gesamt" value={totalHits(session.results)} />
           </>
         ) : (
           <>

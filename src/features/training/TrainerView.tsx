@@ -18,6 +18,7 @@ import { clampBall } from '@/domain/geometry'
 import {
   MAX_POINTS,
   buildAttempt,
+  countMax,
   hasObjectBall,
   needsCueBallEnd,
   runTarget,
@@ -87,6 +88,12 @@ export function TrainerView({
   // Gedaechtnis eingetippt - nach zwoelf Baellen weiss niemand mehr, ob es
   // elf oder dreizehn waren.
   const lauf = modus === 'run'
+  // Gezaehlte Treffer: Ein Versuch ist ein Durchgang aus mehreren Stoessen,
+  // und eingetragen wird danach eine Zahl - wie auf dem Papierbogen. Die
+  // Hoechstzahl ist klein (meist vier), deshalb ein Knopf je moegliche
+  // Zahl: ein Tipp je Durchgang, kein Hoch- und Runterzaehlen.
+  const zaehlen = modus === 'count'
+  const hoechstens = countMax(shot.scoring)
   useEffect(() => {
     onProgress?.(results.length)
   }, [results.length, onProgress])
@@ -101,6 +108,7 @@ export function TrainerView({
     touched?: boolean,
     separated?: boolean,
     runLength?: number,
+    hits?: number,
   ) => {
     if (busy || done) return
     const next = [
@@ -112,6 +120,7 @@ export function TrainerView({
         touched,
         separated,
         balls: runLength,
+        hits,
       }),
     ]
     setResults(next)
@@ -143,7 +152,7 @@ export function TrainerView({
         {subtitle && <span className="muted small">{subtitle}</span>}
         <span className="spacer" />
         <span className="muted small">
-          Versuch {Math.min(index + 1, planned)} von {planned}
+          {zaehlen ? 'Durchgang' : 'Versuch'} {Math.min(index + 1, planned)} von {planned}
         </span>
         <span className="score-pill">{running.toFixed(0)} %</span>
       </header>
@@ -211,7 +220,28 @@ export function TrainerView({
         )}
       </div>
 
-      {lauf ? (
+      {zaehlen ? (
+        <div className="train__buttons">
+          <span className="small muted train__hint">
+            Durchgang spielen, dann eintragen, wie viele Treffer er gebracht hat.
+          </span>
+          {/* Alle Zahlen gleich grau: Keine ist der Hauptweg, jede ist ein
+              gueltiges Ergebnis. */}
+          <div className="train__count" role="group" aria-label="Treffer in diesem Durchgang">
+            {Array.from({ length: hoechstens + 1 }, (_, n) => (
+              <button
+                key={n}
+                className="btn btn--wide"
+                disabled={busy || done}
+                aria-label={`${n} Treffer eintragen`}
+                onClick={() => void record(false, false, undefined, undefined, undefined, n)}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : lauf ? (
         <div className="train__buttons">
           {/* Der Zaehler steht ueber den Knoepfen und ist die groesste Zahl
               auf dem Bildschirm: Er ist das Ergebnis, nicht eine Beigabe. */}

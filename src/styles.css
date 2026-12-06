@@ -997,6 +997,20 @@ textarea {
   grid-column: 1 / -1;
 }
 
+/* Gezaehlte Treffer: ein Knopf je moegliche Zahl, alle in einer Reihe ueber
+   die ganze Breite. Bei mehr als sechs bricht die Reihe um. */
+.train__count {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  gap: 10px;
+}
+
+.train__count .btn {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* -------------------------------------------------------------- Balken */
 
 .bars {
@@ -1085,4 +1099,245 @@ textarea {
   border: 1px solid var(--line);
   cursor: pointer;
   padding: 0;
+}
+
+/* ------------------------------------------------------------ SFA-Wertung */
+
+.sfa__total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.sfa__total strong {
+  font-size: 40px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfa__badge-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sfa__badge-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Die Leiter der Abzeichen: Breite jeder Stufe nach ihrem Punktebereich,
+   der Strich zeigt den eigenen Stand. */
+.sfa__ladder {
+  position: relative;
+  display: flex;
+  height: 28px;
+  border-radius: var(--r-sm);
+  overflow: visible;
+}
+
+.sfa__ladder-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.sfa__ladder-step:first-child {
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+}
+
+.sfa__ladder-step:nth-last-child(2) {
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.sfa__ladder-step span {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(13, 21, 18, 0.78);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.sfa__ladder-step--none {
+  justify-content: flex-start;
+  padding-left: 8px;
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.sfa__ladder-mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.sfa__ladder-axis {
+  position: relative;
+  height: 16px;
+}
+
+.sfa__ladder-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.sfa__ladder-axis span:first-child {
+  transform: none;
+}
+
+.sfa__ladder-axis span:last-child {
+  transform: translateX(-100%);
+}
+
+/* Eine Zeile je Uebung: Name, Balken bis 133 Prozent mit Strich bei 100,
+   Punkte, Spielen. */
+.sfa__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 160px) 44px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sfa__row:first-child {
+  border-top: 0;
+}
+
+.sfa__name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  padding: 4px 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Lange Namen brechen um statt abgeschnitten zu werden: der Name ist das,
+   woran der Spieler die Uebung erkennt. */
+.sfa__name > span:first-child {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sfa__row.is-active .sfa__name {
+  background: var(--surface-3);
+}
+
+.sfa__bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.sfa__bar div {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.sfa__bar span {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--muted);
+}
+
+.sfa__points {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfa__sum {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--muted);
+  font-weight: 700;
+}
+
+.sfa__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.sfa__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfa__legend i {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+}
+
+.sfa__legend i.is-dashed {
+  height: 0;
+  border-top: 3px dashed var(--warn);
+}
+
+.sfa__table-wrap {
+  overflow-x: auto;
+}
+
+.sfa__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfa__table th,
+.sfa__table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.sfa__table th[scope='row'] {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.sfa__table thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.sfa__table-avg td {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .sfa__row {
+    grid-template-columns: minmax(0, 1fr) 44px auto;
+  }
+
+  .sfa__bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }

@@ -66,6 +66,7 @@ const WERTUNG_TEXT: Record<ScoringMode, string> = {
   'pocket+position': 'Gewertet werden Treffer und die Lage des Weißen.',
   'pocket+breakout': 'Gewertet werden Treffer und der geöffnete Cluster – je zur Hälfte.',
   run: 'Gewertet wird, wie viele Bälle am Stück fallen – ein Versuch ist ein ganzer Lauf.',
+  count: 'Gewertet werden die Treffer je Durchgang – ein Versuch ist ein ganzer Durchgang.',
 }
 
 export function ShotDetailPage() {
@@ -119,7 +120,9 @@ export function ShotDetailPage() {
     ? 'nichts einzulochen'
     : lauf
       ? 'gezählt wird die Serie'
-      : 'Einlochen zählt nicht'
+      : shotMode(shot) === 'count'
+        ? 'gezählt werden Treffer je Durchgang'
+        : 'Einlochen zählt nicht'
   const pocket = shot.target.pocketId ? POCKET_BY_ID[shot.target.pocketId] : null
   // Eine uebernommene Uebung, deren Vorlage seither ueberarbeitet wurde.
   // Siehe domain/seedStamp.ts: ohne diesen Hinweis ginge die Korrektur

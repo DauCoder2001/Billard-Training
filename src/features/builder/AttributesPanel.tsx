@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { POCKET_BY_ID } from '@/domain/geometry'
-import { hasObjectBall, orderedThresholds, runTarget } from '@/domain/scoring'
+import { countMax, hasObjectBall, orderedThresholds, runTarget } from '@/domain/scoring'
 import { computeCutAngle } from '@/domain/shot'
 import { SPEED_MAX, SPEED_MIN, SPEED_STEP, speedLabel, speedName } from '@/domain/tempo'
 import {
@@ -33,6 +33,7 @@ const SCORING_LABELS: Record<ScoringMode, string> = {
   'pocket+position': 'Einlochen und Position',
   'pocket+breakout': 'Einlochen und Cluster öffnen',
   run: 'Serie: Bälle am Stück',
+  count: 'Treffer zählen je Durchgang',
 }
 
 export function AttributesPanel() {
@@ -283,6 +284,28 @@ export function AttributesPanel() {
                 </>
               )}
 
+              {scoring.mode === 'count' && (
+                <>
+                  <Range
+                    label={`Höchstens ${countMax(scoring)} Treffer je Durchgang`}
+                    value={countMax(scoring)}
+                    min={1}
+                    max={15}
+                    onStart={beginChange}
+                    onChange={(countMaxNeu) =>
+                      apply((s) => ({
+                        ...s,
+                        scoring: { ...s.scoring, countMax: countMaxNeu },
+                      }))
+                    }
+                  />
+                  <p className="small muted">
+                    Ein Versuch ist ein Durchgang aus mehreren Stößen. Nach dem Durchgang wird
+                    eingetragen, wie viele davon gelungen sind.
+                  </p>
+                </>
+              )}
+
               {scoring.targetZone ? (
                 <>
                   <Range
@@ -313,7 +336,9 @@ export function AttributesPanel() {
                 </>
               ) : (
                 <p className="small muted">
-                  {scoring.mode === 'run'
+                  {scoring.mode === 'count'
+                    ? 'Beim Zählen wird keine Zone gewertet – die Treffer je Durchgang trägt der Spieler selbst ein.'
+                    : scoring.mode === 'run'
                     ? 'Bei der Serie wird keine Zone gewertet – weder Ziel- noch Sperrzone. Der Weiße bleibt innerhalb eines Laufs mehrfach liegen, und keine dieser Lagen ist die eine, an der sich der Versuch misst.'
                     : hatObjektball
                       ? 'Ohne Zielzone zählt nur das Einlochen. Zielzone im Werkzeug links setzen.'
@@ -351,7 +376,7 @@ export function AttributesPanel() {
                     Sperrzone entfernen
                   </button>
                 </>
-              ) : scoring.mode === 'run' ? null : (
+              ) : scoring.mode === 'run' || scoring.mode === 'count' ? null : (
                 <p className="small muted">
                   Eine Sperrzone kostet den ganzen Versuch, wenn der Weiße darin liegen bleibt –
                   auch bei gefallenem Ball. Im Werkzeug links setzen.

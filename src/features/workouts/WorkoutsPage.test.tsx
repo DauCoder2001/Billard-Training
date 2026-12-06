@@ -40,7 +40,7 @@ describe('Die Seite Workouts', () => {
     const sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
-    expect(karten(sfa)).toEqual(['SFA-Teil0', 'SFA-Teil1', 'SFA-Teil2', 'SFA-Teil3'])
+    expect(karten(sfa)).toEqual(['SFA-Teil 0', 'SFA-Teil 1', 'SFA-Teil 2', 'SFA-Teil 3'])
     expect(karten(weitere)).toEqual(['Referenz-Linien', 'Banden-Systeme'])
     expect(karten(eigene)).toEqual(['Aufwärmen'])
     expect(within(eigene).getByRole('button', { name: 'Neues Workout' })).toBeTruthy()

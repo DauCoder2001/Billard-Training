@@ -88,6 +88,14 @@ describe('restoreSessions', () => {
     expect(session.results[0].pocketed).toBe(false)
     expect(session.results[0].cueBallEnd).toEqual({ x: 100, y: 25 })
   })
+
+  it('behaelt die gezaehlten Treffer - die SFA-Wertung rechnet mit ihnen', () => {
+    const [session] = restoreSessions([
+      { id: 's1', shotId: 'a', playerId: 'p1', results: [{ hits: 3 }, { hits: 999 }, {}] },
+    ])
+    expect(session.results.map((r) => r.hits)).toEqual([3, 100, undefined])
+    expect('hits' in session.results[2]).toBe(false)
+  })
 })
 
 describe('restoreWorkouts', () => {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+  DEFAULT_COUNT_MAX,
   DEFAULT_RUN_TARGET,
+  averageHits,
+  countMax,
+  countPoints,
+  needsHitCount,
+  totalHits,
   MAX_POINTS,
   attemptPoints,
   buildAttempt,
@@ -596,5 +602,58 @@ describe('Ein Lauf', () => {
     expect(totalRunBalls(laeufe)).toBe(22)
     // Versuche ohne erfasste Serie zaehlen nicht mit.
     expect(longestRun([attempt(0, 5)])).toBe(0)
+  })
+})
+
+describe('Treffer zaehlen je Durchgang', () => {
+  const zaehlen = (countMax?: number): Shot => {
+    const s = createShot()
+    return {
+      ...s,
+      scoring: { ...s.scoring, mode: 'count', ...(countMax === undefined ? {} : { countMax }) },
+    }
+  }
+
+  it('gibt Punkte anteilig zur Hoechstzahl, nach oben gedeckelt', () => {
+    expect(countPoints(0, 4)).toBe(0)
+    expect(countPoints(2, 4)).toBe(5)
+    expect(countPoints(4, 4)).toBe(MAX_POINTS)
+    expect(countPoints(9, 4)).toBe(MAX_POINTS)
+    expect(countPoints(-1, 4)).toBe(0)
+  })
+
+  it('nimmt ohne Angabe vier Treffer als Hoechstzahl', () => {
+    expect(DEFAULT_COUNT_MAX).toBe(4)
+    expect(countMax(zaehlen().scoring)).toBe(4)
+    expect(countMax(zaehlen(6).scoring)).toBe(6)
+  })
+
+  it('braucht weder Objektball noch Zone und fragt nicht nach dem Weissen', () => {
+    const ohneObjektball = { ...zaehlen(), balls: zaehlen().balls.filter((b) => b.kind === 'cue') }
+    expect(effectiveMode(ohneObjektball.scoring, false)).toBe('count')
+    expect(isScorable(ohneObjektball)).toBe(true)
+    expect(needsCueBallEnd(zaehlen())).toBe(false)
+    expect(needsHitCount(zaehlen())).toBe(true)
+    expect(pocketCounts(zaehlen())).toBe(false)
+  })
+
+  it('schreibt die Treffer in den Versuch, und ein Kratzer loescht sie nicht', () => {
+    const a = buildAttempt(zaehlen(), 0, { pocketed: false, scratch: true, cueBallEnd: null, hits: 3 })
+    expect(a.hits).toBe(3)
+    expect(a.points).toBe(8)
+  })
+
+  it('zaehlt Schnitt und Summe der Treffer', () => {
+    const r = [2, 3, 3, 2, 4].map((hits, index) => ({
+      index,
+      pocketed: false,
+      scratch: false,
+      cueBallEnd: null,
+      hits,
+      points: 0,
+    }))
+    expect(totalHits(r)).toBe(14)
+    expect(averageHits(r)).toBeCloseTo(2.8, 10)
+    expect(averageHits([])).toBe(0)
   })
 })

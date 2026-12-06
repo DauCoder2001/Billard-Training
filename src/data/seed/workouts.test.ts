@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { BUILTIN_WORKOUTS, builtinWorkout, isBuiltinWorkout } from './workouts'
+import { BUILTIN_WORKOUTS, builtinWorkout, isBuiltinWorkout, sfaOf } from './workouts'
+import { countMax } from '@/domain/scoring'
+import { SFA_EXERCISES } from '@/domain/sfa'
 import { seedShots } from './drills'
 
 describe('Die mitgelieferten Workouts', () => {
   it('stehen in der Reihenfolge der Seite: erst die vier SFA-Teile, dann die beiden weiteren', () => {
     expect(BUILTIN_WORKOUTS.map((w) => [w.name, w.group])).toEqual([
-      ['SFA-Teil0', 'sfa'],
-      ['SFA-Teil1', 'sfa'],
-      ['SFA-Teil2', 'sfa'],
-      ['SFA-Teil3', 'sfa'],
+      ['SFA-Teil 0', 'sfa'],
+      ['SFA-Teil 1', 'sfa'],
+      ['SFA-Teil 2', 'sfa'],
+      ['SFA-Teil 3', 'sfa'],
       ['Referenz-Linien', null],
       ['Banden-Systeme', null],
     ])
@@ -33,5 +35,52 @@ describe('Die mitgelieferten Workouts', () => {
         expect(Number.isInteger(e.attempts) && e.attempts >= 1 && e.attempts <= 100).toBe(true)
       }
     }
+  })
+})
+
+describe('Die SFA-Teile', () => {
+  const sammlung = new Map(seedShots().map((s) => [s.id, s]))
+  const teile = BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa')
+
+  it('tragen Level 0 bis 3 in ihrer Reihenfolge', () => {
+    expect(teile.map((w) => w.sfa?.level)).toEqual([0, 1, 2, 3])
+  })
+
+  it('haben hoechstens zehn Uebungen mit eindeutiger Nummer 1 bis 10 und sinnvollem Zielwert', () => {
+    for (const w of teile) {
+      const ex = w.sfa?.exercises ?? []
+      expect(ex.length).toBeLessThanOrEqual(SFA_EXERCISES)
+      expect(new Set(ex.map((e) => e.nr)).size).toBe(ex.length)
+      for (const e of ex) {
+        expect(Number.isInteger(e.nr) && e.nr >= 1 && e.nr <= SFA_EXERCISES).toBe(true)
+        expect(e.parts.length === 1 || e.parts.length === 2, `${w.name} ${e.nr}`).toBe(true)
+        for (const p of e.parts) {
+          const shot = sammlung.get(p.shotId)
+          expect(shot, `${w.name} ${e.nr}: ${p.shotId}`).toBeDefined()
+          // Ohne gezaehlte Treffer gaebe es nichts, woran der Zielwert misst.
+          expect(shot?.scoring.mode, `${w.name} ${e.nr}`).toBe('count')
+          // Der Zielwert muss erreichbar sein, sonst gaebe es nie 100 Prozent.
+          expect(e.target > 0 && e.target <= countMax(shot!.scoring)).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('nehmen jede Uebung der Sammlung hoechstens einmal je Teil', () => {
+    // Die Wertung findet die Einheiten einer Teiluebung ueber die Kennung der
+    // Uebung. Staende dieselbe zweimal in einem Teil, zaehlte jede ihrer
+    // Einheiten fuer beide Stellen.
+    for (const w of teile) {
+      const ids = (w.sfa?.exercises ?? []).flatMap((e) => e.parts.map((p) => p.shotId))
+      expect(new Set(ids).size, w.name).toBe(ids.length)
+    }
+  })
+
+  it('spielen ihre Teiluebungen in der Reihenfolge der Nummern durch', () => {
+    for (const w of teile) {
+      expect(w.entries).toEqual((w.sfa?.exercises ?? []).flatMap((e) => e.parts))
+      expect(sfaOf(w.id)).toBe(w.sfa)
+    }
+    expect(sfaOf('builtin-workout-referenz-linien')).toBeUndefined()
   })
 })

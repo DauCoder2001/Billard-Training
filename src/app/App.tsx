@@ -27,6 +27,9 @@ const TrainPage = lazyChunk(() =>
 const WorkoutRunPage = lazyChunk(() =>
   import('@/features/workouts/WorkoutRunPage').then((m) => ({ default: m.WorkoutRunPage })),
 )
+const SfaResultPage = lazyChunk(() =>
+  import('@/features/workouts/SfaResultPage').then((m) => ({ default: m.SfaResultPage })),
+)
 // Die Importseite bringt den Entpacker fuer geteilte Links mit und wird nur
 // ueber einen geteilten Link oder aus den Einstellungen geoeffnet.
 const ImportPage = lazyChunk(() =>
@@ -94,6 +97,7 @@ export const routen = [
           { path: 'settings', element: <SettingsPage /> },
           { path: 'import', element: <ImportPage /> },
           { path: 'session/:id', element: <SessionSummaryPage /> },
+          { path: 'workout/:id/sfa', element: <SfaResultPage /> },
         ],
       },
       // Builder und Training laufen ohne Rahmen, um Platz zu haben.

@@ -260,6 +260,8 @@ function sanitizeScoring(raw: unknown, fallback: ShotScoring): ShotScoring {
     mode: oneOf(s.mode, SCORING_MODES, fallback.mode),
     targetZone,
     ...(avoidZone ? { avoidZone } : {}),
+    // Nur mitnehmen, wo es steht - wie die Sperrzone, siehe oben.
+    ...(s.countMax === undefined ? {} : { countMax: Math.round(num(s.countMax, 1, 15, 4)) }),
     thresholds: sanitizeThresholds(s.thresholds),
     scratchRisk: bool(s.scratchRisk, false),
   }

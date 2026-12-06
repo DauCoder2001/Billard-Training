@@ -5,7 +5,8 @@ import { useShots, useWorkouts } from '@/data/hooks'
 import { createWorkout, deleteWorkout, saveWorkout } from '@/data/repositories/workouts'
 import { plural } from '@/domain/text'
 import type { Shot, Workout } from '@/domain/types'
-import { BUILTIN_WORKOUTS, WORKOUT_GROUPS } from '@/data/seed/workouts'
+import { BUILTIN_WORKOUTS, WORKOUT_GROUPS, sfaOf } from '@/data/seed/workouts'
+import { SFA_EXERCISES } from '@/domain/sfa'
 import { EmptyState } from '@/ui/bits'
 import { useDialogs } from '@/ui/Dialogs'
 import { Modal } from '@/ui/Modal'
@@ -136,6 +137,9 @@ function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
   const total = workout.entries.reduce((a, e) => a + e.attempts, 0)
   const eigen = onEdit !== undefined
   const leer = workout.entries.length === 0
+  // Ein SFA-Teil zeigt seine Uebungen mit Nummer statt der Liste der
+  // Teiluebungen - so heissen sie auch auf der Ergebnisseite.
+  const sfa = sfaOf(workout.id)
   const name = (shotId: string) =>
     shots === undefined
       ? '…'
@@ -145,7 +149,9 @@ function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
       <strong>{workout.name}</strong>
       {!leer && (
         <span className="small muted">
-          {plural(workout.entries.length, 'Übung', 'Übungen')} · {plural(total, 'Versuch', 'Versuche')}
+          {sfa
+            ? `${sfa.exercises.length} von ${SFA_EXERCISES} Übungen · ${plural(total, 'Durchgang', 'Durchgänge')}`
+            : `${plural(workout.entries.length, 'Übung', 'Übungen')} · ${plural(total, 'Versuch', 'Versuche')}`}
         </span>
       )}
       {workout.description && (
@@ -153,7 +159,17 @@ function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
           {workout.description}
         </span>
       )}
-      {!leer && (
+      {!leer && sfa && (
+        <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
+          {sfa.exercises.slice(0, 4).map((e) => (
+            <li key={e.nr}>
+              Übung {String(e.nr).padStart(2, '0')} · {e.name}
+            </li>
+          ))}
+          {sfa.exercises.length > 4 && <li>…</li>}
+        </ul>
+      )}
+      {!leer && !sfa && (
         <ol className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
           {workout.entries.slice(0, 4).map((entry, i) => (
             <li key={i}>
@@ -176,6 +192,11 @@ function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
         >
           Starten
         </button>
+        {sfa && !leer && (
+          <button className="btn btn--sm" onClick={() => navigate(`/workout/${workout.id}/sfa`)}>
+            Ergebnis
+          </button>
+        )}
         {onEdit && (
           <button className="btn btn--sm" onClick={onEdit}>
             Bearbeiten

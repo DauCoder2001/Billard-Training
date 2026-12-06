@@ -1,10 +1,11 @@
 /** Ein Workout am Stueck durchlaufen. */
 
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useActivePlayer } from '@/app/store'
 import { useLeaveGuard } from '@/app/useLeaveGuard'
 import { useShots, useWorkout } from '@/data/hooks'
+import { sfaOf } from '@/data/seed/workouts'
 import { storageErrorText } from '@/data/errors'
 import { finishSession, startSession } from '@/data/repositories/sessions'
 import { isScorable, proficiencyFor } from '@/domain/scoring'
@@ -21,17 +22,33 @@ export function WorkoutRunPage() {
   const workout = useWorkout(id)
   const shots = useShots()
   const player = useActivePlayer()
+  const [params] = useSearchParams()
 
   const [step, setStep] = useState(0)
   const [done, setDone] = useState<Session[]>([])
 
-  const entries = useMemo(
-    () =>
-      workout && shots
-        ? workout.entries.filter((e) => shots.some((s) => s.id === e.shotId))
-        : [],
-    [workout, shots],
-  )
+  // Ein SFA-Teil laesst sich ganz oder Uebung fuer Uebung spielen
+  // (?uebung=3) - die Wertung nimmt ohnehin den letzten Termin jeder
+  // Uebung, egal an welchem Tag. Jeder Schritt kennt dann seine Uebung,
+  // damit die Kopfzeile "Übung 03 · Teil 1 von 2" sagen kann.
+  const sfa = sfaOf(id)
+  const nurUebung = Number(params.get('uebung')) || null
+  const entries = useMemo(() => {
+    if (!workout || !shots) return []
+    const roh = sfa
+      ? sfa.exercises
+          .filter((e) => nurUebung === null || e.nr === nurUebung)
+          .flatMap((e) =>
+            e.parts.map((p, i) => ({
+              ...p,
+              label:
+                `Übung ${String(e.nr).padStart(2, '0')}` +
+                (e.parts.length > 1 ? ` · Teil ${i + 1} von ${e.parts.length}` : ''),
+            })),
+          )
+      : workout.entries.map((e) => ({ ...e, label: '' }))
+    return roh.filter((e) => shots.some((s) => s.id === e.shotId))
+  }, [workout, shots, sfa, nurUebung])
 
   // Der Stand des Trainers, gemeldet von unten.
   const erfasst = useRef(0)
@@ -80,6 +97,12 @@ export function WorkoutRunPage() {
         </button>
       </div>
     )
+  }
+
+  // Ein SFA-Teil hat seine eigene Ergebnisseite: Gesamtwertung, Abzeichen
+  // und Fieberkurve stehen dort, nicht in der allgemeinen Uebersicht.
+  if (step >= entries.length && sfa) {
+    return <Navigate to={`/workout/${workout.id}/sfa`} replace />
   }
 
   // Alle Abschnitte erledigt: Uebersicht ueber das ganze Workout.
@@ -151,7 +174,7 @@ export function WorkoutRunPage() {
   }
 
   // Die Rueckfrage stellt der Waechter - hier bleibt nur der Weg.
-  const quit = () => navigate('/workouts')
+  const quit = () => navigate(sfa ? `/workout/${workout.id}/sfa` : '/workouts')
 
   // Ein Abschnitt ohne Massstab (kein Objektball, keine Zielzone) wird nicht
   // stillschweigend uebersprungen: sonst stuende im Ergebnis ein Abschnitt
@@ -182,7 +205,7 @@ export function WorkoutRunPage() {
       key={`${shot.id}-${step}`}
       shot={shot}
       planned={entry.attempts}
-      subtitle={`Workout ${step + 1} von ${entries.length}`}
+      subtitle={entry.label || `Workout ${step + 1} von ${entries.length}`}
       onQuit={quit}
       onProgress={meldeStand}
       onComplete={complete}

@@ -12,8 +12,16 @@
  *
  * Eine Uebung wird ueber ihren Slug eingetragen (siehe stufe-a.ts bis
  * stufe-c.ts); die Kennung in der Datenbank ist "builtin-" davor.
+ *
+ * Ein SFA-Teil fuehrt statt einer losen Liste seine zehn Uebungen mit
+ * Nummer und Zielwert (`sfa`); jede besteht aus einer oder zwei
+ * Teiluebungen. Die Liste zum Durchspielen ergibt sich daraus, Teil fuer
+ * Teil. Die Teiluebungen muessen Treffer zaehlen (Wertungsart `count`),
+ * sonst gaebe es nichts, woran der Zielwert misst. Gerechnet wird in
+ * domain/sfa.ts.
  */
 
+import type { SfaLevel, SfaLevelNr } from '@/domain/sfa'
 import type { Workout } from '@/domain/types'
 
 /** Gruppe auf der Seite. `null` steht unter "Weitere Workouts". */
@@ -21,6 +29,18 @@ export type WorkoutGroup = 'sfa' | null
 
 export interface BuiltinWorkout extends Workout {
   group: WorkoutGroup
+  /** Nur bei den SFA-Teilen: die zehn Uebungen mit Zielwert. */
+  sfa?: SfaLevel
+}
+
+interface SfaExerciseSpec {
+  /** 1 bis 10. */
+  nr: number
+  name: string
+  /** Schnitt an Treffern je Durchgang fuer 100 Prozent. */
+  target: number
+  /** Eine oder zwei Teiluebungen, je mit 3 oder 5 Durchgaengen. */
+  parts: { drill: string; attempts: number }[]
 }
 
 interface WorkoutSpec {
@@ -32,13 +52,43 @@ interface WorkoutSpec {
   group: WorkoutGroup
   /** Uebungen in dieser Reihenfolge, je mit der Zahl der Versuche (1 bis 100). */
   drills: { drill: string; attempts: number }[]
+  /** Nur bei SFA-Teilen; dann bleibt `drills` leer. */
+  sfa?: { level: SfaLevelNr; exercises: SfaExerciseSpec[] }
 }
 
 const SPECS: WorkoutSpec[] = [
-  { slug: 'sfa-0', name: 'SFA-Teil0', description: '', group: 'sfa', drills: [] },
-  { slug: 'sfa-1', name: 'SFA-Teil1', description: '', group: 'sfa', drills: [] },
-  { slug: 'sfa-2', name: 'SFA-Teil2', description: '', group: 'sfa', drills: [] },
-  { slug: 'sfa-3', name: 'SFA-Teil3', description: '', group: 'sfa', drills: [] },
+  {
+    slug: 'sfa-0',
+    name: 'SFA-Teil 0',
+    description: '',
+    group: 'sfa',
+    drills: [],
+    sfa: { level: 0, exercises: [] },
+  },
+  {
+    slug: 'sfa-1',
+    name: 'SFA-Teil 1',
+    description: '',
+    group: 'sfa',
+    drills: [],
+    sfa: { level: 1, exercises: [] },
+  },
+  {
+    slug: 'sfa-2',
+    name: 'SFA-Teil 2',
+    description: '',
+    group: 'sfa',
+    drills: [],
+    sfa: { level: 2, exercises: [] },
+  },
+  {
+    slug: 'sfa-3',
+    name: 'SFA-Teil 3',
+    description: '',
+    group: 'sfa',
+    drills: [],
+    sfa: { level: 3, exercises: [] },
+  },
   { slug: 'referenz-linien', name: 'Referenz-Linien', description: '', group: null, drills: [] },
   { slug: 'banden-systeme', name: 'Banden-Systeme', description: '', group: null, drills: [] },
 ]
@@ -51,15 +101,35 @@ export const WORKOUT_GROUPS: Record<'sfa', { title: string; sub: string }> = {
   },
 }
 
-export const BUILTIN_WORKOUTS: readonly BuiltinWorkout[] = SPECS.map((spec) => ({
-  id: `builtin-workout-${spec.slug}`,
-  name: spec.name,
-  description: spec.description,
-  group: spec.group,
-  entries: spec.drills.map((d) => ({ shotId: `builtin-${d.drill}`, attempts: d.attempts })),
-  createdAt: 0,
-  updatedAt: 0,
-}))
+function sfaLevel(spec: NonNullable<WorkoutSpec['sfa']>): SfaLevel {
+  return {
+    level: spec.level,
+    exercises: [...spec.exercises]
+      .sort((a, b) => a.nr - b.nr)
+      .map((e) => ({
+        nr: e.nr,
+        name: e.name,
+        target: e.target,
+        parts: e.parts.map((p) => ({ shotId: `builtin-${p.drill}`, attempts: p.attempts })),
+      })),
+  }
+}
+
+export const BUILTIN_WORKOUTS: readonly BuiltinWorkout[] = SPECS.map((spec) => {
+  const sfa = spec.sfa ? sfaLevel(spec.sfa) : undefined
+  return {
+    id: `builtin-workout-${spec.slug}`,
+    name: spec.name,
+    description: spec.description,
+    group: spec.group,
+    ...(sfa ? { sfa } : {}),
+    entries: sfa
+      ? sfa.exercises.flatMap((e) => e.parts)
+      : spec.drills.map((d) => ({ shotId: `builtin-${d.drill}`, attempts: d.attempts })),
+    createdAt: 0,
+    updatedAt: 0,
+  }
+})
 
 const BY_ID = new Map(BUILTIN_WORKOUTS.map((w) => [w.id, w]))
 
@@ -69,4 +139,9 @@ export function builtinWorkout(id: string): BuiltinWorkout | undefined {
 
 export function isBuiltinWorkout(id: string): boolean {
   return BY_ID.has(id)
+}
+
+/** Die SFA-Angaben eines Workouts, oder undefined bei allen anderen. */
+export function sfaOf(id: string | undefined): SfaLevel | undefined {
+  return id ? BY_ID.get(id)?.sfa : undefined
 }
