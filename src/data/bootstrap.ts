@@ -100,8 +100,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Serie, diesmal mit sechs Baellen, die an den Langbanden festliegen.
  *    Ohne diese Erhoehung bekaeme sie niemand, der die App schon einmal
  *    gestartet hat.
+ * 18: "Geschwindigkeits-Kontrolle" kommt dazu (0.29.0), Uebung 01 von
+ *    SFA-Teil 0 - die erste Uebung mit festem Aufbau statt gerechnetem
+ *    Stoss (aufbau.ts): vier Weisse, Laufwege, Zielfelder.
  */
-export const SEED_VERSION = 17
+export const SEED_VERSION = 18
 
 let running: Promise<void> | null = null
 

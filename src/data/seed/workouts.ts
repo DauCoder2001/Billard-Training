@@ -63,7 +63,17 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: 'sfa',
     drills: [],
-    sfa: { level: 0, exercises: [] },
+    sfa: {
+      level: 0,
+      exercises: [
+        {
+          nr: 1,
+          name: 'Geschwindigkeits-Kontrolle',
+          target: 3,
+          parts: [{ drill: 'tempo-vier-felder', attempts: 5 }],
+        },
+      ],
+    },
   },
   {
     slug: 'sfa-1',

@@ -32,7 +32,7 @@ import {
 } from '@/domain/scoring'
 import { SEED_VERSION } from '../../bootstrap'
 import { ANDERE_SEITE } from './build'
-import { RETIRED_IDS, SEED_SPECS, seedIdsSince, seedShots } from './index'
+import { LAYOUT_IDS, RETIRED_IDS, SEED_SPECS, seedIdsSince, seedShots } from './index'
 
 const R = TABLE.ballRadius
 const D = TABLE.ballDiameter
@@ -40,7 +40,16 @@ const D = TABLE.ballDiameter
 /** Rechenungenauigkeit, nicht Spielraum: Zoll. */
 const EPS = 1e-6
 
-const shots = seedShots()
+/** Die ganze Sammlung, auch die Uebungen mit festem Aufbau. */
+const alle = seedShots()
+
+/**
+ * Die aus einem Stoss gerechneten Uebungen. Nur fuer sie gelten die
+ * Pruefungen dieser Datei: Weisser, Objektball, Tasche, Schnittwinkel. Die
+ * Uebungen mit festem Aufbau (aufbau.ts) haben keinen Objektball; sie prueft
+ * aufbau.test.ts.
+ */
+const shots = alle.filter((s) => !LAYOUT_IDS.has(s.id))
 
 function cueOf(shot: Shot): Ball {
   const cue = shot.balls.find((b) => b.kind === 'cue')
@@ -218,15 +227,15 @@ describe('mitgelieferte Uebungen', () => {
     // Daran erkennt die App spaeter, dass eine uebernommene Fassung von einer
     // aelteren Vorlage abstammt. Zwei gleiche Staende waeren ein Zeichen fuer
     // zwei gleiche Uebungen - oder fuer einen Fehler in der Rechnung.
-    const staende = shots.map((s) => s.seedStamp)
+    const staende = alle.map((s) => s.seedStamp)
     expect(staende.every((s) => typeof s === 'string' && s.length === 8)).toBe(true)
-    expect(new Set(staende).size).toBe(shots.length)
+    expect(new Set(staende).size).toBe(alle.length)
   })
 
   it('stuft jede Uebung ein', () => {
     // DrillSpec verlangt die Stufe, damit keine neue Uebung ohne Einstufung
     // durchrutscht. Hier steht die Gegenprobe am fertigen Ergebnis.
-    expect(shots.filter((s) => !s.level).map((s) => s.id)).toEqual([])
+    expect(alle.filter((s) => !s.level).map((s) => s.id)).toEqual([])
   })
 
   it('verteilt die heutigen Uebungen auf A, B und C', () => {
@@ -882,10 +891,11 @@ describe('mitgelieferte Uebungen', () => {
     // Danach entscheidet bootstrap.ts, ob eine fehlende Uebung neu oder
     // geloescht ist.
     expect(seedIdsSince(SEED_VERSION).size).toBe(0)
-    expect(seedIdsSince(0).size).toBe(shots.length)
+    expect(seedIdsSince(0).size).toBe(alle.length)
+    // 16 gerechnete Uebungen und die Geschwindigkeits-Kontrolle (18).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(16)
-    expect([...neuMitDrei].every((id) => shots.some((s) => s.id === id))).toBe(true)
+    expect(neuMitDrei.size).toBe(17)
+    expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 
   it('stimmt im angegebenen Schnittwinkel mit der Lage der Baelle ueberein', () => {

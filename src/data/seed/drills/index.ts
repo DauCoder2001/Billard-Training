@@ -11,6 +11,7 @@
  * durch die Luft fliegt (Konzept 3.6).
  */
 
+import { AUFBAUTEN, buildLayout } from './aufbau'
 import { buildDrill } from './build'
 import type { DrillSpec } from './build'
 import { STUFE_A } from './stufe-a'
@@ -30,6 +31,9 @@ const SPECS: DrillSpec[] = [...STUFE_A, ...STUFE_B, ...STUFE_C]
  */
 export const SEED_SPECS: readonly DrillSpec[] = SPECS
 
+/** Die Kennungen der Uebungen mit festem Aufbau (aufbau.ts). */
+export const LAYOUT_IDS: ReadonlySet<string> = new Set(AUFBAUTEN.map((s) => `builtin-${s.slug}`))
+
 let cache: Shot[] | null = null
 let byId: Map<string, Shot> | null = null
 
@@ -40,7 +44,12 @@ let byId: Map<string, Shot> | null = null
  * ob eine uebernommene Fassung von einer aelteren Vorlage abstammt.
  */
 export function seedShots(): Shot[] {
-  if (!cache) cache = SPECS.map(buildDrill).map((s) => ({ ...s, seedStamp: seedStamp(s) }))
+  if (!cache) {
+    cache = [...SPECS.map(buildDrill), ...AUFBAUTEN.map(buildLayout)].map((s) => ({
+      ...s,
+      seedStamp: seedStamp(s),
+    }))
+  }
   return cache
 }
 
@@ -93,6 +102,8 @@ export const RETIRED_IDS: Readonly<Record<string, string>> = {
  */
 export function seedIdsSince(version: number): Set<string> {
   return new Set(
-    SPECS.filter((spec) => (spec.since ?? 1) > version).map((spec) => `builtin-${spec.slug}`),
+    [...SPECS, ...AUFBAUTEN]
+      .filter((spec) => (spec.since ?? 1) > version)
+      .map((spec) => `builtin-${spec.slug}`),
   )
 }

@@ -6,6 +6,18 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.29.0 – 06.12.2026
+
+**SFA-Teil 0: Übung 01 ist da.** „Geschwindigkeits-Kontrolle“ kommt mit
+der App: Vier nummerierte Weiße liegen zwei Bälle vor der unteren Bande,
+jeder soll in seinem Feld liegen bleiben (Speed 0,5 bis Speed 2).
+Zielwert 3,0, höchstens 4 Treffer je Durchgang, 5 Durchgänge. SFA-Teil 0
+lässt sich damit starten, und die Ergebnisseite zählt die Übung mit.
+
+**Spiegeln nimmt die Sperrzone mit.** Bisher blieb die Sperrzone beim
+Spiegeln einer Übung auf der alten Seite stehen, nur die Zielzone wanderte
+mit (Befund 85).
+
 ## 0.28.0 – 06.12.2026
 
 **Zielfelder im Baukasten.** Das neue Werkzeug „Zielfeld“ legt ein

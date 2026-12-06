@@ -238,6 +238,17 @@ export function mirrorShot(shot: Shot, axis: Axis): Shot {
       targetZone: shot.scoring.targetZone
         ? { ...shot.scoring.targetZone, ...mirrorPoint(shot.scoring.targetZone, axis) }
         : null,
+      // Die Sperrzone wandert mit, sonst laege sie nach dem Spiegeln auf
+      // der Seite, die gar nicht mehr gespielt wird. Optional: fehlt sie,
+      // bleibt das Feld weg.
+      ...(shot.scoring.avoidZone
+        ? {
+            avoidZone: {
+              ...shot.scoring.avoidZone,
+              ...mirrorPoint(shot.scoring.avoidZone, axis),
+            },
+          }
+        : {}),
     },
     attributes: { ...shot.attributes, spin: { x: -shot.attributes.spin.x, y: shot.attributes.spin.y } },
   })

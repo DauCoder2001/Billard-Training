@@ -235,6 +235,14 @@ describe('Stoss umformen', () => {
     )
   })
 
+  it('nimmt die Sperrzone mit und erfindet keine (Befund 85)', () => {
+    const original = createShot()
+    const mitZone = { ...original, scoring: { ...original.scoring, avoidZone: { x: 30, y: 10, r: 4 } } }
+    expect(mirrorShot(mitZone, 'horizontal').scoring.avoidZone).toEqual({ x: 30, y: 40, r: 4 })
+    expect(mirrorShot(mitZone, 'vertical').scoring.avoidZone).toEqual({ x: 70, y: 10, r: 4 })
+    expect('avoidZone' in mirrorShot(original, 'vertical').scoring).toBe(false)
+  })
+
   it('zweimal spiegeln ergibt wieder den Ausgangszustand', () => {
     const original = createShot()
     const twice = mirrorShot(mirrorShot(original, 'vertical'), 'vertical')

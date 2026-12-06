@@ -46,7 +46,7 @@ describe('Die Seite Workouts', () => {
     expect(within(eigene).getByRole('button', { name: 'Neues Workout' })).toBeTruthy()
   })
 
-  it('laesst mitgelieferte Workouts nur starten und sperrt sie, solange sie leer sind', async () => {
+  it('laesst mitgelieferte Workouts nur starten und sperrt die leeren', async () => {
     zeige(<WorkoutsPage />, ORT)
     await screen.findByText('Aufwärmen')
 
@@ -55,11 +55,17 @@ describe('Die Seite Workouts', () => {
     for (const abschnitt of [sfa, weitere]) {
       expect(within(abschnitt).queryByRole('button', { name: 'Bearbeiten' })).toBeNull()
       expect(within(abschnitt).queryByRole('button', { name: 'Löschen' })).toBeNull()
-      for (const start of within(abschnitt).getAllByRole('button', { name: 'Starten' })) {
-        expect((start as HTMLButtonElement).disabled).toBe(true)
-      }
     }
-    expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(4)
+    // SFA-Teil 0 hat seine erste Uebung, die anderen sind noch leer.
+    const gesperrt = (abschnitt: HTMLElement) =>
+      within(abschnitt)
+        .getAllByRole('button', { name: 'Starten' })
+        .map((b) => (b as HTMLButtonElement).disabled)
+    expect(gesperrt(sfa)).toEqual([false, true, true, true])
+    expect(gesperrt(weitere)).toEqual([true, true])
+    expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(3)
+    expect(within(sfa).getByText('Übung 01 · Geschwindigkeits-Kontrolle')).toBeTruthy()
+    expect(within(sfa).getByText('1 von 10 Übungen · 5 Durchgänge')).toBeTruthy()
   })
 
   it('zeigt eigene Workouts mit Bearbeiten und Loeschen, Absaetzen und fehlenden Uebungen', async () => {
