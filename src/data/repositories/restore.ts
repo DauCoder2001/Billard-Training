@@ -128,6 +128,11 @@ function restoreAttempt(raw: unknown, index: number): Attempt {
     // Die gezaehlten Treffer tragen die SFA-Wertung und ihre Fieberkurve:
     // ohne sie hiesse jeder zurueckgespielte Durchgang null Treffer.
     ...(a.hits === undefined ? {} : { hits: Math.round(num(a.hits, 0, 100, 0)) }),
+    // Bis 0.27.0 fielen Lauflaenge und geoeffneter Cluster hier weg
+    // (Befund 84): die Punkte blieben, aber "Laengster Lauf" stand nach dem
+    // Einspielen auf 0. Fehlt ein Feld, bleibt es weg - wie bei touched.
+    ...(a.balls === undefined ? {} : { balls: Math.round(num(a.balls, 0, 1000, 0)) }),
+    ...(typeof a.separated === 'boolean' ? { separated: a.separated } : {}),
     points: num(a.points, 0, MAX_POINTS, 0),
   }
 }

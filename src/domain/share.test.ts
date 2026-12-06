@@ -245,6 +245,15 @@ describe('Stoss umformen', () => {
   })
 })
 
+describe('Die Zielmarke der Serie beim Teilen (Befund 83)', () => {
+  it('kommt mit, wo sie steht, und entsteht nicht, wo sie fehlt', () => {
+    const original = createShot()
+    original.scoring = { ...original.scoring, mode: 'run', runTarget: 6 }
+    expect(decodeShot(encodeShot(original)).scoring).toMatchObject({ mode: 'run', runTarget: 6 })
+    expect('runTarget' in decodeShot(encodeShot(createShot())).scoring).toBe(false)
+  })
+})
+
 describe('Die Hoechstzahl Treffer beim Teilen', () => {
   it('kommt mit, wo sie steht, und entsteht nicht, wo sie fehlt', () => {
     const original = createShot()

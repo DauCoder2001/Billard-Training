@@ -260,7 +260,10 @@ function sanitizeScoring(raw: unknown, fallback: ShotScoring): ShotScoring {
     mode: oneOf(s.mode, SCORING_MODES, fallback.mode),
     targetZone,
     ...(avoidZone ? { avoidZone } : {}),
-    // Nur mitnehmen, wo es steht - wie die Sperrzone, siehe oben.
+    // Nur mitnehmen, wo es steht - wie die Sperrzone, siehe oben. Bis
+    // 0.27.0 fiel die Zielmarke der Serie hier weg (Befund 83): eine
+    // geteilte oder zurueckgespielte Serie stand danach wieder auf 12.
+    ...(s.runTarget === undefined ? {} : { runTarget: Math.round(num(s.runTarget, 1, 100, 12)) }),
     ...(s.countMax === undefined ? {} : { countMax: Math.round(num(s.countMax, 1, 15, 4)) }),
     thresholds: sanitizeThresholds(s.thresholds),
     scratchRisk: bool(s.scratchRisk, false),

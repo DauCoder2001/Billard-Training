@@ -6,6 +6,18 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.27.1 – 06.12.2026
+
+**Serie behält ihre Zielmarke.** Beim Teilen einer Übung und beim
+Einspielen einer Sicherung ging bei der Wertungsart „Serie“ die Zahl
+verloren, ab der es volle Punkte gibt; sie stand danach wieder auf 12.
+
+**Läufe überstehen eine Sicherung.** Beim Einspielen einer Sicherung
+gingen die Länge jedes Laufs und die Angabe „Cluster offen“ verloren.
+Die Punkte blieben, aber „Längster Lauf“ zeigte 0. Beides bleibt jetzt
+erhalten. Einheiten, die schon früher aus einer Sicherung kamen, bleiben
+ohne Lauflängen.
+
 ## 0.27.0 – 06.12.2026
 
 **SFA-Wertung.** Die vier SFA-Teile rechnen jetzt wie der Papierbogen.

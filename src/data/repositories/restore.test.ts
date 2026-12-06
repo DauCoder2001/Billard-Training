@@ -89,6 +89,25 @@ describe('restoreSessions', () => {
     expect(session.results[0].cueBallEnd).toEqual({ x: 100, y: 25 })
   })
 
+  it('behaelt Lauflaenge und geoeffneten Cluster (Befund 84)', () => {
+    const [session] = restoreSessions([
+      {
+        id: 's1',
+        shotId: 'a',
+        playerId: 'p1',
+        results: [{ balls: 7 }, { separated: false }, { balls: 'viele', separated: 'ja' }, {}],
+      },
+    ])
+    const r = session.results
+    expect(r[0].balls).toBe(7)
+    expect(r[1].separated).toBe(false)
+    // Unlesbar wird zu 0 Baellen; ein unlesbares separated bleibt weg und
+    // gilt damit wie bisher als getrennt.
+    expect(r[2].balls).toBe(0)
+    expect('separated' in r[2]).toBe(false)
+    expect('balls' in r[3] || 'separated' in r[3]).toBe(false)
+  })
+
   it('behaelt die gezaehlten Treffer - die SFA-Wertung rechnet mit ihnen', () => {
     const [session] = restoreSessions([
       { id: 's1', shotId: 'a', playerId: 'p1', results: [{ hits: 3 }, { hits: 999 }, {}] },
