@@ -99,8 +99,15 @@ const SPECS: WorkoutSpec[] = [
         {
           nr: 6,
           name: 'Kleiner Positionsbereich',
-          target: 2,
-          parts: [{ drill: 'kleiner-positionsbereich', attempts: 3 }],
+          // Zwei Teile, zusammen gewertet: das Buch nimmt den Schnitt aus
+          // allen sechs Durchgaengen mal 25,00 - das ist 100 / 4. Jeder
+          // Teil hat seinen eigenen Hoechstwert (3 und 9 Punkte je
+          // Durchgang), zusammen also hoechstens 6,0 im Schnitt: 150 %.
+          target: 4,
+          parts: [
+            { drill: 'kleiner-positionsbereich', attempts: 3 },
+            { drill: 'positionsbereich-endlos', attempts: 3 },
+          ],
         },
       ],
     },

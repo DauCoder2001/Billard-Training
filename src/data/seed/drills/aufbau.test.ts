@@ -28,6 +28,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
       'builtin-kleiner-positionsbereich',
+      'builtin-positionsbereich-endlos',
     ])
   })
 
@@ -394,5 +395,46 @@ describe('Kleiner Positionsbereich', () => {
     // Ohne Weg koennte die Pruefung meckern - sie tut es nicht, und die
     // Uebung bleibt wertbar, weil Objektkugeln da sind.
     expect(feasibilityHints(s)).toEqual([])
+  })
+})
+
+describe('Kleiner Positionsbereich – endlos', () => {
+  const s = layouts.find((x) => x.id === 'builtin-positionsbereich-endlos')!
+  const halberDiamant = TABLE.length / 16
+
+  it('stellt die drei Kugeln einen halben Diamanten vor die Kopfbande', () => {
+    const kugeln = [1, 2, 3].map((nr) => s.balls.find((b) => b.id === `o${nr}`)!)
+    for (const k of kugeln) expect(k.x).toBeCloseTo(halberDiamant, 9)
+    // Kugel 1 unten, Kugel 2 oben - beide einen halben Diamanten von ihrer
+    // langen Bande -, Kugel 3 auf der Laengsmitte.
+    expect(kugeln[0]!.y).toBeCloseTo(halberDiamant, 9)
+    expect(kugeln[1]!.y).toBeCloseTo(TABLE.width - halberDiamant, 9)
+    expect(kugeln[2]!.y).toBeCloseTo(TABLE.width / 2, 9)
+  })
+
+  it('schickt Kugel 1 und 2 in ihre Ecke und laesst Kugel 3 die Wahl', () => {
+    const ziel = (id: string) => s.paths.find((p) => p.id === id)!.segments[0]!.to
+    expect(ziel('tasche1bl')).toEqual(pocketAimPoint(POCKET_BY_ID.bl))
+    expect(ziel('tasche2tl')).toEqual(pocketAimPoint(POCKET_BY_ID.tl))
+    expect(ziel('tasche3tl')).toEqual(pocketAimPoint(POCKET_BY_ID.tl))
+    expect(ziel('tasche3bl')).toEqual(pocketAimPoint(POCKET_BY_ID.bl))
+    expect(s.paths).toHaveLength(4)
+    expect(s.scoring.countMax).toBe(9)
+  })
+
+  it('laesst beide Wege der dritten Kugel an ihrem Nachbarn vorbei', () => {
+    const k = (id: string) => s.balls.find((b) => b.id === id)!
+    for (const [weg, nachbar] of [
+      ['tasche3tl', 'o2'],
+      ['tasche3bl', 'o1'],
+    ] as const) {
+      const a = k('o3')
+      const b = s.paths.find((p) => p.id === weg)!.segments[0]!.to
+      const n = k(nachbar)
+      const laenge = Math.hypot(b.x - a.x, b.y - a.y)
+      const abstand = Math.abs((b.x - a.x) * (n.y - a.y) - (b.y - a.y) * (n.x - a.x)) / laenge
+      // 3,66 Zoll gemessen: die Kugel passt mit ihren 2,25 Zoll vorbei.
+      expect(abstand, weg).toBeGreaterThan(TABLE.ballDiameter)
+    }
   })
 })

@@ -38,6 +38,14 @@ interface TrainerViewProps {
    * eigenen Workouts: dort misst die Uebung an ihren eigenen Schwellen.
    */
   target?: number
+  /**
+   * Aus wie vielen Teilen die SFA-Uebung besteht.
+   *
+   * Bei zwei Teilen misst der Zielwert am Schnitt ueber alle
+   * Durchgaenge beider Teile. Er kann dann ueber dem liegen, was hier
+   * ueberhaupt zu holen ist - die Zeile muss das sagen.
+   */
+  teile?: number
   /** Zusatz in der Kopfzeile, etwa die Position im Workout. */
   subtitle?: string
   onQuit: (recorded: number) => void
@@ -56,6 +64,7 @@ export function TrainerView({
   shot,
   planned,
   target,
+  teile = 1,
   subtitle,
   onQuit,
   onProgress,
@@ -113,9 +122,12 @@ export function TrainerView({
   const zielzeile =
     target === undefined
       ? null
-      : zaehlen
-        ? `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind ${prozent(100)}`
-        : `${dezimal(target)} Punkte je Versuch sind ${prozent(100)}`
+      : !zaehlen
+        ? `${dezimal(target)} Punkte je Versuch sind ${prozent(100)}`
+        : teile > 1
+          ? `${dezimal(target)} Punkte je Durchgang im Schnitt beider Teile sind ` +
+            `${prozent(100)} – hier sind bis zu ${hoechstens} möglich`
+          : `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind ${prozent(100)}`
   const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)
   useEffect(() => {
     onProgress?.(results.length)

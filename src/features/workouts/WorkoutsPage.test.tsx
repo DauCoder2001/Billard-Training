@@ -74,7 +74,7 @@ describe('Die Seite Workouts', () => {
     expect(within(sfa).queryByText('Übung 05 · Rücklauf-Wirkung')).toBeNull()
     expect(within(sfa).queryByText('Übung 06 · Kleiner Positionsbereich')).toBeNull()
     expect(within(sfa).getByText('…')).toBeTruthy()
-    expect(within(sfa).getByText('6 von 10 Übungen · 21 Durchgänge')).toBeTruthy()
+    expect(within(sfa).getByText('6 von 10 Übungen · 24 Durchgänge')).toBeTruthy()
   })
 
   it('zeigt eigene Workouts mit Bearbeiten und Loeschen, Absaetzen und fehlenden Uebungen', async () => {

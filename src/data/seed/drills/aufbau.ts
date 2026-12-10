@@ -326,6 +326,36 @@ function positionKugel(nr: number): Ball {
   return { id: `o${nr}`, kind: 'object', number: nr, x: POSITION_X[nr - 1], y: TABLE.width / 2 }
 }
 
+// --------------------------------------- Kleiner Positionsbereich - endlos
+
+/**
+ * Die drei Objektkugeln stehen auf einer Senkrechten, einen halben
+ * Diamanten vor der Kopfbande.
+ *
+ * Gemessen in der Zeichnung: 6,05 / 5,90 / 6,11 Zoll von der Bande, und
+ * 6,19 / 24,96 / 43,78 Zoll von der unteren Bande - also ein halber
+ * Diamant zur Kopfbande, die mittlere auf der Laengsmitte, die beiden
+ * anderen anderthalb Diamanten darueber und darunter.
+ */
+const ENDLOS_X = DIA / 2
+const ENDLOS_Y = [DIA / 2, TABLE.width / 2, TABLE.width - DIA / 2]
+
+/** Objektkugel `nr`: 1 unten, 2 oben, 3 in der Mitte. */
+function endlosKugel(nr: number): Ball {
+  const y = nr === 1 ? ENDLOS_Y[0] : nr === 2 ? ENDLOS_Y[2] : ENDLOS_Y[1]
+  return { id: `o${nr}`, kind: 'object', number: nr, x: ENDLOS_X, y }
+}
+
+/** Der Weg der Kugel `nr` in die Ecktasche `tasche`. */
+function endlosWeg(nr: number, tasche: 'tl' | 'bl'): BallPath {
+  return {
+    id: `tasche${nr}${tasche}`,
+    ballId: `o${nr}`,
+    role: 'object',
+    segments: [{ to: pocketAimPoint(POCKET_BY_ID[tasche]) }],
+  }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -607,6 +637,59 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nicht erst nach dem Stoß überlegen. Die Tischhälfte vor der Fußbande sollte der Weiße ' +
       'dabei nicht verlassen müssen. ' +
       'Drei Durchgänge á 3 Stöße, 2 von 3 Punkten je Durchgang sind 100 %. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'positionsbereich-endlos',
+    level: 'B',
+    since: 27,
+    name: 'Kleiner Positionsbereich – endlos',
+    description:
+      'Drei Kugeln auf einer Senkrechten, einen halben Diamanten vor der Kopfbande. Kugel 1 und 2 ' +
+      'müssen in die Ecktasche auf ihrer Seite, Kugel 3 in eine der beiden Ecktaschen am Kopf – ' +
+      'angesagt. Fallen alle drei in einer Aufnahme, werden sie wieder aufgesetzt und es geht von ' +
+      'dort weiter, wo der Weiße liegen blieb. Bis zu dreimal abräumen je Durchgang.',
+    // Ball in Hand auf dem ganzen Tisch; der Weisse steht da, wo ihn das
+    // Buch zeichnet (gemessen 18,22 / 42,46 Zoll).
+    balls: [
+      { id: 'w', kind: 'cue', x: 18.25, y: 42.5 },
+      ...[1, 2, 3].map(endlosKugel),
+    ],
+    // Kugel 1 und 2 haben ihre Tasche, Kugel 3 die Wahl - deshalb zwei Wege.
+    paths: [
+      endlosWeg(1, 'bl'),
+      endlosWeg(2, 'tl'),
+      endlosWeg(3, 'tl'),
+      endlosWeg(3, 'bl'),
+    ],
+    fields: [],
+    // Dreimal abraeumen zu je drei Kugeln.
+    countMax: 9,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Die Wege sind kurz, der Weisse soll den
+    // Bereich bei den drei Kugeln gar nicht erst verlassen.
+    speed: 1,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch. Kugel 1 fällt in die untere, Kugel 2 in die ' +
+      'obere Ecktasche am Kopf; für Kugel 3 sagt der Spieler eine der beiden an. Die Reihenfolge ' +
+      'ist frei. ' +
+      'Sind alle drei weg, werden sie wieder aufgesetzt, und die Aufnahme läuft weiter von der ' +
+      'Stelle, an der der Weiße nach der dritten Kugel liegen blieb – theoretisch endlos, daher ' +
+      'der Name. Im Test endet der Durchgang nach dem dritten vollständigen Abräumen. Liegt der ' +
+      'Weiße so, dass eine Kugel nicht wieder aufgesetzt werden kann, ist der Durchgang zu Ende. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens neun je Durchgang. ' +
+      'Foul ohne Punkt: die angesagte Kugel fällt nicht oder nicht in die angesagte Tasche, der ' +
+      'Weiße berührt eine unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte Punkte ' +
+      'bleiben stehen; nach einem Foul beginnt der nächste Durchgang neu mit allen drei Kugeln ' +
+      'und Ball in Hand. ' +
+      'Worum es geht: den Weißen gar nicht erst aus dem Bereich bei den drei Kugeln ' +
+      'herauslassen. Wer das schafft, braucht keine weiten Wege und spielt die Übung fehlerfrei ' +
+      'durch. ' +
+      'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Kleinen ' +
+      'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
+      '4,0 Punkte je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

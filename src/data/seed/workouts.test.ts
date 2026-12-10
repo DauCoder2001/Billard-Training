@@ -59,9 +59,17 @@ describe('Die SFA-Teile', () => {
           expect(shot, `${w.name} ${e.nr}: ${p.shotId}`).toBeDefined()
           // Ohne gezaehlte Treffer gaebe es nichts, woran der Zielwert misst.
           expect(shot?.scoring.mode, `${w.name} ${e.nr}`).toBe('count')
-          // Der Zielwert muss erreichbar sein, sonst gaebe es nie 100 Prozent.
-          expect(e.target > 0 && e.target <= countMax(shot!.scoring)).toBe(true)
         }
+        // Der Zielwert muss erreichbar sein, sonst gaebe es nie 100 Prozent.
+        // Er misst am Schnitt ueber alle Durchgaenge der Uebung, bei zwei
+        // Teilen also am gewichteten Mittel ihrer Hoechstwerte.
+        const durchgaenge = e.parts.reduce((a, p) => a + p.attempts, 0)
+        const moeglich =
+          e.parts.reduce(
+            (a, p) => a + p.attempts * countMax(sammlung.get(p.shotId)!.scoring),
+            0,
+          ) / durchgaenge
+        expect(e.target > 0 && e.target <= moeglich, `${w.name} ${e.nr}`).toBe(true)
       }
     }
   })

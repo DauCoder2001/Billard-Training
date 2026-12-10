@@ -127,8 +127,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    uebereinander.
  * 26: Im Text des "Kleinen Positionsbereichs" steht ein geschuetztes
  *    Leerzeichen vor dem Prozentzeichen (0.36.2).
+ * 27: "Kleiner Positionsbereich – endlos" kommt dazu (0.37.0), der zweite
+ *    Teil von Uebung 06: drei Kugeln vor der Kopfbande, bis zu dreimal
+ *    abraeumen in einer Aufnahme.
  */
-export const SEED_VERSION = 26
+export const SEED_VERSION = 27
 
 let running: Promise<void> | null = null
 

@@ -47,9 +47,10 @@ export function WorkoutRunPage() {
               // Der Zielwert gehoert zur Uebung, nicht zum Stoss: dieselbe
               // Uebung kann in einem anderen SFA-Teil anders zaehlen.
               target: e.target as number | undefined,
+              teile: e.parts.length,
             })),
           )
-      : workout.entries.map((e) => ({ ...e, label: '', target: undefined }))
+      : workout.entries.map((e) => ({ ...e, label: '', target: undefined, teile: 1 }))
     return roh.filter((e) => shots.some((s) => s.id === e.shotId))
   }, [workout, shots, sfa, nurUebung])
 
@@ -209,6 +210,7 @@ export function WorkoutRunPage() {
       shot={shot}
       planned={entry.attempts}
       target={entry.target}
+      teile={entry.teile}
       subtitle={entry.label || `Workout ${step + 1} von ${entries.length}`}
       onQuit={quit}
       onProgress={meldeStand}

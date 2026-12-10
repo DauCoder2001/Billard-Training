@@ -6,6 +6,32 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.37.0 – 10.12.2026
+
+**Kleiner Positionsbereich – endlos, der zweite Teil von Übung 06.** Drei
+Kugeln auf einer Senkrechten, einen halben Diamanten vor der Kopfbande: Kugel
+1 und 2 in die Ecktasche auf ihrer Seite, Kugel 3 in eine der beiden Ecken am
+Kopf, angesagt. Fallen alle drei in einer Aufnahme, werden sie wieder
+aufgesetzt und es geht von dort weiter, wo der Weiße liegen blieb – bis zu
+dreimal abräumen, also höchstens 9 Punkte je Durchgang. Kugel 1 und 2 haben
+ihren Weg eingezeichnet, Kugel 3 beide zur Wahl.
+
+**Übung 06 wird jetzt aus zwei Teilen gewertet.** So steht es im Buch: der
+Schnitt aus allen sechs Durchgängen beider Teile mal 25,00, und 25,00 ist
+100 geteilt durch 4. Der Zielwert der Übung ist deshalb 4,0 Punkte je
+Durchgang statt bisher 2,0 – die beiden Teile haben verschiedene Höchstwerte,
+3 und 9 Punkte, zusammen also höchstens 6,0 im Schnitt und damit 150 Prozent.
+Beim Spielen heißt der zweite Teil „Teil 2 von 2". SFA-Teil 0 hat jetzt 24
+Durchgänge.
+Beim Spielen sagt die Zielzeile jetzt, woran der Zielwert misst: „4,0 Punkte
+je Durchgang im Schnitt beider Teile sind 100 % – hier sind bis zu 3
+möglich". Vorher stand dort „4,0 von 3 Punkten je Durchgang", also eine Zahl,
+die in diesem Teil gar nicht zu erreichen ist.
+
+**Innen.** Die Prüfung der Workouts misst den Zielwert jetzt am gewichteten
+Mittel der Höchstwerte aller Teile statt an jedem Teil einzeln. Die Vorlage
+der mitgelieferten Übungen steht auf 27.
+
 ## 0.36.2 – 10.12.2026
 
 **Das Prozentzeichen bleibt bei seiner Zahl.** In der schmalen Spalte neben dem

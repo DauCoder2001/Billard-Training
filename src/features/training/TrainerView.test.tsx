@@ -35,12 +35,13 @@ function uebung(teile: Partial<Shot> = {}): Shot {
   }
 }
 
-function zeichne(shot: Shot, target?: number) {
+function zeichne(shot: Shot, target?: number, teile?: number) {
   return zeige(
     <TrainerView
       shot={shot}
       planned={4}
       {...(target === undefined ? {} : { target })}
+      {...(teile === undefined ? {} : { teile })}
       onQuit={() => {}}
       onComplete={() => {}}
     />,
@@ -59,6 +60,18 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     expect(kasten.textContent).toContain('Drei Gassen, zwei Kugelbreiten weit.')
     expect(kasten.textContent).toContain('2,0 von 3 Punkten je Durchgang sind 100\u00A0%')
     expect(kasten.textContent).toContain('Gerade stoßen, ohne jedes Effet.')
+  })
+
+  it('sagt bei zwei Teilen, woran der Zielwert misst', () => {
+    // Der Zielwert gehoert der ganzen Uebung: er misst am Schnitt ueber
+    // alle Durchgaenge beider Teile und kann darum hoeher liegen, als
+    // hier ueberhaupt zu holen ist.
+    zeichne(uebung(), 4, 2)
+    const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
+    expect(kasten.textContent).toContain(
+      '4,0 Punkte je Durchgang im Schnitt beider Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
+    )
+    expect(kasten.textContent).not.toContain('4,0 von 3 Punkten')
   })
 
   it('laesst die Zielzeile weg, wo es keinen Zielwert gibt', () => {
