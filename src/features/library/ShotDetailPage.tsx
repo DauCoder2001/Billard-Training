@@ -88,7 +88,7 @@ const WERTUNG_TEXT: Record<ScoringMode, string> = {
   'pocket+position': 'Gewertet werden Treffer und die Lage der Weißen.',
   'pocket+breakout': 'Gewertet werden Treffer und der geöffnete Cluster – je zur Hälfte.',
   run: 'Gewertet wird, wie viele Kugeln am Stück fallen – ein Versuch ist ein ganzer Lauf.',
-  count: 'Gewertet werden die Treffer je Durchgang – ein Versuch ist ein ganzer Durchgang.',
+  count: 'Gewertet werden die Punkte je Durchgang – ein Versuch ist ein ganzer Durchgang.',
 }
 
 export function ShotDetailPage() {
@@ -144,7 +144,7 @@ export function ShotDetailPage() {
     : lauf
       ? 'gezählt wird die Serie'
       : shotMode(shot) === 'count'
-        ? 'gezählt werden Treffer je Durchgang'
+        ? 'gezählt werden Punkte je Durchgang'
         : 'Einlochen zählt nicht'
   const pocket = shot.target.pocketId ? POCKET_BY_ID[shot.target.pocketId] : null
   // Eine uebernommene Uebung, deren Vorlage seither ueberarbeitet wurde.

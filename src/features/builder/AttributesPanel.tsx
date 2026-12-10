@@ -33,7 +33,7 @@ const SCORING_LABELS: Record<ScoringMode, string> = {
   'pocket+position': 'Einlochen und Position',
   'pocket+breakout': 'Einlochen und Cluster öffnen',
   run: 'Serie: Kugeln am Stück',
-  count: 'Treffer zählen je Durchgang',
+  count: 'Punkte zählen je Durchgang',
 }
 
 export function AttributesPanel() {
@@ -287,7 +287,7 @@ export function AttributesPanel() {
               {scoring.mode === 'count' && (
                 <>
                   <Range
-                    label={`Höchstens ${countMax(scoring)} Treffer je Durchgang`}
+                    label={`Höchstens ${countMax(scoring)} Punkte je Durchgang`}
                     value={countMax(scoring)}
                     min={1}
                     max={15}
@@ -337,7 +337,7 @@ export function AttributesPanel() {
               ) : (
                 <p className="small muted">
                   {scoring.mode === 'count'
-                    ? 'Beim Zählen wird keine Zone gewertet – die Treffer je Durchgang trägt der Spieler selbst ein.'
+                    ? 'Beim Zählen wird keine Zone gewertet – die Punkte je Durchgang trägt der Spieler selbst ein.'
                     : scoring.mode === 'run'
                     ? 'Bei der Serie wird keine Zone gewertet – weder Ziel- noch Sperrzone. Die Weiße bleibt innerhalb eines Laufs mehrfach liegen, und keine dieser Lagen ist die eine, an der sich der Versuch misst.'
                     : hatObjektball

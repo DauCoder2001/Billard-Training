@@ -79,7 +79,7 @@ export function SessionSummaryPage() {
     : lauf
       ? 'gezählt wird die Serie'
       : shotMode(shot) === 'count'
-        ? 'gezählt werden Treffer je Durchgang'
+        ? 'gezählt werden Punkte je Durchgang'
         : 'Einlochen zählt nicht'
   const previous = history.filter((s) => s.id !== session.id).slice(-1)[0]
   const delta = previous ? session.score - previous.score : null
@@ -111,7 +111,13 @@ export function SessionSummaryPage() {
                 : `${delta.toFixed(0)} gegenüber der letzten`
           }
         />
-        <Stat label="Punkte" value={`${points} / ${session.results.length * MAX_POINTS}`} />
+        {/* Beim gezaehlten Durchgang heissen die eingetragenen Zahlen selbst
+            Punkte. Die Wertung der App daneben waere ein zweites "Punkte"
+            mit einer anderen Zahl - und sie sagt dasselbe wie das Ergebnis
+            in Prozent, nur in der Skala 0 bis 10 je Durchgang. */}
+        {!gezaehlt && (
+          <Stat label="Punkte" value={`${points} / ${session.results.length * MAX_POINTS}`} />
+        )}
         {/* Bei einem Lauf sagen Trefferquote und Kratzerquote nichts: Ein
             Versuch ist dort kein Ball, sondern eine Serie, und ein Kratzer
             wird gar nicht erfasst - er beendet den Lauf wie ein Fehlstoss.
@@ -128,14 +134,14 @@ export function SessionSummaryPage() {
             />
           </>
         ) : gezaehlt ? (
-          // Beim gezaehlten Durchgang ist die Zahl der Treffer das Ergebnis,
+          // Beim gezaehlten Durchgang ist die eingetragene Zahl das Ergebnis,
           // so wie sie auf dem Papierbogen steht.
           <>
             <Stat
               label="Schnitt je Durchgang"
               value={`${averageHits(session.results).toLocaleString('de-DE', { maximumFractionDigits: 1 })} von ${countMax(shot.scoring)}`}
             />
-            <Stat label="Treffer gesamt" value={totalHits(session.results)} />
+            <Stat label="Punkte gesamt" value={totalHits(session.results)} />
           </>
         ) : (
           <>

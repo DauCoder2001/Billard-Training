@@ -26,14 +26,14 @@ import {
   shotMode,
   sessionScore,
 } from '@/domain/scoring'
-import { dezimal } from '@/domain/text'
+import { dezimal, plural } from '@/domain/text'
 import type { Attempt, Point, Shot } from '@/domain/types'
 
 interface TrainerViewProps {
   shot: Shot
   planned: number
   /**
-   * Schnitt an Treffern je Durchgang, der 100 Prozent ergibt - der
+   * Schnitt an Punkten je Durchgang, der 100 Prozent ergibt - der
    * Zielwert einer SFA-Uebung. Fehlt bei einer einzelnen Einheit und bei
    * eigenen Workouts: dort misst die Uebung an ihren eigenen Schwellen.
    */
@@ -97,7 +97,7 @@ export function TrainerView({
   // Gedaechtnis eingetippt - nach zwoelf Baellen weiss niemand mehr, ob es
   // elf oder dreizehn waren.
   const lauf = modus === 'run'
-  // Gezaehlte Treffer: Ein Versuch ist ein Durchgang aus mehreren Stoessen,
+  // Gezaehlte Punkte: Ein Versuch ist ein Durchgang aus mehreren Stoessen,
   // und eingetragen wird danach eine Zahl - wie auf dem Papierbogen. Die
   // Hoechstzahl ist klein (meist vier), deshalb ein Knopf je moegliche
   // Zahl: ein Tipp je Durchgang, kein Hoch- und Runterzaehlen.
@@ -114,7 +114,7 @@ export function TrainerView({
     target === undefined
       ? null
       : zaehlen
-        ? `${dezimal(target)} von ${hoechstens} Treffern je Durchgang sind 100 %`
+        ? `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind 100 %`
         : `${dezimal(target)} Punkte je Versuch sind 100 %`
   const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)
   useEffect(() => {
@@ -265,17 +265,17 @@ export function TrainerView({
       {zaehlen ? (
         <div className="train__buttons">
           <span className="small muted train__hint">
-            Durchgang spielen, dann eintragen, wie viele Treffer er gebracht hat.
+            Durchgang spielen, dann eintragen, wie viele Punkte er gebracht hat.
           </span>
           {/* Alle Zahlen gleich grau: Keine ist der Hauptweg, jede ist ein
               gueltiges Ergebnis. */}
-          <div className="train__count" role="group" aria-label="Treffer in diesem Durchgang">
+          <div className="train__count" role="group" aria-label="Punkte in diesem Durchgang">
             {Array.from({ length: hoechstens + 1 }, (_, n) => (
               <button
                 key={n}
                 className="btn btn--wide"
                 disabled={busy || done}
-                aria-label={`${n} Treffer eintragen`}
+                aria-label={`${plural(n, 'Punkt', 'Punkte')} eintragen`}
                 onClick={() => void record(false, false, undefined, undefined, undefined, n)}
               >
                 {n}

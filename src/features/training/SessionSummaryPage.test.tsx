@@ -87,3 +87,42 @@ describe('Ergebnis einer Einheit', () => {
     expect(adresse()).toBe('/library')
   })
 })
+
+describe('Punkte auf der Ergebnisseite', () => {
+  it('nennt bei einer gezaehlten Uebung die Summe "Punkte gesamt", ohne zweites "Punkte"', async () => {
+    const shot = createShot({ id: 's1', name: 'Gezählte Übung' })
+    await db.shots.add({
+      ...shot,
+      scoring: { ...shot.scoring, mode: 'count', targetZone: null, countMax: 15 },
+    })
+    // Zwei Durchgaenge mit 7 und 5 Punkten.
+    await db.sessions.add(
+      einheit({
+        attempts: 2,
+        results: [
+          { index: 0, pocketed: false, scratch: false, cueBallEnd: null, points: 5, hits: 7 },
+          { index: 1, pocketed: false, scratch: false, cueBallEnd: null, points: 3, hits: 5 },
+        ],
+      }),
+    )
+
+    zeige(<SessionSummaryPage />, ORT)
+
+    expect(await screen.findByText('Punkte gesamt')).toBeTruthy()
+    expect(screen.getByText('12')).toBeTruthy()
+    expect(screen.getByText('6 von 15')).toBeTruthy()
+    // Die Wertung der App faellt hier weg: zwei Zahlen unter demselben Wort.
+    expect(screen.queryByText('Punkte')).toBeNull()
+  })
+
+  it('zeigt bei einer gewoehnlichen Uebung weiter die Wertung als "Punkte"', async () => {
+    await db.shots.add({ ...createShot({ id: 's1', name: 'Gerade Übung' }) })
+    await db.sessions.add(einheit())
+
+    zeige(<SessionSummaryPage />, ORT)
+
+    expect(await screen.findByText('Punkte')).toBeTruthy()
+    expect(screen.getByText('70 / 100')).toBeTruthy()
+    expect(screen.queryByText('Punkte gesamt')).toBeNull()
+  })
+})

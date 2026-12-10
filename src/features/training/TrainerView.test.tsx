@@ -17,7 +17,7 @@ import { frischeDatenbank, zeige } from '@/test/zeige'
 import type { Shot } from '@/domain/types'
 import { TrainerView } from './TrainerView'
 
-/** Eine gezaehlte Uebung mit hoechstens drei Treffern je Durchgang. */
+/** Eine gezaehlte Uebung mit hoechstens drei Punkten je Durchgang. */
 function uebung(teile: Partial<Shot> = {}): Shot {
   const basis = createShot({ id: 's1', name: 'Gezählte Übung' })
   return {
@@ -57,7 +57,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     zeichne(uebung(), 2)
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
     expect(kasten.textContent).toContain('Drei Gassen, zwei Kugelbreiten weit.')
-    expect(kasten.textContent).toContain('2,0 von 3 Treffern je Durchgang sind 100 %')
+    expect(kasten.textContent).toContain('2,0 von 3 Punkten je Durchgang sind 100 %')
     expect(kasten.textContent).toContain('Gerade stoßen, ohne jedes Effet.')
   })
 
@@ -79,7 +79,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     expect(document.querySelector('[data-ebene="baelle"]')).toBeTruthy()
   })
 
-  it('nennt bei einer Uebung ohne gezaehlte Durchgaenge Punkte statt Treffer', () => {
+  it('nennt bei einer Uebung ohne gezaehlte Durchgaenge Punkte je Versuch', () => {
     zeichne(
       uebung({
         scoring: {

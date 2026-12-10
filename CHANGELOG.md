@@ -6,6 +6,24 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.34.1 – 10.12.2026
+
+**Beim Zählen heißt die Zahl jetzt „Punkte", nicht „Treffer".** Bei den
+SFA-Übungen zählt man keine Treffer, sondern Punkte – bei der
+Nachlauf-Wirkung gibt es für einen einzigen Stoß bis zu drei davon. Die
+Knöpfe am Tisch, der Satz darüber („wie viele Punkte er gebracht hat"), die
+Zielzeile („9,0 von 15 Punkten je Durchgang sind 100 %") und die Texte auf
+der Übungsseite und im Baukasten sagen es jetzt so. Bei einem Punkt steht
+„1 Punkt eintragen", nicht „1 Punkte eintragen".
+
+Auf der Ergebnisseite einer gezählten Einheit steht die Summe als „Punkte
+gesamt". Die Wertung der App, die dort bisher daneben als „Punkte" stand,
+fällt bei diesen Übungen weg: zwei verschiedene Zahlen unter demselben Wort
+wären nur verwirrend, und sie sagt dasselbe wie das Ergebnis in Prozent.
+
+Wo „Treffer" wirklich einen Treffer meint – die Trefferquote, die Frage „Was
+zählt als Treffer" im Baukasten –, bleibt das Wort stehen.
+
 ## 0.34.0 – 10.12.2026
 
 **Nachlauf-Wirkung, Übung 04 von SFA-Teil 0.** Fünf Kugeln liegen quer vor dem

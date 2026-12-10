@@ -161,7 +161,7 @@ describe('Die Ergebnisseite eines SFA-Teils', () => {
 })
 
 describe('Eine SFA-Uebung am Tisch zaehlen', () => {
-  it('traegt je Durchgang die Treffer ein, speichert sie und fuehrt zur Ergebnisseite', async () => {
+  it('traegt je Durchgang die Punkte ein, speichert sie und fuehrt zur Ergebnisseite', async () => {
     const { adresse } = zeige(<WorkoutRunPage />, {
       pfad: `/workout/${SFA0}/run?uebung=1`,
       muster: '/workout/:id/run',
@@ -169,10 +169,10 @@ describe('Eine SFA-Uebung am Tisch zaehlen', () => {
     expect(await screen.findByText('Übung 01')).toBeTruthy()
     expect(screen.getByText('Durchgang 1 von 5')).toBeTruthy()
     // Null bis vier: ein Knopf je moegliche Zahl.
-    expect(screen.getAllByRole('button', { name: /Treffer eintragen/ })).toHaveLength(5)
+    expect(screen.getAllByRole('button', { name: /Punkte? eintragen/ })).toHaveLength(5)
 
     for (const h of [2, 3, 3, 2, 4]) {
-      await userEvent.click(screen.getByRole('button', { name: `${h} Treffer eintragen` }))
+      await userEvent.click(screen.getByRole('button', { name: `${h} ${h === 1 ? 'Punkt' : 'Punkte'} eintragen` }))
     }
     await waitFor(() => expect(adresse()).toBe(`/workout/${SFA0}/sfa`))
 
@@ -189,7 +189,7 @@ describe('Eine SFA-Uebung am Tisch zaehlen', () => {
     })
     expect(await screen.findByText('Übung 04 · Teil 1 von 2')).toBeTruthy()
     for (let i = 0; i < 3; i++) {
-      await userEvent.click(screen.getByRole('button', { name: '1 Treffer eintragen' }))
+      await userEvent.click(screen.getByRole('button', { name: '1 Punkt eintragen' }))
     }
     expect(await screen.findByText('Übung 04 · Teil 2 von 2')).toBeTruthy()
   })
@@ -203,7 +203,7 @@ describe('Eine SFA-Uebung am Tisch zaehlen', () => {
       muster: '/workout/:id/run',
     })
     const kasten = await screen.findByRole('complementary', { name: 'Zur Übung' })
-    // Uebung 01: Zielwert 3, hoechstens 4 Treffer je Durchgang.
-    expect(kasten.textContent).toContain('3,0 von 4 Treffern je Durchgang sind 100 %')
+    // Uebung 01: Zielwert 3, hoechstens 4 Punkte je Durchgang.
+    expect(kasten.textContent).toContain('3,0 von 4 Punkten je Durchgang sind 100 %')
   })
 })
