@@ -110,8 +110,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 20: "Geschwindigkeits-Kontrolle vom Kopffeld" kommt dazu (0.31.0),
  *    Uebung 02 von SFA-Teil 0: drei Gassen aus je zwei Stoerkugeln, drei
  *    Weisse im Kopffeld, ein Zielfeld ueber drei Viertel des Tisches.
+ * 21: "Winkel-Bälle" kommt dazu (0.33.0), Uebung 03 von SFA-Teil 0:
+ *    fuenf Objektkugeln in einer Reihe vor der Kopfbande, der Reihe nach
+ *    in dieselbe Ecktasche, der Weisse frei in einem Feld.
  */
-export const SEED_VERSION = 20
+export const SEED_VERSION = 21
 
 let running: Promise<void> | null = null
 

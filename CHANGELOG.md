@@ -6,6 +6,20 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.33.0 – 10.12.2026
+
+**Winkel-Bälle, Übung 03 von SFA-Teil 0.** Fünf Kugeln stehen in einer Reihe
+eineinhalb Diamanten vor der Kopfbande, mit je einer Kugel Abstand. Der Weiße
+wird vor jedem Versuch frei in einem Feld von einem Diamanten aufgesetzt; die
+Kugeln kommen der Reihe nach in dieselbe Ecktasche. Von Kugel 1 bis Kugel 5
+wird der Schnitt immer dünner. Gezeichnet sind beide Fächer: die Ziellinien
+vom Weißen, die jeweils eine Kugelbreite vor der Kugel enden – auf dem
+Geisterball, nicht auf der Kugel –, und die Wege der Kugeln in die Ecke.
+Drei Durchgänge à 5 Stöße, 3 Treffer je Durchgang sind 100 Prozent.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 21; wer die App
+schon gestartet hat, bekommt die neue Übung beim nächsten Start dazu.
+
 ## 0.32.0 – 10.12.2026
 
 **Beschreibung und Ziel stehen beim Spielen neben dem Tisch.** Bis jetzt

@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest'
 import { SEED_VERSION } from '@/data/bootstrap'
 import { feasibilityHints } from '@/domain/feasibility'
-import { TABLE } from '@/domain/geometry'
+import { POCKET_BY_ID, TABLE, pocketAimPoint } from '@/domain/geometry'
 import { atRailGap, clampField, numberCueBalls } from '@/features/builder/store'
 import { AUFBAUTEN } from './aufbau'
 import { LAYOUT_IDS, seedShots } from './index'
@@ -24,6 +24,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
     expect(layouts.map((s) => s.id)).toEqual([
       'builtin-tempo-vier-felder',
       'builtin-tempo-kopffeld',
+      'builtin-winkel-baelle',
     ])
   })
 
@@ -163,5 +164,73 @@ describe('Geschwindigkeits-Kontrolle vom Kopffeld', () => {
   it('zieht ein Zielfeld von der Kopfbande bis einen Diamanten vor die Gassen', () => {
     expect(s.fields).toEqual([{ id: 'ziel', x: 0, y: 0, w: 75, h: TABLE.width, label: 'Zielfeld' }])
     expect(s.scoring.countMax).toBe(3)
+  })
+})
+
+describe('Winkel-Bälle', () => {
+  const s = layouts.find((x) => x.id === 'builtin-winkel-baelle')!
+  const D = TABLE.ballDiameter
+
+  it('stellt fuenf Objektkugeln eineinhalb Diamanten vor die Kopfbande', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    // Kugel 1 auf der Mittellinie, darueber je eine Kugel Luecke.
+    expect(kugeln.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, 18.75, 25],
+      [2, 18.75, 25 + 2 * D],
+      [3, 18.75, 25 + 4 * D],
+      [4, 18.75, 25 + 6 * D],
+      [5, 18.75, 25 + 8 * D],
+    ])
+    expect(s.scoring.countMax).toBe(5)
+  })
+
+  it('setzt den einen Weissen in sein Feld', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse).toHaveLength(1)
+    const w = weisse[0]!
+    const f = s.fields![0]!
+    // Ein Diamant im Quadrat, an der Kopflinie und an der unteren Bande.
+    expect([f.x, f.y, f.w, f.h]).toEqual([TABLE.headString, 0, 12.5, 12.5])
+    expect(w.x >= f.x && w.x <= f.x + f.w).toBe(true)
+    expect(w.y >= f.y && w.y <= f.y + f.h).toBe(true)
+  })
+
+  it('schickt jede Kugel in dieselbe Ecktasche oben links', () => {
+    const ziel = pocketAimPoint(POCKET_BY_ID.tl)
+    const wege = s.paths.filter((p) => p.role === 'object')
+    expect(wege.map((p) => p.ballId)).toEqual(['o1', 'o2', 'o3', 'o4', 'o5'])
+    for (const p of wege) {
+      expect(p.segments, p.id).toHaveLength(1)
+      expect(p.segments[0]!.to, p.id).toEqual(ziel)
+    }
+  })
+
+  it('zielt neben die Kugel, immer weiter von der Tasche weg', () => {
+    const linien = s.paths.filter((p) => p.role === 'cue')
+    expect(linien.map((p) => p.ballId)).toEqual(['w', 'w', 'w', 'w', 'w'])
+    const abstand = linien.map((p, i) => {
+      const kugel = s.balls.find((b) => b.id === `o${i + 1}`)!
+      const ende = p.segments[p.segments.length - 1]!.to
+      return Math.hypot(ende.x - kugel.x, ende.y - kugel.y)
+    })
+    // Jede Linie endet genau eine Kugelbreite vor ihrer Kugel: der
+    // Geisterball. Er wandert von Kugel zu Kugel weiter zur Seite.
+    for (const a of abstand) expect(a).toBeCloseTo(D, 9)
+    const seitlich = linien.map((p) => p.segments[0]!.to.x)
+    for (let i = 1; i < seitlich.length; i++) expect(seitlich[i]!).toBeGreaterThan(seitlich[i - 1]!)
+  })
+
+  it('laesst jeder Kugel ihren Weg an der naechsten vorbei', () => {
+    const ziel = pocketAimPoint(POCKET_BY_ID.tl)
+    for (let nr = 1; nr <= 4; nr++) {
+      const a = s.balls.find((b) => b.id === `o${nr}`)!
+      const naechste = s.balls.find((b) => b.id === `o${nr + 1}`)!
+      const len = Math.hypot(ziel.x - a.x, ziel.y - a.y)
+      const ux = (ziel.x - a.x) / len
+      const uy = (ziel.y - a.y) / len
+      const quer = Math.abs((naechste.x - a.x) * uy - (naechste.y - a.y) * ux)
+      // Mehr als eine Kugelbreite quer zur Bahn: die Kugel kommt vorbei.
+      expect(quer, `Kugel ${nr}`).toBeGreaterThan(D)
+    }
   })
 })

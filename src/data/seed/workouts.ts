@@ -78,6 +78,12 @@ const SPECS: WorkoutSpec[] = [
           target: 2,
           parts: [{ drill: 'tempo-kopffeld', attempts: 4 }],
         },
+        {
+          nr: 3,
+          name: 'Winkel-Bälle',
+          target: 3,
+          parts: [{ drill: 'winkel-baelle', attempts: 3 }],
+        },
       ],
     },
   },

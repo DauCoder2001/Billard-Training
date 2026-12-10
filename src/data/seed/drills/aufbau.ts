@@ -12,7 +12,7 @@
  * Zielzone gaebe es sonst nichts zu werten.
  */
 
-import { TABLE } from '@/domain/geometry'
+import { POCKET_BY_ID, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
 import { createShot } from '@/domain/shot'
 import { DEFAULT_THRESHOLDS } from '@/domain/types'
 import type {
@@ -111,6 +111,83 @@ function kopffeldWeg(nr: number, punkte: [number, number][]): BallPath {
     ballId: `w${nr}`,
     role: 'route',
     segments: punkte.map(([x, y]) => ({ to: { x, y } })),
+  }
+}
+
+// --------------------------------------------------------- Winkel-Baelle
+
+/**
+ * Zielpunkt in der Ecktasche oben links: dort landen alle fuenf Kugeln.
+ *
+ * Die Zeichnung der Uebung hat die Kopfbande rechts, die App hat sie
+ * links. Gespiegelt wird nur in der Laenge, die Tasche liegt also oben
+ * an der Kopfbande.
+ */
+const WINKEL_TASCHE = pocketAimPoint(POCKET_BY_ID.tl)
+
+/** Die fuenf Kugeln stehen eineinhalb Diamanten vor der Kopfbande. */
+const WINKEL_X = 1.5 * DIA
+
+/**
+ * Die y-Lagen der Kugeln 1 bis 5.
+ *
+ * Kugel 1 liegt auf der Mittellinie, darueber folgt je eine Kugel Luecke -
+ * die Mitten stehen also zwei Kugelbreiten auseinander.
+ */
+const WINKEL_Y = [0, 1, 2, 3, 4].map((i) => TABLE.width / 2 + i * 2 * TABLE.ballDiameter)
+
+/** Das Feld, in dem der Weisse vor jedem Versuch frei aufgesetzt wird. */
+const WINKEL_FELD: TargetField = {
+  id: 'hand',
+  x: TABLE.headString,
+  y: 0,
+  w: DIA,
+  h: DIA,
+  label: 'Weißer frei',
+}
+
+/**
+ * Der Weisse, in der Mitte seines Feldes.
+ *
+ * Die Zeichnung der Uebung setzt ihn etwas weiter oben hin, aber er darf
+ * ueberall im Feld stehen - und in der Mitte laeuft ihm die Beschriftung
+ * des Feldes nicht ueber die Kugel.
+ */
+const WINKEL_WEISS: Point = { x: WINKEL_FELD.x + WINKEL_FELD.w / 2, y: WINKEL_FELD.h / 2 }
+
+/** Mittelpunkt der Kugel `nr`. */
+function winkelOrt(nr: number): Point {
+  return { x: WINKEL_X, y: WINKEL_Y[nr - 1] }
+}
+
+/** Objektkugel `nr` der Winkel-Reihe. */
+function winkelKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, ...winkelOrt(nr) }
+}
+
+/** Der Weg der Kugel `nr` in die Ecktasche. */
+function winkelWeg(nr: number): BallPath {
+  return {
+    id: `tasche${nr}`,
+    ballId: `o${nr}`,
+    role: 'object',
+    segments: [{ to: WINKEL_TASCHE }],
+  }
+}
+
+/**
+ * Die Ziellinie vom Weissen zur Kugel `nr`.
+ *
+ * Sie endet nicht in der Kugel, sondern am Geisterball davor - genau
+ * dorthin muss der Weisse laufen. Von Kugel 1 bis Kugel 5 wandert dieser
+ * Punkt immer weiter von der Tasche weg: das ist der Kern der Uebung.
+ */
+function winkelZiellinie(nr: number): BallPath {
+  return {
+    id: `linie${nr}`,
+    ballId: 'w',
+    role: 'cue',
+    segments: [{ to: ghostBall(winkelOrt(nr), WINKEL_TASCHE) }],
   }
 }
 
@@ -226,6 +303,44 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Die Toleranz in der Länge ist groß, die in der Richtung nur zwei Kugelbreiten: gerade stoßen, ' +
       'ohne jedes Effet. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je gelungenem Stoß.',
+  },
+  {
+    slug: 'winkel-baelle',
+    level: 'B',
+    since: 21,
+    name: 'Winkel-Bälle',
+    description:
+      'Fünf Kugeln stehen eineinhalb Diamanten vor der Kopfbande, mit je einer Kugel Abstand. ' +
+      'Der Weiße wird vor jedem Versuch frei im Feld aufgesetzt; die Kugeln kommen der Reihe nach ' +
+      'in dieselbe Ecktasche. Von Kugel 1 bis Kugel 5 wird der Schnitt immer dünner.',
+    // Ein Weisser im Feld, fuenf Objektkugeln in einer Reihe. Die Kugeln
+    // werden der Reihe nach gespielt und bleiben bis dahin liegen: eine
+    // unbeteiligte zu beruehren ist ein Foul.
+    balls: [
+      { id: 'w', kind: 'cue', ...WINKEL_WEISS },
+      ...[1, 2, 3, 4, 5].map(winkelKugel),
+    ],
+    // Zwei Faecher: die Ziellinien gehen vom Weissen aus, die Wege der
+    // Kugeln laufen in dieselbe Ecke zusammen.
+    paths: [...[1, 2, 3, 4, 5].map(winkelZiellinie), ...[1, 2, 3, 4, 5].map(winkelWeg)],
+    fields: [WINKEL_FELD],
+    countMax: 5,
+    skills: ['cut', 'thinCut'],
+    shotType: 'cut',
+    difficulty: 3,
+    speed: 1.5,
+    coachNotes:
+      'Der Weiße steht vor jedem Versuch frei im eingezeichneten Feld. Gespielt wird der Reihe ' +
+      'nach: zuerst Kugel 1, dann 2 bis 5, jede in dieselbe Ecktasche. ' +
+      'Ein Punkt für jede Kugel, die auf direktem Weg in dieser Tasche landet. ' +
+      'Foul ohne Punkt: die Kugel fällt nicht oder nicht auf direktem Weg, der Weiße berührt eine ' +
+      'unbeteiligte Kugel, oder der Weiße fällt. Ein Foul kostet nur diesen Stoß, die Punkte der ' +
+      'anderen bleiben stehen. Versehentlich bewegte Kugeln vor dem nächsten Versuch zurücklegen; ' +
+      'versenkte bleiben vom Tisch. Drei Durchgänge á 5 Stöße, höchstens 5 Punkte je Durchgang. ' +
+      'Gezielt wird nicht auf die Kugel, sondern auf den Punkt davor – von Kugel 1 bis Kugel 5 ' +
+      'liegt er immer weiter von der Tasche weg. ' +
+      'Jeder hat eine bevorzugte Seite: die Übung im Training auch spiegelverkehrt spielen. ' +
+      'Nach dem Durchgang die Punkte eintragen: einer je versenkter Kugel.',
   },
 ]
 
