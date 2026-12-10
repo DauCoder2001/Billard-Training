@@ -109,6 +109,15 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'positionsbereich-endlos', attempts: 3 },
           ],
         },
+        {
+          nr: 7,
+          name: 'Großer Positionsbereich',
+          // Vorerst nur Teil a mit seinem eigenen Zielwert (4,0 von 6).
+          // Laut Datenblatt kommt ein zweiter Teil dazu; zusammen misst die
+          // Uebung dann am Schnitt beider Teile mit 5,0 (Faktor 20,00).
+          target: 4,
+          parts: [{ drill: 'grosser-positionsbereich', attempts: 3 }],
+        },
       ],
     },
   },

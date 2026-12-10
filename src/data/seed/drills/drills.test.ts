@@ -898,9 +898,9 @@ describe('mitgelieferte Uebungen', () => {
     // 16 gerechnete Uebungen, die Geschwindigkeits-Kontrolle (18), die
     // vom Kopffeld (20), die Winkel-Baelle (21), die Nachlauf-Wirkung (22)
     // die Ruecklauf-Wirkung (23), den Kleinen Positionsbereich (24) und
-    // seinen zweiten Teil (27).
+    // seinen zweiten Teil (27) und den Grossen Positionsbereich (28).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(23)
+    expect(neuMitDrei.size).toBe(24)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

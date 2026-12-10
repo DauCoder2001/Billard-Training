@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.38.0 – 10.12.2026
+
+**Großer Positionsbereich, Übung 07 von SFA-Teil 0.** Vor jeder der sechs
+Taschen liegt eine Kugel, einen halben Diamanten von den Banden – an den Ecken
+auf der Winkelhalbierenden, an den Mitteltaschen genau davor. Alle sechs
+sollen in einer Aufnahme fallen, der Reihe nach von 1 bis 6, jede in die
+Tasche, vor der sie liegt. Die Reihenfolge zieht den Weißen im Zickzack über
+den ganzen Tisch. Start mit Ball in Hand; drei Durchgänge à 6 Stöße, 4 von 6
+Punkten je Durchgang sind 100 Prozent.
+
+Das Datenblatt kündigt einen zweiten Teil an. Kommt er dazu, wird die Übung
+wie der Kleine Positionsbereich aus beiden Teilen gewertet, dann mit dem
+Zielwert 5,0.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 28.
+
 ## 0.37.0 – 10.12.2026
 
 **Kleiner Positionsbereich – endlos, der zweite Teil von Übung 06.** Drei

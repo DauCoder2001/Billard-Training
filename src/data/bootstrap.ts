@@ -130,8 +130,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 27: "Kleiner Positionsbereich – endlos" kommt dazu (0.37.0), der zweite
  *    Teil von Uebung 06: drei Kugeln vor der Kopfbande, bis zu dreimal
  *    abraeumen in einer Aufnahme.
+ * 28: "Großer Positionsbereich" kommt dazu (0.38.0), Uebung 07 von SFA-Teil 0:
+ *    vor jeder Tasche eine Kugel, der Reihe nach in ihre Tasche.
  */
-export const SEED_VERSION = 27
+export const SEED_VERSION = 28
 
 let running: Promise<void> | null = null
 

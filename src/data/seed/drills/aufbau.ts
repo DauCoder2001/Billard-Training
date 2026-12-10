@@ -19,6 +19,7 @@ import type {
   Ball,
   BallPath,
   Level,
+  PocketId,
   Point,
   Shot,
   ShotType,
@@ -356,6 +357,49 @@ function endlosWeg(nr: number, tasche: 'tl' | 'bl'): BallPath {
   }
 }
 
+// ------------------------------------------------ Grosser Positionsbereich
+
+/**
+ * Vor jeder der sechs Taschen eine Kugel, einen halben Diamanten von
+ * beiden nahen Banden - an den Ecken also auf der Winkelhalbierenden, an
+ * den Mitteltaschen genau davor.
+ *
+ * Gemessen in der Zeichnung: 6,10/6,25 · 49,87/43,91 · 93,72/6,41 ·
+ * 93,78/44,04 · 49,87/6,24 · 6,01/43,85 Zoll fuer die Kugeln 1 bis 6.
+ */
+const GROSS_TASCHE: Record<number, PocketId> = { 1: 'bl', 2: 'tm', 3: 'br', 4: 'tr', 5: 'bm', 6: 'tl' }
+
+/** Wo die Kugel vor der Tasche `id` liegt. */
+function vorTasche(id: PocketId): Point {
+  const halb = DIA / 2
+  const x = id[1] === 'l' ? halb : id[1] === 'r' ? TABLE.length - halb : TABLE.length / 2
+  const y = id[0] === 'b' ? halb : TABLE.width - halb
+  return { x, y }
+}
+
+/**
+ * Wohin der Pfeil der Kugel zeigt. An der Mitteltasche liegt der
+ * Zielpunkt auf der Bandenlinie; dort kommt eine Kugelmitte nur an, wenn
+ * die Kugel schon faellt - der Pfeil endet deshalb einen Radius davor,
+ * wie bei der Nachlauf-Wirkung.
+ */
+function grossZiel(id: PocketId): Point {
+  const tasche = POCKET_BY_ID[id]
+  const ziel = pocketAimPoint(tasche)
+  if (id[1] !== 'm') return ziel
+  return { x: ziel.x + tasche.inward.x * R, y: ziel.y + tasche.inward.y * R }
+}
+
+/** Objektkugel `nr` vor ihrer Tasche. */
+function grossKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, ...vorTasche(GROSS_TASCHE[nr]!) }
+}
+
+/** Der Weg der Kugel `nr` in ihre Tasche. */
+function grossWeg(nr: number): BallPath {
+  return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: grossZiel(GROSS_TASCHE[nr]!) }] }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -690,6 +734,43 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Kleinen ' +
       'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
       '4,0 Punkte je Durchgang sind 100 %. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'grosser-positionsbereich',
+    level: 'B',
+    since: 28,
+    name: 'Großer Positionsbereich',
+    description:
+      'Vor jeder der sechs Taschen liegt eine Kugel, einen halben Diamanten von den Banden. ' +
+      'Alle sechs in einer Aufnahme versenken, der Reihe nach von 1 bis 6, jede in die Tasche, ' +
+      'vor der sie liegt. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste ' +
+      'Stoß kommt aus der Hand.',
+    // Ball in Hand auf dem ganzen Tisch; der Weisse steht da, wo ihn das
+    // Buch zeichnet (gemessen 22,07 / 33,44 Zoll).
+    balls: [{ id: 'w', kind: 'cue', x: 22, y: 33.5 }, ...[1, 2, 3, 4, 5, 6].map(grossKugel)],
+    paths: [1, 2, 3, 4, 5, 6].map(grossWeg),
+    fields: [],
+    countMax: 6,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    // Kein Tempo vorgegeben. Die Kugeln liegen weit auseinander: der Weisse
+    // muss zwischen den Stoessen quer ueber den Tisch.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach geht es von dort weiter, ' +
+      'wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 6, und jede nur in ' +
+      'die Tasche, vor der sie liegt – deshalb lohnt es sich, sie genau aufzusetzen. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+      'Foul ohne Punkt: die angespielte Kugel fällt nicht auf direktem Weg in ihre Tasche, der ' +
+      'Weiße berührt eine unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte Punkte ' +
+      'bleiben stehen; nach einem Foul beginnt der nächste Durchgang neu mit allen sechs ' +
+      'Kugeln und Ball in Hand. ' +
+      'Worum es geht: die Kugeln liegen weit auseinander, der Weiße muss jedes Mal quer über ' +
+      'den Tisch. Es braucht keinen genauen Punkt, sondern einen Bereich, aus dem die nächste ' +
+      'Kugel in ihre Tasche geht – und den Weißen dabei nicht weiter zu bewegen als nötig. ' +
+      'Drei Durchgänge á 6 Stöße. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

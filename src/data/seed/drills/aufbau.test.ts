@@ -29,6 +29,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-ruecklauf-wirkung',
       'builtin-kleiner-positionsbereich',
       'builtin-positionsbereich-endlos',
+      'builtin-grosser-positionsbereich',
     ])
   })
 
@@ -436,5 +437,44 @@ describe('Kleiner Positionsbereich – endlos', () => {
       // 3,66 Zoll gemessen: die Kugel passt mit ihren 2,25 Zoll vorbei.
       expect(abstand, weg).toBeGreaterThan(TABLE.ballDiameter)
     }
+  })
+})
+
+describe('Großer Positionsbereich', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich')!
+  const halb = TABLE.length / 16
+  const zuordnung = { 1: 'bl', 2: 'tm', 3: 'br', 4: 'tr', 5: 'bm', 6: 'tl' } as const
+
+  it('legt vor jede Tasche eine Kugel, einen halben Diamanten von den Banden', () => {
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const k = s.balls.find((b) => b.id === `o${nr}`)!
+      const tasche = POCKET_BY_ID[id]
+      // Senkrecht zur langen Bande immer ein halber Diamant.
+      expect(Math.min(k.y, TABLE.width - k.y), `Kugel ${nr}`).toBeCloseTo(halb, 9)
+      // An der Ecke auch zur kurzen Bande, an der Mitte genau mittig.
+      if (id[1] === 'm') expect(k.x, `Kugel ${nr}`).toBeCloseTo(TABLE.length / 2, 9)
+      else expect(Math.min(k.x, TABLE.length - k.x), `Kugel ${nr}`).toBeCloseTo(halb, 9)
+      // Und keine andere Tasche liegt naeher.
+      const abstand = (p: { x: number; y: number }) => Math.hypot(p.x - k.x, p.y - k.y)
+      const naechste = [...Object.values(POCKET_BY_ID)].sort(
+        (a, b) => abstand(pocketAimPoint(a)) - abstand(pocketAimPoint(b)),
+      )[0]!
+      expect(naechste.id, `Kugel ${nr}`).toBe(tasche.id)
+    }
+  })
+
+  it('schickt jede Kugel in ihre eigene Tasche', () => {
+    expect(s.paths).toHaveLength(6)
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const weg = s.paths.find((p) => p.ballId === `o${nr}`)!
+      const ende = weg.segments[0]!.to
+      const ziel = pocketAimPoint(POCKET_BY_ID[id])
+      // Ecke: genau der Zielpunkt. Mitte: einen Radius davor in den Tisch.
+      expect(Math.hypot(ende.x - ziel.x, ende.y - ziel.y), `Kugel ${nr}`).toBeCloseTo(
+        id[1] === 'm' ? TABLE.ballRadius : 0,
+        9,
+      )
+    }
+    expect(s.scoring.countMax).toBe(6)
   })
 })
