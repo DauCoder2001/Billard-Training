@@ -6,6 +6,17 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.40.0 – 10.12.2026
+
+**Press-Bande, Übung 08 von SFA-Teil 0.** Vier Kugeln liegen an der Bande
+fest, jede einen Diamanten vor einer Ecke, im Kreis herum: 1 an der Fußbande
+vor der Ecke unten rechts, 2 unten vor der linken Ecke, 3 an der Kopfbande vor
+der Ecke oben links, 4 oben vor der rechten Ecke. Der Reihe nach, jede an ihrer
+Bande entlang in ihre Ecke; Ball in Hand nur auf die Eins. Drei Durchgänge à 4
+Stöße, 3 von 4 Punkten je Durchgang sind 100 Prozent, höchstens 133 Prozent.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 30.
+
 ## 0.39.0 – 10.12.2026
 
 **Großer Positionsbereich – endlos, der zweite Teil von Übung 07.** Vor den

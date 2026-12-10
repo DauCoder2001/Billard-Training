@@ -31,6 +31,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-positionsbereich-endlos',
       'builtin-grosser-positionsbereich',
       'builtin-grosser-positionsbereich-endlos',
+      'builtin-press-bande',
     ])
   })
 
@@ -508,5 +509,40 @@ describe('Großer Positionsbereich – endlos', () => {
       )
     }
     expect(s.scoring.countMax).toBe(9)
+  })
+})
+
+describe('Press-Bande', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande')!
+  const zuordnung = { 1: 'br', 2: 'bl', 3: 'tl', 4: 'tr' } as const
+  const R = TABLE.ballRadius
+
+  it('legt jede Kugel an die Bande, einen Diamanten vor ihrer Ecke', () => {
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const k = s.balls.find((b) => b.id === `o${nr}`)!
+      // Die Ecke der Spielflaeche, nicht die Taschenmitte dahinter.
+      const ecke = { x: id[1] === 'l' ? 0 : TABLE.length, y: id[0] === 'b' ? 0 : TABLE.width }
+      const zurBande = Math.min(k.x, TABLE.length - k.x, k.y, TABLE.width - k.y)
+      expect(zurBande, `Kugel ${nr} liegt fest`).toBeCloseTo(R, 9)
+      // Entlang der Bande ein Diamant von der Ecke.
+      const entlang = Math.max(Math.abs(k.x - ecke.x), Math.abs(k.y - ecke.y))
+      expect(entlang, `Kugel ${nr}`).toBeCloseTo(TABLE.diamondSpacing, 9)
+    }
+    expect(s.balls.filter((b) => b.kind === 'object')).toHaveLength(4)
+  })
+
+  it('laesst jede Kugel an ihrer Bande entlang in ihre Ecke laufen', () => {
+    expect(s.paths).toHaveLength(4)
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const k = s.balls.find((b) => b.id === `o${nr}`)!
+      const ende = s.paths.find((p) => p.ballId === `o${nr}`)!.segments[0]!.to
+      const ziel = pocketAimPoint(POCKET_BY_ID[id])
+      // Eine Koordinate bleibt die der Kugel (auf der Bande), die andere
+      // ist die des Zielpunkts der Tasche.
+      const aufBande = ende.x === k.x ? ende.y : ende.x
+      expect(ende.x === k.x || ende.y === k.y, `Kugel ${nr}`).toBe(true)
+      expect(aufBande, `Kugel ${nr}`).toBeCloseTo(ende.x === k.x ? ziel.y : ziel.x, 9)
+    }
+    expect(s.scoring.countMax).toBe(4)
   })
 })

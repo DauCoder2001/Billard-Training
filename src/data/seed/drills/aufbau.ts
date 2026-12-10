@@ -400,6 +400,39 @@ function grossWeg(nr: number): BallPath {
   return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: grossZiel(GROSS_TASCHE[nr]!) }] }
 }
 
+// ------------------------------------------------------------ Press-Bande
+
+/**
+ * Vier Kugeln, die an der Bande festliegen, je einen Diamanten vor einer
+ * Ecke - im Kreis herum: 1 an der Fussbande vor der Ecke unten rechts, 2 an
+ * der unteren langen Bande vor unten links, 3 an der Kopfbande vor oben
+ * links, 4 an der oberen langen Bande vor oben rechts.
+ *
+ * Gemessen in der Zeichnung: 98,78/12,31 · 12,53/1,25 · 1,32/38,07 ·
+ * 87,54/48,76 Zoll (die Flecken schliessen den Pfeil mit ein, die Mitte
+ * liegt deshalb leicht zur Tasche hin).
+ */
+const PRESS: readonly { tasche: PocketId; kugel: Point }[] = [
+  { tasche: 'br', kugel: { x: TABLE.length - R, y: DIA } },
+  { tasche: 'bl', kugel: { x: DIA, y: R } },
+  { tasche: 'tl', kugel: { x: R, y: TABLE.width - DIA } },
+  { tasche: 'tr', kugel: { x: TABLE.length - DIA, y: TABLE.width - R } },
+]
+
+/**
+ * Der Weg der Kugel `nr` an ihrer Bande entlang in die Ecke. Er endet auf
+ * der Hoehe des Zielpunkts der Tasche, bleibt dabei aber auf der Bande -
+ * so wie die Kugel wirklich laeuft, wenn Weisser, Kugel und Bande zugleich
+ * getroffen werden.
+ */
+function pressWeg(nr: number): BallPath {
+  const { tasche, kugel } = PRESS[nr - 1]!
+  const ziel = pocketAimPoint(POCKET_BY_ID[tasche])
+  const anKurzerBande = kugel.x === R || kugel.x === TABLE.length - R
+  const to = anKurzerBande ? { x: kugel.x, y: ziel.y } : { x: ziel.x, y: kugel.y }
+  return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to }] }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -830,6 +863,55 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Großen ' +
       'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
       '5,0 Punkte je Durchgang sind 100 %. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'press-bande',
+    level: 'B',
+    since: 30,
+    name: 'Press-Bande',
+    description:
+      'Vier Kugeln liegen an der Bande fest, jede einen Diamanten vor einer Ecke. Alle vier in ' +
+      'einer Aufnahme versenken, der Reihe nach von 1 bis 4, jede in die Ecke, vor der sie ' +
+      'liegt. Ball in Hand gibt es nur auf die Eins.',
+    // Ball in Hand auf dem ganzen Tisch; der Weisse steht da, wo ihn das
+    // Buch zeichnet (gemessen 93,46 / 35,15 Zoll).
+    balls: [
+      { id: 'w', kind: 'cue', x: 93.5, y: 35 },
+      ...PRESS.map(({ kugel }, i) => ({
+        id: `o${i + 1}`,
+        kind: 'object' as const,
+        number: i + 1,
+        ...kugel,
+      })),
+    ],
+    paths: [1, 2, 3, 4].map(pressWeg),
+    fields: [],
+    countMax: 4,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Die Kugeln liegen in den vier Ecken: der
+    // Weisse muss jedes Mal ueber den halben oder ganzen Tisch.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach geht es von dort weiter, ' +
+      'wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 4, und jede nur in ' +
+      'die Ecke, vor der sie liegt. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens vier je Durchgang. ' +
+      'Foul ohne Punkt: die angespielte Kugel fällt nicht auf direktem Weg in ihre Tasche, der ' +
+      'Weiße berührt eine unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte Punkte ' +
+      'bleiben stehen; nach einem Foul beginnt der nächste Durchgang neu mit allen vier ' +
+      'Kugeln und Ball in Hand. ' +
+      'Worum es geht: eine Kugel an der Bande läuft nur an ihr entlang, wenn der Weiße Kugel ' +
+      'und Bande gleichzeitig trifft. Kommt er zuerst an die Bande oder deutlich zuerst an die ' +
+      'Kugel, springt sie ab, statt die Bande entlangzulaufen. Je weiter sie von der Ecke weg ' +
+      'liegt, desto weniger verzeiht der Stoß. Dazu ist der Weiße nach dem Treffen schwerer zu ' +
+      'beherrschen als sonst – erst einmal das Versenken sicher bekommen, dann auf die Lage ' +
+      'für die nächste Kugel achten. ' +
+      'Drei Durchgänge á 4 Stöße, 3 von 4 Punkten je Durchgang sind 100 %. Im Training geht ' +
+      'die Übung auch endlos: alle vier wieder aufsetzen und weiterspielen, um immer neue ' +
+      'Höchstserien. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

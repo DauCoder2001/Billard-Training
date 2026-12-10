@@ -121,6 +121,14 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'grosser-positionsbereich-endlos', attempts: 3 },
           ],
         },
+        {
+          nr: 8,
+          name: 'Press-Bande',
+          // 3,0 von 4 Punkten je Durchgang sind 100 % (Faktor 33,33),
+          // hoechstens 4,0: 133 %.
+          target: 3,
+          parts: [{ drill: 'press-bande', attempts: 3 }],
+        },
       ],
     },
   },

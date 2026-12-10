@@ -134,8 +134,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    vor jeder Tasche eine Kugel, der Reihe nach in ihre Tasche.
  * 29: "Großer Positionsbereich – endlos" kommt dazu (0.39.0), der zweite Teil
  *    von Uebung 07: drei Kugeln an der unteren Bande, immer wieder aufgesetzt.
+ * 30: "Press-Bande" kommt dazu (0.40.0), Uebung 08 von SFA-Teil 0: vier
+ *    Kugeln an der Bande, je einen Diamanten vor einer Ecke.
  */
-export const SEED_VERSION = 29
+export const SEED_VERSION = 30
 
 let running: Promise<void> | null = null
 
