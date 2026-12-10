@@ -3,6 +3,7 @@ import { useActivePlayer } from '@/app/store'
 import { useSessions, useShots } from '@/data/hooks'
 import { evaluateAchievements } from '@/domain/achievements'
 import { Bar } from '@/ui/bits'
+import { prozent } from '@/domain/text'
 
 export function AchievementsPage() {
   const player = useActivePlayer()
@@ -46,7 +47,7 @@ export function AchievementsPage() {
             {!done && (
               <>
                 <Bar value={progress * 100} />
-                <span className="tiny">{Math.round(progress * 100)} %</span>
+                <span className="tiny">{prozent(Math.round(progress * 100))}</span>
               </>
             )}
           </div>

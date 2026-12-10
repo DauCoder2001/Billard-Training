@@ -57,7 +57,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     zeichne(uebung(), 2)
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
     expect(kasten.textContent).toContain('Drei Gassen, zwei Kugelbreiten weit.')
-    expect(kasten.textContent).toContain('2,0 von 3 Punkten je Durchgang sind 100 %')
+    expect(kasten.textContent).toContain('2,0 von 3 Punkten je Durchgang sind 100\u00A0%')
     expect(kasten.textContent).toContain('Gerade stoßen, ohne jedes Effet.')
   })
 
@@ -68,7 +68,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     zeichne(uebung())
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
     expect(kasten.textContent).toContain('Gerade stoßen, ohne jedes Effet.')
-    expect(kasten.textContent).not.toContain('100 %')
+    expect(kasten.textContent).not.toContain('100\u00A0%')
     expect(screen.getByText('Ziel')).toBeTruthy()
   })
 
@@ -92,6 +92,6 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
       1.5,
     )
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
-    expect(kasten.textContent).toContain('1,5 Punkte je Versuch sind 100 %')
+    expect(kasten.textContent).toContain('1,5 Punkte je Versuch sind 100\u00A0%')
   })
 })

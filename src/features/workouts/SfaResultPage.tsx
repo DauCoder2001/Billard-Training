@@ -17,7 +17,7 @@ import {
   sfaSessions,
 } from '@/domain/sfa'
 import type { SfaBadge, SfaExercise, SfaExerciseResult, SfaLevelNr, SfaTermin } from '@/domain/sfa'
-import { dezimal as dez } from '@/domain/text'
+import { dezimal as dez, prozent } from '@/domain/text'
 import { EmptyState } from '@/ui/bits'
 
 /** Zahlen mit Komma, wie auf dem Papierbogen. */
@@ -337,7 +337,7 @@ function Fieberkurve({
           <div className="sfa__legend small muted">
             <span><i style={{ background: 'var(--accent)' }} />Schnitt je Termin</span>
             <span><i style={{ background: 'var(--ok)' }} />100 % ({dez(ziel)})</span>
-            <span><i className="is-dashed" />80 % ({dez(achtzig)})</span>
+            <span><i className="is-dashed" />{prozent(80)} ({dez(achtzig)})</span>
           </div>
           <svg
             viewBox={`0 0 ${w} ${h}`}

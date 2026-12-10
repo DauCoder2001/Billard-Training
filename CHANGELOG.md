@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.36.2 – 10.12.2026
+
+**Das Prozentzeichen bleibt bei seiner Zahl.** In der schmalen Spalte neben dem
+Tisch brach das Ziel „3,0 von 4 Punkten je Durchgang sind 100 %" so um, dass
+das Prozentzeichen allein in der nächsten Zeile stand. Zwischen Zahl und
+Zeichen steht jetzt überall ein geschütztes Leerzeichen – im Ziel beim
+Spielen, in der Wertung, in den Erfolgen, in der Statistik, in den
+Einstellungen und im Baukasten.
+
+**Innen.** Ein Werkzeug `prozent()` setzt den Wert und das Zeichen zusammen,
+statt beides an achtzehn Stellen einzeln zu schreiben. In der Tabelle der
+Statistik stand bei einer nie geübten Übung bisher ein Prozentzeichen ohne
+Zahl; die Zelle bleibt jetzt leer. Die Vorlage der mitgelieferten Übungen
+steht auf 26, weil derselbe Satz im Text einer Übung steht.
+
 ## 0.36.1 – 10.12.2026
 
 **Der Rückweg bei der Rücklauf-Wirkung ist zu erkennen.** Hin- und Rückweg des

@@ -9,7 +9,7 @@ import { sfaOf } from '@/data/seed/workouts'
 import { storageErrorText } from '@/data/errors'
 import { finishSession, startSession } from '@/data/repositories/sessions'
 import { isScorable, proficiencyFor } from '@/domain/scoring'
-import { plural } from '@/domain/text'
+import { plural, prozent } from '@/domain/text'
 import type { Attempt, Session } from '@/domain/types'
 import { useDialogs } from '@/ui/Dialogs'
 import { ProficiencyBadge, Stat } from '@/ui/bits'
@@ -122,7 +122,7 @@ export function WorkoutRunPage() {
         </div>
 
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
-          <Stat label="Mittel" value={`${total.toFixed(0)} %`} />
+          <Stat label="Mittel" value={prozent(total)} />
           <Stat label="Abschnitte" value={done.length} />
           <Stat label="Versuche" value={done.reduce((a, s) => a + s.results.length, 0)} />
         </div>
@@ -134,7 +134,7 @@ export function WorkoutRunPage() {
               <span style={{ flex: 1 }}>
                 {i + 1}. {shots.find((s) => s.id === session.shotId)?.name}
               </span>
-              <strong>{session.score.toFixed(0)} %</strong>
+              <strong>{prozent(session.score)}</strong>
               <ProficiencyBadge value={session.proficiency} />
             </div>
           ))}

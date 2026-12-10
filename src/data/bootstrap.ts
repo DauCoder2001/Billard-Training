@@ -125,8 +125,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 25: Die "Rücklauf-Wirkung" zeichnet den Rueckweg anders (0.36.1): eine
  *    Linie vom Kontaktpunkt an die Bande statt Hin- und Rueckweg
  *    uebereinander.
+ * 26: Im Text des "Kleinen Positionsbereichs" steht ein geschuetztes
+ *    Leerzeichen vor dem Prozentzeichen (0.36.2).
  */
-export const SEED_VERSION = 25
+export const SEED_VERSION = 26
 
 let running: Promise<void> | null = null
 

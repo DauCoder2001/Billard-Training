@@ -26,7 +26,7 @@ import {
   shotMode,
   sessionScore,
 } from '@/domain/scoring'
-import { dezimal, plural } from '@/domain/text'
+import { dezimal, plural, prozent } from '@/domain/text'
 import type { Attempt, Point, Shot } from '@/domain/types'
 
 interface TrainerViewProps {
@@ -114,8 +114,8 @@ export function TrainerView({
     target === undefined
       ? null
       : zaehlen
-        ? `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind 100 %`
-        : `${dezimal(target)} Punkte je Versuch sind 100 %`
+        ? `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind ${prozent(100)}`
+        : `${dezimal(target)} Punkte je Versuch sind ${prozent(100)}`
   const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)
   useEffect(() => {
     onProgress?.(results.length)
@@ -177,7 +177,7 @@ export function TrainerView({
         <span className="muted small">
           {zaehlen ? 'Durchgang' : 'Versuch'} {Math.min(index + 1, planned)} von {planned}
         </span>
-        <span className="score-pill">{running.toFixed(0)} %</span>
+        <span className="score-pill">{prozent(running)}</span>
       </header>
 
       <div className={`train__body${zeigtInfo ? ' train__body--info' : ''}`}>

@@ -8,6 +8,7 @@ import { overallRating, rankedSkills } from '@/domain/skills'
 import { SKILL_LABELS, SKILL_TAGS } from '@/domain/types'
 import { EmptyState, ProficiencyBadge, Stat } from '@/ui/bits'
 import { Bars, SkillRadar, Sparkline } from './charts'
+import { prozent } from '@/domain/text'
 
 const DAY = 24 * 60 * 60 * 1000
 
@@ -144,8 +145,8 @@ export function StatsPage() {
             <Stat label="Versuche" value={allAttempts.length} />
             <Stat
               label="Trefferquote"
-              value={einlochbar.length ? `${pocketRate(einlochbar).toFixed(0)} %` : '–'}
-              hint={`Kratzer ${scratchRate(allAttempts).toFixed(0)} %`}
+              value={einlochbar.length ? prozent(pocketRate(einlochbar)) : '–'}
+              hint={`Kratzer ${prozent(scratchRate(allAttempts))}`}
             />
           </div>
 
@@ -155,7 +156,7 @@ export function StatsPage() {
               <Sparkline values={finished.map((s) => s.score)} />
               <span className="small muted">
                 Jeder Punkt eine Einheit, älteste links. Aktuelles Mittel{' '}
-                {(finished.reduce((a, s) => a + s.score, 0) / finished.length).toFixed(0)} %.
+                {prozent(finished.reduce((a, s) => a + s.score, 0) / finished.length)}.
               </span>
             </div>
 
@@ -198,9 +199,9 @@ export function StatsPage() {
                         <Link to={`/shot/${shot.id}`}>{shot.name}</Link>
                       </td>
                       <td>{st?.sessions}</td>
-                      <td>{st?.lastScore?.toFixed(0)} %</td>
-                      <td>{st?.bestScore?.toFixed(0)} %</td>
-                      <td>{st?.avgScore?.toFixed(0)} %</td>
+                      <td>{st?.lastScore != null ? prozent(st.lastScore) : ''}</td>
+                      <td>{st?.bestScore != null ? prozent(st.bestScore) : ''}</td>
+                      <td>{st?.avgScore != null ? prozent(st.avgScore) : ''}</td>
                       <td>
                         {st?.lastScore != null && (
                           <ProficiencyBadge

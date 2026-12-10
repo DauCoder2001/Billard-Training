@@ -204,6 +204,6 @@ describe('Eine SFA-Uebung am Tisch zaehlen', () => {
     })
     const kasten = await screen.findByRole('complementary', { name: 'Zur Übung' })
     // Uebung 01: Zielwert 3, hoechstens 4 Punkte je Durchgang.
-    expect(kasten.textContent).toContain('3,0 von 4 Punkten je Durchgang sind 100 %')
+    expect(kasten.textContent).toContain('3,0 von 4 Punkten je Durchgang sind 100\u00A0%')
   })
 })

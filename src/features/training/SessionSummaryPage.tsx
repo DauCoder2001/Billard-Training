@@ -17,7 +17,7 @@ import {
   shotMode,
   totalRunBalls,
 } from '@/domain/scoring'
-import { plural } from '@/domain/text'
+import { plural, prozent } from '@/domain/text'
 import { SESSION_ATTEMPTS } from '@/domain/types'
 import { ProficiencyBadge, Stat } from '@/ui/bits'
 import { Sparkline } from '@/features/stats/charts'
@@ -102,7 +102,7 @@ export function SessionSummaryPage() {
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
         <Stat
           label="Ergebnis"
-          value={`${session.score.toFixed(0)} %`}
+          value={prozent(session.score)}
           hint={
             delta === null
               ? 'erste Einheit'
@@ -147,10 +147,10 @@ export function SessionSummaryPage() {
           <>
             <Stat
               label="Trefferquote"
-              value={zaehltEinlochen ? `${pocketRate(session.results).toFixed(0)} %` : '–'}
+              value={zaehltEinlochen ? prozent(pocketRate(session.results)) : '–'}
               hint={zaehltEinlochen ? undefined : grund}
             />
-            <Stat label="Kratzer" value={`${scratchRate(session.results).toFixed(0)} %`} />
+            <Stat label="Kratzer" value={prozent(scratchRate(session.results))} />
           </>
         )}
       </div>

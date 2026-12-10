@@ -40,6 +40,7 @@ import { useDialogs } from '@/ui/Dialogs'
 import { focusPageHeading } from '@/ui/focus'
 import { Sparkline } from '@/features/stats/charts'
 import { TemplateDialog } from './TemplateDialog'
+import { prozent } from '@/domain/text'
 
 const FORMATS: { id: SessionFormat; label: string; attempts: number | null }[] = [
   { id: 'quick', label: 'Kurz', attempts: SESSION_ATTEMPTS.quick },
@@ -320,10 +321,10 @@ export function ShotDetailPage() {
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))' }}>
             <Stat
               label="Letztes Ergebnis"
-              value={last ? `${last.score.toFixed(0)} %` : '–'}
+              value={last ? prozent(last.score) : '–'}
               hint={last ? new Date(last.finishedAt ?? 0).toLocaleDateString('de-DE') : 'noch nie geübt'}
             />
-            <Stat label="Bestwert" value={history.length ? `${best.toFixed(0)} %` : '–'} />
+            <Stat label="Bestwert" value={history.length ? prozent(best) : '–'} />
             <Stat label="Einheiten" value={history.length} />
             {/* Bei einem Lauf zaehlt die Serienlaenge, nicht der einzelne
                 Ball - dort steht der Rekord statt der Trefferquote. */}
@@ -338,14 +339,14 @@ export function ShotDetailPage() {
                 label="Trefferquote"
                 value={
                   zaehltEinlochen && allAttempts.length
-                    ? `${pocketRate(allAttempts).toFixed(0)} %`
+                    ? prozent(pocketRate(allAttempts))
                     : '–'
                 }
                 hint={
                   allAttempts.length
-                    ? `${zaehltEinlochen ? '' : grund + ' · '}Kratzer ${scratchRate(
-                        allAttempts,
-                      ).toFixed(0)} %`
+                    ? `${zaehltEinlochen ? '' : grund + ' · '}Kratzer ${prozent(
+                        scratchRate(allAttempts),
+                      )}`
                     : zaehltEinlochen
                       ? undefined
                       : grund

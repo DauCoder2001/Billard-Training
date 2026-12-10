@@ -10,7 +10,7 @@ import { exportBackup, importBackup } from '@/data/repositories/backup'
 import { createPlayer, deletePlayer, updatePlayer } from '@/data/repositories/players'
 import { TABLE } from '@/domain/geometry'
 import { orderedThresholds } from '@/domain/scoring'
-import { plural } from '@/domain/text'
+import { plural, prozent } from '@/domain/text'
 import type { Markings, Settings } from '@/domain/types'
 import { downloadText } from '@/features/share/exportImage'
 import { useDialogs } from '@/ui/Dialogs'
@@ -410,7 +410,7 @@ export function SettingsPage() {
         ).map(([key, label]) => (
           <div className="field" key={key}>
             <label htmlFor={`s-${key}`}>
-              {label} {settings.defaultThresholds[key]} %
+              {label} {prozent(settings.defaultThresholds[key])}
             </label>
             <input
               id={`s-${key}`}

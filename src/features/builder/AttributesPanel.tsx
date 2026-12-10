@@ -16,6 +16,7 @@ import {
 import type { Level, ScoringMode, Shot, ShotType, SkillTag } from '@/domain/types'
 import { useBuilder } from './store'
 import { SpinPicker, spinLabel } from './SpinPicker'
+import { prozent } from '@/domain/text'
 
 type Tab = 'shot' | 'scoring' | 'coach' | 'advanced'
 
@@ -410,7 +411,7 @@ export function AttributesPanel() {
               ).map(([key, label]) => (
                 <Range
                   key={key}
-                  label={`${label} ${scoring.thresholds[key]} %`}
+                  label={`${label} ${prozent(scoring.thresholds[key])}`}
                   value={scoring.thresholds[key]}
                   min={0}
                   max={100}

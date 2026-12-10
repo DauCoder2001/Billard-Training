@@ -606,7 +606,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nächste Kugel sicher fällt. Dafür die Reihenfolge und die Taschen vorher festlegen – ' +
       'nicht erst nach dem Stoß überlegen. Die Tischhälfte vor der Fußbande sollte der Weiße ' +
       'dabei nicht verlassen müssen. ' +
-      'Drei Durchgänge á 3 Stöße, 2 von 3 Punkten je Durchgang sind 100 %. ' +
+      'Drei Durchgänge á 3 Stöße, 2 von 3 Punkten je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

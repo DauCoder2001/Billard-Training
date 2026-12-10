@@ -25,6 +25,18 @@ export function dezimal(n: number, stellen = 1): string {
 }
 
 /**
+ * Ein Prozentwert, der nicht umbricht: "100 %" mit geschuetztem
+ * Leerzeichen zwischen Zahl und Zeichen.
+ *
+ * Mit gewoehnlichem Leerzeichen landet das Prozentzeichen am Zeilenende
+ * allein in der naechsten Zeile - in einer schmalen Spalte passiert das
+ * schnell.
+ */
+export function prozent(n: number | string, stellen = 0): string {
+  return `${typeof n === 'number' ? dezimal(n, stellen) : n}\u00A0%`
+}
+
+/**
  * Schreibweise mit ae/oe/ue/ss, wie sie bis Oktober 2026 in der Oberflaeche
  * stand. Die Migration der mitgelieferten Stoesse vergleicht damit, ob ein
  * gespeicherter Text noch der alte ist oder vom Nutzer geaendert wurde.
