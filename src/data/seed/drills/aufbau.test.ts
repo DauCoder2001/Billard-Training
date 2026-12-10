@@ -25,6 +25,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-vier-felder',
       'builtin-tempo-kopffeld',
       'builtin-winkel-baelle',
+      'builtin-nachlauf-wirkung',
     ])
   })
 
@@ -231,6 +232,78 @@ describe('Winkel-Bälle', () => {
       const quer = Math.abs((naechste.x - a.x) * uy - (naechste.y - a.y) * ux)
       // Mehr als eine Kugelbreite quer zur Bahn: die Kugel kommt vorbei.
       expect(quer, `Kugel ${nr}`).toBeGreaterThan(D)
+    }
+  })
+})
+
+describe('Nachlauf-Wirkung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-nachlauf-wirkung')!
+  const D = TABLE.ballDiameter
+  const loch = pocketAimPoint(POCKET_BY_ID.tm)
+
+  it('legt fuenf Kugeln quer vor das Mittelloch, die dritte auf den Mittelpunkt', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, 50 - 4 * D, 25],
+      [2, 50 - 2 * D, 25],
+      [3, 50, 25],
+      [4, 50 + 2 * D, 25],
+      [5, 50 + 4 * D, 25],
+    ])
+    // Zwei Diamanten vom Mittelloch entfernt, so wie das Datenblatt sagt.
+    expect(Math.hypot(50 - loch.x, 25 - loch.y)).toBeCloseTo(2 * 12.5, 9)
+    expect(s.scoring.countMax).toBe(15)
+  })
+
+  it('zeigt die Luecke zwischen den Kugeln als Geisterball', () => {
+    const luecken = s.balls.filter((b) => b.kind === 'ghost')
+    expect(luecken.map((b) => [b.x, b.y])).toEqual([
+      [50 - 3 * D, 25],
+      [50 - 1 * D, 25],
+      [50 + 1 * D, 25],
+      [50 + 3 * D, 25],
+    ])
+  })
+
+  it('stellt jeden Weissen einen Diamanten hinter seine Kugel, in einer Linie mit dem Loch', () => {
+    for (let nr = 1; nr <= 5; nr++) {
+      const w = s.balls.find((b) => b.id === `w${nr}`)!
+      const o = s.balls.find((b) => b.id === `o${nr}`)!
+      expect(w.mark, `w${nr}`).toBe(nr)
+      expect(Math.hypot(w.x - o.x, w.y - o.y), `w${nr}`).toBeCloseTo(12.5, 9)
+      // Loch, Kugel und Weisser auf einer Geraden, der Weisse hinter der Kugel.
+      const len = Math.hypot(loch.x - o.x, loch.y - o.y)
+      const ux = (loch.x - o.x) / len
+      const uy = (loch.y - o.y) / len
+      expect((w.x - o.x) * uy - (w.y - o.y) * ux, `w${nr}`).toBeCloseTo(0, 9)
+      expect((w.x - o.x) * ux + (w.y - o.y) * uy, `w${nr}`).toBeLessThan(0)
+    }
+  })
+
+  it('schickt jede Kugel ins selbe Mittelloch, der Pfeil endet an der Muendung', () => {
+    const wege = s.paths.filter((p) => p.role === 'object')
+    expect(wege.map((p) => p.ballId)).toEqual(['o1', 'o2', 'o3', 'o4', 'o5'])
+    for (const p of wege) {
+      expect(p.segments, p.id).toHaveLength(1)
+      // Einen Kugelradius vor der Bandenlinie: dort liegt die Kugelmitte,
+      // wenn die Kugel die Muendung erreicht.
+      expect(p.segments[0]!.to, p.id).toEqual({ x: 50, y: TABLE.width - TABLE.ballRadius })
+    }
+  })
+
+  it('zieht keine Kugel durch eine andere', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    for (const a of kugeln) {
+      const len = Math.hypot(loch.x - a.x, loch.y - a.y)
+      const ux = (loch.x - a.x) / len
+      const uy = (loch.y - a.y) / len
+      for (const andere of kugeln) {
+        if (andere === a) continue
+        const laengs = (andere.x - a.x) * ux + (andere.y - a.y) * uy
+        if (laengs <= 0) continue
+        const quer = Math.abs((andere.x - a.x) * uy - (andere.y - a.y) * ux)
+        expect(quer, `${a.id} an ${andere.id}`).toBeGreaterThan(D)
+      }
     }
   })
 })

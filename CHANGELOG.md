@@ -6,6 +6,20 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.34.0 – 10.12.2026
+
+**Nachlauf-Wirkung, Übung 04 von SFA-Teil 0.** Fünf Kugeln liegen quer vor dem
+oberen Mittelloch, die mittlere auf dem Mittelpunkt des Tisches, mit je einer
+Kugel Abstand – die Lücken sind als gestrichelte Kugeln gezeichnet, wie im
+Buch. Zu jeder Kugel steht ein Weißer auf der Geraden dahinter, einen
+Diamanten zurück: Weißer, Kugel und Mitteltasche in einer Linie. Mit Nachlauf
+sollen beide Kugeln in dieselbe Tasche fallen. Je Stoß gibt es bis zu drei
+Punkte – einen fürs Einlochen mit sichtbarem Nachlauf, zwei, wenn der Weiße
+die Gegenbande erreicht, drei, wenn er hinterherfällt. Drei Durchgänge à
+5 Stöße, 9 von 15 Punkten je Durchgang sind 100 Prozent.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 22.
+
 ## 0.33.0 – 10.12.2026
 
 **Winkel-Bälle, Übung 03 von SFA-Teil 0.** Fünf Kugeln stehen in einer Reihe

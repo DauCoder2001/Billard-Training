@@ -113,8 +113,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 21: "Winkel-Bälle" kommt dazu (0.33.0), Uebung 03 von SFA-Teil 0:
  *    fuenf Objektkugeln in einer Reihe vor der Kopfbande, der Reihe nach
  *    in dieselbe Ecktasche, der Weisse frei in einem Feld.
+ * 22: "Nachlauf-Wirkung" kommt dazu (0.34.0), Uebung 04 von SFA-Teil 0:
+ *    fuenf Kugeln quer vor dem Mittelloch, je ein Weisser auf der
+ *    Geraden dahinter, beide Kugeln sollen in dieselbe Tasche fallen.
  */
-export const SEED_VERSION = 21
+export const SEED_VERSION = 22
 
 let running: Promise<void> | null = null
 
