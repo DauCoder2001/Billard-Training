@@ -138,6 +138,14 @@ const SPECS: WorkoutSpec[] = [
           target: 2,
           parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardball-${n}`, attempts: 1 })),
         },
+        {
+          nr: 10,
+          name: '8-Ball-Situation',
+          // 3,0 von 6 Punkten je Durchgang sind 100 % (Faktor 33,33),
+          // hoechstens 6,0: 200 %.
+          target: 3,
+          parts: [{ drill: 'acht-ball-situation', attempts: 3 }],
+        },
       ],
     },
   },

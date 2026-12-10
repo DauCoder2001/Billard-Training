@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.42.0 – 10.12.2026
+
+**8-Ball-Situation, Übung 10 von SFA-Teil 0.** Eine typische Lage kurz vor
+Schluss: fünf Kugeln der eigenen Gruppe und die Acht, die an der Kopfbande
+festliegt. Vom gezeichneten Platz des Weißen aus alle sechs in einer Aufnahme,
+die fünf in beliebiger Reihenfolge, die Acht zuletzt, jede mit Ansage. Fällt
+die Acht zu früh, zählt der Durchgang 0. Drei Durchgänge à bis zu 6 Stöße,
+3 von 6 Punkten sind 100 Prozent, höchstens 200 Prozent.
+
+Damit hat SFA-Teil 0 alle zehn Übungen, zusammen 41 Durchgänge.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 32.
+
 ## 0.41.0 – 10.12.2026
 
 **Standardbälle, Übung 09 von SFA-Teil 0.** Fünf Aufbauten, die im Spiel oft

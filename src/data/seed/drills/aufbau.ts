@@ -1115,6 +1115,55 @@ export const AUFBAUTEN: LayoutSpec[] = [
     speed: 2,
     coachNotes: STANDARD_NOTIZ,
   },
+  {
+    slug: 'acht-ball-situation',
+    level: 'B',
+    since: 32,
+    name: '8-Ball-Situation',
+    description:
+      'Eine typische 8-Ball-Lage: fünf Kugeln der eigenen Gruppe und die Acht. Alle sechs in ' +
+      'einer Aufnahme versenken, die fünf in beliebiger Reihenfolge, die Acht zuletzt – jede mit ' +
+      'Ansage von Kugel und Tasche. Der Weiße liegt zu Beginn, wo er gezeichnet ist.',
+    // Gemessen in der Zeichnung (5,36 px je Zoll, Bandenkanten bei 38,5
+    // und 574,5 px, Kopfbande links): 18,84/6,42 · 50,02/6,50 · 56,20/37,59
+    // · 87,51/44,07 · 98,79/12,64, die Acht 1,42/25,17, der Weisse
+    // 49,99/43,98. Alles liegt auf dem Raster aus halben Diamanten; die
+    // Kugel an der Fussbande und die Acht an der Kopfbande liegen fest.
+    balls: [
+      { id: 'w', kind: 'cue', x: TABLE.length / 2, y: TABLE.width - DIA / 2 },
+      { id: 'o1', kind: 'object', number: 1, x: 1.5 * DIA, y: DIA / 2 },
+      { id: 'o2', kind: 'object', number: 2, x: TABLE.length / 2, y: DIA / 2 },
+      { id: 'o3', kind: 'object', number: 3, x: 4.5 * DIA, y: TABLE.width - DIA },
+      { id: 'o4', kind: 'object', number: 4, x: TABLE.length - DIA, y: TABLE.width - DIA / 2 },
+      { id: 'o5', kind: 'object', number: 5, x: TABLE.length - R, y: DIA },
+      { id: 'o8', kind: 'object', number: 8, x: R, y: TABLE.width / 2 },
+    ],
+    paths: [],
+    fields: [],
+    countMax: 6,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben; die Kugeln liegen ueber den ganzen Tisch.
+    speed: 2,
+    coachNotes:
+      'Kugeln und Weißer werden wie gezeichnet aufgesetzt, die Acht immer an dieselbe Stelle. ' +
+      'Es geht vom Weißen aus los, ohne Ball in Hand; danach weiter von dort, wo er liegen ' +
+      'bleibt. Vor jedem Stoß Kugel und Tasche ansagen. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+      'Foul ohne Punkt: die angesagte Kugel fällt nicht in die angesagte Tasche, der Weiße ' +
+      'trifft zuerst die Acht, solange noch andere Kugeln liegen, oder es gilt eine der ' +
+      'allgemeinen Regeln. Schon erzielte Punkte bleiben stehen – mit einer Ausnahme: fällt die ' +
+      'Acht zu früh, zählt der ganze Durchgang 0. Nach einem Foul beginnt der nächste ' +
+      'Durchgang neu mit allen Kugeln und dem Weißen an ihrem Platz. ' +
+      'Worum es geht: nur noch ein paar Kugeln und die Acht – den einfachsten und damit ' +
+      'sichersten Weg wählen. Gerade weil „nur noch die Acht" fehlt, ist der Druck groß; ein ' +
+      'Fehler hier ist im Spiel teuer. Liegen Kugeln dicht beieinander, außer Weißem und ' +
+      'angespielter Kugel keine weitere berühren – sonst steht man schnell ohne sinnvollen ' +
+      'nächsten Stoß da. ' +
+      'Drei Durchgänge á bis zu 6 Stöße, 3 von 6 Punkten je Durchgang sind 100 %. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

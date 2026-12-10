@@ -900,9 +900,9 @@ describe('mitgelieferte Uebungen', () => {
     // die Ruecklauf-Wirkung (23), den Kleinen Positionsbereich (24) und
     // seinen zweiten Teil (27), den Grossen Positionsbereich (28) und
     // dessen zweiten Teil (29), Press-Bande (30) und die fuenf
-    // Standardbaelle (31).
+    // Standardbaelle (31) und die 8-Ball-Situation (32).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(31)
+    expect(neuMitDrei.size).toBe(32)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

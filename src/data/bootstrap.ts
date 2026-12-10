@@ -138,8 +138,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Kugeln an der Bande, je einen Diamanten vor einer Ecke.
  * 31: Die fuenf "Standardbälle" kommen dazu (0.41.0), zusammen Uebung 09
  *    von SFA-Teil 0.
+ * 32: "8-Ball-Situation" kommt dazu (0.42.0), Uebung 10 von SFA-Teil 0:
+ *    fuenf Kugeln und die Acht, angesagt, die Acht zuletzt.
  */
-export const SEED_VERSION = 31
+export const SEED_VERSION = 32
 
 let running: Promise<void> | null = null
 

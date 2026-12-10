@@ -37,6 +37,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-standardball-3',
       'builtin-standardball-4',
       'builtin-standardball-5',
+      'builtin-acht-ball-situation',
     ])
   })
 
@@ -594,5 +595,32 @@ describe('Standardbälle', () => {
     expect(quer(ball(alle[4]!, 'w1'), ball(alle[4]!, 'w2'))).toBeLessThan(1e-9)
     expect(quer(ball(alle[4]!, 'o1'), ball(alle[4]!, 'o2'))).toBeLessThan(1e-9)
     expect(laengs(ball(alle[3]!, 'o1'), ball(alle[3]!, 'o2'))).toBeLessThan(1e-9)
+  })
+})
+
+describe('8-Ball-Situation', () => {
+  const s = layouts.find((x) => x.id === 'builtin-acht-ball-situation')!
+  const R = TABLE.ballRadius
+  const halb = TABLE.length / 16
+
+  it('legt fuenf volle Kugeln und die Acht wie gezeichnet', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.number).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 8])
+    // Die Acht liegt an der Kopfbande fest, auf der Mittellinie.
+    const acht = kugeln.find((b) => b.number === 8)!
+    expect([acht.x, acht.y]).toEqual([R, TABLE.width / 2])
+    // Alle anderen liegen auf dem Raster aus halben Diamanten - bis auf
+    // die Kugel an der Fussbande, die dort festliegt.
+    for (const b of s.balls.filter((x) => x.number !== 8)) {
+      const x = b.x === TABLE.length - R ? halb * 16 : b.x
+      expect(Math.abs(x / halb - Math.round(x / halb)), b.id).toBeLessThan(1e-9)
+      expect(Math.abs(b.y / halb - Math.round(b.y / halb)), b.id).toBeLessThan(1e-9)
+    }
+  })
+
+  it('hat keine Wege, weil die Reihenfolge frei ist, und hoechstens 6 Punkte', () => {
+    expect(s.paths).toEqual([])
+    expect(s.scoring.countMax).toBe(6)
+    expect(feasibilityHints(s)).toEqual([])
   })
 })
