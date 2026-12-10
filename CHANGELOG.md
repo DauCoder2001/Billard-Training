@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.31.0 – 10.12.2026
+
+**Übung 02 von SFA-Teil 0: „Geschwindigkeits-Kontrolle vom Kopffeld“.** Drei
+Gassen aus je zwei Kugeln stehen einen Diamanten vor der Fußbande, jede zwei
+Kugelbreiten weit, auf den drei Längs-Diamanten-Linien. Der Weiße startet im
+Kopffeld, läuft durch die Gasse, an die Fußbande, durch dieselbe Gasse zurück
+und soll im Zielfeld liegen bleiben — das reicht von einem Diamanten vor den
+Gassen bis zur Kopfbande. Drei Stöße je Durchgang, vier Durchgänge, ein Punkt
+je gelungenem Stoß. Die Übung steht in SFA-Teil 0 an zweiter Stelle.
+
+**Innen.** `SEED_VERSION` steht auf 20, damit die neue Übung auch auf Geräten
+ankommt, die schon einmal eingespielt haben.
+
 ## 0.30.1 – 06.12.2026
 
 **Legende nur mit dem, was zu sehen ist.** Unter dem Tisch auf der

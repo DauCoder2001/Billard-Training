@@ -21,7 +21,10 @@ const layouts = seedShots().filter((s) => LAYOUT_IDS.has(s.id))
 describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
   it('stehen in der Sammlung, je einmal', () => {
     expect(layouts).toHaveLength(AUFBAUTEN.length)
-    expect(layouts.map((s) => s.id)).toEqual(['builtin-tempo-vier-felder'])
+    expect(layouts.map((s) => s.id)).toEqual([
+      'builtin-tempo-vier-felder',
+      'builtin-tempo-kopffeld',
+    ])
   })
 
   it('zaehlen Treffer von Hand und haben keine Tasche', () => {
@@ -107,5 +110,58 @@ describe('Geschwindigkeits-Kontrolle', () => {
     }
     expect([1, 2, 3, 4].map(ziel)).toEqual(['Speed 0,5', 'Speed 1', 'Speed 1,5', 'Speed 2'])
     expect(s.scoring.countMax).toBe(4)
+  })
+})
+
+describe('Geschwindigkeits-Kontrolle vom Kopffeld', () => {
+  const s = layouts.find((x) => x.id === 'builtin-tempo-kopffeld')!
+  const D = TABLE.ballDiameter
+  /** Die drei Gassen von oben nach unten. */
+  const linien = [37.5, 25, 12.5]
+
+  it('stellt drei Weisse einen Diamanten vor die Kopfbande', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse.map((b) => [b.mark, b.x, b.y])).toEqual(linien.map((y, i) => [i + 1, 12.5, y]))
+  })
+
+  it('macht jede Gasse zwei Kugelbreiten weit, einen Diamanten vor der Fussbande', () => {
+    for (const [i, y] of linien.entries()) {
+      const nr = i + 1
+      const oben = s.balls.find((b) => b.id === `g${nr}o`)!
+      const unten = s.balls.find((b) => b.id === `g${nr}u`)!
+      expect([oben.kind, unten.kind]).toEqual(['obstacle', 'obstacle'])
+      expect(oben.x).toBe(87.5)
+      expect(unten.x).toBe(87.5)
+      // Lichte Weite: Abstand der Mitten minus ein ganzer Ball.
+      expect(oben.y - unten.y - D).toBeCloseTo(2 * D, 9)
+      // Die Gasse liegt mittig auf der Laengs-Diamanten-Linie.
+      expect((oben.y + unten.y) / 2).toBeCloseTo(y, 9)
+      // Der Geisterball zeigt, wo der Weisse durchmuss.
+      const tor = s.balls.find((b) => b.id === `t${nr}`)!
+      expect([tor.kind, tor.x, tor.y]).toEqual(['ghost', 87.5, y])
+    }
+  })
+
+  it('laesst jeden Weissen gerade durch seine Gasse an die Fussbande und zurueck', () => {
+    for (const [i, y] of linien.entries()) {
+      const nr = i + 1
+      const weg = s.paths.find((p) => p.ballId === `w${nr}`)!
+      const start = s.balls.find((b) => b.id === `w${nr}`)!
+      // Hinweg: auf der Linie der Gasse bis an die Fussbande.
+      expect(start.y).toBeCloseTo(y, 9)
+      expect(weg.segments[0].to.x).toBeCloseTo(TABLE.length - R, 9)
+      expect(weg.segments[0].to.y).toBeCloseTo(y, 9)
+      // Rueckweg: wieder an der Gasse vorbei nach vorn.
+      const ende = weg.segments[weg.segments.length - 1].to
+      expect(ende.x, `Weg ${nr}`).toBeLessThan(87.5)
+    }
+    // Nur der mittlere Stoss geht ueber die Kopfbande und wieder zurueck.
+    expect(s.paths.map((p) => p.segments.length)).toEqual([2, 3, 2])
+    expect(s.paths[1].segments[1].to.x).toBeCloseTo(R, 9)
+  })
+
+  it('zieht ein Zielfeld von der Kopfbande bis einen Diamanten vor die Gassen', () => {
+    expect(s.fields).toEqual([{ id: 'ziel', x: 0, y: 0, w: 75, h: TABLE.width, label: 'Zielfeld' }])
+    expect(s.scoring.countMax).toBe(3)
   })
 })

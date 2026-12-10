@@ -72,6 +72,48 @@ function laufweg(nr: number, punkte: [number, number][]): BallPath {
   }
 }
 
+// --------------------------------------- Geschwindigkeits-Kontrolle vom Kopffeld
+
+/** Mittelpunkt eines Balls, der an der Fuss- bzw. Kopfbande anliegt. */
+const FUSSBANDE = TABLE.length - R
+const KOPFBANDE = R
+
+/**
+ * Halber Abstand der beiden Kugeln einer Gasse.
+ *
+ * Die Gasse ist zwei Kugelbreiten weit (lichte Weite), also stehen die
+ * Mitten drei Kugelbreiten auseinander.
+ */
+const HALBE_GASSE = 1.5 * TABLE.ballDiameter
+
+/** Die drei Laengs-Diamanten-Linien, von oben nach unten. */
+const GASSEN_Y = [3 * DIA, 2 * DIA, 1 * DIA]
+
+/** Ein Weisser im Kopffeld, einen Diamanten vor der Kopfbande. */
+function weisser(nr: number, y: number): Ball {
+  return { id: `w${nr}`, kind: 'cue', mark: nr, x: DIA, y }
+}
+
+/** Die beiden Stoerkugeln der Gasse `nr` und der Geisterball dazwischen. */
+function gasse(nr: number, y: number): Ball[] {
+  const x = 7 * DIA
+  return [
+    { id: `g${nr}o`, kind: 'obstacle', number: 2 * nr - 1, x, y: y + HALBE_GASSE },
+    { id: `g${nr}u`, kind: 'obstacle', number: 2 * nr, x, y: y - HALBE_GASSE },
+    { id: `t${nr}`, kind: 'ghost', x, y },
+  ]
+}
+
+/** Laufweg des Weissen `nr`, Punkt fuer Punkt. */
+function kopffeldWeg(nr: number, punkte: [number, number][]): BallPath {
+  return {
+    id: `weg${nr}`,
+    ballId: `w${nr}`,
+    role: 'route',
+    segments: punkte.map(([x, y]) => ({ to: { x, y } })),
+  }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -127,6 +169,63 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Erlaubt: die Kugeln bis einen Diamanten näher an die Bande oder weiter weg legen, und eine ' +
       'Kugel, deren Weg eine liegende versperrt, bis einen Diamanten zur Seite. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je Kugel, die sauber in ihrem Feld liegt.',
+  },
+  {
+    slug: 'tempo-kopffeld',
+    level: 'B',
+    since: 20,
+    name: 'Geschwindigkeits-Kontrolle vom Kopffeld',
+    description:
+      'Drei Gassen aus je zwei Kugeln stehen einen Diamanten vor der Fußbande, zwei Kugelbreiten ' +
+      'weit. Der Weiße läuft durch die Gasse, an die Fußbande und durch dieselbe Gasse zurück ins ' +
+      'Zielfeld. Speed 1 bis 2, ohne jedes Effet.',
+    // Die Gassen liegen auf den drei Laengs-Diamanten-Linien, die Weissen
+    // einen Diamanten vor der Kopfbande genau davor. Gespielt wird von oben
+    // nach unten: Weisser 1 durch die obere Gasse.
+    balls: [
+      ...GASSEN_Y.map((y, i) => weisser(i + 1, y)),
+      ...GASSEN_Y.flatMap((y, i) => gasse(i + 1, y)),
+    ],
+    // Gemessen am Bild der Uebung: Stoss 1 kommt bis 70, Stoss 3 bis 27,5,
+    // Stoss 2 geht ueber die Kopfbande hinaus und wieder zurueck bis 43.
+    // Alle drei enden im selben Zielfeld - die Laengentoleranz ist gross.
+    // Hin- und Rueckweg laufen knapp auseinander, sonst laegen sie
+    // uebereinander.
+    paths: [
+      kopffeldWeg(1, [
+        [FUSSBANDE, 3 * DIA],
+        [70, 3 * DIA - 0.9],
+      ]),
+      kopffeldWeg(2, [
+        [FUSSBANDE, 2 * DIA],
+        [KOPFBANDE, 2 * DIA - 0.9],
+        [43, 2 * DIA - 1.8],
+      ]),
+      kopffeldWeg(3, [
+        [FUSSBANDE, 1 * DIA],
+        [27.5, 1 * DIA - 0.9],
+      ]),
+    ],
+    // Ein einziges Feld: von einem Diamanten vor den Gassen bis zur
+    // Kopfbande, ueber die ganze Breite.
+    fields: [{ id: 'ziel', x: 0, y: 0, w: 6 * DIA, h: TABLE.width, label: 'Zielfeld' }],
+    countMax: 3,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 3,
+    speed: 1.5,
+    coachNotes:
+      'Der Weiße steht frei im Kopffeld, höchstens zwei Diamanten von der Kopfbande entfernt; im ' +
+      'ersten Versuch genau mittig vor der Gasse. Drei Stöße je Durchgang, einer durch jede Gasse. ' +
+      'Ein Punkt für jeden Stoß, bei dem der Weiße durch die Gasse läuft, die Fußbande berührt, ' +
+      'durch dieselbe Gasse zurückkommt und im Zielfeld liegen bleibt – es reicht von einem ' +
+      'Diamanten vor den Gassen bis zur Kopfbande, die Kugelmitte entscheidet. ' +
+      'Foul ohne Punkt: eine Gassenkugel berührt, hin oder zurück, der Weiße gefallen oder außerhalb ' +
+      'des Zielfeldes liegen geblieben. Ein Foul kostet nur diesen Stoß, die anderen bleiben stehen. ' +
+      'Verschobene Gassenkugeln vor dem nächsten Versuch zurücklegen. ' +
+      'Die Toleranz in der Länge ist groß, die in der Richtung nur zwei Kugelbreiten: gerade stoßen, ' +
+      'ohne jedes Effet. ' +
+      'Nach dem Durchgang die Punkte eintragen: einer je gelungenem Stoß.',
   },
 ]
 

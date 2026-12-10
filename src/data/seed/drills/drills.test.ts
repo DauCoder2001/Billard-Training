@@ -895,9 +895,10 @@ describe('mitgelieferte Uebungen', () => {
     // geloescht ist.
     expect(seedIdsSince(SEED_VERSION).size).toBe(0)
     expect(seedIdsSince(0).size).toBe(alle.length)
-    // 16 gerechnete Uebungen und die Geschwindigkeits-Kontrolle (18).
+    // 16 gerechnete Uebungen, die Geschwindigkeits-Kontrolle (18) und die
+    // vom Kopffeld (20).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(17)
+    expect(neuMitDrei.size).toBe(18)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

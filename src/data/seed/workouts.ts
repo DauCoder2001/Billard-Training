@@ -72,6 +72,12 @@ const SPECS: WorkoutSpec[] = [
           target: 3,
           parts: [{ drill: 'tempo-vier-felder', attempts: 5 }],
         },
+        {
+          nr: 2,
+          name: 'Geschwindigkeits-Kontrolle vom Kopffeld',
+          target: 2,
+          parts: [{ drill: 'tempo-kopffeld', attempts: 4 }],
+        },
       ],
     },
   },

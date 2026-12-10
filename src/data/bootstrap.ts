@@ -107,8 +107,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    mitgelieferten Uebungen ziehen mit, fuenf Namen eingeschlossen. Die
  *    Geschwindigkeits-Kontrolle spielt jetzt vier Objektkugeln direkt statt
  *    vier Weisse, mit den Regeln der Uebung im Hinweis.
+ * 20: "Geschwindigkeits-Kontrolle vom Kopffeld" kommt dazu (0.31.0),
+ *    Uebung 02 von SFA-Teil 0: drei Gassen aus je zwei Stoerkugeln, drei
+ *    Weisse im Kopffeld, ein Zielfeld ueber drei Viertel des Tisches.
  */
-export const SEED_VERSION = 19
+export const SEED_VERSION = 20
 
 let running: Promise<void> | null = null
 
