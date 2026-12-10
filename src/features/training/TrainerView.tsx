@@ -41,8 +41,8 @@ interface TrainerViewProps {
   /**
    * Aus wie vielen Teilen die SFA-Uebung besteht.
    *
-   * Bei zwei Teilen misst der Zielwert am Schnitt ueber alle
-   * Durchgaenge beider Teile. Er kann dann ueber dem liegen, was hier
+   * Bei mehreren Teilen misst der Zielwert am Schnitt ueber alle
+   * Durchgaenge aller Teile. Er kann dann ueber dem liegen, was hier
    * ueberhaupt zu holen ist - die Zeile muss das sagen.
    */
   teile?: number
@@ -125,7 +125,7 @@ export function TrainerView({
       : !zaehlen
         ? `${dezimal(target)} Punkte je Versuch sind ${prozent(100)}`
         : teile > 1
-          ? `${dezimal(target)} Punkte je Durchgang im Schnitt beider Teile sind ` +
+          ? `${dezimal(target)} Punkte je Durchgang im Schnitt ${teile === 2 ? 'beider' : `aller ${teile}`} Teile sind ` +
             `${prozent(100)} – hier sind bis zu ${hoechstens} möglich`
           : `${dezimal(target)} von ${hoechstens} Punkten je Durchgang sind ${prozent(100)}`
   const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)

@@ -53,7 +53,8 @@ describe('Die SFA-Teile', () => {
       expect(new Set(ex.map((e) => e.nr)).size).toBe(ex.length)
       for (const e of ex) {
         expect(Number.isInteger(e.nr) && e.nr >= 1 && e.nr <= SFA_EXERCISES).toBe(true)
-        expect(e.parts.length === 1 || e.parts.length === 2, `${w.name} ${e.nr}`).toBe(true)
+        // Meist ein oder zwei Teile; die Standardbaelle haben fuenf.
+        expect(e.parts.length >= 1 && e.parts.length <= 5, `${w.name} ${e.nr}`).toBe(true)
         for (const p of e.parts) {
           const shot = sammlung.get(p.shotId)
           expect(shot, `${w.name} ${e.nr}: ${p.shotId}`).toBeDefined()
@@ -61,8 +62,8 @@ describe('Die SFA-Teile', () => {
           expect(shot?.scoring.mode, `${w.name} ${e.nr}`).toBe('count')
         }
         // Der Zielwert muss erreichbar sein, sonst gaebe es nie 100 Prozent.
-        // Er misst am Schnitt ueber alle Durchgaenge der Uebung, bei zwei
-        // Teilen also am gewichteten Mittel ihrer Hoechstwerte.
+        // Er misst am Schnitt ueber alle Durchgaenge der Uebung, bei
+        // mehreren Teilen also am gewichteten Mittel ihrer Hoechstwerte.
         const durchgaenge = e.parts.reduce((a, p) => a + p.attempts, 0)
         const moeglich =
           e.parts.reduce(

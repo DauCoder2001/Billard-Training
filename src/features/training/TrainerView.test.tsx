@@ -74,6 +74,14 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     expect(kasten.textContent).not.toContain('4,0 von 3 Punkten')
   })
 
+  it('sagt bei mehr als zwei Teilen, wie viele es sind', () => {
+    zeichne(uebung(), 2, 5)
+    const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
+    expect(kasten.textContent).toContain(
+      '2,0 Punkte je Durchgang im Schnitt aller 5 Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
+    )
+  })
+
   it('laesst die Zielzeile weg, wo es keinen Zielwert gibt', () => {
     // Eine einzelne Einheit und eigene Workouts kennen keinen: dort misst
     // die Uebung an ihren Schwellen. Eine erfundene Zahl waere schlimmer

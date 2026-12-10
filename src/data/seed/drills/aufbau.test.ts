@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest'
 import { SEED_VERSION } from '@/data/bootstrap'
 import { feasibilityHints } from '@/domain/feasibility'
-import { POCKET_BY_ID, TABLE, pocketAimPoint } from '@/domain/geometry'
+import { POCKET_BY_ID, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
 import { atRailGap, clampField, numberCueBalls } from '@/features/builder/store'
 import { AUFBAUTEN } from './aufbau'
 import { LAYOUT_IDS, seedShots } from './index'
@@ -32,6 +32,11 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich',
       'builtin-grosser-positionsbereich-endlos',
       'builtin-press-bande',
+      'builtin-standardball-1',
+      'builtin-standardball-2',
+      'builtin-standardball-3',
+      'builtin-standardball-4',
+      'builtin-standardball-5',
     ])
   })
 
@@ -544,5 +549,50 @@ describe('Press-Bande', () => {
       expect(aufBande, `Kugel ${nr}`).toBeCloseTo(ende.x === k.x ? ziel.y : ziel.x, 9)
     }
     expect(s.scoring.countMax).toBe(4)
+  })
+})
+
+describe('Standardbälle', () => {
+  const R = TABLE.ballRadius
+  const alle = [1, 2, 3, 4, 5].map((n) => layouts.find((x) => x.id === `builtin-standardball-${n}`)!)
+  const ball = (s: (typeof alle)[number], id: string) => s.balls.find((b) => b.id === id)!
+
+  it('spielt jeden Stoss vom Weissen ueber den Geisterball in die Tasche', () => {
+    for (const s of alle) {
+      expect(s.scoring.countMax, s.name).toBe(3)
+      const kugelWege = s.paths.filter((p) => p.role === 'object')
+      const weissWege = s.paths.filter((p) => p.role === 'cue')
+      expect(kugelWege, s.name).toHaveLength(2)
+      expect(weissWege, s.name).toHaveLength(2)
+      kugelWege.forEach((weg, i) => {
+        const k = ball(s, weg.ballId!)
+        const ende = weg.segments[0]!.to
+        // Die Tasche, in die der Weg fuehrt: die mit dem naechsten Zielpunkt.
+        const tasche = Object.values(POCKET_BY_ID).sort(
+          (a, b) =>
+            Math.hypot(pocketAimPoint(a).x - ende.x, pocketAimPoint(a).y - ende.y) -
+            Math.hypot(pocketAimPoint(b).x - ende.x, pocketAimPoint(b).y - ende.y),
+        )[0]!
+        const g = weissWege[i]!.segments[0]!.to
+        const soll = ghostBall(k, pocketAimPoint(tasche))
+        expect(Math.hypot(g.x - soll.x, g.y - soll.y), `${s.name} Stoss ${i + 1}`).toBeLessThan(1e-9)
+        // Der Weisse findet am Geisterball Platz auf dem Tuch.
+        expect(g.x >= R && g.x <= TABLE.length - R && g.y >= R && g.y <= TABLE.width - R).toBe(true)
+      })
+      expect(feasibilityHints(s), s.name).toEqual([])
+    }
+  })
+
+  it('legt die beiden Seiten spiegelbildlich', () => {
+    // 1 bis 3 und 5: zwei Weisse; 1 bis 3 gespiegelt an der Laengsachse,
+    // 5 an der Querachse. 4: zwei Kugeln, gespiegelt an der Laengsachse.
+    const laengs = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+      Math.abs(a.x - b.x) + Math.abs(a.y + b.y - TABLE.width)
+    const quer = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+      Math.abs(a.x + b.x - TABLE.length) + Math.abs(a.y - b.y)
+    for (const s of alle.slice(0, 3)) expect(laengs(ball(s, 'w1'), ball(s, 'w2')), s.name).toBeLessThan(1e-9)
+    expect(quer(ball(alle[4]!, 'w1'), ball(alle[4]!, 'w2'))).toBeLessThan(1e-9)
+    expect(quer(ball(alle[4]!, 'o1'), ball(alle[4]!, 'o2'))).toBeLessThan(1e-9)
+    expect(laengs(ball(alle[3]!, 'o1'), ball(alle[3]!, 'o2'))).toBeLessThan(1e-9)
   })
 })

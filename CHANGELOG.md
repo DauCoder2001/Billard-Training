@@ -6,6 +6,24 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.41.0 – 10.12.2026
+
+**Standardbälle, Übung 09 von SFA-Teil 0.** Fünf Aufbauten, die im Spiel oft
+vorkommen, jeder mit eigenem Tischbild: gerade in die Mitteltasche vom
+Fußpunkt, geschnitten in die Mitteltasche aus der Tischmitte, dünn geschnitten
+in die Ecke an der kurzen Bande, zwei Kugeln vor den Ecken vom anderen
+Tischende aus und die Kugel vor der kurzen Bande mit dem Weißen in der Ecke.
+Jeder wird dreimal gestoßen, abwechselnd von beiden Seiten – beide Seiten
+sind eingezeichnet. Die App führt durch die fünf als Teil 1 bis 5; gewertet
+wird der Schnitt aller fünf, 2,0 von 3 sind 100 Prozent, höchstens
+150 Prozent.
+
+Eine Übung kann damit mehr als zwei Teile haben. Die Zielzeile sagt dann
+„im Schnitt aller 5 Teile", die Ergebnisseite „3 Teile fehlen" statt immer
+„ein Teil fehlt".
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 31.
+
 ## 0.40.0 – 10.12.2026
 
 **Press-Bande, Übung 08 von SFA-Teil 0.** Vier Kugeln liegen an der Bande

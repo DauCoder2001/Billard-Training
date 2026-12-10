@@ -7,7 +7,7 @@
  *
  * - Prozent = Schnitt / Zielwert x 100, ohne Deckel. Wer bei Zielwert 3,0
  *   jeden Durchgang mit 4 abschliesst, hat 133 Prozent.
- * - Eine Uebung aus zwei Teiluebungen mittelt alle Durchgaenge beider Teile
+ * - Eine Uebung aus mehreren Teiluebungen mittelt alle Durchgaenge aller Teile
  *   zusammen und teilt dann einmal durch den Zielwert.
  * - Gewertet wird der letzte Termin jeder Teiluebung. Eine nie gespielte
  *   Teiluebung zaehlt mit null Treffern in allen ihren Durchgaengen.
@@ -137,6 +137,8 @@ export interface SfaExerciseResult {
   playedAt: number | null
   /** Sind alle Teiluebungen mindestens einmal gespielt? */
   complete: boolean
+  /** Wie viele Teiluebungen noch nie gespielt sind. */
+  missing: number
 }
 
 /**
@@ -168,7 +170,15 @@ export function exerciseResult(
     }
   }
   if (gespielt === 0 || durchgaenge === 0) {
-    return { exercise, average: null, percent: 0, points: 0, playedAt: null, complete: false }
+    return {
+      exercise,
+      average: null,
+      percent: 0,
+      points: 0,
+      playedAt: null,
+      complete: false,
+      missing: exercise.parts.length,
+    }
   }
   const average = treffer / durchgaenge
   const percent = sfaPercent(average, exercise.target)
@@ -179,6 +189,7 @@ export function exerciseResult(
     points: Math.round(percent),
     playedAt,
     complete: gespielt === exercise.parts.length,
+    missing: exercise.parts.length - gespielt,
   }
 }
 

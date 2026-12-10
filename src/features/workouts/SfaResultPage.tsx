@@ -278,7 +278,7 @@ function Zeile({
         <span className="small muted">
           {r.average === null
             ? 'noch nicht gespielt'
-            : `Schnitt ${dez(r.average)} / ${dez(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.complete ? '' : ' · ein Teil fehlt'}`}
+            : `Schnitt ${dez(r.average)} / ${dez(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
         </span>
       </button>
       <div className="sfa__bar" aria-hidden="true">

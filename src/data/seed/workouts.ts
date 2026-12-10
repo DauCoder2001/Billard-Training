@@ -129,6 +129,15 @@ const SPECS: WorkoutSpec[] = [
           target: 3,
           parts: [{ drill: 'press-bande', attempts: 3 }],
         },
+        {
+          nr: 9,
+          name: 'Standardbälle',
+          // Fuenf Aufbauten, jeder ein Teil mit einem Durchgang zu drei
+          // Stoessen. Alle Treffer durch 5 ist der Schnitt; 2,0 von 3 sind
+          // 100 % (Faktor 50,00), hoechstens 3,0: 150 %.
+          target: 2,
+          parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardball-${n}`, attempts: 1 })),
+        },
       ],
     },
   },

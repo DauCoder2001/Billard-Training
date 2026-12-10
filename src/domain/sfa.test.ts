@@ -105,6 +105,30 @@ describe('Uebung aus zwei Teiluebungen', () => {
     expect(r.average).toBe(1)
     expect(r.points).toBe(50)
     expect(r.complete).toBe(false)
+    expect(r.missing).toBe(1)
+  })
+
+  it('wertet fuenf Teile mit je einem Durchgang wie die Standardbaelle', () => {
+    const FUENF: SfaExercise = {
+      nr: 9,
+      name: 'Standardbälle',
+      target: 2,
+      parts: [1, 2, 3, 4, 5].map((n) => ({ shotId: `std${n}`, attempts: 1 })),
+    }
+    // Drei gespielt mit 3, 2 und 1 Treffern; zwei fehlen mit null.
+    // (3 + 2 + 1 + 0 + 0) / 5 = 1,2 -> 60 Prozent.
+    const r = exerciseResult(FUENF, [
+      einheit('std1', [3], 0),
+      einheit('std2', [2], 0),
+      einheit('std3', [1], 0),
+    ])
+    expect(r.average).toBeCloseTo(1.2, 9)
+    expect(r.points).toBe(60)
+    expect(r.complete).toBe(false)
+    expect(r.missing).toBe(2)
+    const voll = exerciseResult(FUENF, [1, 2, 3, 4, 5].map((n) => einheit(`std${n}`, [3], 0)))
+    expect(voll.points).toBe(150)
+    expect(voll.missing).toBe(0)
   })
 })
 

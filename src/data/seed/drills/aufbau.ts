@@ -433,6 +433,97 @@ function pressWeg(nr: number): BallPath {
   return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to }] }
 }
 
+// --------------------------------------------------------- Standardbaelle
+
+/**
+ * Ein Stoss eines Standardballs: welcher Weisse welche Kugel in welche
+ * Tasche spielt. Jeder Standardball wird abwechselnd von beiden Seiten
+ * gestossen; die Zeichnung zeigt darum zwei Weisse (oder zwei Kugeln).
+ */
+interface StandardStoss {
+  weiss: string
+  kugel: string
+  tasche: PocketId
+}
+
+/**
+ * Die Wege eines Standardballs: je Stoss der Weisse bis an den
+ * Geisterball und die Kugel in ihre Tasche. Spielen zwei Weisse dieselbe
+ * Kugel, bekommt sie beide Wege.
+ */
+function standardWege(balls: Ball[], stoesse: StandardStoss[]): BallPath[] {
+  const ort = (id: string) => balls.find((b) => b.id === id)!
+  return stoesse.flatMap(({ weiss, kugel, tasche }, i) => [
+    {
+      id: `weg${i + 1}`,
+      ballId: weiss,
+      role: 'cue' as const,
+      segments: [{ to: ghostBall(ort(kugel), pocketAimPoint(POCKET_BY_ID[tasche])) }],
+    },
+    {
+      id: `tasche${i + 1}`,
+      ballId: kugel,
+      role: 'object' as const,
+      segments: [{ to: grossZiel(tasche) }],
+    },
+  ])
+}
+
+function standardWeiss(mark: number | undefined, x: number, y: number): Ball {
+  return { id: mark ? `w${mark}` : 'w', kind: 'cue', ...(mark ? { mark } : {}), x, y }
+}
+
+function standardKugel(nr: number, x: number, y: number, railGap?: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, x, y, ...(railGap ? { railGap } : {}) }
+}
+
+/** Standardball 1: Kugel auf dem Fusspunkt, die Weissen je einen Diamanten von zwei Banden. */
+const STANDARD_1 = [
+  standardWeiss(1, TABLE.length - DIA, DIA),
+  standardWeiss(2, TABLE.length - DIA, TABLE.width - DIA),
+  standardKugel(1, TABLE.footSpot.x, TABLE.footSpot.y),
+]
+/** Standardball 2: Kugeln einen Diamanten vor den langen Banden auf der Mitte, die Weissen zwei Diamanten vor der Kopfbande. */
+const STANDARD_2 = [
+  standardWeiss(1, 2 * DIA, DIA),
+  standardWeiss(2, 2 * DIA, TABLE.width - DIA),
+  standardKugel(1, TABLE.length / 2, TABLE.width - DIA),
+  standardKugel(2, TABLE.length / 2, DIA),
+]
+/** Standardball 3: Kugel eine Kugelbreite vor der kurzen Bande, mittig; die Weissen zwei Diamanten davor und einen halben von den langen Banden. */
+const STANDARD_3 = [
+  standardWeiss(1, 2 * DIA, DIA / 2),
+  standardWeiss(2, 2 * DIA, TABLE.width - DIA / 2),
+  standardKugel(1, 3 * R, TABLE.width / 2, 1),
+]
+/** Standardball 4: Kugeln je einen Diamanten von beiden Banden vor den Ecken, der Weisse zwei Diamanten vor der anderen kurzen Bande auf der Mitte. */
+const STANDARD_4 = [
+  standardWeiss(undefined, TABLE.length - 2 * DIA, TABLE.width / 2),
+  standardKugel(1, DIA, TABLE.width - DIA),
+  standardKugel(2, DIA, DIA),
+]
+/** Standardball 5: Kugel einen halben Diamanten vor der kurzen Bande, mittig; der Weisse einen halben Diamanten von der langen und eine halbe Kugelbreite von der kurzen Bande - auf beiden Tischseiten. */
+const STANDARD_5 = [
+  standardWeiss(1, 2 * R, DIA / 2),
+  standardWeiss(2, TABLE.length - 2 * R, DIA / 2),
+  standardKugel(1, DIA / 2, TABLE.width / 2),
+  standardKugel(2, TABLE.length - DIA / 2, TABLE.width / 2),
+]
+
+/** Fuer alle fuenf Standardbaelle derselbe Hinweis. */
+const STANDARD_NOTIZ =
+  'Standardbälle sind keine leichten Bälle, sondern solche, die oft vorkommen – als Folge ' +
+  'eines kleinen Stellungsfehlers, oder bewusst, weil der Weiße danach einen bestimmten Weg ' +
+  'nehmen soll. ' +
+  'Kugel und Weißer werden wie gezeichnet aufgesetzt. Drei Stöße, abwechselnd von der einen ' +
+  'und der anderen Seite; mit welcher du anfängst, ist dir überlassen. Jeder gelungene Stoß ' +
+  'zählt einen Punkt, höchstens drei. Der Weiße darf in keine Tasche fallen. ' +
+  'Die fünf Standardbälle sind zusammen Übung 09: gewertet wird der Schnitt aus allen fünf, ' +
+  '2,0 von 3 Punkten sind 100 %. ' +
+  'Zum Trainieren: jeden Ball so lange, bis er mehrmals hintereinander gelingt, und auf das Ziel ' +
+  'hinarbeiten, alle fünf gleich beim ersten Versuch zu treffen. ' +
+  'Nach den drei Stößen eintragen, wie viele gelungen sind.'
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -913,6 +1004,116 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'die Übung auch endlos: alle vier wieder aufsetzen und weiterspielen, um immer neue ' +
       'Höchstserien. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'standardball-1',
+    level: 'B',
+    since: 31,
+    name: 'Standardball 1',
+    description:
+      'Die Kugel liegt auf dem Fußpunkt, der Weiße einen Diamanten von der Fußbande und einen von ' +
+      'der langen Bande. Die Kugel geht gerade in die Mitteltasche gegenüber. Dreimal, ' +
+      'abwechselnd von beiden Seiten.',
+    balls: STANDARD_1,
+    paths: standardWege(STANDARD_1, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tm' },
+      { weiss: 'w2', kugel: 'o1', tasche: 'bm' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 3,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'standardball-2',
+    level: 'B',
+    since: 31,
+    name: 'Standardball 2',
+    description:
+      'Die Kugel liegt einen Diamanten vor der langen Bande, genau in der Tischmitte; der Weiße ' +
+      'zwei Diamanten vor der kurzen Bande und einen von der anderen langen. Die Kugel geht in ' +
+      'die Mitteltasche vor ihr. Dreimal, abwechselnd von beiden Seiten.',
+    balls: STANDARD_2,
+    paths: standardWege(STANDARD_2, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tm' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'bm' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 3,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'standardball-3',
+    level: 'B',
+    since: 31,
+    name: 'Standardball 3',
+    description:
+      'Die Kugel liegt eine Kugelbreite vor der kurzen Bande, in der Mitte; der Weiße zwei ' +
+      'Diamanten vor dieser Bande und einen halben von der langen. Die Kugel wird dünn in die ' +
+      'Ecke geschnitten. Dreimal, abwechselnd von beiden Seiten.',
+    balls: STANDARD_3,
+    paths: standardWege(STANDARD_3, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o1', tasche: 'bl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['thinCut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'standardball-4',
+    level: 'B',
+    since: 31,
+    name: 'Standardball 4',
+    description:
+      'Zwei Kugeln liegen je einen Diamanten von der langen und der kurzen Bande vor den Ecken; ' +
+      'der Weiße bis zu zwei Diamanten vor der anderen kurzen Bande, auf der Mitte. Erst die eine ' +
+      'Kugel in ihre Ecke, dann die andere, dann wieder die erste.',
+    balls: STANDARD_4,
+    paths: standardWege(STANDARD_4, [
+      { weiss: 'w', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w', kugel: 'o2', tasche: 'bl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 3,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'standardball-5',
+    level: 'B',
+    since: 31,
+    name: 'Standardball 5',
+    description:
+      'Die Kugel liegt einen halben Diamanten vor der kurzen Bande, in der Mitte; der Weiße einen ' +
+      'halben Diamanten von der langen Bande und eine halbe Kugelbreite von der kurzen. Die Kugel ' +
+      'geht in die Ecke an derselben kurzen Bande. Dreimal, abwechselnd auf beiden Tischseiten.',
+    balls: STANDARD_5,
+    paths: standardWege(STANDARD_5, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'tr' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
   },
 ]
 

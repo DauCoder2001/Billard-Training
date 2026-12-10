@@ -136,8 +136,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von Uebung 07: drei Kugeln an der unteren Bande, immer wieder aufgesetzt.
  * 30: "Press-Bande" kommt dazu (0.40.0), Uebung 08 von SFA-Teil 0: vier
  *    Kugeln an der Bande, je einen Diamanten vor einer Ecke.
+ * 31: Die fuenf "Standardbälle" kommen dazu (0.41.0), zusammen Uebung 09
+ *    von SFA-Teil 0.
  */
-export const SEED_VERSION = 30
+export const SEED_VERSION = 31
 
 let running: Promise<void> | null = null
 
