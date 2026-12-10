@@ -30,6 +30,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich',
       'builtin-positionsbereich-endlos',
       'builtin-grosser-positionsbereich',
+      'builtin-grosser-positionsbereich-endlos',
     ])
   })
 
@@ -476,5 +477,36 @@ describe('Großer Positionsbereich', () => {
       )
     }
     expect(s.scoring.countMax).toBe(6)
+  })
+})
+
+describe('Großer Positionsbereich – endlos', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-endlos')!
+  const gross = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich')!
+  const zuordnung = { 1: 'br', 2: 'bl', 3: 'bm' } as const
+
+  it('legt die drei Kugeln dahin, wo sie im ersten Teil vor denselben Taschen liegen', () => {
+    // Teil a: 3 vor br, 1 vor bl, 5 vor bm.
+    const inTeilA = { br: 'o3', bl: 'o1', bm: 'o5' } as const
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const k = s.balls.find((b) => b.id === `o${nr}`)!
+      const a = gross.balls.find((b) => b.id === inTeilA[id])!
+      expect([k.x, k.y], `Kugel ${nr}`).toEqual([a.x, a.y])
+      expect(k.y, `Kugel ${nr}`).toBeCloseTo(TABLE.length / 16, 9)
+    }
+    expect(s.balls.filter((b) => b.kind === 'object')).toHaveLength(3)
+  })
+
+  it('schickt jede Kugel in ihre Tasche, höchstens 9 Punkte', () => {
+    expect(s.paths).toHaveLength(3)
+    for (const [nr, id] of Object.entries(zuordnung)) {
+      const ende = s.paths.find((p) => p.ballId === `o${nr}`)!.segments[0]!.to
+      const ziel = pocketAimPoint(POCKET_BY_ID[id])
+      expect(Math.hypot(ende.x - ziel.x, ende.y - ziel.y), `Kugel ${nr}`).toBeCloseTo(
+        id === 'bm' ? TABLE.ballRadius : 0,
+        9,
+      )
+    }
+    expect(s.scoring.countMax).toBe(9)
   })
 })

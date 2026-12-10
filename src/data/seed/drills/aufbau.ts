@@ -733,7 +733,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'durch. ' +
       'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Kleinen ' +
       'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
-      '4,0 Punkte je Durchgang sind 100 %. ' +
+      '4,0 Punkte je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
   {
@@ -771,6 +771,65 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'den Tisch. Es braucht keinen genauen Punkt, sondern einen Bereich, aus dem die nächste ' +
       'Kugel in ihre Tasche geht – und den Weißen dabei nicht weiter zu bewegen als nötig. ' +
       'Drei Durchgänge á 6 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'grosser-positionsbereich-endlos',
+    level: 'B',
+    since: 29,
+    name: 'Großer Positionsbereich – endlos',
+    description:
+      'Vor den drei Taschen an der unteren langen Bande liegt je eine Kugel, einen halben ' +
+      'Diamanten von den Banden. Der Reihe nach versenken: 1 in die rechte Ecke, 2 in die ' +
+      'linke, 3 in die Mitteltasche. Sind alle drei gefallen, werden sie wieder aufgesetzt, ' +
+      'und es geht vom Weißen aus weiter – höchstens dreimal.',
+    // Ball in Hand auf dem ganzen Tisch; der Weisse steht da, wo ihn das
+    // Buch zeichnet (gemessen 84,68 / 39,87 Zoll).
+    balls: [
+      { id: 'w', kind: 'cue', x: 84.75, y: 40 },
+      { id: 'o1', kind: 'object', number: 1, ...vorTasche('br') },
+      { id: 'o2', kind: 'object', number: 2, ...vorTasche('bl') },
+      { id: 'o3', kind: 'object', number: 3, ...vorTasche('bm') },
+    ],
+    paths: (
+      [
+        [1, 'br'],
+        [2, 'bl'],
+        [3, 'bm'],
+      ] as const
+    ).map(([nr, id]) => ({
+      id: `tasche${nr}`,
+      ballId: `o${nr}`,
+      role: 'object' as const,
+      segments: [{ to: grossZiel(id) }],
+    })),
+    fields: [],
+    countMax: 9,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Von der Ecke rechts in die Ecke links ist es
+    // der ganze Tisch.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach geht es von dort weiter, ' +
+      'wo der Weiße liegen bleibt. Kugel 1 und 2 gehören in ihre Ecktasche, Kugel 3 in die ' +
+      'Mitteltasche, und zwar der Reihe nach. Sind alle drei gefallen, werden sie wieder ' +
+      'aufgesetzt, und die Aufnahme geht vom Weißen aus weiter. Nach drei Runden ist der ' +
+      'Durchgang zu Ende. Liegt der Weiße so, dass eine Kugel nicht wieder aufgesetzt werden ' +
+      'kann, ist der Durchgang ebenfalls zu Ende. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens neun je Durchgang. ' +
+      'Foul ohne Punkt: die angespielte Kugel fällt nicht in ihre Tasche, der Weiße berührt ' +
+      'eine unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte Punkte bleiben stehen; ' +
+      'nach einem Foul beginnt der nächste Durchgang neu mit allen drei Kugeln und Ball in Hand. ' +
+      'Worum es geht: der Weiße muss von einem Tischende zum anderen. Schon beim dritten Ball ' +
+      'vorausdenken – nach ihm soll der Weiße so liegen, dass Kugel 1 wieder gut geht. Dabei ' +
+      'darf er weder das Aufsetzen behindern, noch dürfen die wieder aufgesetzten Kugeln seinen ' +
+      'Weg versperren. Wer über die obere lange Bande spielt, behält die Mitteltaschen im Blick: ' +
+      'sie nehmen den Weißen leichter, als man denkt. ' +
+      'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Großen ' +
+      'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
+      '5,0 Punkte je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

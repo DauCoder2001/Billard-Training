@@ -6,6 +6,25 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.39.0 – 10.12.2026
+
+**Großer Positionsbereich – endlos, der zweite Teil von Übung 07.** Vor den
+drei Taschen an der unteren langen Bande liegt je eine Kugel, an denselben
+Stellen wie im ersten Teil. Der Reihe nach: 1 in die rechte Ecke, 2 in die
+linke, 3 in die Mitteltasche. Sind alle drei gefallen, werden sie wieder
+aufgesetzt, und es geht vom Weißen aus weiter – höchstens dreimal, also bis zu
+9 Punkte je Durchgang.
+
+**Übung 07 wird jetzt aus beiden Teilen gewertet**, wie der Kleine
+Positionsbereich: der Schnitt aller sechs Durchgänge, 5,0 Punkte sind
+100 Prozent, höchstens 7,5 und damit 150 Prozent. Bisher galt der vorläufige
+Zielwert 4,0 aus dem ersten Teil allein. SFA-Teil 0 hat damit 30 Durchgänge.
+
+Im Hinweistext des Kleinen Positionsbereichs – endlos bleibt das
+Prozentzeichen jetzt bei seiner Zahl, wie überall sonst.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 29.
+
 ## 0.38.0 – 10.12.2026
 
 **Großer Positionsbereich, Übung 07 von SFA-Teil 0.** Vor jeder der sechs

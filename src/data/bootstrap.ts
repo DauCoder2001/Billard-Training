@@ -132,8 +132,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    abraeumen in einer Aufnahme.
  * 28: "Großer Positionsbereich" kommt dazu (0.38.0), Uebung 07 von SFA-Teil 0:
  *    vor jeder Tasche eine Kugel, der Reihe nach in ihre Tasche.
+ * 29: "Großer Positionsbereich – endlos" kommt dazu (0.39.0), der zweite Teil
+ *    von Uebung 07: drei Kugeln an der unteren Bande, immer wieder aufgesetzt.
  */
-export const SEED_VERSION = 28
+export const SEED_VERSION = 29
 
 let running: Promise<void> | null = null
 
