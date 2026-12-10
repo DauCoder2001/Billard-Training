@@ -193,4 +193,17 @@ describe('Eine SFA-Uebung am Tisch zaehlen', () => {
     }
     expect(await screen.findByText('Übung 04 · Teil 2 von 2')).toBeTruthy()
   })
+
+  it('reicht den Zielwert der Uebung bis an den Tisch durch', async () => {
+    // Der Zielwert steht in der SFA-Uebung, nicht im Stoss. Kommt er beim
+    // Trainer nicht an, bleibt die Zeile stumm weg - und niemand sieht am
+    // Tisch mehr, was 100 Prozent sind.
+    zeige(<WorkoutRunPage />, {
+      pfad: `/workout/${SFA0}/run?uebung=1`,
+      muster: '/workout/:id/run',
+    })
+    const kasten = await screen.findByRole('complementary', { name: 'Zur Übung' })
+    // Uebung 01: Zielwert 3, hoechstens 4 Treffer je Durchgang.
+    expect(kasten.textContent).toContain('3,0 von 4 Treffern je Durchgang sind 100 %')
+  })
 })

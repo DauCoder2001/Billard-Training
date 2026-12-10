@@ -26,11 +26,18 @@ import {
   shotMode,
   sessionScore,
 } from '@/domain/scoring'
+import { dezimal } from '@/domain/text'
 import type { Attempt, Point, Shot } from '@/domain/types'
 
 interface TrainerViewProps {
   shot: Shot
   planned: number
+  /**
+   * Schnitt an Treffern je Durchgang, der 100 Prozent ergibt - der
+   * Zielwert einer SFA-Uebung. Fehlt bei einer einzelnen Einheit und bei
+   * eigenen Workouts: dort misst die Uebung an ihren eigenen Schwellen.
+   */
+  target?: number
   /** Zusatz in der Kopfzeile, etwa die Position im Workout. */
   subtitle?: string
   onQuit: (recorded: number) => void
@@ -48,6 +55,7 @@ interface TrainerViewProps {
 export function TrainerView({
   shot,
   planned,
+  target,
   subtitle,
   onQuit,
   onProgress,
@@ -95,6 +103,20 @@ export function TrainerView({
   // Zahl: ein Tipp je Durchgang, kein Hoch- und Runterzaehlen.
   const zaehlen = modus === 'count'
   const hoechstens = countMax(shot.scoring)
+  // Was neben dem Tisch steht. Am Tisch liegt das Tablett zwei Meter weg:
+  // wer die Regel der Uebung nachlesen will, soll dafuer nicht aus dem
+  // laufenden Durchgang herausmuessen.
+  //
+  // Das Ziel ist die Zahl, die 100 Prozent bringt. Sie kommt von oben und
+  // gehoert der SFA-Uebung, nicht dem Stoss - ohne sie bleibt die Zeile
+  // weg, statt eine erfundene Zahl zu zeigen.
+  const zielzeile =
+    target === undefined
+      ? null
+      : zaehlen
+        ? `${dezimal(target)} von ${hoechstens} Treffern je Durchgang sind 100 %`
+        : `${dezimal(target)} Punkte je Versuch sind 100 %`
+  const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)
   useEffect(() => {
     onProgress?.(results.length)
   }, [results.length, onProgress])
@@ -158,7 +180,7 @@ export function TrainerView({
         <span className="score-pill">{running.toFixed(0)} %</span>
       </header>
 
-      <div className="builder__body" style={{ gridTemplateColumns: '1fr' }}>
+      <div className={`train__body${zeigtInfo ? ' train__body--info' : ''}`}>
         <div className="builder__stage">
           <TableSvg
             ref={spaceRef}
@@ -191,6 +213,24 @@ export function TrainerView({
             )}
           </TableSvg>
         </div>
+
+        {zeigtInfo && (
+          <aside className="train__info" aria-label="Zur Übung">
+            {shot.description && (
+              <section className="train__info-block">
+                <h2>Beschreibung</h2>
+                <p>{shot.description}</p>
+              </section>
+            )}
+            {(zielzeile || shot.coachNotes) && (
+              <section className="train__info-block">
+                <h2>Ziel</h2>
+                {zielzeile && <p className="train__goal">{zielzeile}</p>}
+                {shot.coachNotes && <p>{shot.coachNotes}</p>}
+              </section>
+            )}
+          </aside>
+        )}
       </div>
 
       <div className="builder__actions">

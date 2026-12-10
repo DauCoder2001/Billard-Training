@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.32.0 – 10.12.2026
+
+**Beschreibung und Ziel stehen beim Spielen neben dem Tisch.** Bis jetzt
+zeigte die Erfassung nur den Tisch; worum es in der Übung geht und wann ein
+Versuch zählt, stand allein auf der Übungsseite — also dort, wo man während
+eines Durchgangs nicht ist. Jetzt steht rechts neben dem Tisch ein Kasten mit
+der Beschreibung und einer mit dem Ziel. Im Ziel steht bei einer SFA-Übung
+zuerst die Zahl, die 100 Prozent bringt („2,0 von 3 Treffern je Durchgang sind
+100 %"), darunter der Hinweis des Coachs mit den Regeln. Auf schmalen Geräten
+rutscht der Text unter den Tisch, statt ihn klein zu drücken. Hat eine Übung
+weder Beschreibung noch Hinweis und keinen Zielwert, bleibt der Kasten ganz
+weg und der Tisch bekommt die ganze Breite.
+
+**Innen.** Die Zahlenschreibweise mit deutschem Komma stand zweimal im Code;
+sie steht jetzt als `dezimal` in `domain/text.ts`.
+
 ## 0.31.0 – 10.12.2026
 
 **Übung 02 von SFA-Teil 0: „Geschwindigkeits-Kontrolle vom Kopffeld“.** Drei

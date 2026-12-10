@@ -17,13 +17,10 @@ import {
   sfaSessions,
 } from '@/domain/sfa'
 import type { SfaBadge, SfaExercise, SfaExerciseResult, SfaLevelNr, SfaTermin } from '@/domain/sfa'
+import { dezimal as dez } from '@/domain/text'
 import { EmptyState } from '@/ui/bits'
 
 /** Zahlen mit Komma, wie auf dem Papierbogen. */
-function dez(n: number, stellen = 1): string {
-  return n.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })
-}
-
 function nummer(nr: number): string {
   return String(nr).padStart(2, '0')
 }

@@ -12,6 +12,19 @@ export function plural(n: number, einer: string, mehrere: string): string {
 }
 
 /**
+ * Eine Zahl mit fester Zahl Nachkommastellen und deutschem Komma: "2,0".
+ *
+ * Feste Stellen, damit untereinander stehende Zahlen gleich lang sind -
+ * "3,0" und "2,5" neben "2" sieht nach zwei verschiedenen Einheiten aus.
+ */
+export function dezimal(n: number, stellen = 1): string {
+  return n.toLocaleString('de-DE', {
+    minimumFractionDigits: stellen,
+    maximumFractionDigits: stellen,
+  })
+}
+
+/**
  * Schreibweise mit ae/oe/ue/ss, wie sie bis Oktober 2026 in der Oberflaeche
  * stand. Die Migration der mitgelieferten Stoesse vergleicht damit, ob ein
  * gespeicherter Text noch der alte ist oder vom Nutzer geaendert wurde.

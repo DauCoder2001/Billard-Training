@@ -950,6 +950,69 @@ textarea {
   border-color: var(--danger);
 }
 
+/* Der Arbeitsbereich der Erfassung: der Tisch, und daneben das, was zur
+   Uebung nachzulesen ist. Ohne Text bleibt der Tisch allein und bekommt
+   die ganze Breite - eine leere Spalte waere nur ein Rand. */
+.train__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 0;
+}
+
+.train__body--info {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+}
+
+.train__info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 14px;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.train__info-block h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.train__info-block p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.train__info-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* Die Zahl, die 100 Prozent bringt, steht ueber den Regeln und traegt als
+   Einzige Gewicht: sie ist die Ansage, der Rest erklaert sie. */
+.train__goal {
+  font-weight: 700;
+}
+
+/* Quer liegt das Tablett oft unter 900 Pixeln breit. Dann rutscht der Text
+   unter den Tisch, statt ihn auf Briefmarkengroesse zu druecken. */
+@media (max-width: 900px) {
+  .train__body--info {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .train__info {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    max-height: 32vh;
+  }
+}
+
 .train__buttons {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
