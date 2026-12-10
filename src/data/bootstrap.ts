@@ -122,8 +122,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 24: "Kleiner Positionsbereich" kommt dazu (0.36.0), Uebung 06 von
  *    SFA-Teil 0: drei Kugeln vor der Fussbande, alle drei in einer
  *    Aufnahme, Reihenfolge und Taschen frei.
+ * 25: Die "Rücklauf-Wirkung" zeichnet den Rueckweg anders (0.36.1): eine
+ *    Linie vom Kontaktpunkt an die Bande statt Hin- und Rueckweg
+ *    uebereinander.
  */
-export const SEED_VERSION = 24
+export const SEED_VERSION = 25
 
 let running: Promise<void> | null = null
 

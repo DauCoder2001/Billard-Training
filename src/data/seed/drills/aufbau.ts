@@ -271,39 +271,38 @@ function reiheWeg(nr: number): BallPath {
 }
 
 /**
- * Wie weit der Rueckweg eines Weissen aus der Geraden faechert.
- *
- * Hin- und Rueckweg liegen auf derselben Linie. Gezeichnet uebereinander
- * waeren sie eine einzige Strichelung, deren Luecken der zweite Zug
- * ausfuellt; so laufen sie sichtbar auseinander.
- */
-const RUECKLAUF_FAECHER = 0.9
-
-/**
  * Wo der Weisse `nr` nach dem Zugball ankommt.
  *
  * Er kehrt am Kontaktpunkt um und laeuft die Gerade zurueck bis an die
  * untere lange Bande - beim mittleren Ball geradewegs ins Mittelloch
- * darunter. Das Ende ist um RUECKLAUF_FAECHER nach aussen versetzt.
+ * darunter.
  */
 function ruecklaufEnde(nr: number): Point {
   const g = ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL)
   const dx = g.x - MITTELLOCH_ZIEL.x
   const dy = g.y - MITTELLOCH_ZIEL.y
   const t = (R - g.y) / dy
-  const seite = nr <= 2 ? -1 : 1
-  return { x: g.x + dx * t + seite * RUECKLAUF_FAECHER, y: R }
+  return { x: g.x + dx * t, y: R }
 }
 
 /**
- * Der Weg des Weissen `nr`: hin an die Kugel, dann zurueck an die Bande.
+ * Der Weg des Weissen `nr`: eine Linie vom Kontaktpunkt an der Kugel
+ * abwaerts an die Bande, mitten durch den Weissen hindurch.
+ *
+ * Hin- und Rueckweg sind dieselbe Gerade. Beide zu zeichnen ergibt zwei
+ * Strichelungen uebereinander, deren Luecken die jeweils andere ausfuellt:
+ * eine scheinbar durchgezogene Linie, der man das Hin und Zurueck nicht
+ * ansieht. Gezeichnet wird deshalb nur die Gerade selbst, mit dem Pfeil
+ * dorthin, wo der Weisse am Ende liegt - so macht es auch die Zeichnung
+ * im Buch. Der Weg haengt an keinem Ball, er beginnt frei am Kontaktpunkt.
  */
 function ruecklaufWeg(nr: number): BallPath {
   return {
     id: `linie${nr}`,
-    ballId: `w${nr}`,
+    ballId: null,
+    from: ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL),
     role: 'cue',
-    segments: [{ to: ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL) }, { to: ruecklaufEnde(nr) }],
+    segments: [{ to: ruecklaufEnde(nr) }],
   }
 }
 

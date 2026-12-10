@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.36.1 – 10.12.2026
+
+**Der Rückweg bei der Rücklauf-Wirkung ist zu erkennen.** Hin- und Rückweg des
+Weißen sind dieselbe Gerade. Bisher waren beide gezeichnet – zwei Strichelungen
+übereinander, deren Lücken die jeweils andere ausfüllt, zu sehen war eine
+durchgezogene Linie ohne Hin und Zurück. Jetzt steht dort eine einzige
+gestrichelte Linie vom Kontaktpunkt an der Kugel abwärts an die Bande, mitten
+durch den Weißen, mit dem Pfeil dort, wo der Weiße am Ende liegt. So zeigt es
+auch die Zeichnung im Buch. Das Auffächern von 0,9 Zoll entfällt, die Linie
+endet wieder genau an der richtigen Stelle – beim mittleren Ball im Mittelloch
+unten.
+
+**Innen.** Dieser Weg hängt an keinem Ball, er beginnt frei am Kontaktpunkt;
+die Prüfung der mitgelieferten Übungen lässt solche Wege jetzt zu. Die Vorlage
+der mitgelieferten Übungen steht auf 25.
+
 ## 0.36.0 – 10.12.2026
 
 **Kleiner Positionsbereich, Übung 06 von SFA-Teil 0.** Drei Kugeln auf der

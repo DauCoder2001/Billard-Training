@@ -67,7 +67,14 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
         expect(f.label.trim().length).toBeGreaterThan(0)
       }
       for (const p of s.paths) {
-        expect(s.balls.some((b) => b.id === p.ballId), `${s.id} ${p.id}`).toBe(true)
+        // Ein Weg haengt an einem Ball - oder er beginnt frei an einem
+        // Punkt auf dem Tisch (Ruecklauf-Wirkung).
+        if (p.ballId) expect(s.balls.some((b) => b.id === p.ballId), `${s.id} ${p.id}`).toBe(true)
+        else {
+          expect(p.from, `${s.id} ${p.id}`).toBeTruthy()
+          expect(p.from!.x >= R && p.from!.x <= TABLE.length - R, `${s.id} ${p.id}`).toBe(true)
+          expect(p.from!.y >= R && p.from!.y <= TABLE.width - R, `${s.id} ${p.id}`).toBe(true)
+        }
         for (const { to } of p.segments) {
           expect(to.x >= R && to.x <= TABLE.length - R, `${s.id} ${p.id}`).toBe(true)
           expect(to.y >= R && to.y <= TABLE.width - R, `${s.id} ${p.id}`).toBe(true)
@@ -324,24 +331,33 @@ describe('Rücklauf-Wirkung', () => {
     expect(s.scoring.countMax).toBe(11)
   })
 
-  it('laesst jeden Weissen am Kontaktpunkt umkehren und zur unteren Bande zurueck', () => {
+  it('laesst jeden Weissen auf einer Linie zur unteren Bande zurueck', () => {
     for (let nr = 1; nr <= 5; nr++) {
       const weg = s.paths.find((p) => p.id === `linie${nr}`)!
       expect(weg.role, `linie${nr}`).toBe('cue')
-      expect(weg.segments, `linie${nr}`).toHaveLength(2)
-      const kehrt = weg.segments[0]!.to
-      const ende = weg.segments[1]!.to
-      // Der Hinweg endet dort, wo die Nachlauf-Uebung ihn auch enden laesst.
-      expect(kehrt, `linie${nr}`).toEqual(n.paths.find((p) => p.id === `linie${nr}`)!.segments[0]!.to)
-      // Der Rueckweg endet an der unteren Bande, hinter dem Weissen.
+      // Der Weg haengt an keinem Ball: er beginnt am Kontaktpunkt, den die
+      // Nachlauf-Uebung als Ende ihrer Ziellinie zeichnet.
+      expect(weg.ballId, `linie${nr}`).toBeNull()
+      expect(weg.from, `linie${nr}`).toEqual(
+        n.paths.find((p) => p.id === `linie${nr}`)!.segments[0]!.to,
+      )
+      expect(weg.segments, `linie${nr}`).toHaveLength(1)
+      const ende = weg.segments[0]!.to
+      // Er endet an der unteren Bande, hinter dem Weissen.
       expect(ende.y, `linie${nr}`).toBeCloseTo(TABLE.ballRadius, 9)
       expect(ende.y, `linie${nr}`).toBeLessThan(s.balls.find((b) => b.id === `w${nr}`)!.y)
+      // Und er laeuft genau durch den Weissen: Kontaktpunkt, Weisser und
+      // Ende liegen auf einer Geraden.
+      const w = s.balls.find((b) => b.id === `w${nr}`)!
+      const quer =
+        (ende.x - weg.from!.x) * (w.y - weg.from!.y) - (ende.y - weg.from!.y) * (w.x - weg.from!.x)
+      expect(Math.abs(quer), `linie${nr}`).toBeLessThan(1e-9)
     }
   })
 
   it('bringt nur die mittlere Kugel den Weissen ins Mittelloch unten', () => {
     const drin = [1, 2, 3, 4, 5].map((nr) => {
-      const ende = s.paths.find((p) => p.id === `linie${nr}`)!.segments[1]!.to
+      const ende = s.paths.find((p) => p.id === `linie${nr}`)!.segments[0]!.to
       return ende.x >= unten.jaws[0].x && ende.x <= unten.jaws[1].x
     })
     // Daher der dritte Punkt nur beim mittleren Ball: die anderen Geraden
