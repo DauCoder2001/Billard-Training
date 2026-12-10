@@ -307,6 +307,26 @@ function ruecklaufWeg(nr: number): BallPath {
   }
 }
 
+// -------------------------------------------- Kleiner Positionsbereich (06)
+
+/**
+ * Die drei Objektkugeln auf der Laengsmitte vor der Fussbande.
+ *
+ * Die erste liegt auf dem Fusspunkt, die dritte eine Kugelbreite vor der
+ * Fussbande, die zweite genau dazwischen - so sagt es die Regel, und so
+ * misst sich auch die Zeichnung: 75,06 / 85,72 / 96,38 Zoll.
+ */
+const POSITION_X = [
+  TABLE.footSpot.x,
+  (TABLE.footSpot.x + TABLE.length - 3 * R) / 2,
+  TABLE.length - 3 * R,
+]
+
+/** Objektkugel `nr` der Dreierreihe. */
+function positionKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, x: POSITION_X[nr - 1], y: TABLE.width / 2 }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -546,6 +566,48 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'erkennbar nicht zurück. Ein Foul kostet nur diesen Stoß, die Punkte der anderen bleiben ' +
       'stehen. ' +
       'Drei Durchgänge á 5 Stöße, höchstens 11 Punkte je Durchgang. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'kleiner-positionsbereich',
+    level: 'B',
+    since: 24,
+    name: 'Kleiner Positionsbereich',
+    description:
+      'Drei Kugeln auf der Längsmitte vor der Fußbande: die erste auf dem Fußpunkt, die dritte ' +
+      'eine Kugelbreite vor der Bande, die zweite genau dazwischen. Alle drei in einer Aufnahme ' +
+      'versenken – Reihenfolge und Taschen frei, angesagt. Gestoßen wird von dort, wo der Weiße ' +
+      'liegen bleibt; nur der erste Stoß kommt aus der Hand.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet: ein Beispiel, denn die
+    // Uebung beginnt mit Ball in Hand auf dem ganzen Tisch.
+    balls: [
+      { id: 'w', kind: 'cue', x: 68.5, y: 32.75 },
+      ...[1, 2, 3].map(positionKugel),
+    ],
+    // Keine Wege: Reihenfolge und Taschen waehlt der Spieler, die Zeichnung
+    // im Buch zeigt deshalb auch keine.
+    paths: [],
+    fields: [],
+    countMax: 3,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    // Kein Tempo vorgegeben. Eine Tischlaenge reicht fuer die kurzen Wege
+    // zwischen den drei Kugeln.
+    speed: 1,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch. Vor jedem Stoß Ball und Tasche ansagen; ' +
+      'die Reihenfolge ist frei, jede Tasche ist erlaubt. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens drei je Durchgang. ' +
+      'Foul ohne Punkt: die angesagte Kugel fällt nicht oder nicht in die angesagte Tasche, ' +
+      'der Weiße berührt eine unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte ' +
+      'Punkte bleiben stehen; nach einem Foul beginnt der nächste Durchgang neu mit allen drei ' +
+      'Kugeln und Ball in Hand. ' +
+      'Worum es geht: den Weißen nach jedem Stoß in einem kleinen Bereich halten, aus dem die ' +
+      'nächste Kugel sicher fällt. Dafür die Reihenfolge und die Taschen vorher festlegen – ' +
+      'nicht erst nach dem Stoß überlegen. Die Tischhälfte vor der Fußbande sollte der Weiße ' +
+      'dabei nicht verlassen müssen. ' +
+      'Drei Durchgänge á 3 Stöße, 2 von 3 Punkten je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

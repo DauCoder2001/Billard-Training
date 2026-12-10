@@ -6,6 +6,19 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.36.0 – 10.12.2026
+
+**Kleiner Positionsbereich, Übung 06 von SFA-Teil 0.** Drei Kugeln auf der
+Längsmitte vor der Fußbande: die erste auf dem Fußpunkt, die dritte eine
+Kugelbreite vor der Bande, die zweite genau dazwischen. Alle drei sollen in
+einer Aufnahme fallen – Reihenfolge und Taschen wählt der Spieler selbst und
+sagt sie vorher an. Deshalb zeigt die Übung keine Laufwege: es gibt nicht den
+einen richtigen. Der Weiße liegt da, wo ihn das Buch zeichnet; gestartet wird
+mit Ball in Hand auf dem ganzen Tisch. Drei Durchgänge à 3 Stöße, 2 von 3
+Punkten je Durchgang sind 100 Prozent.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 24.
+
 ## 0.35.0 – 10.12.2026
 
 **Rücklauf-Wirkung, Übung 05 von SFA-Teil 0.** Derselbe Aufbau wie Übung 04 –

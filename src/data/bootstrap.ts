@@ -119,8 +119,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 23: "Rücklauf-Wirkung" kommt dazu (0.35.0), Uebung 05 von SFA-Teil 0:
  *    derselbe Aufbau wie Uebung 04, diesmal mit Zugball - der Weisse
  *    laeuft zurueck an die untere Bande.
+ * 24: "Kleiner Positionsbereich" kommt dazu (0.36.0), Uebung 06 von
+ *    SFA-Teil 0: drei Kugeln vor der Fussbande, alle drei in einer
+ *    Aufnahme, Reihenfolge und Taschen frei.
  */
-export const SEED_VERSION = 23
+export const SEED_VERSION = 24
 
 let running: Promise<void> | null = null
 

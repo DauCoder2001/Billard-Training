@@ -27,6 +27,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
+      'builtin-kleiner-positionsbereich',
     ])
   })
 
@@ -346,5 +347,36 @@ describe('Rücklauf-Wirkung', () => {
     // Daher der dritte Punkt nur beim mittleren Ball: die anderen Geraden
     // treffen die Bande, nicht die Tasche.
     expect(drin).toEqual([false, false, true, false, false])
+  })
+})
+
+describe('Kleiner Positionsbereich', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich')!
+
+  it('legt die drei Kugeln so, wie es die Regel beschreibt', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object').sort((a, b) => a.x - b.x)
+    expect(kugeln).toHaveLength(3)
+    // Alle auf der Laengsmitte.
+    for (const k of kugeln) expect(k.y).toBeCloseTo(TABLE.width / 2, 9)
+    // Die erste auf dem Fusspunkt.
+    expect(kugeln[0]!.x).toBeCloseTo(TABLE.footSpot.x, 9)
+    // Die dritte eine Kugelbreite vor der Fussbande.
+    expect(TABLE.length - kugeln[2]!.x).toBeCloseTo(TABLE.ballDiameter + TABLE.ballRadius, 9)
+    // Die zweite genau dazwischen.
+    expect(kugeln[1]!.x - kugeln[0]!.x).toBeCloseTo(kugeln[2]!.x - kugeln[1]!.x, 9)
+  })
+
+  it('zeichnet keine Wege, weil Reihenfolge und Taschen frei sind', () => {
+    expect(s.paths).toEqual([])
+    expect(s.fields).toEqual([])
+    expect(s.target.pocketId).toBeNull()
+    expect(s.attributes.shotType).toBe('position')
+    expect(s.scoring.countMax).toBe(3)
+  })
+
+  it('laesst sich trotzdem werten und stoert nicht', () => {
+    // Ohne Weg koennte die Pruefung meckern - sie tut es nicht, und die
+    // Uebung bleibt wertbar, weil Objektkugeln da sind.
+    expect(feasibilityHints(s)).toEqual([])
   })
 })

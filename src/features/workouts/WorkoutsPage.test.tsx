@@ -56,7 +56,7 @@ describe('Die Seite Workouts', () => {
       expect(within(abschnitt).queryByRole('button', { name: 'Bearbeiten' })).toBeNull()
       expect(within(abschnitt).queryByRole('button', { name: 'Löschen' })).toBeNull()
     }
-    // SFA-Teil 0 hat seine ersten fuenf Uebungen, die anderen sind noch leer.
+    // SFA-Teil 0 hat seine ersten sechs Uebungen, die anderen sind noch leer.
     const gesperrt = (abschnitt: HTMLElement) =>
       within(abschnitt)
         .getAllByRole('button', { name: 'Starten' })
@@ -72,8 +72,9 @@ describe('Die Seite Workouts', () => {
     expect(within(sfa).getByText('Übung 04 · Nachlauf-Wirkung')).toBeTruthy()
     // Die Liste zeigt hoechstens vier Uebungen, dann drei Punkte.
     expect(within(sfa).queryByText('Übung 05 · Rücklauf-Wirkung')).toBeNull()
+    expect(within(sfa).queryByText('Übung 06 · Kleiner Positionsbereich')).toBeNull()
     expect(within(sfa).getByText('…')).toBeTruthy()
-    expect(within(sfa).getByText('5 von 10 Übungen · 18 Durchgänge')).toBeTruthy()
+    expect(within(sfa).getByText('6 von 10 Übungen · 21 Durchgänge')).toBeTruthy()
   })
 
   it('zeigt eigene Workouts mit Bearbeiten und Loeschen, Absaetzen und fehlenden Uebungen', async () => {
