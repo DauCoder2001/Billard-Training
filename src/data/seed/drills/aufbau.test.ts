@@ -26,6 +26,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-kopffeld',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
+      'builtin-ruecklauf-wirkung',
     ])
   })
 
@@ -305,5 +306,45 @@ describe('Nachlauf-Wirkung', () => {
         expect(quer, `${a.id} an ${andere.id}`).toBeGreaterThan(D)
       }
     }
+  })
+})
+
+describe('Rücklauf-Wirkung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-ruecklauf-wirkung')!
+  const n = layouts.find((x) => x.id === 'builtin-nachlauf-wirkung')!
+  const unten = POCKET_BY_ID.bm
+
+  it('steht genauso auf dem Tisch wie die Nachlauf-Wirkung', () => {
+    // Das Buch sagt es ausdruecklich: derselbe Aufbau, nur anderer Effet.
+    expect(s.balls).toEqual(n.balls)
+    expect(s.paths.filter((p) => p.role === 'object')).toEqual(
+      n.paths.filter((p) => p.role === 'object'),
+    )
+    expect(s.scoring.countMax).toBe(11)
+  })
+
+  it('laesst jeden Weissen am Kontaktpunkt umkehren und zur unteren Bande zurueck', () => {
+    for (let nr = 1; nr <= 5; nr++) {
+      const weg = s.paths.find((p) => p.id === `linie${nr}`)!
+      expect(weg.role, `linie${nr}`).toBe('cue')
+      expect(weg.segments, `linie${nr}`).toHaveLength(2)
+      const kehrt = weg.segments[0]!.to
+      const ende = weg.segments[1]!.to
+      // Der Hinweg endet dort, wo die Nachlauf-Uebung ihn auch enden laesst.
+      expect(kehrt, `linie${nr}`).toEqual(n.paths.find((p) => p.id === `linie${nr}`)!.segments[0]!.to)
+      // Der Rueckweg endet an der unteren Bande, hinter dem Weissen.
+      expect(ende.y, `linie${nr}`).toBeCloseTo(TABLE.ballRadius, 9)
+      expect(ende.y, `linie${nr}`).toBeLessThan(s.balls.find((b) => b.id === `w${nr}`)!.y)
+    }
+  })
+
+  it('bringt nur die mittlere Kugel den Weissen ins Mittelloch unten', () => {
+    const drin = [1, 2, 3, 4, 5].map((nr) => {
+      const ende = s.paths.find((p) => p.id === `linie${nr}`)!.segments[1]!.to
+      return ende.x >= unten.jaws[0].x && ende.x <= unten.jaws[1].x
+    })
+    // Daher der dritte Punkt nur beim mittleren Ball: die anderen Geraden
+    // treffen die Bande, nicht die Tasche.
+    expect(drin).toEqual([false, false, true, false, false])
   })
 })

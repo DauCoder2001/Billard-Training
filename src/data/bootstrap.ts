@@ -116,8 +116,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 22: "Nachlauf-Wirkung" kommt dazu (0.34.0), Uebung 04 von SFA-Teil 0:
  *    fuenf Kugeln quer vor dem Mittelloch, je ein Weisser auf der
  *    Geraden dahinter, beide Kugeln sollen in dieselbe Tasche fallen.
+ * 23: "Rücklauf-Wirkung" kommt dazu (0.35.0), Uebung 05 von SFA-Teil 0:
+ *    derselbe Aufbau wie Uebung 04, diesmal mit Zugball - der Weisse
+ *    laeuft zurueck an die untere Bande.
  */
-export const SEED_VERSION = 22
+export const SEED_VERSION = 23
 
 let running: Promise<void> | null = null
 

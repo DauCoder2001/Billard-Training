@@ -191,7 +191,7 @@ function winkelZiellinie(nr: number): BallPath {
   }
 }
 
-// --------------------------------------------------------- Nachlauf-Wirkung
+// --------------------------- Die Reihe vor dem Mittelloch (Uebung 04 und 05)
 
 /** Die Mitteltasche oben: dort sollen beide Kugeln hineinfallen. */
 const MITTELLOCH = POCKET_BY_ID.tm
@@ -217,24 +217,24 @@ const MITTELLOCH_PFEIL: Point = {
  * Die dritte liegt auf dem Mittelpunkt des Tisches, dazwischen passt je
  * eine Kugel - die Mitten stehen also zwei Kugelbreiten auseinander.
  */
-const NACHLAUF_X = [-2, -1, 0, 1, 2].map((i) => TABLE.length / 2 + i * 2 * TABLE.ballDiameter)
+const REIHE_X = [-2, -1, 0, 1, 2].map((i) => TABLE.length / 2 + i * 2 * TABLE.ballDiameter)
 
 /** Mittelpunkt der Objektkugel `nr`. */
-function nachlaufOrt(nr: number): Point {
-  return { x: NACHLAUF_X[nr - 1], y: TABLE.width / 2 }
+function reiheOrt(nr: number): Point {
+  return { x: REIHE_X[nr - 1], y: TABLE.width / 2 }
 }
 
 /** Objektkugel `nr` der Reihe. */
-function nachlaufKugel(nr: number): Ball {
-  return { id: `o${nr}`, kind: 'object', number: nr, ...nachlaufOrt(nr) }
+function reiheKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, ...reiheOrt(nr) }
 }
 
 /** Die Luecke zwischen Kugel `nr` und `nr + 1`, als Geisterball gezeichnet. */
-function nachlaufLuecke(nr: number): Ball {
+function reiheLuecke(nr: number): Ball {
   return {
     id: `l${nr}`,
     kind: 'ghost',
-    x: (NACHLAUF_X[nr - 1] + NACHLAUF_X[nr]) / 2,
+    x: (REIHE_X[nr - 1] + REIHE_X[nr]) / 2,
     y: TABLE.width / 2,
   }
 }
@@ -247,8 +247,8 @@ function nachlaufLuecke(nr: number): Ball {
  * zeigen, dass der Platz frei waehlbar ist; hier stehen alle auf dem
  * kuerzesten erlaubten Abstand, einem Diamanten.
  */
-function nachlaufWeisser(nr: number): Ball {
-  const k = nachlaufOrt(nr)
+function reiheWeisser(nr: number): Ball {
+  const k = reiheOrt(nr)
   const dx = k.x - MITTELLOCH_ZIEL.x
   const dy = k.y - MITTELLOCH_ZIEL.y
   const len = Math.hypot(dx, dy)
@@ -256,18 +256,55 @@ function nachlaufWeisser(nr: number): Ball {
 }
 
 /** Die Ziellinie vom Weissen `nr` bis an seine Kugel. */
-function nachlaufZiellinie(nr: number): BallPath {
+function reiheZiellinie(nr: number): BallPath {
   return {
     id: `linie${nr}`,
     ballId: `w${nr}`,
     role: 'cue',
-    segments: [{ to: ghostBall(nachlaufOrt(nr), MITTELLOCH_ZIEL) }],
+    segments: [{ to: ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL) }],
   }
 }
 
 /** Der Weg der Kugel `nr` ins Mittelloch. */
-function nachlaufWeg(nr: number): BallPath {
+function reiheWeg(nr: number): BallPath {
   return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: MITTELLOCH_PFEIL }] }
+}
+
+/**
+ * Wie weit der Rueckweg eines Weissen aus der Geraden faechert.
+ *
+ * Hin- und Rueckweg liegen auf derselben Linie. Gezeichnet uebereinander
+ * waeren sie eine einzige Strichelung, deren Luecken der zweite Zug
+ * ausfuellt; so laufen sie sichtbar auseinander.
+ */
+const RUECKLAUF_FAECHER = 0.9
+
+/**
+ * Wo der Weisse `nr` nach dem Zugball ankommt.
+ *
+ * Er kehrt am Kontaktpunkt um und laeuft die Gerade zurueck bis an die
+ * untere lange Bande - beim mittleren Ball geradewegs ins Mittelloch
+ * darunter. Das Ende ist um RUECKLAUF_FAECHER nach aussen versetzt.
+ */
+function ruecklaufEnde(nr: number): Point {
+  const g = ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL)
+  const dx = g.x - MITTELLOCH_ZIEL.x
+  const dy = g.y - MITTELLOCH_ZIEL.y
+  const t = (R - g.y) / dy
+  const seite = nr <= 2 ? -1 : 1
+  return { x: g.x + dx * t + seite * RUECKLAUF_FAECHER, y: R }
+}
+
+/**
+ * Der Weg des Weissen `nr`: hin an die Kugel, dann zurueck an die Bande.
+ */
+function ruecklaufWeg(nr: number): BallPath {
+  return {
+    id: `linie${nr}`,
+    ballId: `w${nr}`,
+    role: 'cue',
+    segments: [{ to: ghostBall(reiheOrt(nr), MITTELLOCH_ZIEL) }, { to: ruecklaufEnde(nr) }],
+  }
 }
 
 export const AUFBAUTEN: LayoutSpec[] = [
@@ -434,14 +471,14 @@ export const AUFBAUTEN: LayoutSpec[] = [
     // Mittelloch. Die Geisterbaelle zwischen den Kugeln zeigen die Luecke,
     // so wie die Zeichnung der Uebung sie zeichnet.
     balls: [
-      ...[1, 2, 3, 4, 5].map(nachlaufWeisser),
-      ...[1, 2, 3, 4, 5].map(nachlaufKugel),
-      ...[1, 2, 3, 4].map(nachlaufLuecke),
+      ...[1, 2, 3, 4, 5].map(reiheWeisser),
+      ...[1, 2, 3, 4, 5].map(reiheKugel),
+      ...[1, 2, 3, 4].map(reiheLuecke),
     ],
     // Je Paar eine Gerade: gestrichelt vom Weissen bis an die Kugel, von
     // dort weiter ins Mittelloch. Der Weisse laeuft hinterher - das steht
     // im Hinweis, gezeichnet waere es dieselbe Linie zweimal.
-    paths: [...[1, 2, 3, 4, 5].map(nachlaufZiellinie), ...[1, 2, 3, 4, 5].map(nachlaufWeg)],
+    paths: [...[1, 2, 3, 4, 5].map(reiheZiellinie), ...[1, 2, 3, 4, 5].map(reiheWeg)],
     fields: [],
     countMax: 15,
     skills: ['follow'],
@@ -464,6 +501,51 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nach. Ein Foul kostet nur diesen Stoß, die Punkte der anderen bleiben stehen. ' +
       'Gerade stoßen und oberhalb der Mitte treffen, ohne Effet zur Seite. ' +
       'Drei Durchgänge á 5 Stöße, höchstens 15 Punkte je Durchgang. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'ruecklauf-wirkung',
+    level: 'B',
+    since: 23,
+    name: 'Rücklauf-Wirkung',
+    description:
+      'Derselbe Aufbau wie bei der Nachlauf-Wirkung: fünf Kugeln quer vor dem Mittelloch, der ' +
+      'Weiße frei auf der Geraden dahinter. Diesmal mit Zugball – die Kugel fällt ins Mittelloch, ' +
+      'der Weiße läuft gegen seine Stoßrichtung zurück an die lange Bande. Beim mittleren Ball ' +
+      'kann er dabei ins gegenüberliegende Mittelloch fallen.',
+    // Baelle und Ziellinien wie bei der Nachlauf-Wirkung. Neu ist der zweite
+    // Abschnitt jedes Weissen: vom Kontaktpunkt zurueck an die untere Bande.
+    balls: [
+      ...[1, 2, 3, 4, 5].map(reiheWeisser),
+      ...[1, 2, 3, 4, 5].map(reiheKugel),
+      ...[1, 2, 3, 4].map(reiheLuecke),
+    ],
+    paths: [...[1, 2, 3, 4, 5].map(ruecklaufWeg), ...[1, 2, 3, 4, 5].map(reiheWeg)],
+    fields: [],
+    // Vier äußere Kugeln bringen hoechstens 2 Punkte, die mittlere 3.
+    countMax: 11,
+    skills: ['draw'],
+    shotType: 'cut',
+    difficulty: 5,
+    // Wie bei der Nachlauf-Wirkung nennt das Buch kein Tempo. Zwei
+    // Tischlaengen: der Weisse muss nach dem Treffer die 25 Zoll bis zur
+    // unteren Bande zuruecklaufen, und das gegen seine Stossrichtung.
+    speed: 2,
+    coachNotes:
+      'Der Weiße steht vor jedem Versuch frei auf der Geraden durch seine Kugel zur ' +
+      'gegenüberliegenden Mitteltasche, mindestens einen Diamanten von der Kugel entfernt. ' +
+      'Die fünf Kugeln dürfen in beliebiger Reihenfolge gespielt werden. ' +
+      'Getroffen wird deutlich unterhalb der Mitte, gerade und ohne Effet zur Seite. ' +
+      'Je Stoß gibt es bei den vier äußeren Kugeln bis zu zwei Punkte: einen, wenn die Kugel auf ' +
+      'direktem Weg im Mittelloch liegt und der Weiße erkennbar zurückläuft; zwei, wenn er dabei ' +
+      'die hintere lange Bande erreicht. Bei der mittleren Kugel gibt es einen dritten Punkt, ' +
+      'wenn der Weiße danach ins gegenüberliegende Mittelloch fällt – hier ist das kein Foul, ' +
+      'sondern der Bonus. ' +
+      'Foul ohne Punkt: die Kugel fällt nicht auf direktem Weg ins Mittelloch, der Weiße berührt ' +
+      'eine unbeteiligte Kugel oder fällt in eine andere Tasche, oder er läuft nach dem Treffer ' +
+      'erkennbar nicht zurück. Ein Foul kostet nur diesen Stoß, die Punkte der anderen bleiben ' +
+      'stehen. ' +
+      'Drei Durchgänge á 5 Stöße, höchstens 11 Punkte je Durchgang. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

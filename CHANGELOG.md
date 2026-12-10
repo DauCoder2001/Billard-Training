@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.35.0 – 10.12.2026
+
+**Rücklauf-Wirkung, Übung 05 von SFA-Teil 0.** Derselbe Aufbau wie Übung 04 –
+fünf Kugeln quer vor dem oberen Mittelloch, zu jeder ein Weißer auf der
+Geraden dahinter –, diesmal mit Zugball: die Kugel fällt ins Mittelloch, der
+Weiße läuft gegen seine Stoßrichtung zurück an die untere Bande. Der Rückweg
+ist gezeichnet; er fächert ein kleines Stück neben dem Hinweg auf, sonst
+lägen beide übereinander. Bei den vier äußeren Kugeln gibt es bis zu zwei
+Punkte, bei der mittleren drei – nur deren Gerade endet unten in der
+Mitteltasche, die anderen treffen die Bande. Drei Durchgänge à 5 Stöße,
+7 von 11 Punkten je Durchgang sind 100 Prozent.
+
+**Innen.** Die Vorlage der mitgelieferten Übungen steht auf 23. Die Bausteine
+der Reihe vor dem Mittelloch heißen jetzt neutral `reihe…`, weil beide
+Übungen sie benutzen.
+
 ## 0.34.1 – 10.12.2026
 
 **Beim Zählen heißt die Zahl jetzt „Punkte", nicht „Treffer".** Bei den
