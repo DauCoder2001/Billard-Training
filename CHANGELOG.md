@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.45.0 – 11.12.2026
+
+- Neue Übung „Geschwindigkeits-Kontrolle in Viertel-Schritten“ (Stufe B): Vier Kugeln liegen auf den vier Bahnen zwischen den Längs-Diamanten und laufen gerade an die Kopfbande und zurück in ihr Feld – Speed 1, 1,25, 1,5 und 1,75. Jedes Feld lässt zwei Diamanten Spiel in der Länge, aber nur einen in der Breite: Tempo und Geradlinigkeit werden zugleich geprüft.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 34.
+
 ## 0.44.0 – 11.12.2026
 
 - Übungen, die dasselbe Bild in Stufen zeigen, stehen in der Liste auf einer Karte: Schnittball (10°, 15°, 20°, 30°), Nachlauf (20 cm, 50 cm, mittel), Rückzieher (30 cm, 55 cm), Mitteltasche (aus der Entfernung, gerade, im Schnitt) und Stop-Shot (nah, kurz, mittel). Die Stufe wählst du mit den Knöpfen unter dem Bild. Jede Stufe bleibt eine eigene Übung mit eigener Wertung und eigenem Verlauf.

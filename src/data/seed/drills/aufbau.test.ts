@@ -24,6 +24,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
     expect(layouts.map((s) => s.id)).toEqual([
       'builtin-tempo-vier-felder',
       'builtin-tempo-kopffeld',
+      'builtin-tempo-viertel',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -518,6 +519,39 @@ describe('Großer Positionsbereich – endlos', () => {
       )
     }
     expect(s.scoring.countMax).toBe(9)
+  })
+})
+
+describe('Geschwindigkeits-Kontrolle in Viertel-Schritten', () => {
+  const s = layouts.find((x) => x.id === 'builtin-tempo-viertel')!
+  const DIA = TABLE.length / 8
+
+  it('legt jede Kugel mittig auf ihre Bahn, einen Diamanten vor der Fussbande', () => {
+    expect(s.balls.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, 7 * DIA, 0.5 * DIA],
+      [2, 7 * DIA, 1.5 * DIA],
+      [3, 7 * DIA, 2.5 * DIA],
+      [4, 7 * DIA, 3.5 * DIA],
+    ])
+    expect(s.scoring.countMax).toBe(4)
+  })
+
+  it('legt das Feld jeder Kugel auf ihre Bahn, dorthin, wohin ihr Tempo reicht', () => {
+    const speeds = [1, 1.25, 1.5, 1.75]
+    s.balls.forEach((k, i) => {
+      const f = s.fields![i]!
+      // Eine Bahn breit: das Feld liegt genau zwischen zwei Diamant-Linien.
+      expect([f.y, f.h]).toEqual([i * DIA, DIA])
+      expect(k.y > f.y && k.y < f.y + f.h).toBe(true)
+      // Der Weg an die Kopfbande und zurueck: k.x hin, x zurueck. Das Tempo
+      // in Tischlaengen faellt in die Laenge des Feldes.
+      const lauf = speeds[i]! * TABLE.length
+      expect(lauf).toBeGreaterThanOrEqual(k.x + f.x)
+      expect(lauf).toBeLessThanOrEqual(k.x + f.x + f.w)
+      // Der Weg endet im Feld.
+      const ende = s.paths[i]!.segments.at(-1)!.to
+      expect(ende.x > f.x && ende.x < f.x + f.w && ende.y > f.y && ende.y < f.y + f.h).toBe(true)
+    })
   })
 })
 

@@ -142,8 +142,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    fuenf Kugeln und die Acht, angesagt, die Acht zuletzt.
  * 33: Das Feld der "Winkel-Bälle" heisst "Ball in Hand" statt "Weißer frei"
  *    und traegt die Schrift unter dem Weissen statt darueber (0.42.1).
+ * 34: "Geschwindigkeits-Kontrolle in Viertel-Schritten" kommt dazu (0.45.0):
+ *    vier Kugeln laengs auf vier Bahnen, Speed 1 bis 1,75.
  */
-export const SEED_VERSION = 33
+export const SEED_VERSION = 34
 
 let running: Promise<void> | null = null
 

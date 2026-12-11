@@ -115,6 +115,31 @@ function kopffeldWeg(nr: number, punkte: [number, number][]): BallPath {
   }
 }
 
+// ------------------------------- Geschwindigkeits-Kontrolle in Viertel-Schritten
+
+/** Mitte der Bahn `nr` zwischen zwei Laengs-Diamanten-Linien, 1 = unten. */
+function bahnY(nr: number): number {
+  return (nr - 0.5) * DIA
+}
+
+/** Kugel `nr` auf ihrer Bahn, einen Diamanten vor der Fussbande. */
+function bahnKugel(nr: number): Ball {
+  return { id: `k${nr}`, kind: 'object', number: nr, x: 7 * DIA, y: bahnY(nr) }
+}
+
+/**
+ * Weg der Kugel `nr`: an die Kopfbande und zurueck bis in die Mitte ihres
+ * Feldes. Hin- und Rueckweg laufen knapp auseinander, sonst laegen sie
+ * uebereinander.
+ */
+function bahnWeg(nr: number, endeX: number): BallPath {
+  const y = bahnY(nr)
+  return laufweg(nr, [
+    [KOPFBANDE, y - 0.6],
+    [endeX, y - 1.2],
+  ])
+}
+
 // --------------------------------------------------------- Winkel-Baelle
 
 /**
@@ -638,6 +663,43 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Die Toleranz in der Länge ist groß, die in der Richtung nur zwei Kugelbreiten: gerade stoßen, ' +
       'ohne jedes Effet. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je gelungenem Stoß.',
+  },
+  {
+    slug: 'tempo-viertel',
+    level: 'B',
+    since: 34,
+    name: 'Geschwindigkeits-Kontrolle in Viertel-Schritten',
+    description:
+      'Vier Kugeln liegen auf den vier Bahnen zwischen den Längs-Diamanten, einen Diamanten vor ' +
+      'der Fußbande. Jede läuft gerade an die Kopfbande und zurück in ihr Feld: Speed 1, 1,25, ' +
+      '1,5 und 1,75 – Tempo und Geradlinigkeit zugleich.',
+    // Gemessen am Bild der Uebung: die Kugeln liegen auf 7 Diamanten, je in
+    // der Mitte einer Bahn. Die Felder sind zwei Diamanten lang und eine
+    // Bahn breit; nur Speed 1 endet an der Kopfbande und ist einen Diamanten
+    // lang. Kugel 1 liegt unten, Kugel 4 oben.
+    balls: [1, 2, 3, 4].map(bahnKugel),
+    paths: [bahnWeg(1, DIA / 2), bahnWeg(2, 2 * DIA), bahnWeg(3, 4 * DIA), bahnWeg(4, 6 * DIA)],
+    fields: [
+      { id: 'f1', x: 0, y: 0, w: DIA, h: DIA, label: 'Speed 1' },
+      { id: 'f2', x: DIA, y: DIA, w: 2 * DIA, h: DIA, label: 'Speed 1,25' },
+      { id: 'f3', x: 3 * DIA, y: 2 * DIA, w: 2 * DIA, h: DIA, label: 'Speed 1,5' },
+      { id: 'f4', x: 5 * DIA, y: 3 * DIA, w: 2 * DIA, h: DIA, label: 'Speed 1,75' },
+    ],
+    countMax: 4,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    speed: 1.5,
+    coachNotes:
+      'Kugel 1 bis 4 der Reihe nach direkt anspielen, ein klein wenig über der Mitte und ohne ' +
+      'Effet, gerade an die Kopfbande. Kugel 1 läuft eine Tischlänge, Kugel 2 etwa 1,25, Kugel 3 ' +
+      '1,5 und Kugel 4 1,75 Tischlängen. ' +
+      'Spiel hat jede Kugel zwei Diamanten in der Länge, aber nur einen in der Breite: ungewolltes ' +
+      'Effet trägt sie aus ihrer Bahn. So zeigt sich schnell, ob Tempo und Geradlinigkeit zugleich ' +
+      'stimmen. ' +
+      'Foul ohne Punkt: eine andere Kugel oder eine lange Bande berührt, Kugel gefallen oder ihre ' +
+      'Mitte außerhalb des Feldes. Gespielte Kugeln bleiben liegen. ' +
+      'Nach dem Durchgang die Punkte eintragen: einer je Kugel, die sauber in ihrem Feld liegt.',
   },
   {
     slug: 'winkel-baelle',
