@@ -164,6 +164,7 @@ function sanitizeFields(raw: unknown): TargetField[] | undefined {
       w,
       h,
       label: str(f.label, 40),
+      ...(f.labelAtRail === true ? { labelAtRail: true } : {}),
     }
   })
   return felder.length > 0 ? felder : undefined

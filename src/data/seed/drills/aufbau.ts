@@ -144,7 +144,9 @@ const WINKEL_FELD: TargetField = {
   y: 0,
   w: DIA,
   h: DIA,
-  label: 'Weißer frei',
+  label: 'Ball in Hand',
+  // Unter dem Weissen, damit die Ziellinien nicht durch die Schrift laufen.
+  labelAtRail: true,
 }
 
 /**

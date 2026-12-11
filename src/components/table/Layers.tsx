@@ -194,7 +194,9 @@ export function FieldLayer({ fields, selectedId, onFieldPointerDown }: FieldLaye
         const oben = flipY(f.y + f.h)
         const mitteX = f.x + f.w / 2
         const mitteY = f.y + f.h / 2
-        const nachInnen = mitteY > TABLE.width / 2 ? -1 : 1
+        // Die Beschriftung sitzt an der Innenseite des Feldes, auf Wunsch
+        // an der Bandenseite.
+        const nachInnen = (mitteY > TABLE.width / 2 ? -1 : 1) * (f.labelAtRail ? -1 : 1)
         const ty =
           f.h >= 5 ? flipY(mitteY + nachInnen * (f.h / 2 - 1.9)) : flipY(mitteY)
         const selected = f.id === selectedId
@@ -295,9 +297,10 @@ export function PathLayer({ paths, balls, selectedPathId, onPathPointerDown }: P
             viewBox="0 0 10 10"
             refX="8"
             refY="5"
-            // Der Laufweg ist duenner; seine Spitze waere sonst kaum zu sehen.
-            markerWidth={role === 'route' ? 6 : 4}
-            markerHeight={role === 'route' ? 6 : 4}
+            // Die Linien sind duenn; die Spitze waechst mit ihnen und waere
+            // sonst kaum zu sehen.
+            markerWidth={6}
+            markerHeight={6}
             orient="auto-start-reverse"
           >
             <path d="M 0 1 L 9 5 L 0 9 z" fill={style.stroke} />
@@ -329,7 +332,7 @@ export function PathLayer({ paths, balls, selectedPathId, onPathPointerDown }: P
               d={pathD(start, path)}
               fill="none"
               stroke={style.stroke}
-              strokeWidth={(style.width ?? 0.45) + (selected ? 0.17 : 0)}
+              strokeWidth={(style.width ?? 0.2) + (selected ? 0.17 : 0)}
               strokeDasharray={style.dash}
               strokeLinecap="round"
               strokeLinejoin="round"

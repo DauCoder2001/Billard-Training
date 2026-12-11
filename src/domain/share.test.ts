@@ -369,4 +369,17 @@ describe('Zielfelder, mehrere Weisse und Laufwege beim Teilen', () => {
     expect(kopie.fields?.[0].id).not.toBe('f')
     expect(kopie.fields?.[0].label).toBe('A')
   })
+
+  it('behaelt die Beschriftung an der Bande, ohne sie zu erfinden', () => {
+    const s = {
+      ...createShot(),
+      fields: [{ id: 'f', x: 0, y: 0, w: 25, h: 12.5, label: 'A', labelAtRail: true }],
+    }
+    expect(decodeShot(encodeShot(s)).fields?.[0].labelAtRail).toBe(true)
+    expect(mirrorShot(s, 'horizontal').fields?.[0].labelAtRail).toBe(true)
+    const fremd = decodeShot(
+      payloadOf({ v: 1, shot: { fields: [{ x: 0, y: 0, w: 5, h: 5, labelAtRail: 'ja' }] } }),
+    )
+    expect('labelAtRail' in fremd.fields![0]).toBe(false)
+  })
 })

@@ -213,6 +213,9 @@ describe('Winkel-Bälle', () => {
     expect([f.x, f.y, f.w, f.h]).toEqual([TABLE.headString, 0, 12.5, 12.5])
     expect(w.x >= f.x && w.x <= f.x + f.w).toBe(true)
     expect(w.y >= f.y && w.y <= f.y + f.h).toBe(true)
+    // Die Schrift steht unter dem Weissen, nicht in den Ziellinien.
+    expect(f.label).toBe('Ball in Hand')
+    expect(f.labelAtRail).toBe(true)
   })
 
   it('schickt jede Kugel in dieselbe Ecktasche oben links', () => {

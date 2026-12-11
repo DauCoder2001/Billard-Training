@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.42.1 – 11.12.2026
+
+- Die Linien auf dem Tisch – Wege der Kugeln und Ziellinien des Weißen – sind deutlich dünner (0,2 statt 0,45). Die Pfeilspitzen sind etwas größer, damit die Laufrichtung gut zu sehen bleibt.
+- Winkel-Bälle: Das Feld für den Weißen heißt jetzt „Ball in Hand“ statt „Weißer frei“. Die Schrift steht unter dem Weißen, die Ziellinien laufen nicht mehr durch sie hindurch.
+
+**Innen.** Zielfelder können ihre Beschriftung an der Bandenseite tragen (`labelAtRail`), auch beim Teilen. Vorlagen-Nummer 33.
+
 ## 0.42.0 – 10.12.2026
 
 **8-Ball-Situation, Übung 10 von SFA-Teil 0.** Eine typische Lage kurz vor

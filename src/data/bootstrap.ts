@@ -140,8 +140,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von SFA-Teil 0.
  * 32: "8-Ball-Situation" kommt dazu (0.42.0), Uebung 10 von SFA-Teil 0:
  *    fuenf Kugeln und die Acht, angesagt, die Acht zuletzt.
+ * 33: Das Feld der "Winkel-Bälle" heisst "Ball in Hand" statt "Weißer frei"
+ *    und traegt die Schrift unter dem Weissen statt darueber (0.42.1).
  */
-export const SEED_VERSION = 32
+export const SEED_VERSION = 33
 
 let running: Promise<void> | null = null
 

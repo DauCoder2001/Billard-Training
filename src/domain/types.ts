@@ -58,6 +58,11 @@ export interface TargetField {
   h: number
   /** Beschriftung im Feld, etwa "Speed 1". Darf leer sein. */
   label: string
+  /**
+   * Beschriftung an der Bandenseite des Feldes statt an der Innenseite -
+   * fuer Felder, in denen eine Kugel liegt, deren Wege zur Tischmitte laufen.
+   */
+  labelAtRail?: boolean
 }
 
 // --------------------------------------------------------------- Taschen ---
