@@ -7,9 +7,12 @@ import { seedShots } from '@/data/seed/drills'
  *
  *  "Kombination aus zwei Baellen" steht nicht mehr hier: seit 0.30.0 heisst
  *  die Uebung "Kombination aus zwei Kugeln". Eine unberuehrte alte Fassung
- *  ersetzt die Einspielung mit SEED_VERSION 19 ohnehin ganz. */
+ *  ersetzt die Einspielung mit SEED_VERSION 19 ohnehin ganz.
+ *
+ *  "Rueckzieher kurz" ist mit 0.44.0 aus der Sammlung gegangen, ein Doppel
+ *  von "Rückzieher 55 cm". Die unberuehrte Vorlage raeumt migrateRetired
+ *  weg, ein neuer Name fuer sie ist nicht mehr zu finden. */
 const ALTE_NAMEN = [
-  'Rueckzieher kurz',
   'Rueckzieher lang',
   'Duenner Schnitt 60 Grad',
   'Sehr duenner Schnitt 75 Grad',

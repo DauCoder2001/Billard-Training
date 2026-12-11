@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.44.0 – 11.12.2026
+
+- Übungen, die dasselbe Bild in Stufen zeigen, stehen in der Liste auf einer Karte: Schnittball (10°, 15°, 20°, 30°), Nachlauf (20 cm, 50 cm, mittel), Rückzieher (30 cm, 55 cm), Mitteltasche (aus der Entfernung, gerade, im Schnitt) und Stop-Shot (nah, kurz, mittel). Die Stufe wählst du mit den Knöpfen unter dem Bild. Jede Stufe bleibt eine eigene Übung mit eigener Wertung und eigenem Verlauf.
+- „Rückzieher kurz“ ist aus der Sammlung genommen: Es war derselbe Stoß wie „Rückzieher 55 cm“ – gleiches Effet, gleiches Tempo, die Weiße kommt 23 statt knapp 22 Zoll zurück. Hast du die Übung im Baukasten bearbeitet, bleibt deine Fassung stehen.
+
+**Innen.** Die Familien stehen in `seed/drills/familien.ts`, nur für die Anzeige; Kennungen, Verlauf und Workouts bleiben unberührt. Ein Filter, der eine Stufe ausblendet, blendet auch ihren Knopf aus. Die Sammlung hat jetzt 39 Übungen.
+
 ## 0.43.0 – 11.12.2026
 
 - Neues Workout „Safe-Sicherheitsspiel“ unter „Weitere Workouts“, neben Referenz-Linien und Banden-Systeme. Die Übungen folgen.

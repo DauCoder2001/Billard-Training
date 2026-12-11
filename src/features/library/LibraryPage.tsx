@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShotDiagram } from '@/components/table/ShotDiagram'
 import { useShotStats, useShots } from '@/data/hooks'
+import { groupFamilies } from '@/data/seed/drills/familien'
+import type { LibraryEntry } from '@/data/seed/drills/familien'
 import { proficiencyFor } from '@/domain/scoring'
 import {
   LEVELS,
@@ -239,43 +241,91 @@ export function LibraryPage() {
         </EmptyState>
       ) : (
         <div className="grid">
-          {filtered.map((shot) => {
-            const st = stats.get(shot.id)
-            return (
-              <Link key={shot.id} to={`/shot/${shot.id}`} className="card stack" style={{ textDecoration: 'none', color: 'inherit', gap: 10 }}>
-                <ShotDiagram
-                  shot={shot}
-                  clothColor={settings.clothColor}
-                  railColor={settings.railColor}
-                  showDiamonds={false}
-                  showMarkings={false}
-                />
-                <div className="row" style={{ gap: 8 }}>
-                  <strong style={{ flex: 1 }}>
-                    {shot.favorite && <span style={{ color: 'var(--accent)' }}>★ </span>}
-                    {shot.name}
-                  </strong>
-                  <DifficultyDots value={shot.attributes.difficulty} />
-                </div>
-                <div className="row small muted" style={{ gap: 8 }}>
-                  <span>{SHOT_TYPE_LABELS[shot.attributes.shotType]}</span>
-                  {/* Ohne die Stufe auf der Karte waere nicht zu sehen, wonach
-                      die Sortierung "Stufe" ordnet. */}
-                  {shot.level && (
-                    <span title={LEVEL_LABELS[shot.level]}>· Stufe {shot.level}</span>
-                  )}
-                  <span className="spacer" />
-                  {st?.lastScore != null ? (
-                    <ProficiencyBadge value={proficiencyFor(st.lastScore, shot.scoring.thresholds)} />
-                  ) : (
-                    <span>noch nicht geübt</span>
-                  )}
-                </div>
-              </Link>
-            )
-          })}
+          {groupFamilies(filtered).map((entry) => (
+            <LibraryCard
+              key={entry.kind === 'shot' ? entry.shot.id : entry.family.id}
+              entry={entry}
+              stats={stats}
+              colors={settings}
+            />
+          ))}
         </div>
       )}
     </div>
+  )
+}
+
+/**
+ * Eine Karte der Liste. Eine Familie zeigt die gewaehlte Stufe und darunter
+ * die Knoepfe fuer die anderen; die Knoepfe liegen ausserhalb des Verweises,
+ * denn ein Knopf in einem Verweis waere zwei Bedienelemente in einem.
+ */
+interface CardProps {
+  stats: ReturnType<typeof useShotStats>
+  colors: { clothColor: string; railColor: string }
+}
+
+function LibraryCard({ entry, stats, colors }: CardProps & { entry: LibraryEntry }) {
+  const [chosen, setChosen] = useState(0)
+  const members = entry.kind === 'family' ? entry.members : null
+  // Faellt die gewaehlte Stufe einem Filter zum Opfer, gilt die erste.
+  const index = members && chosen < members.length ? chosen : 0
+  const shot = members ? members[index]!.shot : entry.kind === 'shot' ? entry.shot : null
+  if (!shot) return null
+  const name = entry.kind === 'family' ? entry.family.name : shot.name
+  return (
+    <div className="card stack" style={{ gap: 10 }}>
+      <ShotLink shot={shot} name={name} stats={stats} colors={colors} />
+      {members && (
+        <div className="row row--tight" role="group" aria-label={`Stufen von ${name}`}>
+          {members.map((m, i) => (
+            <button
+              key={m.shot.id}
+              type="button"
+              className={`chip${i === index ? ' is-on' : ''}`}
+              aria-pressed={i === index}
+              onClick={() => setChosen(i)}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Bild, Name und Stand einer Uebung - ein Verweis auf ihre Seite. */
+function ShotLink({ shot, name, stats, colors }: CardProps & { shot: Shot; name: string }) {
+  const st = stats.get(shot.id)
+  return (
+    <Link to={`/shot/${shot.id}`} className="stack" style={{ textDecoration: 'none', color: 'inherit', gap: 10 }}>
+      <ShotDiagram
+        shot={shot}
+        clothColor={colors.clothColor}
+        railColor={colors.railColor}
+        showDiamonds={false}
+        showMarkings={false}
+      />
+      <div className="row" style={{ gap: 8 }}>
+        <strong style={{ flex: 1 }}>
+          {shot.favorite && <span style={{ color: 'var(--accent)' }}>★ </span>}
+          {name}
+        </strong>
+        <DifficultyDots value={shot.attributes.difficulty} />
+      </div>
+      <div className="row small muted" style={{ gap: 8 }}>
+        <span>{SHOT_TYPE_LABELS[shot.attributes.shotType]}</span>
+        {/* Ohne die Stufe auf der Karte waere nicht zu sehen, wonach
+            die Sortierung "Stufe" ordnet. */}
+        {shot.level && <span title={LEVEL_LABELS[shot.level]}>· Stufe {shot.level}</span>}
+        <span className="spacer" />
+        {st?.lastScore != null ? (
+          <ProficiencyBadge value={proficiencyFor(st.lastScore, shot.scoring.thresholds)} />
+        ) : (
+          <span>noch nicht geübt</span>
+        )}
+      </div>
+    </Link>
   )
 }

@@ -61,28 +61,6 @@ export const STUFE_A: DrillSpec[] = [
     coachNotes: 'Oberhalb der Mitte treffen. Das Tempo bestimmt, wie weit die Weiße läuft.',
   },
   {
-    slug: 'rueckzieher-kurz',
-    level: 'A',
-    name: 'Rückzieher kurz',
-    description: 'Gerader Ball, die Weiße kommt zurück zur Kopfseite.',
-    object: { x: 70, y: 25 },
-    pocket: 'br',
-    cut: 0,
-    dist: 16,
-    // Bis 0.19.1 stand die Zone auf (38/25) - 22 Zoll zurueck, aber auch
-    // 20 Zoll neben der Stosslinie. Ein Rueckzieher ohne Seiteneffet kommt
-    // genau auf dieser Linie zurueck, nie daneben; die Zone war mit keinem
-    // Stoss zu erreichen. Jetzt steht sie dort, wo der Weisse wirklich
-    // ankommt: 23 Zoll zurueck auf der Linie (Nachrechnung vom 27.11.2026).
-    cueAfter: { along: 'draw', dist: 23, r: 7 },
-    spin: { x: 0, y: -0.7 },
-    skills: ['draw', 'position'],
-    shotType: 'position',
-    difficulty: 4,
-    speed: 2,
-    coachNotes: 'Tief treffen und den Stoß durchziehen. Die Queuespitze bleibt waagerecht.',
-  },
-  {
     slug: 'schnitt-15',
     level: 'A',
     name: 'Schnittball 15 Grad',

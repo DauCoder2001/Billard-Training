@@ -263,9 +263,12 @@ describe('mitgelieferte Uebungen', () => {
     // 0.24.0 bringt "Sechs Bandenbaelle, der Reihe nach" dazu, ebenfalls in
     // Stufe C: wieder eine Serie, diesmal mit sechs Baellen an den
     // Langbanden.
+    //
+    // 0.44.0 nimmt "Rueckzieher kurz" aus Stufe A: ein Doppel von
+    // "Rueckzieher 55 cm".
     const zahl = (l: Level) => shots.filter((s) => s.level === l).length
-    expect(LEVELS.map(zahl)).toEqual([21, 5, 14, 0])
-    expect(shots).toHaveLength(40)
+    expect(LEVELS.map(zahl)).toEqual([20, 5, 14, 0])
+    expect(shots).toHaveLength(39)
   })
 
   it('haelt die Schwierigkeit der Stufe A im vorgesehenen Band', () => {
@@ -490,7 +493,6 @@ describe('mitgelieferte Uebungen', () => {
     const erwartet: Record<string, string | undefined> = {
       'builtin-stop-kurz': 'f23a81dd',
       'builtin-nachlauf-mittel': 'b86d58ab',
-      'builtin-rueckzieher-kurz': 'a0b151ee',
       'builtin-schnitt-15': '22b635a2',
       'builtin-schnitt-30': '36991d98',
       'builtin-mitteltasche-gerade': '96c79fb6',

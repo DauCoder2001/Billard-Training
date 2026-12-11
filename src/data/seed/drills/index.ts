@@ -89,6 +89,10 @@ export const RETIRED_IDS: Readonly<Record<string, string>> = {
   // hoechstens eine von beiden stimmen. Die verbliebene heisst jetzt
   // "Seiteneffet ueber die Bande" und nennt die andere Seite im Hinweis.
   'builtin-seiteneffet-rechts': 'Spiegelbild von Seiteneffet links (0.18.3)',
+  // 0.44.0: Derselbe gerade Rueckzieher in die Ecke wie "Rückzieher 55 cm" -
+  // gleiches Effet (-0,7), gleiches Tempo, Objektkugel 5 Zoll daneben, die
+  // Weisse kommt 23 statt 21,65 Zoll zurueck. Zwei Namen fuer einen Stoss.
+  'builtin-rueckzieher-kurz': 'Doppel von Rückzieher 55 cm (0.44.0)',
 }
 
 /**

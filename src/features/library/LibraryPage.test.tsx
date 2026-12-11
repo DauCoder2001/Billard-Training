@@ -87,6 +87,29 @@ describe('Die Seite Stoesse', () => {
     expect(namen()).toEqual(['Bandenball lang', 'Kurzer Stopper', 'Zentrum halten'])
   })
 
+  it('zeigt eine Familie als eine Karte mit Knoepfen fuer die Stufen', async () => {
+    await db.shots.bulkAdd([
+      stoss({ id: 'builtin-rueckzieher-30', name: 'Rückzieher 30 cm', level: 'A' }, { difficulty: 2 }),
+      stoss({ id: 'builtin-rueckzieher-55', name: 'Rückzieher 55 cm', level: 'A' }, { difficulty: 3 }),
+    ])
+    zeige(<LibraryPage />, ORT)
+
+    // Gezaehlt werden weiter die Uebungen, nicht die Karten.
+    expect(await screen.findByText('5 von 5')).toBeTruthy()
+    expect(namen()).toEqual(['Bandenball lang', 'Kurzer Stopper', 'Rückzieher', 'Zentrum halten'])
+    const karte = screen.getByRole('link', { name: /Rückzieher/ })
+    expect(karte.getAttribute('href')).toContain('builtin-rueckzieher-30')
+
+    const knopf = screen.getByRole('button', { name: '55 cm' })
+    expect(knopf.getAttribute('aria-pressed')).toBe('false')
+    await userEvent.click(knopf)
+
+    expect(knopf.getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('link', { name: /Rückzieher/ }).getAttribute('href')).toContain(
+      'builtin-rueckzieher-55',
+    )
+  })
+
   it('sucht im Namen und zaehlt nur noch die Treffer', async () => {
     zeige(<LibraryPage />, ORT)
     await screen.findByText('3 von 3')
