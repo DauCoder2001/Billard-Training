@@ -41,7 +41,7 @@ describe('Die Seite Workouts', () => {
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
     expect(karten(sfa)).toEqual(['SFA-Teil 0', 'SFA-Teil 1', 'SFA-Teil 2', 'SFA-Teil 3'])
-    expect(karten(weitere)).toEqual(['Referenz-Linien', 'Banden-Systeme'])
+    expect(karten(weitere)).toEqual(['Referenz-Linien', 'Banden-Systeme', 'Safe-Sicherheitsspiel'])
     expect(karten(eigene)).toEqual(['Aufwärmen'])
     expect(within(eigene).getByRole('button', { name: 'Neues Workout' })).toBeTruthy()
   })
@@ -62,7 +62,7 @@ describe('Die Seite Workouts', () => {
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
     expect(gesperrt(sfa)).toEqual([false, true, true, true])
-    expect(gesperrt(weitere)).toEqual([true, true])
+    expect(gesperrt(weitere)).toEqual([true, true, true])
     expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(3)
     expect(within(sfa).getByText('Übung 01 · Geschwindigkeits-Kontrolle')).toBeTruthy()
     expect(

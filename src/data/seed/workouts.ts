@@ -175,6 +175,13 @@ const SPECS: WorkoutSpec[] = [
   },
   { slug: 'referenz-linien', name: 'Referenz-Linien', description: '', group: null, drills: [] },
   { slug: 'banden-systeme', name: 'Banden-Systeme', description: '', group: null, drills: [] },
+  {
+    slug: 'safe-sicherheitsspiel',
+    name: 'Safe-Sicherheitsspiel',
+    description: '',
+    group: null,
+    drills: [],
+  },
 ]
 
 /** Ueberschrift und Unterzeile der Gruppe auf der Seite. */

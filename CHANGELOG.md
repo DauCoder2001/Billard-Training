@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.43.0 – 11.12.2026
+
+- Neues Workout „Safe-Sicherheitsspiel“ unter „Weitere Workouts“, neben Referenz-Linien und Banden-Systeme. Die Übungen folgen.
+
+**Innen.** Ein weiterer Eintrag in der Liste der mitgelieferten Workouts; an der Sammlung der Übungen ändert sich nichts.
+
 ## 0.42.1 – 11.12.2026
 
 - Die Linien auf dem Tisch – Wege der Kugeln und Ziellinien des Weißen – sind deutlich dünner (0,2 statt 0,45). Die Pfeilspitzen sind etwas größer, damit die Laufrichtung gut zu sehen bleibt.

@@ -5,7 +5,7 @@ import { SFA_EXERCISES } from '@/domain/sfa'
 import { seedShots } from './drills'
 
 describe('Die mitgelieferten Workouts', () => {
-  it('stehen in der Reihenfolge der Seite: erst die vier SFA-Teile, dann die beiden weiteren', () => {
+  it('stehen in der Reihenfolge der Seite: erst die vier SFA-Teile, dann die drei weiteren', () => {
     expect(BUILTIN_WORKOUTS.map((w) => [w.name, w.group])).toEqual([
       ['SFA-Teil 0', 'sfa'],
       ['SFA-Teil 1', 'sfa'],
@@ -13,6 +13,7 @@ describe('Die mitgelieferten Workouts', () => {
       ['SFA-Teil 3', 'sfa'],
       ['Referenz-Linien', null],
       ['Banden-Systeme', null],
+      ['Safe-Sicherheitsspiel', null],
     ])
   })
 
