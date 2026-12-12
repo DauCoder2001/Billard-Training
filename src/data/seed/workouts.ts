@@ -182,6 +182,15 @@ const SPECS: WorkoutSpec[] = [
           target: 11,
           parts: [{ drill: 'nachlauf-ecke', attempts: 3 }],
         },
+        {
+          nr: 4,
+          // Wie bei Uebung 03: den Namen traegt schon Uebung 05 von Teil 0.
+          name: 'Rücklauf-Wirkung',
+          // Im Buch 10,00 mit dem Faktor 10,00; hoechstens 12 Punkte, 120 %.
+          // Die Zahl der Durchgaenge nennt das Bild nicht; drei wie bei 03.
+          target: 10,
+          parts: [{ drill: 'ruecklauf-bande', attempts: 3 }],
+        },
       ],
     },
   },

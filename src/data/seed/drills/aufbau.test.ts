@@ -28,6 +28,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-eins-bis-vier',
       'builtin-stoss-geradlinigkeit',
       'builtin-nachlauf-ecke',
+      'builtin-ruecklauf-bande',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -681,6 +682,34 @@ describe('Nachlauf in die Ecke', () => {
       [0, TABLE.width - DIA, DIA, DIA],
       [0, 0, DIA, DIA],
     ])
+    expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Rücklauf über die Bande', () => {
+  const s = layouts.find((x) => x.id === 'builtin-ruecklauf-bande')!
+  const n = layouts.find((x) => x.id === 'builtin-nachlauf-ecke')!
+  const DIA = TABLE.length / 8
+
+  it('steht genauso auf dem Tisch wie der Nachlauf in die Ecke', () => {
+    expect(s.balls).toEqual(n.balls)
+    expect(s.paths.filter((p) => p.role === 'object')).toEqual(n.paths.filter((p) => p.role === 'object'))
+  })
+
+  it('schickt jeden Weissen vom Kontaktpunkt an die kurze Bande und zurueck in die Zone', () => {
+    const zone = s.fields![0]!
+    expect([zone.x, zone.y, zone.w, zone.h]).toEqual([6 * DIA, 0, 2 * DIA, TABLE.width])
+    const wege = s.paths.filter((p) => p.role === 'cue')
+    expect(wege).toHaveLength(6)
+    for (const p of wege) {
+      const [bande, ende] = p.segments.map((g) => g.to) as [{ x: number; y: number }, { x: number; y: number }]
+      expect(bande.x).toBe(TABLE.length - TABLE.ballRadius)
+      expect(ende.x).toBeGreaterThan(zone.x)
+      expect(ende.x).toBeLessThan(bande.x)
+      // Jeder Weisse bleibt in seiner Haelfte des Tisches.
+      expect(bande.y > TABLE.width / 2).toBe(p.from!.y > TABLE.width / 2)
+      expect(ende.y > TABLE.width / 2).toBe(p.from!.y > TABLE.width / 2)
+    }
     expect(s.scoring.countMax).toBe(12)
   })
 })

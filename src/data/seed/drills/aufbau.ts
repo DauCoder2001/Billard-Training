@@ -223,6 +223,40 @@ function eckWeg(nr: number): BallPath {
   }
 }
 
+// ------------------------------------------------ Ruecklauf ueber die Bande
+
+/**
+ * Wo der Weisse `nr` nach dem Zugball die kurze Bande hinter sich trifft
+ * und wo er danach in der Positionszone liegen bleibt, als Abstand von der
+ * nahen langen Bande. Die Werte stammen aus dem Bild der Uebung, oben und
+ * unten gemittelt: an der Bande 5,5 / 13,5 / 19,9 und 6,5 / 14,2 / 20,6,
+ * die Pfeilspitzen bei 88,7 / 92,3 / 93,3 auf 6,2 / 14,1 / 20,6 und
+ * 6,8 / 14,9 / 21,3. Das Bild zeichnet den Rueckweg flacher als die
+ * gerade Linie durch Kugel und Weissen; so bleiben die beiden Haelften
+ * getrennt.
+ */
+const RUECKLAUF_BANDE = [6, 14, 20]
+const RUECKLAUF_ENDE: [number, number][] = [
+  [89, 6.5],
+  [92.5, 14.5],
+  [93.5, 21],
+]
+
+/** Der Weg des Weissen `nr` vom Kontaktpunkt an die Bande und zurueck in die Zone. */
+function ruecklaufBandeWeg(nr: number): BallPath {
+  const i = (nr - 1) % 3
+  const oben = nr <= 3
+  const y = (abstand: number) => (oben ? TABLE.width - abstand : abstand)
+  const [endeX, endeAbstand] = RUECKLAUF_ENDE[i]!
+  return {
+    id: `ruecklauf${nr}`,
+    ballId: null,
+    from: ghostBall(eckKugel(nr), pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])),
+    role: 'cue',
+    segments: [{ to: { x: FUSSBANDE, y: y(RUECKLAUF_BANDE[i]!) } }, { to: { x: endeX, y: y(endeAbstand) } }],
+  }
+}
+
 // ------------------------------------------- Stoss-Geschwindigkeit 1 bis 4
 
 /**
@@ -954,6 +988,55 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Position und zählt ebenfalls. Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
       'Oberhalb der Mitte treffen, ohne Effet zur Seite. ' +
       'Drei Durchgänge; 11 von 12 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'ruecklauf-bande',
+    level: 'B',
+    since: 38,
+    name: 'Rücklauf über die Bande',
+    description:
+      'Derselbe Aufbau wie beim Nachlauf in die Ecke: sechs Kugeln auf Diamant 3 vor den beiden ' +
+      'Ecktaschen, der Weiße auf Diamant 5 gerade dahinter. Diesmal mit Zugball – die Kugel fällt, ' +
+      'der Weiße läuft zurück an die kurze Bande hinter sich und von dort in die Positionszone.',
+    // Kugeln und Weisse liegen im Bild wie bei der Nachlauf-Uebung:
+    // Kugeln bei 37,9 auf 46,8 / 43,4 / 40,0 und 9,9 / 6,5 / 3,1, Weisse
+    // bei 63,3 auf 46,5 / 40,4 / 34,4 und 15,8 / 9,8 / 3,8 (4,18 Pixel je
+    // Einheit). Die Positionszone ist der weisse Bereich ab 76,3 bis an die
+    // Bande, ueber die ganze Breite; hier ab Diamant 6 wie bei der
+    // Stoss-Geradlinigkeit. Gezeichnet ist nur der Rueckweg des Weissen, wie
+    // bei der Ruecklauf-Wirkung: die Ziellinie davor laege darunter.
+    balls: [...[1, 2, 3, 4, 5, 6].map(eckWeisser), ...[1, 2, 3, 4, 5, 6].map(eckKugel)],
+    paths: [...[1, 2, 3, 4, 5, 6].map(ruecklaufBandeWeg), ...[1, 2, 3, 4, 5, 6].map(eckWeg)],
+    fields: [
+      {
+        id: 'zone',
+        x: 6 * DIA,
+        y: 0,
+        w: 2 * DIA,
+        h: TABLE.width,
+        label: 'Positionszone',
+        // Wie im Bild: mitten in der Zone, zwischen den beiden Haelften.
+        labels: [{ text: 'Positionszone', at: { x: 7 * DIA, y: TABLE.width / 2 } }],
+      },
+    ],
+    countMax: 12,
+    skills: ['draw'],
+    shotType: 'position',
+    difficulty: 5,
+    // Das Buch nennt kein Tempo. Der Weisse laeuft nach dem Treffer gut
+    // sechzig Zoll zurueck an die Bande und wieder ein Stueck heraus.
+    speed: 2.5,
+    coachNotes:
+      'Ein Durchgang sind die sechs Kugeln, jede mit Zugball in ihre Ecktasche. Der Weiße ' +
+      'darf vor jedem Stoß auf der Linie von Diamant 5 verlegt werden. ' +
+      'Je Kugel gibt es bis zu zwei Punkte: einen für den Treffer, wenn die Kugel fällt, und ' +
+      'einen für die Position, wenn die Mitte des Weißen danach in der Positionszone liegt. ' +
+      'Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
+      'Der Weiße muss auf dem Weg in die Zone die kurze Bande hinter sich berühren; eine ' +
+      'lange Bande darf er nur bei den beiden äußeren Kugeln, 1 und 4, berühren – sonst ' +
+      'gibt es keinen Positionspunkt. ' +
+      'Deutlich unterhalb der Mitte treffen, ohne Effet zur Seite. ' +
+      'Drei Durchgänge; 10 von 12 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

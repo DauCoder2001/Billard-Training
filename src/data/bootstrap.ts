@@ -150,8 +150,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    drei Weisse durch Gassen an die Kopfbande und zurueck.
  * 37: "Nachlauf in die Ecke" kommt dazu (0.48.0), Uebung 03 von SFA-Teil 1:
  *    sechs Kugeln mit Nachlauf in die Ecktaschen an der Kopfbande.
+ * 38: "Rücklauf über die Bande" kommt dazu (0.49.0), Uebung 04 von SFA-Teil 1:
+ *    derselbe Aufbau mit Zugball, ueber die kurze Bande in die Zone.
  */
-export const SEED_VERSION = 37
+export const SEED_VERSION = 38
 
 let running: Promise<void> | null = null
 
