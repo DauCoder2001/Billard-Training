@@ -17,7 +17,7 @@ import {
   sfaSessions,
 } from '@/domain/sfa'
 import type { SfaBadge, SfaExercise, SfaExerciseResult, SfaLevelNr, SfaTermin } from '@/domain/sfa'
-import { dezimal as dez, prozent } from '@/domain/text'
+import { dezimal as dez, prozent, zielStellen, zielwert } from '@/domain/text'
 import { EmptyState } from '@/ui/bits'
 
 /** Zahlen mit Komma, wie auf dem Papierbogen. */
@@ -278,7 +278,7 @@ function Zeile({
         <span className="small muted">
           {r.average === null
             ? 'noch nicht gespielt'
-            : `Schnitt ${dez(r.average)} / ${dez(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
+            : `Schnitt ${dez(r.average, zielStellen(e.target))} / ${zielwert(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
         </span>
       </button>
       <div className="sfa__bar" aria-hidden="true">
@@ -325,7 +325,7 @@ function Fieberkurve({
           Übung {nummer(exercise.nr)} · {exercise.name} · Fieberkurve
         </h3>
         <span className="small muted">
-          Zielwert {dez(ziel)} · Maximalwert {dez(max)} ·{' '}
+          Zielwert {zielwert(ziel)} · Maximalwert {dez(max)} ·{' '}
           {teile > 1 ? `${teile} Teile, ` : ''}
           {durchgaenge} Durchgänge
         </span>
@@ -336,7 +336,7 @@ function Fieberkurve({
         <>
           <div className="sfa__legend small muted">
             <span><i style={{ background: 'var(--accent)' }} />Schnitt je Termin</span>
-            <span><i style={{ background: 'var(--ok)' }} />100 % ({dez(ziel)})</span>
+            <span><i style={{ background: 'var(--ok)' }} />100 % ({zielwert(ziel)})</span>
             <span><i className="is-dashed" />{prozent(80)} ({dez(achtzig)})</span>
           </div>
           <svg

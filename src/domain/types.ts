@@ -63,6 +63,17 @@ export interface TargetField {
    * fuer Felder, in denen eine Kugel liegt, deren Wege zur Tischmitte laufen.
    */
   labelAtRail?: boolean
+  /**
+   * Mehrere Beschriftungen an festen Stellen statt der einen. Fuer ein Feld,
+   * in dem mehrere Kugeln enden sollen: jede Aufschrift steht bei ihrem Weg.
+   */
+  labels?: FieldLabel[]
+}
+
+/** Eine Aufschrift in einem Zielfeld, an einer Stelle des Tisches. */
+export interface FieldLabel {
+  text: string
+  at: Point
 }
 
 // --------------------------------------------------------------- Taschen ---

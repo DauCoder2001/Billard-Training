@@ -29,6 +29,7 @@ import {
 import type {
   Ball,
   BallPath,
+  FieldLabel,
   PathSegment,
   TargetField,
   Point,
@@ -150,6 +151,20 @@ function sanitizeBall(raw: unknown, index: number): Ball {
   return ball
 }
 
+/** Aufschriften eines Feldes: hoechstens acht, jede auf dem Tisch. */
+function sanitizeFieldLabels(raw: unknown): { labels?: FieldLabel[] } {
+  if (!Array.isArray(raw)) return {}
+  const labels = raw.slice(0, 8).map((entry) => {
+    const l = fields(entry)
+    const at = fields(l.at)
+    return {
+      text: str(l.text, 40),
+      at: { x: num(at.x, 0, TABLE.length, 0), y: num(at.y, 0, TABLE.width, 0) },
+    }
+  })
+  return labels.length > 0 ? { labels } : {}
+}
+
 /** Zielfelder: hoechstens so viele wie Baelle, jedes ganz auf dem Tisch. */
 function sanitizeFields(raw: unknown): TargetField[] | undefined {
   if (!Array.isArray(raw)) return undefined
@@ -165,6 +180,7 @@ function sanitizeFields(raw: unknown): TargetField[] | undefined {
       h,
       label: str(f.label, 40),
       ...(f.labelAtRail === true ? { labelAtRail: true } : {}),
+      ...sanitizeFieldLabels(f.labels),
     }
   })
   return felder.length > 0 ? felder : undefined

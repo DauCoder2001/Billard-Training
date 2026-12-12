@@ -211,8 +211,16 @@ export function mirrorShot(shot: Shot, axis: Axis): Shot {
       ? {
           fields: shot.fields.map((f) =>
             axis === 'horizontal'
-              ? { ...f, y: TABLE.width - f.y - f.h }
-              : { ...f, x: TABLE.length - f.x - f.w },
+              ? {
+                  ...f,
+                  y: TABLE.width - f.y - f.h,
+                  ...(f.labels ? { labels: f.labels.map((l) => ({ ...l, at: mirrorPoint(l.at, axis) })) } : {}),
+                }
+              : {
+                  ...f,
+                  x: TABLE.length - f.x - f.w,
+                  ...(f.labels ? { labels: f.labels.map((l) => ({ ...l, at: mirrorPoint(l.at, axis) })) } : {}),
+                },
           ),
         }
       : {}),

@@ -25,6 +25,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-vier-felder',
       'builtin-tempo-kopffeld',
       'builtin-tempo-viertel',
+      'builtin-tempo-eins-bis-vier',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -552,6 +553,52 @@ describe('Geschwindigkeits-Kontrolle in Viertel-Schritten', () => {
       const ende = s.paths[i]!.segments.at(-1)!.to
       expect(ende.x > f.x && ende.x < f.x + f.w && ende.y > f.y && ende.y < f.y + f.h).toBe(true)
     })
+  })
+})
+
+describe('Stoß-Geschwindigkeit 1–4', () => {
+  const s = layouts.find((x) => x.id === 'builtin-tempo-eins-bis-vier')!
+  const DIA = TABLE.length / 8
+  const R = TABLE.ballRadius
+
+  it('legt die Kugeln auf Diamant 6, Kugel 1 oben, und die Zielfelder an die Enden', () => {
+    expect(s.balls.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, 6 * DIA + R, 3.5 * DIA],
+      [2, 6 * DIA + R, 2.5 * DIA],
+      [3, 6 * DIA + R, 1.5 * DIA],
+      [4, 6 * DIA + R, 0.5 * DIA],
+    ])
+    expect(s.fields!.map((f) => [f.x, f.y, f.w, f.h])).toEqual([
+      [0, 0, 2 * DIA, TABLE.width],
+      [6 * DIA, 0, 2 * DIA, TABLE.width],
+    ])
+  })
+
+  it('schickt Kugel n ueber n - 1 Banden in die Mitte ihres Feldes', () => {
+    s.paths.forEach((p, i) => {
+      const n = i + 1
+      const xs = p.segments.map((g) => g.to.x)
+      const banden = xs.slice(0, -1)
+      expect(banden).toEqual(banden.map((_, j) => (j % 2 === 0 ? R : TABLE.length - R)))
+      expect(banden).toHaveLength(n - 1)
+      // Ungerade enden links, gerade rechts, jeweils mitten im Feld.
+      const feld = s.fields![n % 2 === 1 ? 0 : 1]!
+      expect(xs.at(-1)).toBe(feld.x + feld.w / 2)
+    })
+    expect(s.scoring.countMax).toBe(4)
+  })
+
+  it('schreibt jeden Speed in sein Feld, knapp ueber das Ende seines Weges', () => {
+    const aufschriften = s.fields!.flatMap((f) => (f.labels ?? []).map((l) => ({ ...l, f })))
+    expect(aufschriften.map((a) => a.text).sort()).toEqual(['Speed 1', 'Speed 2', 'Speed 3', 'Speed 4'])
+    for (const a of aufschriften) {
+      const n = Number(a.text.slice(-1))
+      const ende = s.paths[n - 1]!.segments.at(-1)!.to
+      expect(a.at.x).toBe(ende.x)
+      expect(a.at.y - ende.y).toBeGreaterThan(1)
+      expect(a.at.y - ende.y).toBeLessThan(5)
+      expect(a.at.x > a.f.x && a.at.x < a.f.x + a.f.w).toBe(true)
+    }
   })
 })
 

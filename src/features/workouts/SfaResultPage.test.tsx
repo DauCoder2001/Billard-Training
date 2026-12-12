@@ -153,7 +153,7 @@ describe('Die Ergebnisseite eines SFA-Teils', () => {
 
   it('sagt bei einem noch leeren Teil, dass die Uebungen folgen', async () => {
     zeige(<SfaResultPage />, {
-      pfad: '/workout/builtin-workout-sfa-1/sfa',
+      pfad: '/workout/builtin-workout-sfa-2/sfa',
       muster: '/workout/:id/sfa',
     })
     expect(await screen.findByText('Die Übungen folgen')).toBeTruthy()

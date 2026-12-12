@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.46.0 – 12.12.2026
+
+- SFA-Teil 1 hat seine erste Übung: „Stoß-Geschwindigkeit 1–4“. Vier Kugeln liegen auf Diamant 6; Kugel 1 läuft eine Tischlänge, Kugel 4 vier. Kugel 1 und 3 sollen im linken Zielfeld liegen bleiben, 2 und 4 im rechten – beide Felder sind zwei Diamanten tief und so breit wie der Tisch, jeder Speed steht bei seinem Weg. Drei Durchgänge mit 0 bis 4 Punkten; 3,33 Punkte je Durchgang sind 100 %, höchstens 120 %.
+- Zielwerte, die eine Nachkommastelle nicht fasst, stehen mit zweien da: „3,33“ statt „3,3“. Der Schnitt auf der Ergebnisseite bekommt dieselbe Stellenzahl: „Schnitt 3,33 / 3,33“.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen. Ein Zielfeld kann mehrere Aufschriften an festen Stellen tragen (`labels`), auch beim Teilen und Spiegeln. Zielwert 10/3, damit die Prozente genau auf den Faktor 30,00 des Buches kommen. Vorlagen-Nummer 35.
+
 ## 0.45.0 – 11.12.2026
 
 - Neue Übung „Geschwindigkeits-Kontrolle in Viertel-Schritten“ (Stufe B): Vier Kugeln liegen auf den vier Bahnen zwischen den Längs-Diamanten und laufen gerade an die Kopfbande und zurück in ihr Feld – Speed 1, 1,25, 1,5 und 1,75. Jedes Feld lässt zwei Diamanten Spiel in der Länge, aber nur einen in der Breite: Tempo und Geradlinigkeit werden zugleich geprüft.

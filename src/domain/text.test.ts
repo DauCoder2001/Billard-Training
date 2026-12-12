@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { plural, transliterate } from './text'
+import { plural, transliterate, zielStellen, zielwert } from './text'
 import { seedShots } from '@/data/seed/drills'
 
 /** Namen der mitgelieferten Stoesse, wie sie vor der Umstellung gespeichert
@@ -50,6 +50,15 @@ describe('transliterate', () => {
     for (const name of seedShots().map((s) => s.name)) {
       if (/[ÄÖÜäöüß]/.test(name)) expect(transliterate(name)).not.toBe(name)
     }
+  })
+})
+
+describe('zielwert', () => {
+  it('zeigt eine Stelle, und zwei, wenn eine nicht reicht', () => {
+    expect(zielwert(3)).toBe('3,0')
+    expect(zielwert(2.5)).toBe('2,5')
+    expect(zielwert(10 / 3)).toBe('3,33')
+    expect([zielStellen(3), zielStellen(10 / 3)]).toEqual([1, 2])
   })
 })
 

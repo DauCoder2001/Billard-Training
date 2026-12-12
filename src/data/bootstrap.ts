@@ -144,8 +144,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    und traegt die Schrift unter dem Weissen statt darueber (0.42.1).
  * 34: "Geschwindigkeits-Kontrolle in Viertel-Schritten" kommt dazu (0.45.0):
  *    vier Kugeln laengs auf vier Bahnen, Speed 1 bis 1,75.
+ * 35: "Stoß-Geschwindigkeit 1–4" kommt dazu (0.46.0), Uebung 01 von
+ *    SFA-Teil 1: vier Kugeln, eine bis vier Tischlaengen ins Zielfeld.
  */
-export const SEED_VERSION = 34
+export const SEED_VERSION = 35
 
 let running: Promise<void> | null = null
 

@@ -216,7 +216,27 @@ export function FieldLayer({ fields, selectedId, onFieldPointerDown }: FieldLaye
               style={{ cursor: onFieldPointerDown ? 'move' : undefined }}
               pointerEvents={onFieldPointerDown ? 'all' : 'none'}
             />
-            {f.label && (
+            {f.labels?.map((l, i) => {
+              const ly = flipY(l.at.y)
+              return (
+                <text
+                  key={i}
+                  x={l.at.x}
+                  y={ly}
+                  fill="#ffffff"
+                  fontFamily="system-ui, -apple-system, Segoe UI, sans-serif"
+                  fontSize={1.7}
+                  fontWeight={700}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  pointerEvents="none"
+                  transform={uprightTransform(orientation, l.at.x, ly)}
+                >
+                  {l.text}
+                </text>
+              )
+            })}
+            {f.label && !f.labels?.length && (
               <text
                 x={mitteX}
                 y={ty}

@@ -18,6 +18,7 @@ import { DEFAULT_THRESHOLDS } from '@/domain/types'
 import type {
   Ball,
   BallPath,
+  FieldLabel,
   Level,
   PocketId,
   Point,
@@ -138,6 +139,37 @@ function bahnWeg(nr: number, endeX: number): BallPath {
     [KOPFBANDE, y - 0.6],
     [endeX, y - 1.2],
   ])
+}
+
+// ------------------------------------------- Stoss-Geschwindigkeit 1 bis 4
+
+/**
+ * Kugel `nr` von Stoss-Geschwindigkeit 1-4: auf Diamant 6, eine Kugelbreite
+ * im rechten Zielfeld, auf ihrer Bahn. Kugel 1 liegt oben, Kugel 4 unten.
+ */
+function speedKugel(nr: number): Ball {
+  return { id: `k${nr}`, kind: 'object', number: nr, x: 6 * DIA + R, y: bahnY(5 - nr) }
+}
+
+/**
+ * Weg der Kugel `nr`: erst nach links, dann `nr - 1` Banden im Wechsel,
+ * Kopfbande zuerst. Kugel 1 und 3 enden in der Mitte des linken Zielfeldes,
+ * 2 und 4 in der des rechten. Jeder Abschnitt laeuft etwas tiefer als der
+ * vorige, damit die Abschnitte nicht uebereinander liegen.
+ */
+function speedWeg(nr: number): BallPath {
+  const y = bahnY(5 - nr)
+  const banden: [number, number][] = Array.from({ length: nr - 1 }, (_, i) => [
+    i % 2 === 0 ? KOPFBANDE : FUSSBANDE,
+    y - 0.6 * (i + 1),
+  ])
+  const ende = nr % 2 === 1 ? DIA : 7 * DIA
+  return laufweg(nr, [...banden, [ende, y - 0.6 * nr]])
+}
+
+/** Aufschrift fuer Speed `nr`: mitten im Feld, knapp ueber dem Ende des Weges. */
+function speedAufschrift(nr: number): FieldLabel {
+  return { text: `Speed ${nr}`, at: { x: nr % 2 === 1 ? DIA : 7 * DIA, y: bahnY(5 - nr) + 2 } }
 }
 
 // --------------------------------------------------------- Winkel-Baelle
@@ -700,6 +732,57 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Foul ohne Punkt: eine andere Kugel oder eine lange Bande berührt, Kugel gefallen oder ihre ' +
       'Mitte außerhalb des Feldes. Gespielte Kugeln bleiben liegen. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je Kugel, die sauber in ihrem Feld liegt.',
+  },
+  {
+    slug: 'tempo-eins-bis-vier',
+    level: 'B',
+    since: 35,
+    name: 'Stoß-Geschwindigkeit 1–4',
+    description:
+      'Vier Kugeln liegen auf Diamant 6, je eine auf den vier Bahnen zwischen den Längs-Diamanten. ' +
+      'Kugel 1 läuft eine Tischlänge, Kugel 2 zwei, Kugel 3 drei und Kugel 4 vier: 1 und 3 bleiben ' +
+      'im linken Zielfeld liegen, 2 und 4 im rechten.',
+    // Gemessen am Bild der Uebung: die Zielfelder sind die weissen Enden,
+    // links 0 bis 24, rechts 76 bis 100, ueber die ganze Breite. Die Kugeln
+    // liegen bei 76,1 mitten auf ihren Bahnen. Kugel 1 laeuft ohne Bande
+    // nach links (Pfeilspitze bei 12,2), jede weitere nimmt eine Bande mehr.
+    balls: [1, 2, 3, 4].map(speedKugel),
+    paths: [1, 2, 3, 4].map(speedWeg),
+    fields: [
+      {
+        id: 'links',
+        x: 0,
+        y: 0,
+        w: 2 * DIA,
+        h: TABLE.width,
+        label: 'Speed 1 · 3',
+        labels: [speedAufschrift(1), speedAufschrift(3)],
+      },
+      {
+        id: 'rechts',
+        x: 6 * DIA,
+        y: 0,
+        w: 2 * DIA,
+        h: TABLE.width,
+        label: 'Speed 2 · 4',
+        labels: [speedAufschrift(2), speedAufschrift(4)],
+      },
+    ],
+    countMax: 4,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    speed: 2.5,
+    coachNotes:
+      'Kugel 1 bis 4 der Reihe nach direkt anspielen, ein klein wenig über der Mitte und ohne ' +
+      'Effet, gerade in Richtung Kopfbande. Kugel 1 läuft eine Tischlänge ins linke Zielfeld, ' +
+      'Kugel 2 zwei ins rechte, Kugel 3 drei ins linke und Kugel 4 vier ins rechte. ' +
+      'Ein Punkt je Kugel, deren Mitte in ihrem Zielfeld liegen bleibt. Die Felder sind so breit ' +
+      'wie der Tisch: vier Diamanten Spiel in der Richtung. ' +
+      'Foul ohne Punkt: eine andere Kugel berührt, Kugel gefallen oder ihre Mitte außerhalb des ' +
+      'Feldes. Gespielte Kugeln bleiben liegen. ' +
+      'Die Kontrolle der Stoß-Geschwindigkeit ist der Schlüssel zum Positionsspiel. ' +
+      'Drei Durchgänge; 3,33 von 4 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

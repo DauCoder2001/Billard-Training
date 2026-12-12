@@ -25,6 +25,23 @@ export function dezimal(n: number, stellen = 1): string {
 }
 
 /**
+ * Ein Zielwert der SFA-Wertung: eine Nachkommastelle, zwei, wenn eine nicht
+ * reicht. "3,33" aus dem Buch waere mit einer Stelle "3,3" - ein anderer
+ * Wert als der, auf den die Prozente gerechnet sind.
+ */
+export function zielwert(n: number): string {
+  return dezimal(n, zielStellen(n))
+}
+
+/**
+ * Wie viele Nachkommastellen ein Zielwert braucht: eine oder zwei. Der
+ * Schnitt daneben bekommt dieselbe Zahl, sonst stuende "3,3 / 3,33" da.
+ */
+export function zielStellen(n: number): number {
+  return Math.abs(n * 10 - Math.round(n * 10)) < 1e-9 ? 1 : 2
+}
+
+/**
  * Ein Prozentwert, der nicht umbricht: "100 %" mit geschuetztem
  * Leerzeichen zwischen Zahl und Zeichen.
  *

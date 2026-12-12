@@ -155,7 +155,19 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: 'sfa',
     drills: [],
-    sfa: { level: 1, exercises: [] },
+    sfa: {
+      level: 1,
+      exercises: [
+        {
+          nr: 1,
+          name: 'Stoß-Geschwindigkeit 1–4',
+          // Im Buch 3,33 mit dem Faktor 30,00: 10 von 12 Punkten in drei
+          // Durchgaengen sind 100 %, vier Punkte je Durchgang 120 %.
+          target: 10 / 3,
+          parts: [{ drill: 'tempo-eins-bis-vier', attempts: 3 }],
+        },
+      ],
+    },
   },
   {
     slug: 'sfa-2',

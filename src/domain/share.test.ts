@@ -370,6 +370,32 @@ describe('Zielfelder, mehrere Weisse und Laufwege beim Teilen', () => {
     expect(kopie.fields?.[0].label).toBe('A')
   })
 
+  it('behaelt die Aufschriften eines Feldes und spiegelt sie mit', () => {
+    const s = {
+      ...createShot(),
+      fields: [
+        {
+          id: 'f',
+          x: 0,
+          y: 0,
+          w: 25,
+          h: 50,
+          label: 'A',
+          labels: [{ text: 'Speed 1', at: { x: 12.5, y: 45.75 } }],
+        },
+      ],
+    }
+    expect(decodeShot(encodeShot(s)).fields?.[0].labels).toEqual([
+      { text: 'Speed 1', at: { x: 12.5, y: 45.75 } },
+    ])
+    expect(mirrorShot(s, 'horizontal').fields?.[0].labels?.[0].at).toEqual({ x: 12.5, y: 4.25 })
+    expect(mirrorShot(s, 'vertical').fields?.[0].labels?.[0].at).toEqual({ x: 87.5, y: 45.75 })
+    const fremd = decodeShot(
+      payloadOf({ v: 1, shot: { fields: [{ x: 0, y: 0, w: 5, h: 5, labels: 'ja' }] } }),
+    )
+    expect('labels' in fremd.fields![0]).toBe(false)
+  })
+
   it('behaelt die Beschriftung an der Bande, ohne sie zu erfinden', () => {
     const s = {
       ...createShot(),

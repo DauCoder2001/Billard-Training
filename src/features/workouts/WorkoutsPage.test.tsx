@@ -56,14 +56,14 @@ describe('Die Seite Workouts', () => {
       expect(within(abschnitt).queryByRole('button', { name: 'Bearbeiten' })).toBeNull()
       expect(within(abschnitt).queryByRole('button', { name: 'Löschen' })).toBeNull()
     }
-    // SFA-Teil 0 hat alle zehn Uebungen, die anderen SFA-Teile sind noch leer.
+    // SFA-Teil 0 hat alle zehn Uebungen, SFA-Teil 1 die erste; 2 und 3 sind noch leer.
     const gesperrt = (abschnitt: HTMLElement) =>
       within(abschnitt)
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
-    expect(gesperrt(sfa)).toEqual([false, true, true, true])
+    expect(gesperrt(sfa)).toEqual([false, false, true, true])
     expect(gesperrt(weitere)).toEqual([true, true, true])
-    expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(3)
+    expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(2)
     expect(within(sfa).getByText('Übung 01 · Geschwindigkeits-Kontrolle')).toBeTruthy()
     expect(
       within(sfa).getByText('Übung 02 · Geschwindigkeits-Kontrolle vom Kopffeld'),
