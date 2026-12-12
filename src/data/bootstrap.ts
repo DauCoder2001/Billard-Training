@@ -146,8 +146,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    vier Kugeln laengs auf vier Bahnen, Speed 1 bis 1,75.
  * 35: "Stoß-Geschwindigkeit 1–4" kommt dazu (0.46.0), Uebung 01 von
  *    SFA-Teil 1: vier Kugeln, eine bis vier Tischlaengen ins Zielfeld.
+ * 36: "Stoß-Geradlinigkeit" kommt dazu (0.47.0), Uebung 02 von SFA-Teil 1:
+ *    drei Weisse durch Gassen an die Kopfbande und zurueck.
  */
-export const SEED_VERSION = 35
+export const SEED_VERSION = 36
 
 let running: Promise<void> | null = null
 

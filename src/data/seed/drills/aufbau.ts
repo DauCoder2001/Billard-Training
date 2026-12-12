@@ -141,6 +141,40 @@ function bahnWeg(nr: number, endeX: number): BallPath {
   ])
 }
 
+// ----------------------------------------------------- Stoss-Geradlinigkeit
+
+/** Die drei Laengs-Diamant-Linien von oben nach unten: Weisser 1 oben. */
+const GERADE_Y = [3 * DIA, 2 * DIA, 1 * DIA]
+
+/** Weisser `nr` auf Diamant 6, auf seiner Linie. */
+function geradeWeisser(nr: number): Ball {
+  return { id: `w${nr}`, kind: 'cue', mark: nr, x: 6 * DIA, y: GERADE_Y[nr - 1]! }
+}
+
+/** Die beiden Kugeln der Gasse `nr` auf Diamant 2, zwei Kugelbreiten weit. */
+function geradeGasse(nr: number): Ball[] {
+  const y = GERADE_Y[nr - 1]!
+  return [
+    { id: `g${nr}o`, kind: 'obstacle', number: 2 * nr - 1, x: 2 * DIA, y: y + HALBE_GASSE },
+    { id: `g${nr}u`, kind: 'obstacle', number: 2 * nr, x: 2 * DIA, y: y - HALBE_GASSE },
+  ]
+}
+
+/**
+ * Weg des Weissen `nr`: durch die Gasse an die Kopfbande, zurueck durch
+ * dieselbe Gasse bis in die Mitte des Zielfeldes. Hin- und Rueckweg laufen
+ * knapp auseinander, sonst laegen sie uebereinander.
+ */
+function geradeWeg(nr: number): BallPath {
+  const y = GERADE_Y[nr - 1]!
+  return {
+    id: `weg${nr}`,
+    ballId: `w${nr}`,
+    role: 'route',
+    segments: [{ to: { x: KOPFBANDE, y: y - 0.6 } }, { to: { x: 7 * DIA, y: y - 1.2 } }],
+  }
+}
+
 // ------------------------------------------- Stoss-Geschwindigkeit 1 bis 4
 
 /**
@@ -783,6 +817,55 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Feldes. Gespielte Kugeln bleiben liegen. ' +
       'Die Kontrolle der Stoß-Geschwindigkeit ist der Schlüssel zum Positionsspiel. ' +
       'Drei Durchgänge; 3,33 von 4 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'stoss-geradlinigkeit',
+    level: 'B',
+    since: 36,
+    name: 'Stoß-Geradlinigkeit',
+    description:
+      'Drei Weiße liegen auf Diamant 6, je einer auf einer Längs-Diamant-Linie; auf Diamant 2 ' +
+      'steht vor jedem eine Gasse aus zwei Kugeln. Der Weiße läuft mit Speed 2 durch die Gasse ' +
+      'an die Kopfbande, durch dieselbe Gasse zurück und bleibt im Zielfeld am Fußende liegen.',
+    // Gemessen am Bild der Uebung (4,24 Pixel je Einheit): die Weissen liegen
+    // bei 75,0 auf den Linien 37,5 / 25 / 12,5 (Abstand 12,06), die
+    // Gassenkugeln bei 25,0 jeweils 3,32 ueber und unter der Linie; mit
+    // HALBE_GASSE = 3,375 bleiben zwei Kugelbreiten lichte Weite. Das Zielfeld
+    // ist der weisse Bereich von 75,2 bis 98,3, ueber die ganze Breite; hier
+    // reicht es bis zur Bande. Die Pfeile im Bild enden bei 92,9, hier wie bei
+    // Stoss-Geschwindigkeit 1-4 in der Mitte des Feldes.
+    // Das Dreieck im Bild zeigt nur, wo sonst aufgebaut wird; es gehoert
+    // nicht zur Uebung.
+    balls: [
+      ...[1, 2, 3].map(geradeWeisser),
+      ...[1, 2, 3].flatMap(geradeGasse),
+    ],
+    paths: [1, 2, 3].map(geradeWeg),
+    fields: [
+      {
+        id: 'ziel',
+        x: 6 * DIA,
+        y: 0,
+        w: 2 * DIA,
+        h: TABLE.width,
+        label: 'Speed 2',
+        // Wie im Bild: zwischen dem ersten und dem zweiten Weg.
+        labels: [{ text: 'Speed 2', at: { x: 7 * DIA, y: 2.5 * DIA } }],
+      },
+    ],
+    countMax: 3,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    speed: 2,
+    coachNotes:
+      'Ein Durchgang sind die drei Weißen, einer nach dem anderen, effetfrei mit Speed 2. ' +
+      'Ein Punkt für jeden Stoß, bei dem der Weiße durch die Gasse läuft, die Kopfbande berührt, ' +
+      'durch dieselbe Gasse zurückkommt und im Zielfeld liegen bleibt – die Kugelmitte entscheidet. ' +
+      'Foul ohne Punkt: eine Gassenkugel berührt, hin oder zurück, der Weiße gefallen oder außerhalb ' +
+      'des Zielfeldes liegen geblieben. Verschobene Gassenkugeln vor dem nächsten Stoß zurücklegen. ' +
+      'Die Gasse lässt nur zwei Kugelbreiten Spiel: jedes ungewollte Effet trägt den Weißen hinaus. ' +
+      'Vier Durchgänge; 2,5 von 3 Punkten je Durchgang sind 100 %, das Beste ist 3-3-3-3.',
   },
   {
     slug: 'winkel-baelle',

@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.47.0 – 12.12.2026
+
+- SFA-Teil 1 bekommt Übung 02 „Stoß-Geradlinigkeit“: Drei Weiße liegen auf Diamant 6, vor jedem steht auf Diamant 2 eine Gasse aus zwei Kugeln, zwei Kugelbreiten weit. Der Weiße läuft effetfrei mit Speed 2 durch die Gasse an die Kopfbande, durch dieselbe Gasse zurück und bleibt im Zielfeld am Fußende liegen. Vier Durchgänge mit 0 bis 3 Punkten; 2,5 je Durchgang sind 100 %, höchstens 120 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 36.
+
 ## 0.46.0 – 12.12.2026
 
 - SFA-Teil 1 hat seine erste Übung: „Stoß-Geschwindigkeit 1–4“. Vier Kugeln liegen auf Diamant 6; Kugel 1 läuft eine Tischlänge, Kugel 4 vier. Kugel 1 und 3 sollen im linken Zielfeld liegen bleiben, 2 und 4 im rechten – beide Felder sind zwei Diamanten tief und so breit wie der Tisch, jeder Speed steht bei seinem Weg. Drei Durchgänge mit 0 bis 4 Punkten; 3,33 Punkte je Durchgang sind 100 %, höchstens 120 %.

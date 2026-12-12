@@ -26,6 +26,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-kopffeld',
       'builtin-tempo-viertel',
       'builtin-tempo-eins-bis-vier',
+      'builtin-stoss-geradlinigkeit',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -599,6 +600,44 @@ describe('Stoß-Geschwindigkeit 1–4', () => {
       expect(a.at.y - ende.y).toBeLessThan(5)
       expect(a.at.x > a.f.x && a.at.x < a.f.x + a.f.w).toBe(true)
     }
+  })
+})
+
+describe('Stoß-Geradlinigkeit', () => {
+  const s = layouts.find((x) => x.id === 'builtin-stoss-geradlinigkeit')!
+  const DIA = TABLE.length / 8
+  const D = TABLE.ballDiameter
+
+  it('legt die Weissen auf Diamant 6 und je eine Gasse auf Diamant 2 davor', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse.map((b) => [b.mark, b.x, b.y])).toEqual([
+      [1, 6 * DIA, 3 * DIA],
+      [2, 6 * DIA, 2 * DIA],
+      [3, 6 * DIA, 1 * DIA],
+    ])
+    for (const w of weisse) {
+      const gasse = s.balls.filter((b) => b.kind === 'obstacle' && Math.abs(b.y - w.y) < 2 * D)
+      expect(gasse.map((b) => b.x)).toEqual([2 * DIA, 2 * DIA])
+      // Zwei Kugelbreiten lichte Weite, mittig auf der Linie des Weissen.
+      const [o, u] = gasse.map((b) => b.y).sort((a, b) => b - a) as [number, number]
+      expect(o - u - D).toBeCloseTo(2 * D, 9)
+      expect((o + u) / 2).toBeCloseTo(w.y, 9)
+    }
+  })
+
+  it('schickt jeden Weissen durch seine Gasse an die Kopfbande und zurueck ins Zielfeld', () => {
+    const feld = s.fields![0]!
+    expect([feld.x, feld.y, feld.w, feld.h]).toEqual([6 * DIA, 0, 2 * DIA, TABLE.width])
+    for (const p of s.paths) {
+      const w = s.balls.find((b) => b.id === p.ballId)!
+      const [bande, ende] = p.segments.map((g) => g.to) as [{ x: number; y: number }, { x: number; y: number }]
+      expect(bande.x).toBe(TABLE.ballRadius)
+      // Hin und zurueck bleibt der Weg in der Gasse.
+      expect(Math.abs(bande.y - w.y)).toBeLessThan(D)
+      expect(Math.abs(ende.y - w.y)).toBeLessThan(D)
+      expect(ende.x).toBe(feld.x + feld.w / 2)
+    }
+    expect(s.scoring.countMax).toBe(3)
   })
 })
 
