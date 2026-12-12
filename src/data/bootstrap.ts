@@ -148,8 +148,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 1: vier Kugeln, eine bis vier Tischlaengen ins Zielfeld.
  * 36: "Stoß-Geradlinigkeit" kommt dazu (0.47.0), Uebung 02 von SFA-Teil 1:
  *    drei Weisse durch Gassen an die Kopfbande und zurueck.
+ * 37: "Nachlauf in die Ecke" kommt dazu (0.48.0), Uebung 03 von SFA-Teil 1:
+ *    sechs Kugeln mit Nachlauf in die Ecktaschen an der Kopfbande.
  */
-export const SEED_VERSION = 36
+export const SEED_VERSION = 37
 
 let running: Promise<void> | null = null
 

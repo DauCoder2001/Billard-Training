@@ -27,6 +27,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-tempo-viertel',
       'builtin-tempo-eins-bis-vier',
       'builtin-stoss-geradlinigkeit',
+      'builtin-nachlauf-ecke',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -638,6 +639,49 @@ describe('Stoß-Geradlinigkeit', () => {
       expect(ende.x).toBe(feld.x + feld.w / 2)
     }
     expect(s.scoring.countMax).toBe(3)
+  })
+})
+
+describe('Nachlauf in die Ecke', () => {
+  const s = layouts.find((x) => x.id === 'builtin-nachlauf-ecke')!
+  const DIA = TABLE.length / 8
+  const D = TABLE.ballDiameter
+
+  it('legt je drei Kugeln auf Diamant 3 vor die beiden Ecken an der Kopfbande', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.x)).toEqual(Array(6).fill(3 * DIA))
+    expect(kugeln.map((b) => b.y)).toEqual([
+      TABLE.width - 1.5 * D,
+      TABLE.width - 3 * D,
+      TABLE.width - 4.5 * D,
+      1.5 * D,
+      3 * D,
+      4.5 * D,
+    ])
+  })
+
+  it('stellt jeden Weissen auf Diamant 5, gerade hinter Kugel und Tasche', () => {
+    for (const p of s.paths.filter((x) => x.role === 'object')) {
+      const k = s.balls.find((b) => b.id === p.ballId)!
+      const w = s.balls.find((b) => b.kind === 'cue' && b.mark === k.number)!
+      const tasche = k.number! <= 3 ? POCKET_BY_ID.tl : POCKET_BY_ID.bl
+      const ziel = pocketAimPoint(tasche)
+      expect(p.segments.map((g) => g.to)).toEqual([ziel])
+      expect(w.x).toBe(5 * DIA)
+      // Weisser, Kugel und Zielpunkt auf einer Geraden.
+      const kreuz = (k.x - w.x) * (ziel.y - w.y) - (k.y - w.y) * (ziel.x - w.x)
+      expect(kreuz).toBeCloseTo(0, 9)
+      const linie = s.paths.find((x) => x.role === 'cue' && x.ballId === w.id)!
+      expect(linie.segments[0]!.to).toEqual(ghostBall(k, ziel))
+    }
+  })
+
+  it('legt die Positionszonen in die beiden Ecken, durch die die Kugeln laufen', () => {
+    expect(s.fields!.map((f) => [f.x, f.y, f.w, f.h])).toEqual([
+      [0, TABLE.width - DIA, DIA, DIA],
+      [0, 0, DIA, DIA],
+    ])
+    expect(s.scoring.countMax).toBe(12)
   })
 })
 

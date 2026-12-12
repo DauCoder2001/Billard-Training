@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.48.0 – 12.12.2026
+
+- SFA-Teil 1 bekommt Übung 03 „Nachlauf-Wirkung“, in der Übungsliste „Nachlauf in die Ecke“ – den Namen „Nachlauf-Wirkung“ trägt schon Übung 04 von Teil 0. Sechs Kugeln liegen auf Diamant 3, je drei vor den beiden Ecktaschen an der Kopfbande; der Weiße steht auf Diamant 5 gerade dahinter. Ein Punkt je Treffer und einer, wenn der Weiße in der Positionszone vor der Tasche liegt oder ihr in die Tasche folgt. Drei Durchgänge, 11 von 12 Punkten sind 100 %, höchstens 109 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 37.
+
 ## 0.47.0 – 12.12.2026
 
 - SFA-Teil 1 bekommt Übung 02 „Stoß-Geradlinigkeit“: Drei Weiße liegen auf Diamant 6, vor jedem steht auf Diamant 2 eine Gasse aus zwei Kugeln, zwei Kugelbreiten weit. Der Weiße läuft effetfrei mit Speed 2 durch die Gasse an die Kopfbande, durch dieselbe Gasse zurück und bleibt im Zielfeld am Fußende liegen. Vier Durchgänge mit 0 bis 3 Punkten; 2,5 je Durchgang sind 100 %, höchstens 120 %.

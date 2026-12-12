@@ -175,6 +175,54 @@ function geradeWeg(nr: number): BallPath {
   }
 }
 
+// --------------------------------------------------- Nachlauf in die Ecke
+
+/** Kugel 1 bis 3 zielen in die Ecke oben links, 4 bis 6 in die unten links. */
+function eckTasche(nr: number): PocketId {
+  return nr <= 3 ? 'tl' : 'bl'
+}
+
+/**
+ * Objektkugel `nr` auf Diamant 3. Die erste jeder Dreiergruppe liegt
+ * anderthalb Kugelbreiten von der langen Bande, die naechsten je
+ * anderthalb Kugelbreiten weiter zur Tischmitte.
+ */
+function eckKugel(nr: number): Ball {
+  const k = ((nr - 1) % 3) + 1
+  const abstand = 1.5 * TABLE.ballDiameter * k
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: 3 * DIA,
+    y: nr <= 3 ? TABLE.width - abstand : abstand,
+  }
+}
+
+/** Der Weisse `nr` auf Diamant 5, auf der Geraden aus Tasche und Kugel. */
+function eckWeisser(nr: number): Ball {
+  const k = eckKugel(nr)
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  const t = (5 * DIA - ziel.x) / (k.x - ziel.x)
+  return { id: `w${nr}`, kind: 'cue', mark: nr, x: 5 * DIA, y: ziel.y + (k.y - ziel.y) * t }
+}
+
+/** Die Ziellinie vom Weissen `nr` bis an seine Kugel. */
+function eckZiellinie(nr: number): BallPath {
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  return { id: `linie${nr}`, ballId: `w${nr}`, role: 'cue', segments: [{ to: ghostBall(eckKugel(nr), ziel) }] }
+}
+
+/** Der Weg der Kugel `nr` in ihre Ecktasche. */
+function eckWeg(nr: number): BallPath {
+  return {
+    id: `tasche${nr}`,
+    ballId: `o${nr}`,
+    role: 'object',
+    segments: [{ to: pocketAimPoint(POCKET_BY_ID[eckTasche(nr)]) }],
+  }
+}
+
 // ------------------------------------------- Stoss-Geschwindigkeit 1 bis 4
 
 /**
@@ -866,6 +914,46 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'des Zielfeldes liegen geblieben. Verschobene Gassenkugeln vor dem nächsten Stoß zurücklegen. ' +
       'Die Gasse lässt nur zwei Kugelbreiten Spiel: jedes ungewollte Effet trägt den Weißen hinaus. ' +
       'Vier Durchgänge; 2,5 von 3 Punkten je Durchgang sind 100 %, das Beste ist 3-3-3-3.',
+  },
+  {
+    slug: 'nachlauf-ecke',
+    level: 'B',
+    since: 37,
+    name: 'Nachlauf in die Ecke',
+    description:
+      'Sechs Kugeln liegen auf Diamant 3, je drei vor den beiden Ecktaschen an der Kopfbande, ' +
+      'anderthalb Kugelbreiten voneinander. Der Weiße steht auf Diamant 5 auf der Geraden durch ' +
+      'Kugel und Ecktasche. Mit Nachlauf fällt die Kugel, und der Weiße läuft ihr in die ' +
+      'Positionszone vor der Tasche nach.',
+    // Gemessen am Bild der Uebung (4,23 Pixel je Einheit): die Kugeln bei
+    // 37,3 auf 46,4 / 43,0 / 39,7 und 10,1 / 6,7 / 3,3 - Diamant 3 im Abstand
+    // von anderthalb Kugelbreiten (3,375). Die Weissen stehen im Bild bei
+    // 62,4 auf 45,9 / 40,1 / 34,2 und 15,8 / 10,0 / 4,1; die Gerade aus
+    // Taschen-Zielpunkt und Kugel trifft Diamant 5 bei 45,4 / 39,7 / 33,9 -
+    // hoechstens 0,5 daneben, der Stoss ist gerade. Die Positionszonen sind
+    // im Bild Felder von 11 x 10 in den Ecken; hier ein Diamant im Quadrat.
+    balls: [...[1, 2, 3, 4, 5, 6].map(eckWeisser), ...[1, 2, 3, 4, 5, 6].map(eckKugel)],
+    paths: [...[1, 2, 3, 4, 5, 6].map(eckZiellinie), ...[1, 2, 3, 4, 5, 6].map(eckWeg)],
+    fields: [
+      { id: 'zone-oben', x: 0, y: TABLE.width - DIA, w: DIA, h: DIA, label: 'Positionszone' },
+      { id: 'zone-unten', x: 0, y: 0, w: DIA, h: DIA, label: 'Positionszone' },
+    ],
+    countMax: 12,
+    skills: ['follow'],
+    shotType: 'position',
+    difficulty: 4,
+    // Das Buch nennt kein Tempo. Der Weisse muss nach dem Treffer noch die
+    // knapp drei Diamanten bis in die Zone schaffen.
+    speed: 2,
+    coachNotes:
+      'Ein Durchgang sind die sechs Kugeln, jede mit Nachlauf in ihre Ecktasche. Der Weiße ' +
+      'darf vor jedem Stoß auf der Linie von Diamant 5 verlegt werden. ' +
+      'Je Kugel gibt es bis zu zwei Punkte: einen für den Treffer, wenn die Kugel fällt, und ' +
+      'einen für die Position, wenn die Mitte des Weißen danach in der Positionszone vor der ' +
+      'Tasche liegt. Läuft der Weiße der Kugel in die Tasche nach, ist das die perfekte ' +
+      'Position und zählt ebenfalls. Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
+      'Oberhalb der Mitte treffen, ohne Effet zur Seite. ' +
+      'Drei Durchgänge; 11 von 12 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

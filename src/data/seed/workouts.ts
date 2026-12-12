@@ -173,6 +173,15 @@ const SPECS: WorkoutSpec[] = [
           target: 2.5,
           parts: [{ drill: 'stoss-geradlinigkeit', attempts: 4 }],
         },
+        {
+          nr: 3,
+          // Im Buch heisst sie wie Uebung 04 von Teil 0; die Uebung selbst
+          // traegt deshalb einen eigenen Namen.
+          name: 'Nachlauf-Wirkung',
+          // Im Buch 11,00 mit dem Faktor 9,10; hoechstens 12 Punkte, 109 %.
+          target: 11,
+          parts: [{ drill: 'nachlauf-ecke', attempts: 3 }],
+        },
       ],
     },
   },
