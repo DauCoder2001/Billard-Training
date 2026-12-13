@@ -651,6 +651,26 @@ const PRESS_SECHS: readonly Point[] = [
   { x: 2 * DIA, y: R },
 ]
 
+// --------------------------------------------- Baelle Press Bande 2
+
+/**
+ * Zehn Kugeln an der Bande: oben und unten auf den Diamanten 1, 3, 5 und
+ * 7, dazu je eine mitten an den beiden kurzen Banden - im Kreis herum
+ * gezaehlt, oben links beginnend.
+ *
+ * Gemessen in der Zeichnung (4,23 Pixel je Einheit): oben 12,53 / 37,45 /
+ * 62,53 / 87,49 auf 47,93, unten 12,60 / 37,54 / 62,65 / 87,64 auf 1,97,
+ * an den kurzen Banden 1,28 und 98,82 auf 25,19 und 24,83. Wie bei Teil 1
+ * zeichnet das Buch die Kugeln an den langen Banden knapp eine Einheit vor
+ * die Bande; der Text sagt "press Bande".
+ */
+const PRESS_ZEHN: readonly Point[] = [
+  ...[1, 3, 5, 7].map((d) => ({ x: d * DIA, y: TABLE.width - R })),
+  { x: TABLE.length - R, y: TABLE.width / 2 },
+  ...[7, 5, 3, 1].map((d) => ({ x: d * DIA, y: R })),
+  { x: R, y: TABLE.width / 2 },
+]
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1406,6 +1426,44 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'fallen nur, wenn der Weiße Kugel und Bande zugleich trifft – und dafür muss er vorher ' +
       'richtig liegen. ' +
       'Drei Durchgänge á 6 Kugeln; 3 von 6 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'press-bande-2',
+    level: 'B',
+    since: 44,
+    name: 'Bälle Press Bande 2',
+    description:
+      'Zehn Kugeln liegen fest an der Bande: an beiden langen Banden auf den Diamanten 1, 3, 5 ' +
+      'und 7, dazu je eine mitten an den kurzen Banden. Der Weiße startet fest in der Mitte, ' +
+      'ohne Ball in Hand. Alle zehn in beliebiger Reihenfolge direkt in die vier Ecktaschen ' +
+      'versenken.',
+    // Der Weisse steht im Buch bei 49,95 / 37,10 - auf der Querachse, gut
+    // auf der Hoehe von Diamant 3 der kurzen Bande. Hier genau dort, auf
+    // 50 / 37,5; die Zeichnung setzt auch die Bandenkugeln knapp eine
+    // Einheit zu weit nach innen. Keine Wege: Reihenfolge und Ecke waehlt
+    // der Spieler.
+    balls: [
+      { id: 'w', kind: 'cue', x: TABLE.length / 2, y: 3 * DIA },
+      ...PRESS_ZEHN.map((k, i) => ({ id: `o${i + 1}`, kind: 'object' as const, number: i + 1, ...k })),
+    ],
+    paths: [],
+    fields: [],
+    countMax: 10,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Die Kugeln liegen rund um den ganzen Tisch.
+    speed: 2.5,
+    coachNotes:
+      'Kein Ball in Hand: der Weiße startet fest in der Mitte, danach wird jeder Stoß von dort ' +
+      'gespielt, wo er liegen bleibt. Die Kugeln sind beliebig anspielbar und müssen direkt in ' +
+      'eine der vier Ecktaschen fallen. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens zehn je Durchgang. ' +
+      'Nach einem Foul beginnt der nächste Durchgang wieder mit allen Kugeln und dem Weißen ' +
+      'in der Ausgangsstellung; schon erzielte Punkte bleiben stehen. ' +
+      'Worum es geht: sich genau zu überlegen, welche Winkel sinnvoll sind, um Position auf die ' +
+      'nächste Kugel zu bekommen. Das Buch stellt dazu die Zahl 22,5° in den Raum. ' +
+      'Drei Durchgänge á 10 Kugeln; 5 von 10 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

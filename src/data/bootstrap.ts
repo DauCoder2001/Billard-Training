@@ -162,8 +162,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 1: dieselben sechs Kugeln auf der Laengsmitte.
  * 43: "Bälle Press Bande 1" kommt dazu (0.54.0), Uebung 07a von SFA-Teil 1:
  *    sechs Kugeln fest an der Bande, frei in die vier Ecken.
+ * 44: "Bälle Press Bande 2" kommt dazu (0.55.0), Uebung 07b von SFA-Teil 1:
+ *    zehn Kugeln fest an der Bande, ohne Ball in Hand.
  */
-export const SEED_VERSION = 43
+export const SEED_VERSION = 44
 
 let running: Promise<void> | null = null
 

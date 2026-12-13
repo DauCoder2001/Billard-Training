@@ -34,6 +34,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-1',
       'builtin-grosser-positionsbereich-2',
       'builtin-press-bande-1',
+      'builtin-press-bande-2',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -871,6 +872,28 @@ describe('Bälle Press Bande 1', () => {
     ])
     expect(s.paths).toEqual([])
     expect(s.scoring.countMax).toBe(6)
+  })
+})
+
+describe('Bälle Press Bande 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-2')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+  const DIA = TABLE.length / 8
+
+  it('legt zehn Kugeln fest an die Bande: lange Banden auf 1, 3, 5, 7, kurze in der Mitte', () => {
+    expect(kugeln).toHaveLength(10)
+    for (const k of kugeln) expect(atRailGap(k, 0), k.id).toEqual({ x: k.x, y: k.y })
+    const lang = kugeln.filter((k) => k.y !== TABLE.width / 2)
+    expect(lang.map((k) => k.x / DIA).sort()).toEqual([1, 1, 3, 3, 5, 5, 7, 7])
+    const kurz = kugeln.filter((k) => k.y === TABLE.width / 2)
+    expect(kurz.map((k) => k.x).sort((a, b) => a - b)).toEqual([R, TABLE.length - R])
+  })
+
+  it('stellt den Weissen fest in die Mitte, auf die Hoehe von Diamant 3, ohne Wege', () => {
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect([w.x, w.y]).toEqual([TABLE.length / 2, 3 * DIA])
+    expect(s.paths).toEqual([])
+    expect(s.scoring.countMax).toBe(10)
   })
 })
 

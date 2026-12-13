@@ -218,11 +218,14 @@ const SPECS: WorkoutSpec[] = [
         {
           nr: 7,
           name: 'Bälle Press Bande',
-          // Teil a; im Buch 3,00 von 6 mit dem Faktor 33,33, hoechstens
-          // 200 %. Mit Teil b (5,00 von 10) gewertet das Buch beide
-          // zusammen: Zielwert 4,00, Faktor 25,00.
-          target: 3,
-          parts: [{ drill: 'press-bande-1', attempts: 3 }],
+          // Zwei Teile, zusammen gewertet: die Summe der sechs Durchgaenge
+          // durch 6, mal 25,00 - das ist 100 / 4. Teil a allein haette 3,00
+          // von 6, Teil b 5,00 von 10; im Schnitt hoechstens 8,0: 200 %.
+          target: 4,
+          parts: [
+            { drill: 'press-bande-1', attempts: 3 },
+            { drill: 'press-bande-2', attempts: 3 },
+          ],
         },
       ],
     },

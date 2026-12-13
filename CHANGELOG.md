@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.55.0 – 13.12.2026
+
+- SFA-Teil 1, Übung 07 „Bälle Press Bande“ ist vollständig: Teil b „Bälle Press Bande 2“ kommt dazu. Zehn Kugeln liegen fest an der Bande – an den langen Banden auf den Diamanten 1, 3, 5 und 7, dazu je eine mitten an den kurzen Banden. Der Weiße startet fest in der Mitte, ohne Ball in Hand; nach einem Foul beginnt der nächste Durchgang wieder in der Ausgangsstellung. Beide Teile werden gemeinsam gewertet: sechs Durchgänge, 4 Punkte im Schnitt sind 100 %, höchstens 200 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 44.
+
 ## 0.54.0 – 13.12.2026
 
 - SFA-Teil 1 bekommt Übung 07a „Bälle Press Bande 1“: Sechs Kugeln liegen fest an der Bande, jede auf der Höhe eines Diamanten – je zwei an den langen Banden vor der Kopfbande, zwei an der Kopfbande. In beliebiger Reihenfolge direkt in die vier Ecktaschen. Start mit Ball in Hand, danach von dort, wo der Weiße liegen bleibt. Ein Punkt je Kugel, drei Durchgänge; 3 von 6 Punkten sind 100 %, höchstens 200 %.
