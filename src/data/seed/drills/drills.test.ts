@@ -904,7 +904,7 @@ describe('mitgelieferte Uebungen', () => {
     // dessen zweiten Teil (29), Press-Bande (30) und die fuenf
     // Standardbaelle (31) und die 8-Ball-Situation (32).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(41)
+    expect(neuMitDrei.size).toBe(42)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

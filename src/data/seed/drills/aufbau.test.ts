@@ -33,6 +33,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-2',
       'builtin-grosser-positionsbereich-1',
       'builtin-grosser-positionsbereich-2',
+      'builtin-press-bande-1',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -842,6 +843,33 @@ describe('Großer Positionsbereich 2', () => {
     }
     const weiss = s.paths.find((p) => p.role === 'cue')!
     expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, pocketAimPoint(POCKET_BY_ID.tr)))
+    expect(s.scoring.countMax).toBe(6)
+  })
+})
+
+describe('Bälle Press Bande 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-1')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+  const DIA = TABLE.length / 8
+
+  it('legt sechs Kugeln fest an die Bande, jede auf der Hoehe eines Diamanten', () => {
+    expect(kugeln).toHaveLength(6)
+    for (const k of kugeln) {
+      // Fest an der naechsten Bande: der Baukasten setzte sie genauso.
+      expect(atRailGap(k, 0), k.id).toEqual({ x: k.x, y: k.y })
+      // Die Koordinate entlang der Bande ist ein Diamant.
+      const entlang = k.x === R ? k.y : k.x
+      expect(entlang % DIA, k.id).toBe(0)
+    }
+    expect(kugeln.map((k) => [k.x, k.y])).toEqual([
+      [2 * DIA, TABLE.width - R],
+      [DIA, TABLE.width - R],
+      [R, TABLE.width - DIA],
+      [R, DIA],
+      [DIA, R],
+      [2 * DIA, R],
+    ])
+    expect(s.paths).toEqual([])
     expect(s.scoring.countMax).toBe(6)
   })
 })

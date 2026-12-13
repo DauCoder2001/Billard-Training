@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.54.0 – 13.12.2026
+
+- SFA-Teil 1 bekommt Übung 07a „Bälle Press Bande 1“: Sechs Kugeln liegen fest an der Bande, jede auf der Höhe eines Diamanten – je zwei an den langen Banden vor der Kopfbande, zwei an der Kopfbande. In beliebiger Reihenfolge direkt in die vier Ecktaschen. Start mit Ball in Hand, danach von dort, wo der Weiße liegen bleibt. Ein Punkt je Kugel, drei Durchgänge; 3 von 6 Punkten sind 100 %, höchstens 200 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 43.
+
 ## 0.53.0 – 13.12.2026
 
 - SFA-Teil 1, Übung 06 „Großer Positionsbereich“ ist vollständig: Teil b „Großer Positionsbereich 2“ kommt dazu. Dieselben sechs Kugeln liegen auf der Längsmitte – 1, 3 und 5 vom Fußpunkt zur Fußbande, 2, 4 und 6 vom Kopfpunkt zur Kopfbande. Der Reihe nach direkt versenken, 1, 3 und 5 in eine Ecke rechts, 2, 4 und 6 in eine Ecke links. Beide Teile werden gemeinsam gewertet: sechs Durchgänge, 3,33 von 6 Punkten im Schnitt sind 100 %, höchstens 180 %.

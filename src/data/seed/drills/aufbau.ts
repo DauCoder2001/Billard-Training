@@ -630,6 +630,27 @@ function laengsWeg(nr: number): BallPath {
   }
 }
 
+// --------------------------------------------- Baelle Press Bande 1
+
+/**
+ * Sechs Kugeln an der Bande, jede auf der Hoehe eines Diamanten: zwei an
+ * der oberen langen Bande (Diamant 2 und 1), zwei an der Kopfbande, zwei an
+ * der unteren langen Bande (Diamant 1 und 2) - im Kreis herum gezaehlt.
+ *
+ * Gemessen in der Zeichnung (4,22 Pixel je Einheit): 12,54 und 24,91 auf
+ * 47,84, an der Kopfbande 1,18 auf 36,99 und 12,87, unten 12,61 und 25,00
+ * auf 1,94. Die Zeichnung setzt die Kugeln an den langen Banden um knapp
+ * eine Einheit vor die Bande; der Text sagt "press Bande".
+ */
+const PRESS_SECHS: readonly Point[] = [
+  { x: 2 * DIA, y: TABLE.width - R },
+  { x: DIA, y: TABLE.width - R },
+  { x: R, y: TABLE.width - DIA },
+  { x: R, y: DIA },
+  { x: DIA, y: R },
+  { x: 2 * DIA, y: R },
+]
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1350,6 +1371,41 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'und eine ehrliche Einschätzung der natürlichen Laufwege. Anfangs hilft es, die Übung in ' +
       'einzelne Abschnitte zu teilen und die Möglichkeiten erst einmal auszuloten. ' +
       'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'press-bande-1',
+    level: 'B',
+    since: 43,
+    name: 'Bälle Press Bande 1',
+    description:
+      'Sechs Kugeln liegen fest an der Bande, jede auf der Höhe eines Diamanten: je zwei an den ' +
+      'beiden langen Banden vor der Kopfbande und zwei an der Kopfbande. Alle sechs in beliebiger ' +
+      'Reihenfolge direkt in die vier Ecktaschen versenken.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet (29,10 / 40,76): ein
+    // Beispiel, denn die Uebung beginnt mit Ball in Hand. Keine Wege:
+    // Reihenfolge und Ecke waehlt der Spieler, das Buch zeichnet keine.
+    balls: [
+      { id: 'w', kind: 'cue', x: 29.1, y: 40.75 },
+      ...PRESS_SECHS.map((k, i) => ({ id: `o${i + 1}`, kind: 'object' as const, number: i + 1, ...k })),
+    ],
+    paths: [],
+    fields: [],
+    countMax: 6,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Die Kugeln liegen alle im Kopfviertel.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, danach wird jeder Stoß von dort gespielt, wo ' +
+      'der Weiße liegen bleibt. Die Kugeln sind beliebig anspielbar und müssen direkt in eine der ' +
+      'vier Ecktaschen fallen. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+      'Nach einem Foul beginnt der nächste Durchgang; schon erzielte Punkte bleiben stehen. ' +
+      'Worum es geht: sich mit Kugeln vertraut zu machen, die fest an der Bande liegen. Sie ' +
+      'fallen nur, wenn der Weiße Kugel und Bande zugleich trifft – und dafür muss er vorher ' +
+      'richtig liegen. ' +
+      'Drei Durchgänge á 6 Kugeln; 3 von 6 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

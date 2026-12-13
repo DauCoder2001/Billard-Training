@@ -160,8 +160,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 1: sechs Kugeln auf zwei Querlinien, zwei Ecktaschen.
  * 42: "Großer Positionsbereich 2" kommt dazu (0.53.0), Uebung 06b von
  *    SFA-Teil 1: dieselben sechs Kugeln auf der Laengsmitte.
+ * 43: "Bälle Press Bande 1" kommt dazu (0.54.0), Uebung 07a von SFA-Teil 1:
+ *    sechs Kugeln fest an der Bande, frei in die vier Ecken.
  */
-export const SEED_VERSION = 42
+export const SEED_VERSION = 43
 
 let running: Promise<void> | null = null
 

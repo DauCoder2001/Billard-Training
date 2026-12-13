@@ -215,6 +215,15 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'grosser-positionsbereich-2', attempts: 3 },
           ],
         },
+        {
+          nr: 7,
+          name: 'Bälle Press Bande',
+          // Teil a; im Buch 3,00 von 6 mit dem Faktor 33,33, hoechstens
+          // 200 %. Mit Teil b (5,00 von 10) gewertet das Buch beide
+          // zusammen: Zielwert 4,00, Faktor 25,00.
+          target: 3,
+          parts: [{ drill: 'press-bande-1', attempts: 3 }],
+        },
       ],
     },
   },
