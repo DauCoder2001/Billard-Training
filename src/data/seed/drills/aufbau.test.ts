@@ -32,6 +32,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-1',
       'builtin-kleiner-positionsbereich-2',
       'builtin-grosser-positionsbereich-1',
+      'builtin-grosser-positionsbereich-2',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -805,6 +806,39 @@ describe('Großer Positionsbereich 1', () => {
       const k = kugeln.find((b) => b.id === p.ballId)!
       const tasche = k.number! % 2 === 1 ? POCKET_BY_ID.tr : POCKET_BY_ID.bl
       expect(p.segments.map((g) => g.to)).toEqual([pocketAimPoint(tasche)])
+    }
+    const weiss = s.paths.find((p) => p.role === 'cue')!
+    expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, pocketAimPoint(POCKET_BY_ID.tr)))
+    expect(s.scoring.countMax).toBe(6)
+  })
+})
+
+describe('Großer Positionsbereich 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-2')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+  const D = TABLE.ballDiameter
+
+  it('legt die sechs Kugeln auf die Laengsmitte, 5 und 6 einen halben Durchmesser vor der Bande', () => {
+    expect(kugeln.map((b) => [b.number, b.x])).toEqual([
+      [1, 75],
+      [2, 25],
+      [3, 75 + (25 - R - D / 2) / 2],
+      [4, 25 - (25 - R - D / 2) / 2],
+      [5, TABLE.length - R - D / 2],
+      [6, R + D / 2],
+    ])
+    expect(kugeln.map((b) => b.y)).toEqual(Array(6).fill(TABLE.width / 2))
+  })
+
+  it('schickt die ungeraden Kugeln in eine Ecke rechts, die geraden in eine links', () => {
+    const wege = s.paths.filter((x) => x.role === 'object')
+    expect(wege.map((p) => p.ballId)).toEqual(['o1', 'o2', 'o4'])
+    for (const p of wege) {
+      const k = kugeln.find((b) => b.id === p.ballId)!
+      const ende = p.segments.at(-1)!.to
+      expect(ende.x > TABLE.length / 2).toBe(k.number! % 2 === 1)
+      const ecke = Object.values(POCKET_BY_ID).find((t) => t.id[1] !== 'm' && pocketAimPoint(t).x === ende.x && pocketAimPoint(t).y === ende.y)
+      expect(ecke, p.id).toBeTruthy()
     }
     const weiss = s.paths.find((p) => p.role === 'cue')!
     expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, pocketAimPoint(POCKET_BY_ID.tr)))

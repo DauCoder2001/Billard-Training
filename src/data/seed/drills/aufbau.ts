@@ -590,6 +590,46 @@ function querWeg(nr: number): BallPath {
   return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: querZiel(nr) }] }
 }
 
+// ------------------------------------------- Grosser Positionsbereich 2
+
+/**
+ * Dieselben sechs Kugeln wie bei Teil 1, nur auf der Laengsmitte: 1, 3 und
+ * 5 vom Fusspunkt zur Fussbande, 2, 4 und 6 vom Kopfpunkt zur Kopfbande.
+ * Kugel 5 und 6 liegen einen halben Kugeldurchmesser vor der kurzen Bande.
+ *
+ * Gemessen in der Zeichnung (4,24 Pixel je Einheit): 74,86 / 86,11 /
+ * 97,36 und 25,07 / 13,84 / 2,64 auf 25,17 bis 24,81.
+ */
+function laengsKugel(nr: number): Ball {
+  const rechts = nr % 2 === 1
+  const rand = R + TABLE.ballDiameter / 2
+  const weit = [0, 0.5, 1][Math.floor((nr - 1) / 2)]! * (TABLE.length / 4 - rand)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: rechts ? TABLE.footSpot.x + weit : TABLE.headSpot.x - weit,
+    y: TABLE.width / 2,
+  }
+}
+
+/**
+ * Die Ecken, die das Buch einzeichnet: Kugel 1 oben rechts, 2 unten links,
+ * 4 oben links. Erlaubt ist fuer 1, 3 und 5 jede Ecke rechts, fuer 2, 4 und
+ * 6 jede Ecke links.
+ */
+const LAENGS_TASCHE: Record<number, PocketId> = { 1: 'tr', 2: 'bl', 4: 'tl' }
+
+/** Der Weg der Kugel `nr` in die Ecke, die das Buch zeichnet. */
+function laengsWeg(nr: number): BallPath {
+  return {
+    id: `tasche${nr}`,
+    ballId: `o${nr}`,
+    role: 'object',
+    segments: [{ to: pocketAimPoint(POCKET_BY_ID[LAENGS_TASCHE[nr]!]) }],
+  }
+}
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1259,6 +1299,56 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Worum es geht: nach jedem Stoß quer über den Tisch so zu liegen, dass die nächste Kugel ' +
       'in ihre Ecke geht – die Übung lädt zum Ausprobieren ein, bis man seine eigene Lösung ' +
       'gefunden hat. ' +
+      'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'grosser-positionsbereich-2',
+    level: 'B',
+    since: 42,
+    name: 'Großer Positionsbereich 2',
+    description:
+      'Sechs Kugeln liegen auf der Längsmitte: 1, 3 und 5 vom Fußpunkt bis kurz vor die ' +
+      'Fußbande, 2, 4 und 6 vom Kopfpunkt bis kurz vor die Kopfbande. Alle sechs der Reihe nach ' +
+      'direkt versenken – 1, 3 und 5 in eine Ecke rechts, 2, 4 und 6 in eine Ecke links. ' +
+      'Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste Stoß kommt aus der Hand.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet (72,00 / 18,07): ein
+    // Beispiel, denn die Uebung beginnt mit Ball in Hand. Der Weg zeigt wie
+    // im Buch den ersten Stoss: Kugel 1 in die Ecke oben rechts, der Weisse
+    // laeuft hinueber vor Kugel 2 (Pfeilspitze bei etwa 29,3 / 34,7). Das
+    // Buch zeichnet dazu die Wege der Kugeln 2 und 4.
+    balls: [{ id: 'w', kind: 'cue', x: 72, y: 18.05 }, ...[1, 2, 3, 4, 5, 6].map(laengsKugel)],
+    paths: [
+      {
+        id: 'weiss',
+        ballId: 'w',
+        role: 'cue',
+        segments: [
+          { to: ghostBall(laengsKugel(1), pocketAimPoint(POCKET_BY_ID.tr)) },
+          { to: { x: 29.25, y: 34.75 } },
+        ],
+      },
+      laengsWeg(1),
+      laengsWeg(2),
+      laengsWeg(4),
+    ],
+    fields: [],
+    countMax: 6,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Der Weisse quert bei jedem Stoss den halben Tisch.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand, aber nur auf die erste Kugel; danach wird jeder Stoß von dort ' +
+      'gespielt, wo der Weiße liegen bleibt. Die Kugeln werden in der Reihenfolge ihrer Nummern ' +
+      'direkt versenkt: 1, 3 und 5 in eine der beiden Ecken rechts, 2, 4 und 6 in eine der ' +
+      'beiden Ecken links. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+      'Nach einem Foul beginnt der nächste Durchgang; schon erzielte Punkte bleiben stehen. ' +
+      'Worum es geht: den Weißen zu kontrollieren, indem er die Kugel mit der richtigen Wirkung ' +
+      'an der richtigen Stelle trifft. Der Weg dahin führt über die Tangente nach dem Treffer ' +
+      'und eine ehrliche Einschätzung der natürlichen Laufwege. Anfangs hilft es, die Übung in ' +
+      'einzelne Abschnitte zu teilen und die Möglichkeiten erst einmal auszuloten. ' +
       'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100 %.',
   },
   {
