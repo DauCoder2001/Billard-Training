@@ -73,7 +73,8 @@ describe('Die Seite Workouts', () => {
     // Die Liste zeigt hoechstens vier Uebungen, dann drei Punkte.
     expect(within(sfa).queryByText('Übung 05 · Rücklauf-Wirkung')).toBeNull()
     expect(within(sfa).queryByText('Übung 06 · Kleiner Positionsbereich')).toBeNull()
-    expect(within(sfa).getByText('…')).toBeTruthy()
+    // Teil 0 hat zehn Uebungen, Teil 1 inzwischen fuenf: beide kuerzen ab.
+    expect(within(sfa).getAllByText('…')).toHaveLength(2)
     expect(within(sfa).getByText('10 von 10 Übungen · 41 Durchgänge')).toBeTruthy()
   })
 

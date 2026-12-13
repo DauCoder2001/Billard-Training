@@ -29,6 +29,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-stoss-geradlinigkeit',
       'builtin-nachlauf-ecke',
       'builtin-ruecklauf-bande',
+      'builtin-kleiner-positionsbereich-1',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -711,6 +712,40 @@ describe('Rücklauf über die Bande', () => {
       expect(ende.y > TABLE.width / 2).toBe(p.from!.y > TABLE.width / 2)
     }
     expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Kleiner Positionsbereich 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-1')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+
+  it('legt fuenf Kugeln im Abstand von 20 Grad auf einen Bogen um die obere Mitteltasche', () => {
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5])
+    const mund = { x: TABLE.length / 2, y: TABLE.width }
+    for (const k of kugeln) expect(Math.hypot(k.x - mund.x, k.y - mund.y)).toBeCloseTo(10.25, 9)
+    const winkel = kugeln.map((k) => Math.round((Math.atan2(k.x - mund.x, mund.y - k.y) * 180) / Math.PI))
+    expect(winkel).toEqual([40, 20, 0, -20, -40])
+    // Kein Paar beruehrt sich.
+    for (let i = 1; i < kugeln.length; i++) {
+      expect(Math.hypot(kugeln[i]!.x - kugeln[i - 1]!.x, kugeln[i]!.y - kugeln[i - 1]!.y)).toBeGreaterThan(
+        TABLE.ballDiameter,
+      )
+    }
+  })
+
+  it('zeigt den ersten Stoss: Kugel 1 in die Mitteltasche, der Weisse ohne Bande', () => {
+    const weiss = s.paths.find((p) => p.role === 'cue')!
+    const k1 = kugeln[0]!
+    const ziel = s.paths.find((p) => p.ballId === 'o1')!.segments[0]!.to
+    expect(ziel.x).toBeCloseTo(TABLE.length / 2, 9)
+    expect(weiss.segments[0]!.to).toEqual(ghostBall(k1, ziel))
+    for (const g of weiss.segments) {
+      expect(g.to.x).toBeGreaterThan(R)
+      expect(g.to.x).toBeLessThan(TABLE.length - R)
+      expect(g.to.y).toBeGreaterThan(R)
+      expect(g.to.y).toBeLessThan(TABLE.width - R)
+    }
+    expect(s.scoring.countMax).toBe(5)
   })
 })
 

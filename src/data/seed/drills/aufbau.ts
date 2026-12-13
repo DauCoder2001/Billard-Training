@@ -502,6 +502,30 @@ function positionKugel(nr: number): Ball {
   return { id: `o${nr}`, kind: 'object', number: nr, x: POSITION_X[nr - 1], y: TABLE.width / 2 }
 }
 
+// ------------------------------------------- Kleiner Positionsbereich 1
+
+/**
+ * Fuenf Kugeln auf einem Bogen um die obere Mitteltasche, 10,25 Zoll vom
+ * Taschenmund auf der Bandenlinie, in Schritten von 20 Grad: Kugel 1
+ * rechts bei 40 Grad, Kugel 3 genau darunter, Kugel 5 links.
+ *
+ * Gemessen in der Zeichnung (4,23 Pixel je Einheit): 10,25 / 10,23 /
+ * 10,44 / 10,11 / 10,14 Zoll bei 41,3 / 20,4 / 0,5 / -19,4 / -40,2 Grad.
+ */
+const BOGEN_RADIUS = 10.25
+
+/** Objektkugel `nr` auf dem Bogen. */
+function bogenKugel(nr: number): Ball {
+  const winkel = ((60 - 20 * nr) * Math.PI) / 180
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: TABLE.length / 2 + BOGEN_RADIUS * Math.sin(winkel),
+    y: TABLE.width - BOGEN_RADIUS * Math.cos(winkel),
+  }
+}
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1037,6 +1061,51 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'gibt es keinen Positionspunkt. ' +
       'Deutlich unterhalb der Mitte treffen, ohne Effet zur Seite. ' +
       'Drei Durchgänge; 10 von 12 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'kleiner-positionsbereich-1',
+    level: 'B',
+    since: 39,
+    name: 'Kleiner Positionsbereich 1',
+    description:
+      'Fünf Kugeln liegen auf einem Bogen um die obere Mitteltasche, gut zehn Zoll vom ' +
+      'Taschenmund. Alle fünf der Reihe nach in die Mitteltasche spielen, ohne dass der Weiße ' +
+      'eine Bande berührt. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste ' +
+      'Stoß kommt aus der Hand.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet (62,48 / 37,15): ein
+    // Beispiel, denn die Uebung beginnt mit Ball in Hand auf dem ganzen
+    // Tisch. Der Weg zeigt wie im Buch den ersten Stoss: Kugel 1 in die
+    // Mitteltasche, der Weisse laeuft danach fast senkrecht nach unten
+    // (Pfeilspitze bei 58,04 / 33,04).
+    balls: [{ id: 'w', kind: 'cue', x: 5 * DIA, y: 37.15 }, ...[1, 2, 3, 4, 5].map(bogenKugel)],
+    paths: [
+      {
+        id: 'weiss',
+        ballId: 'w',
+        role: 'cue',
+        segments: [{ to: ghostBall(bogenKugel(1), grossZiel('tm')) }, { to: { x: 58, y: 33 } }],
+      },
+      { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: grossZiel('tm') }] },
+    ],
+    fields: [],
+    countMax: 5,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    // Kein Tempo vorgegeben. Die Wege zwischen den Kugeln sind kurz.
+    speed: 1,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, danach wird jeder Stoß von dort gespielt, wo ' +
+      'der Weiße liegen bleibt. Die Kugeln werden der Reihe nach gespielt, von einem Ende des ' +
+      'Bogens zum anderen, jede in die obere Mitteltasche. ' +
+      'Der Weiße darf keine Bande berühren. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünf je Durchgang. ' +
+      'Foul ohne Punkt: die Kugel fällt nicht oder nicht in die Mitteltasche, der Weiße berührt ' +
+      'eine Bande oder eine andere Kugel, oder er fällt. Schon erzielte Punkte bleiben stehen; ' +
+      'nach einem Foul beginnt der nächste Durchgang neu mit allen fünf Kugeln und Ball in Hand. ' +
+      'Worum es geht: den Weißen mit kleinen Wegen immer wieder so legen, dass die nächste Kugel ' +
+      'gerade genug Schnitt hat, um ihn ohne Bande weiterzubringen. ' +
+      'Drei Durchgänge á 5 Kugeln; 3,33 von 5 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

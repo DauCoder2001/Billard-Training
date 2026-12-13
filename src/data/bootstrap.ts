@@ -152,8 +152,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    sechs Kugeln mit Nachlauf in die Ecktaschen an der Kopfbande.
  * 38: "Rücklauf über die Bande" kommt dazu (0.49.0), Uebung 04 von SFA-Teil 1:
  *    derselbe Aufbau mit Zugball, ueber die kurze Bande in die Zone.
+ * 39: "Kleiner Positionsbereich 1" kommt dazu (0.50.0), Uebung 05a von
+ *    SFA-Teil 1: fuenf Kugeln im Bogen um die obere Mitteltasche.
  */
-export const SEED_VERSION = 38
+export const SEED_VERSION = 39
 
 let running: Promise<void> | null = null
 

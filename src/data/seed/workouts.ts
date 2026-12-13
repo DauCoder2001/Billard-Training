@@ -191,6 +191,14 @@ const SPECS: WorkoutSpec[] = [
           target: 10,
           parts: [{ drill: 'ruecklauf-bande', attempts: 3 }],
         },
+        {
+          nr: 5,
+          name: 'Kleiner Positionsbereich',
+          // Teil a; im Buch 3,33 mit dem Faktor 30,00, hoechstens 5 Punkte,
+          // 150 %. Kommt Teil b dazu, gilt die gemeinsame Wertung des Buches.
+          target: 10 / 3,
+          parts: [{ drill: 'kleiner-positionsbereich-1', attempts: 3 }],
+        },
       ],
     },
   },
