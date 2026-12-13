@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.52.0 – 13.12.2026
+
+- SFA-Teil 1 bekommt Übung 06a „Großer Positionsbereich 1“: Sechs Kugeln liegen auf zwei Querlinien – 1, 3 und 5 auf dem Fußpunkt und darüber, 2, 4 und 6 auf dem Kopfpunkt und darunter. Der Reihe nach direkt versenken, die ungeraden in die Ecke oben rechts, die geraden in die Ecke unten links. Start mit Ball in Hand, danach von dort, wo der Weiße liegen bleibt. Ein Punkt je Kugel, drei Durchgänge; 3,33 von 6 Punkten sind 100 %, höchstens 180 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 41.
+
 ## 0.51.0 – 13.12.2026
 
 - SFA-Teil 1, Übung 05 „Kleiner Positionsbereich“ ist vollständig: Teil b „Kleiner Positionsbereich 2“ kommt dazu. Fünf Kugeln liegen aneinander auf der Längsmitte, die erste an der Kopfbande; sie werden von außen nach innen in dieselbe Ecktasche gespielt. Start mit Ball in Hand, danach von dort, wo der Weiße liegen bleibt. Beide Teile werden gemeinsam gewertet: sechs Durchgänge, 3,33 von 5 Punkten im Schnitt sind 100 %, höchstens 150 %.

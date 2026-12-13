@@ -555,6 +555,41 @@ function reihenWeg(nr: number): BallPath {
   return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: reihenZiel(nr) }] }
 }
 
+// ------------------------------------------- Grosser Positionsbereich 1
+
+/**
+ * Sechs Kugeln auf zwei Querlinien: 1, 3 und 5 auf dem Fusspunkt und
+ * darueber, 2, 4 und 6 auf dem Kopfpunkt und darunter. Kugel 5 und 6 liegen
+ * einen halben Kugeldurchmesser vor der langen Bande, 3 und 4 genau
+ * zwischen ihnen und der Laengsmitte.
+ *
+ * Gemessen in der Zeichnung (3,66 Pixel je Einheit): 1/3/5 bei 75,8 auf
+ * 25 / 36,28 / 47,62, 2/4/6 bei 24,1 auf 25,08 / 13,85 / 2,51.
+ */
+function querKugel(nr: number): Ball {
+  const oben = nr % 2 === 1
+  const rand = R + TABLE.ballDiameter / 2
+  const stufe = Math.floor((nr - 1) / 2)
+  const weit = [0, 0.5, 1][stufe]! * (TABLE.width / 2 - rand)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: oben ? TABLE.footSpot.x : TABLE.headSpot.x,
+    y: oben ? TABLE.width / 2 + weit : TABLE.width / 2 - weit,
+  }
+}
+
+/** Kugel 1, 3 und 5 gehen in die Ecke oben rechts, 2, 4 und 6 gegenueber. */
+function querZiel(nr: number): Point {
+  return pocketAimPoint(POCKET_BY_ID[nr % 2 === 1 ? 'tr' : 'bl'])
+}
+
+/** Der Weg der Kugel `nr` in ihre Ecktasche. */
+function querWeg(nr: number): BallPath {
+  return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: querZiel(nr) }] }
+}
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1179,6 +1214,52 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Worum es geht: die Wahl der nächsten Stellung. Der Weiße muss nach jedem Stoß so liegen, ' +
       'dass die nächste Kugel aus der Reihe in dieselbe Ecke geht, ohne die übrigen zu stören. ' +
       'Drei Durchgänge á 5 Kugeln; 3,33 von 5 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'grosser-positionsbereich-1',
+    level: 'B',
+    since: 41,
+    name: 'Großer Positionsbereich 1',
+    description:
+      'Sechs Kugeln liegen auf zwei Querlinien: 1, 3 und 5 auf dem Fußpunkt und darüber bis kurz ' +
+      'vor die lange Bande, 2, 4 und 6 auf dem Kopfpunkt und darunter. Alle sechs der Reihe nach ' +
+      'direkt versenken – 1, 3 und 5 in die Ecke oben rechts, 2, 4 und 6 in die Ecke unten links. ' +
+      'Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste Stoß kommt aus der Hand.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet (72,73 / 17,68): ein
+    // Beispiel, denn die Uebung beginnt mit Ball in Hand. Der Weg zeigt wie
+    // im Buch den ersten Stoss: Kugel 1 in die Ecke, der Weisse laeuft
+    // hinueber zur Kugel 2 (Pfeilspitze bei 28,1 / 35,2). Das Buch zeichnet
+    // auch den Weg der Kugel 2 in ihre Ecke.
+    balls: [{ id: 'w', kind: 'cue', x: 72.75, y: 17.7 }, ...[1, 2, 3, 4, 5, 6].map(querKugel)],
+    paths: [
+      {
+        id: 'weiss',
+        ballId: 'w',
+        role: 'cue',
+        segments: [{ to: ghostBall(querKugel(1), querZiel(1)) }, { to: { x: 28, y: 35.25 } }],
+      },
+      querWeg(1),
+      querWeg(2),
+    ],
+    fields: [],
+    countMax: 6,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Zwischen den beiden Linien liegt eine halbe
+    // Tischlaenge, der Weisse muss sie bei jedem Stoss queren.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, danach wird jeder Stoß von dort gespielt, wo ' +
+      'der Weiße liegen bleibt. Die Kugeln werden der Reihenfolge nach direkt versenkt, 1 bis 6. ' +
+      'Nur die beiden bezeichneten Ecktaschen gelten: 1, 3 und 5 oben rechts, 2, 4 und 6 unten ' +
+      'links. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+      'Nach einem Foul beginnt der nächste Durchgang; schon erzielte Punkte bleiben stehen. ' +
+      'Worum es geht: nach jedem Stoß quer über den Tisch so zu liegen, dass die nächste Kugel ' +
+      'in ihre Ecke geht – die Übung lädt zum Ausprobieren ein, bis man seine eigene Lösung ' +
+      'gefunden hat. ' +
+      'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100 %.',
   },
   {
     slug: 'winkel-baelle',

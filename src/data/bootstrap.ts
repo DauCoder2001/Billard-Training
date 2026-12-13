@@ -156,8 +156,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 1: fuenf Kugeln im Bogen um die obere Mitteltasche.
  * 40: "Kleiner Positionsbereich 2" kommt dazu (0.51.0), Uebung 05b von
  *    SFA-Teil 1: fuenf Kugeln aneinander an der Kopfbande.
+ * 41: "Großer Positionsbereich 1" kommt dazu (0.52.0), Uebung 06a von
+ *    SFA-Teil 1: sechs Kugeln auf zwei Querlinien, zwei Ecktaschen.
  */
-export const SEED_VERSION = 40
+export const SEED_VERSION = 41
 
 let running: Promise<void> | null = null
 

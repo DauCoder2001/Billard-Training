@@ -203,6 +203,15 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'kleiner-positionsbereich-2', attempts: 3 },
           ],
         },
+        {
+          nr: 6,
+          name: 'Großer Positionsbereich',
+          // Teil a; im Buch 3,33 von 6 mit dem Faktor 30,00, hoechstens
+          // 180 %. Mit Teil b zusammen gewertet: die Summe der sechs
+          // Durchgaenge durch 6, mal 30,00.
+          target: 10 / 3,
+          parts: [{ drill: 'grosser-positionsbereich-1', attempts: 3 }],
+        },
       ],
     },
   },

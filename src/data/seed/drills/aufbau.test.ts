@@ -31,6 +31,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-ruecklauf-bande',
       'builtin-kleiner-positionsbereich-1',
       'builtin-kleiner-positionsbereich-2',
+      'builtin-grosser-positionsbereich-1',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -780,6 +781,34 @@ describe('Kleiner Positionsbereich 2', () => {
     const weiss = s.paths.find((p) => p.role === 'cue')!
     expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, erste!))
     expect(s.scoring.countMax).toBe(5)
+  })
+})
+
+describe('Großer Positionsbereich 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-1')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+  const D = TABLE.ballDiameter
+
+  it('legt 1, 3, 5 auf den Fusspunkt und darueber, 2, 4, 6 auf den Kopfpunkt und darunter', () => {
+    expect(kugeln.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, 75, 25],
+      [2, 25, 25],
+      [3, 75, 25 + (25 - R - D / 2) / 2],
+      [4, 25, 25 - (25 - R - D / 2) / 2],
+      [5, 75, TABLE.width - R - D / 2],
+      [6, 25, R + D / 2],
+    ])
+  })
+
+  it('schickt die ungeraden Kugeln nach oben rechts, die geraden nach unten links', () => {
+    for (const p of s.paths.filter((x) => x.role === 'object')) {
+      const k = kugeln.find((b) => b.id === p.ballId)!
+      const tasche = k.number! % 2 === 1 ? POCKET_BY_ID.tr : POCKET_BY_ID.bl
+      expect(p.segments.map((g) => g.to)).toEqual([pocketAimPoint(tasche)])
+    }
+    const weiss = s.paths.find((p) => p.role === 'cue')!
+    expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, pocketAimPoint(POCKET_BY_ID.tr)))
+    expect(s.scoring.countMax).toBe(6)
   })
 })
 
