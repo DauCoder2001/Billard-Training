@@ -30,6 +30,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-nachlauf-ecke',
       'builtin-ruecklauf-bande',
       'builtin-kleiner-positionsbereich-1',
+      'builtin-kleiner-positionsbereich-2',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -92,6 +93,12 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
           expect(p.from!.y >= R && p.from!.y <= TABLE.width - R, `${s.id} ${p.id}`).toBe(true)
         }
         for (const { to } of p.segments) {
+          // Eine Kugel, die auf die Backe einer Tasche zielt, endet in der
+          // Muendung - hoechstens eine Kugelbreite von deren Mitte.
+          const inMuendung = Object.values(POCKET_BY_ID).some(
+            (t) => Math.hypot(to.x - pocketAimPoint(t).x, to.y - pocketAimPoint(t).y) <= TABLE.ballDiameter,
+          )
+          if (p.role === 'object' && inMuendung) continue
           expect(to.x >= R && to.x <= TABLE.length - R, `${s.id} ${p.id}`).toBe(true)
           expect(to.y >= R && to.y <= TABLE.width - R, `${s.id} ${p.id}`).toBe(true)
         }
@@ -745,6 +752,33 @@ describe('Kleiner Positionsbereich 1', () => {
       expect(g.to.y).toBeGreaterThan(R)
       expect(g.to.y).toBeLessThan(TABLE.width - R)
     }
+    expect(s.scoring.countMax).toBe(5)
+  })
+})
+
+describe('Kleiner Positionsbereich 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-2')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+
+  it('legt fuenf Kugeln aneinander auf die Laengsmitte, die erste an der Kopfbande', () => {
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5])
+    expect(kugeln.map((b) => b.y)).toEqual(Array(5).fill(TABLE.width / 2))
+    expect(kugeln[0]!.x).toBe(R)
+    for (let i = 1; i < kugeln.length; i++) {
+      expect(kugeln[i]!.x - kugeln[i - 1]!.x).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
+  })
+
+  it('zeigt den ersten Stoss: Kugel 1 die Bande entlang in die Ecke oben links', () => {
+    const [erste, zweite] = s.paths.filter((x) => x.role === 'object').map((p) => p.segments[0]!.to)
+    // Kugel 1 liegt an der Bande und zielt auf die bandenseitige Backe,
+    // Kugel 2 auf die Mitte der Muendung.
+    expect(erste).toEqual(pocketAimPoint(POCKET_BY_ID.tl, 0.8))
+    expect(zweite).toEqual(pocketAimPoint(POCKET_BY_ID.tl))
+    // Die Linie der Kugel 1 kippt zur Bande, weg von Kugel 2.
+    expect(erste!.x).toBeLessThan(R)
+    const weiss = s.paths.find((p) => p.role === 'cue')!
+    expect(weiss.segments[0]!.to).toEqual(ghostBall(kugeln[0]!, erste!))
     expect(s.scoring.countMax).toBe(5)
   })
 })

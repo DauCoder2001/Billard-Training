@@ -154,8 +154,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    derselbe Aufbau mit Zugball, ueber die kurze Bande in die Zone.
  * 39: "Kleiner Positionsbereich 1" kommt dazu (0.50.0), Uebung 05a von
  *    SFA-Teil 1: fuenf Kugeln im Bogen um die obere Mitteltasche.
+ * 40: "Kleiner Positionsbereich 2" kommt dazu (0.51.0), Uebung 05b von
+ *    SFA-Teil 1: fuenf Kugeln aneinander an der Kopfbande.
  */
-export const SEED_VERSION = 39
+export const SEED_VERSION = 40
 
 let running: Promise<void> | null = null
 

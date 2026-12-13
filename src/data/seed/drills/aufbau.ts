@@ -526,6 +526,35 @@ function bogenKugel(nr: number): Ball {
   }
 }
 
+// ------------------------------------------- Kleiner Positionsbereich 2
+
+/**
+ * Fuenf Kugeln auf der Laengsmitte, aneinander und an der Kopfbande:
+ * Kugel 1 liegt an der Bande, Kugel 5 am weitesten im Tisch.
+ *
+ * Gemessen in der Zeichnung (4,22 Pixel je Einheit): 1,30 / 3,55 / 5,69 /
+ * 7,94 / 10,31 Zoll von der Bande auf 24,88 - ohne Luecke aneinander.
+ */
+function reihenKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, x: (2 * nr - 1) * R, y: TABLE.width / 2 }
+}
+
+/**
+ * Wohin Kugel `nr` in der Ecke oben links zielt. Kugel 1 liegt an der
+ * Bande: auf die Mitte der Muendung gerechnet kaeme ihr Geisterball 0,05
+ * in die Bande, und die Linie kippte in Kugel 2 hinein. Sie zielt deshalb
+ * auf die bandenseitige Backe (0,8 wie bei den Bandenbaellen, nur zur
+ * kurzen Bande hin): Zielpunkt 0,96 / 47,77, Geisterball bei 1,14.
+ */
+function reihenZiel(nr: number): Point {
+  return pocketAimPoint(POCKET_BY_ID.tl, nr === 1 ? 0.8 : 0)
+}
+
+/** Der Weg der Kugel `nr` in die Ecktasche oben links. */
+function reihenWeg(nr: number): BallPath {
+  return { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: reihenZiel(nr) }] }
+}
+
 // --------------------------------------- Kleiner Positionsbereich - endlos
 
 /**
@@ -1105,6 +1134,50 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nach einem Foul beginnt der nächste Durchgang neu mit allen fünf Kugeln und Ball in Hand. ' +
       'Worum es geht: den Weißen mit kleinen Wegen immer wieder so legen, dass die nächste Kugel ' +
       'gerade genug Schnitt hat, um ihn ohne Bande weiterzubringen. ' +
+      'Drei Durchgänge á 5 Kugeln; 3,33 von 5 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'kleiner-positionsbereich-2',
+    level: 'B',
+    since: 40,
+    name: 'Kleiner Positionsbereich 2',
+    description:
+      'Fünf Kugeln liegen auf der Längsmitte aneinander, die erste an der Kopfbande. Alle fünf ' +
+      'der Reihe nach von außen nach innen in dieselbe Ecktasche spielen. Gestoßen wird von dort, ' +
+      'wo der Weiße liegen bleibt; nur der erste Stoß kommt aus der Hand.',
+    // Der Weisse liegt da, wo ihn das Buch zeichnet (2,49 / 17,65): ein
+    // Beispiel, denn die Uebung beginnt mit Ball in Hand auf dem ganzen
+    // Tisch. Der Weg zeigt wie im Buch den ersten Stoss: Kugel 1 die Bande
+    // entlang in die Ecke, der Weisse prallt nach rechts unten ab
+    // (Pfeilspitze bei 6,75 / 16,94). Das Buch zeichnet auch den Weg der
+    // Kugel 2 in dieselbe Ecke.
+    balls: [{ id: 'w', kind: 'cue', x: 2.5, y: 17.65 }, ...[1, 2, 3, 4, 5].map(reihenKugel)],
+    paths: [
+      {
+        id: 'weiss',
+        ballId: 'w',
+        role: 'cue',
+        segments: [{ to: ghostBall(reihenKugel(1), reihenZiel(1)) }, { to: { x: 6.75, y: 17 } }],
+      },
+      reihenWeg(1),
+      reihenWeg(2),
+    ],
+    fields: [],
+    countMax: 5,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    // Kein Tempo vorgegeben. Die Wege sind kurz.
+    speed: 1,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, danach wird jeder Stoß von dort gespielt, wo ' +
+      'der Weiße liegen bleibt. Die Kugeln werden der Reihe nach angespielt, von außen nach ' +
+      'innen – zuerst die an der Bande –, und alle in dieselbe Ecktasche versenkt. ' +
+      'Unbeteiligte Kugeln darf der Weiße nicht berühren. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünf je Durchgang. ' +
+      'Nach einem Foul beginnt der nächste Durchgang; schon erzielte Punkte bleiben stehen. ' +
+      'Worum es geht: die Wahl der nächsten Stellung. Der Weiße muss nach jedem Stoß so liegen, ' +
+      'dass die nächste Kugel aus der Reihe in dieselbe Ecke geht, ohne die übrigen zu stören. ' +
       'Drei Durchgänge á 5 Kugeln; 3,33 von 5 Punkten je Durchgang sind 100 %.',
   },
   {
