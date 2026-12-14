@@ -868,6 +868,65 @@ const STANDARD_NOTIZ =
   'hinarbeiten, alle fünf gleich beim ersten Versuch zu treffen. ' +
   'Nach den drei Stößen eintragen, wie viele gelungen sind.'
 
+// ------------------------------------------- Standardbaelle aus SFA-Teil 1
+
+/**
+ * Die fuenf Standardbaelle von SFA-Teil 1 sind andere als die von Teil 0
+ * und bekommen darum eigene Namen. Gemessen in den Zeichnungen (3,27
+ * Pixel je Einheit), Lagen nach dem Text:
+ *  1. Kugel 50,0 / 25,0; Weisse 87,3 auf 42,9 und 6,9.
+ *  2. Kugel 26,4 / 25,0 ("auf dem Fusspunkt"); Weisse 76,6 auf 43,8 und
+ *     5,8 ("2 Kugelbreiten von der langen Bande, hinter der Kopflinie").
+ *  3. Kugeln 37,6 auf 46,6 und 3,4; Weisse 87,5 auf 37,6 und 12,4.
+ *  4. Kugeln 50,0 auf 37,5 und 12,5; Weisse 87,6 auf 46,5 und 3,3.
+ *  5. Kugeln 3,3 auf 37,5 und 12,5; Weisse 75,7 auf 44,1 und 5,7.
+ * Das Buch hat den Fuss links und den Kopf rechts; die Lagen sind hier wie
+ * in der Zeichnung, links und rechts bleiben.
+ */
+/** Punkt bei x auf der Geraden vom Zielpunkt der Tasche durch die Kugel. */
+function geradeHinter(k: Point, tasche: PocketId, x: number): Point {
+  const a = pocketAimPoint(POCKET_BY_ID[tasche])
+  return { x, y: k.y + ((x - k.x) * (k.y - a.y)) / (k.x - a.x) }
+}
+/** Weisser zwei Kugelbreiten vor der langen Bande, knapp hinter der Querlinie bei 75. */
+const HINTER_LINIE = 75 + R
+const ZWEI_BREITEN = R + 2 * TABLE.ballDiameter
+
+const LANG_GERADE_KUGEL = { x: TABLE.length / 2, y: TABLE.width / 2 }
+const LANG_GERADE_OBEN = geradeHinter(LANG_GERADE_KUGEL, 'bl', 7 * DIA)
+const LANG_GERADE_UNTEN = geradeHinter(LANG_GERADE_KUGEL, 'tl', 7 * DIA)
+const LANG_GERADE = [
+  standardWeiss(1, LANG_GERADE_OBEN.x, LANG_GERADE_OBEN.y),
+  standardWeiss(2, LANG_GERADE_UNTEN.x, LANG_GERADE_UNTEN.y),
+  standardKugel(1, LANG_GERADE_KUGEL.x, LANG_GERADE_KUGEL.y),
+]
+const LANG_WINKLIG = [
+  standardWeiss(1, HINTER_LINIE, TABLE.width - ZWEI_BREITEN),
+  standardWeiss(2, HINTER_LINIE, ZWEI_BREITEN),
+  standardKugel(1, TABLE.headSpot.x, TABLE.headSpot.y),
+]
+// Bei 3 und 5 kreuzen sich die Stoesse: Weisser 1 liegt unten und spielt
+// Kugel 1 oben. So gehoeren der erste Weisse, die erste Kugel und der
+// erste Weg zusammen - die Pruefung auf Hindernisse nimmt je das erste.
+const VOR_LANGER_BANDE = [
+  standardWeiss(1, 7 * DIA, DIA),
+  standardWeiss(2, 7 * DIA, 3 * DIA),
+  standardKugel(1, 3 * DIA, TABLE.width - 3 * R, 1),
+  standardKugel(2, 3 * DIA, 3 * R, 1),
+]
+const VOR_MITTELTASCHE = [
+  standardWeiss(1, 7 * DIA, TABLE.width - 3 * R),
+  standardWeiss(2, 7 * DIA, 3 * R),
+  standardKugel(1, TABLE.length / 2, 3 * DIA),
+  standardKugel(2, TABLE.length / 2, DIA),
+]
+const VOR_KURZER_BANDE = [
+  standardWeiss(1, HINTER_LINIE, ZWEI_BREITEN),
+  standardWeiss(2, HINTER_LINIE, TABLE.width - ZWEI_BREITEN),
+  standardKugel(1, 3 * R, 3 * DIA, 1),
+  standardKugel(2, 3 * R, DIA, 1),
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -1510,6 +1569,118 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens neun je Durchgang. Realistisch ' +
       'sind 4 bis 5 – ein Geduldsspiel fürs Nervenkostüm. ' +
       'Drei Durchgänge; 4,5 von 9 Punkten je Durchgang sind 100 %.',
+  },
+  {
+    slug: 'langer-gerader-ball',
+    level: 'B',
+    since: 46,
+    name: 'Langer gerader Ball',
+    description:
+      'Die Kugel liegt in der Tischmitte, der Weiße auf der ersten Diamantenlinie vor der kurzen ' +
+      'Bande – so verlegt, dass Weißer und Kugel auf einer Geraden zur Ecktasche am anderen Ende ' +
+      'liegen. Dreimal, abwechselnd von beiden Seiten.',
+    balls: LANG_GERADE,
+    paths: standardWege(LANG_GERADE, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'bl' },
+      { weiss: 'w2', kugel: 'o1', tasche: 'tl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 3,
+    speed: 3,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'langer-winkliger-ball',
+    level: 'B',
+    since: 46,
+    name: 'Langer winkliger Ball',
+    description:
+      'Die Kugel liegt auf dem Punkt, der Weiße zwei Kugelbreiten vor der langen Bande, knapp ' +
+      'hinter der Querlinie durch den anderen Punkt. Die Kugel geht geschnitten in die Ecke ' +
+      'schräg gegenüber. Dreimal, abwechselnd von beiden Seiten.',
+    balls: LANG_WINKLIG,
+    paths: standardWege(LANG_WINKLIG, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'bl' },
+      { weiss: 'w2', kugel: 'o1', tasche: 'tl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 3,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'kugel-vor-langer-bande',
+    level: 'B',
+    since: 46,
+    name: 'Kugel vor der langen Bande',
+    description:
+      'Die Kugel liegt eine Kugelbreite vor der langen Bande auf der Höhe des dritten Diamanten, ' +
+      'der Weiße auf dem Kreuzungspunkt einen Diamanten vor der kurzen und einen vor der ' +
+      'anderen langen Bande. Die Kugel geht an der Bande entlang in die Ecke. Dreimal, ' +
+      'abwechselnd von beiden Seiten.',
+    balls: VOR_LANGER_BANDE,
+    paths: standardWege(VOR_LANGER_BANDE, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'kugel-vor-mitteltasche',
+    level: 'B',
+    since: 46,
+    name: 'Kugel vor der Mitteltasche',
+    description:
+      'Die Kugel liegt einen Diamanten vor der Mitteltasche, der Weiße eine Kugelbreite vor der ' +
+      'langen Bande auf der Höhe des ersten Diamanten. Die Kugel geht geschnitten in die Ecke ' +
+      'an derselben langen Bande. Dreimal, abwechselnd von beiden Seiten.',
+    balls: VOR_MITTELTASCHE,
+    paths: standardWege(VOR_MITTELTASCHE, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['cut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
+  },
+  {
+    slug: 'kugel-vor-kurzer-bande',
+    level: 'B',
+    since: 46,
+    name: 'Kugel vor der kurzen Bande',
+    description:
+      'Die Kugel liegt eine Kugelbreite vor der kurzen Bande auf der Höhe ihres ersten ' +
+      'Diamanten, der Weiße zwei Kugelbreiten vor der langen Bande, knapp hinter der Querlinie ' +
+      'durch den Punkt am anderen Ende. Die Kugel wird dünn in die nahe Ecke geschnitten. ' +
+      'Dreimal, abwechselnd von beiden Seiten.',
+    balls: VOR_KURZER_BANDE,
+    paths: standardWege(VOR_KURZER_BANDE, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+    ]),
+    fields: [],
+    countMax: 3,
+    skills: ['thinCut'],
+    shotType: 'cut',
+    difficulty: 5,
+    speed: 2,
+    coachNotes: STANDARD_NOTIZ,
   },
   {
     slug: 'winkel-baelle',

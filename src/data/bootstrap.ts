@@ -166,8 +166,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    zehn Kugeln fest an der Bande, ohne Ball in Hand.
  * 45: "Endlos-Positionsübung" kommt dazu (0.56.0), Uebung 08 von SFA-Teil 1:
  *    7, 8, 9 auf den Punkten, bis zu dreimal abraeumen.
+ * 46: die fuenf Standardbaelle von SFA-Teil 1 kommen dazu (0.57.0), Uebung
+ *    09: Langer gerader Ball, Langer winkliger Ball, Kugel vor der langen
+ *    Bande, vor der Mitteltasche und vor der kurzen Bande.
  */
-export const SEED_VERSION = 45
+export const SEED_VERSION = 46
 
 let running: Promise<void> | null = null
 

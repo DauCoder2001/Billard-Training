@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.57.0 – 14.12.2026
+
+- SFA-Teil 1 bekommt Übung 09 „Standardbälle“ mit fünf eigenen Aufbauten: Langer gerader Ball, Langer winkliger Ball, Kugel vor der langen Bande, Kugel vor der Mitteltasche und Kugel vor der kurzen Bande. Jeder Ball wird dreimal gestoßen, abwechselnd von beiden Seiten; eingetragen wird, wie viele Stöße gelungen sind. Gewertet wird der Schnitt aus allen fünf: 2 von 3 sind 100 %, höchstens 150 %.
+
+**Innen.** Aufbauten nach den Bildern der Übung gemessen; Vorlagen-Nummer 46.
+
 ## 0.56.0 – 14.12.2026
 
 - SFA-Teil 1 bekommt Übung 08 „Endlos-Positionsübung“: Drei Kugeln liegen auf der Längsmitte, 7 und 8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der Reihe nach auf direktem Weg in die angesagte Tasche; sind alle drei gefallen, werden sie wieder aufgesetzt und es geht von der Stelle des Weißen weiter. Ein Punkt je Kugel, bis zu neun je Durchgang, drei Durchgänge; 4,5 Punkte sind 100 %, höchstens 200 %.

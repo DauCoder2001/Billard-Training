@@ -36,6 +36,11 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-press-bande-1',
       'builtin-press-bande-2',
       'builtin-endlos-positionsuebung',
+      'builtin-langer-gerader-ball',
+      'builtin-langer-winkliger-ball',
+      'builtin-kugel-vor-langer-bande',
+      'builtin-kugel-vor-mitteltasche',
+      'builtin-kugel-vor-kurzer-bande',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -992,6 +997,81 @@ describe('Standardbälle', () => {
     expect(quer(ball(alle[4]!, 'w1'), ball(alle[4]!, 'w2'))).toBeLessThan(1e-9)
     expect(quer(ball(alle[4]!, 'o1'), ball(alle[4]!, 'o2'))).toBeLessThan(1e-9)
     expect(laengs(ball(alle[3]!, 'o1'), ball(alle[3]!, 'o2'))).toBeLessThan(1e-9)
+  })
+})
+
+describe('Standardbälle aus SFA-Teil 1', () => {
+  const R = TABLE.ballRadius
+  const DIA = TABLE.length / 8
+  const alle = [
+    'langer-gerader-ball',
+    'langer-winkliger-ball',
+    'kugel-vor-langer-bande',
+    'kugel-vor-mitteltasche',
+    'kugel-vor-kurzer-bande',
+  ].map((slug) => layouts.find((x) => x.id === `builtin-${slug}`)!)
+  const ball = (s: (typeof alle)[number], id: string) => s.balls.find((b) => b.id === id)!
+  const ort = (s: (typeof alle)[number], id: string) => [ball(s, id).x, ball(s, id).y]
+
+  it('spielt jeden Stoss ueber den Geisterball in die Tasche, ohne Hinweis', () => {
+    for (const s of alle) {
+      expect(s.scoring.countMax, s.name).toBe(3)
+      const kugelWege = s.paths.filter((p) => p.role === 'object')
+      const weissWege = s.paths.filter((p) => p.role === 'cue')
+      expect(kugelWege, s.name).toHaveLength(2)
+      kugelWege.forEach((weg, i) => {
+        const k = ball(s, weg.ballId!)
+        const ende = weg.segments[0]!.to
+        const tasche = Object.values(POCKET_BY_ID).sort(
+          (a, b) =>
+            Math.hypot(pocketAimPoint(a).x - ende.x, pocketAimPoint(a).y - ende.y) -
+            Math.hypot(pocketAimPoint(b).x - ende.x, pocketAimPoint(b).y - ende.y),
+        )[0]!
+        const g = weissWege[i]!.segments[0]!.to
+        const soll = ghostBall(k, pocketAimPoint(tasche))
+        expect(Math.hypot(g.x - soll.x, g.y - soll.y), `${s.name} Stoss ${i + 1}`).toBeLessThan(1e-9)
+      })
+      expect(feasibilityHints(s), s.name).toEqual([])
+    }
+  })
+
+  it('legt die Baelle wie im Text beschrieben', () => {
+    const [gerade, winklig, langeBande, mitte, kurzeBande] = alle as [
+      (typeof alle)[number],
+      (typeof alle)[number],
+      (typeof alle)[number],
+      (typeof alle)[number],
+      (typeof alle)[number],
+    ]
+    // 1: Weisser auf der ersten Diamantenlinie, gerade hinter Kugel und Ecke.
+    expect(ort(gerade, 'o1')).toEqual([50, 25])
+    for (const [w, t] of [['w1', 'bl'], ['w2', 'tl']] as const) {
+      const a = pocketAimPoint(POCKET_BY_ID[t])
+      const wb = ball(gerade, w)
+      expect(wb.x).toBe(7 * DIA)
+      const kreuz = (wb.x - a.x) * (25 - a.y) - (wb.y - a.y) * (50 - a.x)
+      expect(Math.abs(kreuz), w).toBeLessThan(1e-9)
+    }
+    // 2 und 5: Weisser zwei Kugelbreiten vor der langen Bande, hinter 75.
+    expect(ort(winklig, 'w1')).toEqual([75 + R, TABLE.width - R - 4 * R])
+    expect(ort(kurzeBande, 'w1')).toEqual([75 + R, R + 4 * R])
+    expect(ort(winklig, 'o1')).toEqual([25, 25])
+    // 3: eine Kugelbreite vor der langen Bande auf dem dritten Diamanten.
+    expect(ort(langeBande, 'o1')).toEqual([3 * DIA, TABLE.width - 3 * R])
+    expect(ort(langeBande, 'w1')).toEqual([7 * DIA, DIA])
+    // 4: einen Diamanten vor der Mitteltasche, Weisser eine Kugelbreite vor der Bande.
+    expect(ort(mitte, 'o1')).toEqual([50, TABLE.width - DIA])
+    expect(ort(mitte, 'w1')).toEqual([7 * DIA, TABLE.width - 3 * R])
+    // 5: eine Kugelbreite vor der kurzen Bande auf ihrem ersten Diamanten.
+    expect(ort(kurzeBande, 'o2')).toEqual([3 * R, DIA])
+  })
+
+  it('legt beide Seiten spiegelbildlich zur Laengsachse', () => {
+    for (const s of alle) {
+      const w1 = ball(s, 'w1')
+      const w2 = ball(s, 'w2')
+      expect(Math.abs(w1.x - w2.x) + Math.abs(w1.y + w2.y - TABLE.width), s.name).toBeLessThan(1e-9)
+    }
   })
 })
 
