@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.56.0 – 14.12.2026
+
+- SFA-Teil 1 bekommt Übung 08 „Endlos-Positionsübung“: Drei Kugeln liegen auf der Längsmitte, 7 und 8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der Reihe nach auf direktem Weg in die angesagte Tasche; sind alle drei gefallen, werden sie wieder aufgesetzt und es geht von der Stelle des Weißen weiter. Ein Punkt je Kugel, bis zu neun je Durchgang, drei Durchgänge; 4,5 Punkte sind 100 %, höchstens 200 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 45.
+
 ## 0.55.1 – 14.12.2026
 
 - Die App erscheint nicht mehr in Suchmaschinen: Die Seite bittet Google und Co., sie nicht aufzunehmen. Das ist ein Übergang, solange es keine Anmeldung gibt, und kein Schutz – wer die Adresse kennt, kommt weiterhin hinein. An der Bedienung ändert sich nichts.

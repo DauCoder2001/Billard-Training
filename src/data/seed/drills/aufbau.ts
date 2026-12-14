@@ -1466,6 +1466,52 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Drei Durchgänge á 10 Kugeln; 5 von 10 Punkten je Durchgang sind 100 %.',
   },
   {
+    slug: 'endlos-positionsuebung',
+    level: 'B',
+    since: 45,
+    name: 'Endlos-Positionsübung',
+    description:
+      'Drei Kugeln auf der Längsmitte: 7 und 8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der ' +
+      'Reihe nach – 7, 8, 9 – auf direktem Weg in die angesagte Tasche versenken, ohne Bande. ' +
+      'Sind alle drei gefallen, werden sie wieder aufgesetzt, und es geht von dort weiter, wo der ' +
+      'Weiße liegen blieb. Bis zu dreimal abräumen je Durchgang.',
+    // Gemessen in der Zeichnung (3,70 Pixel je Einheit): 7 bei 25,14,
+    // 9 bei 50,00, 8 bei 75,14, alle auf 24,95 bis 25,08. Der Text nennt
+    // fuer 7 den Fusspunkt und fuer 8 den Kopfpunkt; das Buch hat den Fuss
+    // links (dort steht das Dreieck), die App rechts. Hier wie in der
+    // Zeichnung: 7 links auf headSpot, 8 rechts auf footSpot. Der Weisse liegt da,
+    // wo ihn das Buch zeichnet (28,03 / 16,96): ein Beispiel, denn die
+    // Uebung beginnt mit Ball in Hand. Keine Wege - die Taschen sagt der
+    // Spieler an, das Buch zeichnet keine.
+    balls: [
+      { id: 'w', kind: 'cue', x: 28, y: 17 },
+      { id: 'o7', kind: 'object', number: 7, x: TABLE.headSpot.x, y: TABLE.width / 2 },
+      { id: 'o9', kind: 'object', number: 9, x: TABLE.length / 2, y: TABLE.width / 2 },
+      { id: 'o8', kind: 'object', number: 8, x: TABLE.footSpot.x, y: TABLE.width / 2 },
+    ],
+    paths: [],
+    fields: [],
+    countMax: 9,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben. Zwischen den Kugeln liegt je ein Viertel des
+    // Tisches, der Weisse muss bei jedem Stoss dorthin.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch. Die Kugeln fallen der Reihe nach, 7, 8, 9, ' +
+      'jede auf direktem Weg in die angesagte Tasche – Bandenstöße zählen nicht. Sind alle drei ' +
+      'in einer Aufnahme gefallen, werden sie wieder auf ihre Punkte gesetzt, und es geht von ' +
+      'dort weiter, wo der Weiße nach der 9 liegen blieb. Lässt sich eine Kugel nicht aufsetzen, ' +
+      'weil der Weiße im Weg liegt, ist die Aufnahme zu Ende. ' +
+      'Foul: die Kugel fällt nicht in die angesagte Tasche, der Weiße berührt eine unbeteiligte ' +
+      'Kugel oder fällt. Danach beginnt der nächste Durchgang mit allen drei Kugeln in der ' +
+      'Ausgangsstellung und Ball in Hand; schon erzielte Punkte bleiben stehen. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens neun je Durchgang. Realistisch ' +
+      'sind 4 bis 5 – ein Geduldsspiel fürs Nervenkostüm. ' +
+      'Drei Durchgänge; 4,5 von 9 Punkten je Durchgang sind 100 %.',
+  },
+  {
     slug: 'winkel-baelle',
     level: 'B',
     since: 21,

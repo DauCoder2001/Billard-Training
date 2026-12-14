@@ -35,6 +35,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-2',
       'builtin-press-bande-1',
       'builtin-press-bande-2',
+      'builtin-endlos-positionsuebung',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -894,6 +895,23 @@ describe('Bälle Press Bande 2', () => {
     expect([w.x, w.y]).toEqual([TABLE.length / 2, 3 * DIA])
     expect(s.paths).toEqual([])
     expect(s.scoring.countMax).toBe(10)
+  })
+})
+
+describe('Endlos-Positionsübung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-endlos-positionsuebung')!
+
+  it('legt 7, 9 und 8 auf die beiden Punkte und den Mittelpunkt', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => [b.number, b.x, b.y])).toEqual([
+      [7, 25, 25],
+      [9, 50, 25],
+      [8, 75, 25],
+    ])
+    expect(s.balls.filter((b) => b.kind === 'cue')).toHaveLength(1)
+    expect(s.paths).toEqual([])
+    // Dreimal abraeumen: hoechstens neun Punkte je Durchgang.
+    expect(s.scoring.countMax).toBe(9)
   })
 })
 

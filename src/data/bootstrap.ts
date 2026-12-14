@@ -164,8 +164,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    sechs Kugeln fest an der Bande, frei in die vier Ecken.
  * 44: "Bälle Press Bande 2" kommt dazu (0.55.0), Uebung 07b von SFA-Teil 1:
  *    zehn Kugeln fest an der Bande, ohne Ball in Hand.
+ * 45: "Endlos-Positionsübung" kommt dazu (0.56.0), Uebung 08 von SFA-Teil 1:
+ *    7, 8, 9 auf den Punkten, bis zu dreimal abraeumen.
  */
-export const SEED_VERSION = 44
+export const SEED_VERSION = 45
 
 let running: Promise<void> | null = null
 
