@@ -169,8 +169,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 46: die fuenf Standardbaelle von SFA-Teil 1 kommen dazu (0.57.0), Uebung
  *    09: Langer gerader Ball, Langer winkliger Ball, Kugel vor der langen
  *    Bande, vor der Mitteltasche und vor der kurzen Bande.
+ * 47: "9-Ball-Situation" kommt dazu (0.58.0), Uebung 10 von SFA-Teil 1.
  */
-export const SEED_VERSION = 46
+export const SEED_VERSION = 47
 
 let running: Promise<void> | null = null
 

@@ -1683,6 +1683,55 @@ export const AUFBAUTEN: LayoutSpec[] = [
     coachNotes: STANDARD_NOTIZ,
   },
   {
+    slug: 'neun-ball-situation',
+    level: 'B',
+    since: 47,
+    name: '9-Ball-Situation',
+    description:
+      'Eine festgelegte 9-Ball-Lage mit allen neun Kugeln. Nach den 9-Ball-Regeln abräumen: ' +
+      'immer zuerst die niedrigste Kugel treffen, Kombinationen und Glück zählen. Der Weiße ' +
+      'liegt zu Beginn, wo er gezeichnet ist.',
+    // Gemessen in der Zeichnung (4,23 Pixel je Einheit, Bandenkanten bei
+    // 329,5 und 752,5): 1 87,49/12,94 · 2 98,60/36,90 · 3 74,94/45,66 ·
+    // 4 49,86/25,00 · 5 24,82/25,00 · 6 37,47/12,87 · 7 1,06/36,84 ·
+    // 8 1,09/12,83 · 9 98,60/12,94, der Weisse 62,48/24,98. Quer ist die
+    // Zeichnung um gut vier Prozent gestaucht (12,9 und 36,9 statt 12,5
+    // und 37,5); damit liegt die 3 bei 46,7: eine Kugelbreite vor der
+    // langen Bande, auf der Linie durch den Punkt. Alles uebrige liegt auf
+    // Diamanten, 2, 7, 8 und 9 fest an der kurzen Bande.
+    balls: [
+      { id: 'w', kind: 'cue', x: 5 * DIA, y: TABLE.width / 2 },
+      { id: 'o1', kind: 'object', number: 1, x: 7 * DIA, y: DIA },
+      { id: 'o2', kind: 'object', number: 2, x: TABLE.length - R, y: 3 * DIA },
+      { id: 'o3', kind: 'object', number: 3, x: TABLE.footSpot.x, y: TABLE.width - 3 * R, railGap: 1 },
+      { id: 'o4', kind: 'object', number: 4, x: TABLE.length / 2, y: TABLE.width / 2 },
+      { id: 'o5', kind: 'object', number: 5, x: TABLE.headSpot.x, y: TABLE.headSpot.y },
+      { id: 'o6', kind: 'object', number: 6, x: 3 * DIA, y: DIA },
+      { id: 'o7', kind: 'object', number: 7, x: R, y: 3 * DIA },
+      { id: 'o8', kind: 'object', number: 8, x: R, y: DIA },
+      { id: 'o9', kind: 'object', number: 9, x: TABLE.length - R, y: DIA },
+    ],
+    paths: [],
+    fields: [],
+    countMax: 9,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    // Kein Tempo vorgegeben; die Kugeln liegen ueber den ganzen Tisch.
+    speed: 2,
+    coachNotes:
+      'Kugeln und Weißer werden so genau wie möglich wie gezeichnet aufgesetzt. Es geht vom ' +
+      'Weißen aus los, ohne Ball in Hand; danach weiter von dort, wo er liegen bleibt. ' +
+      'Es gelten die 9-Ball-Regeln der WPA: immer zuerst die niedrigste Kugel auf dem Tisch ' +
+      'treffen. Glück, Kombinationen und das Berühren anderer Kugeln sind erlaubt. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt; komplett abgeräumt sind das 9. Eine ' +
+      'regelgerechte Kombination auf die 9 zählt ebenfalls 9. ' +
+      'Ein Fehler oder Foul beendet die Aufnahme, der Stoß bringt keinen Punkt; schon erzielte ' +
+      'Punkte bleiben stehen. Der nächste Durchgang beginnt wieder mit der ganzen Lage. ' +
+      'Drei Durchgänge; 4,5 von 9 Punkten je Durchgang sind 100 %, höchstens 200 %. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
     slug: 'winkel-baelle',
     level: 'B',
     since: 21,

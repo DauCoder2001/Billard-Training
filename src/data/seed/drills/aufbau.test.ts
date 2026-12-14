@@ -41,6 +41,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kugel-vor-langer-bande',
       'builtin-kugel-vor-mitteltasche',
       'builtin-kugel-vor-kurzer-bande',
+      'builtin-neun-ball-situation',
       'builtin-winkel-baelle',
       'builtin-nachlauf-wirkung',
       'builtin-ruecklauf-wirkung',
@@ -1072,6 +1073,30 @@ describe('Standardbälle aus SFA-Teil 1', () => {
       const w2 = ball(s, 'w2')
       expect(Math.abs(w1.x - w2.x) + Math.abs(w1.y + w2.y - TABLE.width), s.name).toBeLessThan(1e-9)
     }
+  })
+})
+
+describe('9-Ball-Situation', () => {
+  const s = layouts.find((x) => x.id === 'builtin-neun-ball-situation')!
+  const R = TABLE.ballRadius
+  const DIA = TABLE.length / 8
+
+  it('legt alle neun Kugeln und den Weissen wie gezeichnet', () => {
+    const lage = Object.fromEntries(s.balls.map((b) => [b.id, [b.x, b.y]]))
+    expect(lage).toEqual({
+      w: [5 * DIA, 25],
+      o1: [7 * DIA, DIA],
+      o2: [TABLE.length - R, 3 * DIA],
+      o3: [75, TABLE.width - 3 * R],
+      o4: [50, 25],
+      o5: [25, 25],
+      o6: [3 * DIA, DIA],
+      o7: [R, 3 * DIA],
+      o8: [R, DIA],
+      o9: [TABLE.length - R, DIA],
+    })
+    expect(s.balls.filter((b) => b.kind === 'object').map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9])
+    expect(s.scoring.countMax).toBe(9)
   })
 })
 

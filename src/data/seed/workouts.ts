@@ -249,6 +249,13 @@ const SPECS: WorkoutSpec[] = [
             'kugel-vor-kurzer-bande',
           ].map((drill) => ({ drill, attempts: 1 })),
         },
+        {
+          nr: 10,
+          name: '9-Ball-Situation',
+          // Im Buch 4,50 von 9 mit dem Faktor 22,22, hoechstens 200 %.
+          target: 4.5,
+          parts: [{ drill: 'neun-ball-situation', attempts: 3 }],
+        },
       ],
     },
   },

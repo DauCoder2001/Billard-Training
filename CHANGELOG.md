@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.58.0 – 14.12.2026
+
+- SFA-Teil 1 bekommt Übung 10 „9-Ball-Situation“: eine festgelegte Lage mit allen neun Kugeln, abgeräumt nach den 9-Ball-Regeln, ohne Ball in Hand. Ein Punkt je korrekt versenkter Kugel, eine Kombination auf die 9 zählt 9. Drei Durchgänge; 4,5 von 9 Punkten sind 100 %, höchstens 200 %.
+
+**Innen.** Aufbau nach dem Bild der Übung gemessen; Vorlagen-Nummer 47.
+
 ## 0.57.0 – 14.12.2026
 
 - SFA-Teil 1 bekommt Übung 09 „Standardbälle“ mit fünf eigenen Aufbauten: Langer gerader Ball, Langer winkliger Ball, Kugel vor der langen Bande, Kugel vor der Mitteltasche und Kugel vor der kurzen Bande. Jeder Ball wird dreimal gestoßen, abwechselnd von beiden Seiten; eingetragen wird, wie viele Stöße gelungen sind. Gewertet wird der Schnitt aus allen fünf: 2 von 3 sind 100 %, höchstens 150 %.
