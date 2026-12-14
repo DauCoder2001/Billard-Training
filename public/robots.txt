@@ -1,0 +1,8 @@
+# Billard Training soll nicht in Suchmaschinen erscheinen.
+#
+# Das regelt der Hinweis <meta name="robots" content="noindex"> in index.html.
+# Bewusst KEIN "Disallow: /" hier: Eine gesperrte Seite liest eine
+# Suchmaschine gar nicht erst - sie saehe den noindex-Hinweis nie und koennte
+# die blosse Adresse trotzdem in ihre Ergebnisse aufnehmen.
+User-agent: *
+Allow: /

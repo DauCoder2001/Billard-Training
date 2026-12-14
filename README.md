@@ -159,6 +159,13 @@ Host, nicht am Pfad. Unter einer neuen Domain fängt die App mit leerem Speicher
 an. Vorher **Einstellungen → Sicherung speichern**, danach unter der neuen Adresse
 **Sicherung einspielen**.
 
+**Nicht in Suchmaschinen.** Die App ist ohne Anmeldung erreichbar. Bis es
+eine Anmeldung gibt, bittet `index.html` Suchmaschinen per
+`<meta name="robots" content="noindex, …">`, die Seite nicht aufzunehmen. Das
+versteckt die App nur, es schützt sie nicht. `public/robots.txt` sperrt die
+Seite bewusst **nicht**: Sonst läsen Suchmaschinen den Hinweis nie und könnten
+die bloße Adresse trotzdem listen.
+
 ### Anderswo ausliefern
 
 `npm run build` erzeugt in `dist/` reine statische Dateien. Die App nutzt

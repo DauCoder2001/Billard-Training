@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.55.1 – 14.12.2026
+
+- Die App erscheint nicht mehr in Suchmaschinen: Die Seite bittet Google und Co., sie nicht aufzunehmen. Das ist ein Übergang, solange es keine Anmeldung gibt, und kein Schutz – wer die Adresse kennt, kommt weiterhin hinein. An der Bedienung ändert sich nichts.
+
 ## 0.55.0 – 13.12.2026
 
 - SFA-Teil 1, Übung 07 „Bälle Press Bande“ ist vollständig: Teil b „Bälle Press Bande 2“ kommt dazu. Zehn Kugeln liegen fest an der Bande – an den langen Banden auf den Diamanten 1, 3, 5 und 7, dazu je eine mitten an den kurzen Banden. Der Weiße startet fest in der Mitte, ohne Ball in Hand; nach einem Foul beginnt der nächste Durchgang wieder in der Ausgangsstellung. Beide Teile werden gemeinsam gewertet: sechs Durchgänge, 4 Punkte im Schnitt sind 100 %, höchstens 200 %.
