@@ -24,8 +24,11 @@
 import type { SfaLevel, SfaLevelNr } from '@/domain/sfa'
 import type { Workout } from '@/domain/types'
 
-/** Gruppe auf der Seite. `null` steht unter "Weitere Workouts". */
-export type WorkoutGroup = 'sfa' | null
+/**
+ * Gruppe auf der Seite. `null` und 'technik' stehen unter "Weitere
+ * Workouts", die Technik-Level dort in einer eigenen Reihe.
+ */
+export type WorkoutGroup = 'sfa' | 'technik' | null
 
 export interface BuiltinWorkout extends Workout {
   group: WorkoutGroup
@@ -284,6 +287,13 @@ const SPECS: WorkoutSpec[] = [
     group: null,
     drills: [],
   },
+  ...([0, 1, 2, 3] as const).map((n) => ({
+    slug: `technik-level-${n}`,
+    name: `Technik-Level ${n}`,
+    description: '',
+    group: 'technik' as const,
+    drills: [],
+  })),
 ]
 
 /** Ueberschrift und Unterzeile der Gruppe auf der Seite. */

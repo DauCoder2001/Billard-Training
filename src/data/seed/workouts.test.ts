@@ -5,7 +5,7 @@ import { SFA_EXERCISES, exerciseMaxPoints, levelMaxPoints } from '@/domain/sfa'
 import { seedShots } from './drills'
 
 describe('Die mitgelieferten Workouts', () => {
-  it('stehen in der Reihenfolge der Seite: erst die vier SFA-Teile, dann die drei weiteren', () => {
+  it('stehen in der Reihenfolge der Seite: erst die vier SFA-Teile, dann die weiteren und die Technik-Level', () => {
     expect(BUILTIN_WORKOUTS.map((w) => [w.name, w.group])).toEqual([
       ['SFA-Teil 0', 'sfa'],
       ['SFA-Teil 1', 'sfa'],
@@ -14,6 +14,10 @@ describe('Die mitgelieferten Workouts', () => {
       ['Referenz-Linien', null],
       ['Banden-Systeme', null],
       ['Safe-Sicherheitsspiel', null],
+      ['Technik-Level 0', 'technik'],
+      ['Technik-Level 1', 'technik'],
+      ['Technik-Level 2', 'technik'],
+      ['Technik-Level 3', 'technik'],
     ])
   })
 

@@ -6,6 +6,16 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.61.0 – 15.12.2026
+
+- Unter **Weitere Workouts** gibt es vier neue Felder: **Technik-Level 0** bis
+  **Technik-Level 3**, in einer eigenen Reihe unter Referenz-Linien,
+  Banden-Systeme und Safe-Sicherheitsspiel. Sie sind noch leer („Übungen
+  folgen.“) und werden nach und nach gefüllt.
+
+**Innen.** Die Gruppe `technik` gehört zu den weiteren Workouts; der Abschnitt
+behält über beide Reihen genau einen hervorgehobenen Starten-Knopf.
+
 ## 0.60.1 – 15.12.2026
 
 - Die Workout-Seite markiert „Als Nächstes“ erst, wenn das Profil geladen ist. Vorher stand beim Öffnen kurz Teil 0 als nächster da, auch wenn er schon ein Abzeichen hatte (Befund 87).

@@ -20,6 +20,11 @@ export function WorkoutsPage() {
   const player = useActivePlayer()
   const sessions = useSessions(player?.id ?? null)
   const sfaTeile = useMemo(() => BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa'), [])
+  // Ein Bernstein-Knopf fuer den ganzen Abschnitt, auch ueber beide Reihen.
+  const weitere = useMemo(
+    () => mitHervorhebung(BUILTIN_WORKOUTS.filter((w) => w.group !== 'sfa')),
+    [],
+  )
   // Stand jedes SFA-Teils fuer den aktiven Spieler - dieselbe Rechnung wie
   // auf der Ergebnisseite. Solange Spieler oder Einheiten laden: undefined.
   // Ohne Spieler liefert useSessions sofort eine leere Liste; damit stuende
@@ -95,11 +100,15 @@ export function WorkoutsPage() {
 
       <section className="stack" aria-labelledby="w-weitere">
         <h2 id="w-weitere">Weitere Workouts</h2>
-        <div className="grid">
-          {mitHervorhebung(BUILTIN_WORKOUTS.filter((w) => w.group === null)).map(([w, vorn]) => (
-            <WorkoutCard key={w.id} workout={w} shots={shots} hervorheben={vorn} />
-          ))}
-        </div>
+        {(['null', 'technik'] as const).map((reihe) => (
+          <div className="grid" key={reihe}>
+            {weitere
+              .filter(([w]) => (w.group ?? 'null') === reihe)
+              .map(([w, vorn]) => (
+                <WorkoutCard key={w.id} workout={w} shots={shots} hervorheben={vorn} />
+              ))}
+          </div>
+        ))}
       </section>
 
       <section className="stack" aria-labelledby="w-eigene">
@@ -158,7 +167,7 @@ export function WorkoutsPage() {
  * traegt nur die erste, die sich starten laesst, den hervorgehobenen
  * "Starten"-Knopf. Gesperrte Karten werden nie hervorgehoben.
  */
-export function mitHervorhebung(workouts: Workout[]): [Workout, boolean][] {
+export function mitHervorhebung<W extends Workout>(workouts: W[]): [W, boolean][] {
   const erste = workouts.findIndex((w) => w.entries.length > 0)
   return workouts.map((w, i) => [w, i === erste])
 }
