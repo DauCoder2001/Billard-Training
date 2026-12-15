@@ -862,7 +862,7 @@ const STANDARD_NOTIZ =
   'Kugel und Weißer werden wie gezeichnet aufgesetzt. Drei Stöße, abwechselnd von der einen ' +
   'und der anderen Seite; mit welcher du anfängst, ist dir überlassen. Jeder gelungene Stoß ' +
   'zählt einen Punkt, höchstens drei. Der Weiße darf in keine Tasche fallen. ' +
-  'Die fünf Standardbälle sind zusammen Übung 09: gewertet wird der Schnitt aus allen fünf, ' +
+  'Die fünf Standardbälle sind zusammen Übung 09: gewertet wird das Mittel aus allen fünf, ' +
   '2,0 von 3 Punkten sind 100 %. ' +
   'Zum Trainieren: jeden Ball so lange, bis er mehrmals hintereinander gelingt, und auf das Ziel ' +
   'hinarbeiten, alle fünf gleich beim ersten Versuch zu treffen. ' +
@@ -1950,7 +1950,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'herauslassen. Wer das schafft, braucht keine weiten Wege und spielt die Übung fehlerfrei ' +
       'durch. ' +
       'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Kleinen ' +
-      'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
+      'Positionsbereichs: gewertet wird das Mittel aus allen sechs Durchgängen beider Teile, ' +
       '4,0 Punkte je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
@@ -2046,7 +2046,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Weg versperren. Wer über die obere lange Bande spielt, behält die Mitteltaschen im Blick: ' +
       'sie nehmen den Weißen leichter, als man denkt. ' +
       'Drei Durchgänge á bis zu 9 Stöße. Diese Übung ist der zweite Teil des Großen ' +
-      'Positionsbereichs: gewertet wird der Schnitt aus allen sechs Durchgängen beider Teile, ' +
+      'Positionsbereichs: gewertet wird das Mittel aus allen sechs Durchgängen beider Teile, ' +
       '5,0 Punkte je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },

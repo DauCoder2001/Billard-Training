@@ -125,7 +125,7 @@ export function TrainerView({
       : !zaehlen
         ? `${zielwert(target)} Punkte je Versuch sind ${prozent(100)}`
         : teile > 1
-          ? `${zielwert(target)} Punkte je Durchgang im Schnitt ${teile === 2 ? 'beider' : `aller ${teile}`} Teile sind ` +
+          ? `${zielwert(target)} Punkte je Durchgang im Mittel ${teile === 2 ? 'beider' : `aller ${teile}`} Teile sind ` +
             `${prozent(100)} – hier sind bis zu ${hoechstens} möglich`
           : `${zielwert(target)} von ${hoechstens} Punkten je Durchgang sind ${prozent(100)}`
   const zeigtInfo = Boolean(shot.description || shot.coachNotes || zielzeile)

@@ -75,7 +75,7 @@ export function SfaResultPage() {
       <div>
         <span className="tiny">Ergebnis</span>
         <h1>{workout.name}</h1>
-        <p className="page__sub">Gewertet wird der letzte Termin jeder Übung.</p>
+        <p className="page__sub">Es zählt jeweils, wie du die Übung zuletzt gespielt hast.</p>
       </div>
     </div>
   )
@@ -183,7 +183,7 @@ export function SfaResultPage() {
           className="btn btn--primary"
           onClick={() => navigate(`/workout/${workout.id}/run`)}
         >
-          Ganzen Teil spielen
+          Teil starten
         </button>
         <button className="btn" onClick={() => navigate('/workouts')}>
           Zu den Workouts
@@ -297,7 +297,7 @@ function Zeile({
         <span className="small muted">
           {r.average === null
             ? 'noch nicht gespielt'
-            : `Schnitt ${dez(r.average, zielStellen(e.target))} / ${zielwert(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
+            : `Mittel ${dez(r.average, zielStellen(e.target))} / ${zielwert(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
           {max !== null && ` · höchstens ${max} Punkte`}
         </span>
       </button>
@@ -351,11 +351,11 @@ function Fieberkurve({
         </span>
       </div>
       {sichtbar.length === 0 ? (
-        <p className="small muted">Noch kein Termin. Nach dem ersten Spiel erscheint hier die Kurve.</p>
+        <p className="small muted">Noch nicht gespielt. Nach dem ersten Spiel erscheint hier die Kurve.</p>
       ) : (
         <>
           <div className="sfa__legend small muted">
-            <span><i style={{ background: 'var(--accent)' }} />Schnitt je Termin</span>
+            <span><i style={{ background: 'var(--accent)' }} />Mittel an jedem Spieltag</span>
             <span><i style={{ background: 'var(--ok)' }} />100 % ({zielwert(ziel)})</span>
             <span><i className="is-dashed" />{prozent(80)} ({dez(achtzig)})</span>
           </div>
@@ -363,7 +363,7 @@ function Fieberkurve({
             viewBox={`0 0 ${w} ${h}`}
             width="100%"
             role="img"
-            aria-label={`Fieberkurve, ${sichtbar.length} Termine, zuletzt Schnitt ${dez(sichtbar[sichtbar.length - 1].average)}`}
+            aria-label={`Fieberkurve, ${sichtbar.length} Spieltage, zuletzt Mittel ${dez(sichtbar[sichtbar.length - 1].average)}`}
           >
             {Array.from({ length: 6 }, (_, i) => (max * i) / 5).map((v) => (
               <g key={v}>
@@ -395,7 +395,7 @@ function Fieberkurve({
             {sichtbar.map((t, i) => (
               <g key={t.day}>
                 <circle cx={x(i)} cy={y(t.average)} r={2.8} fill="var(--accent)">
-                  <title>{`${datum(t.day)}: Schnitt ${dez(t.average)}`}</title>
+                  <title>{`${datum(t.day)}: Mittel ${dez(t.average)}`}</title>
                 </circle>
                 <text x={x(i)} y={h - 4} textAnchor="middle" fontSize={8} fill="var(--muted)">
                   {datum(t.day)}
@@ -407,7 +407,7 @@ function Fieberkurve({
             <table className="sfa__table">
               <thead>
                 <tr>
-                  <th scope="row">Termin</th>
+                  <th scope="row">Datum</th>
                   {tabelle.map((t) => (
                     <th key={t.day} scope="col">{datum(t.day)}</th>
                   ))}
@@ -423,7 +423,7 @@ function Fieberkurve({
                   </tr>
                 ))}
                 <tr className="sfa__table-avg">
-                  <th scope="row">Schnitt</th>
+                  <th scope="row">Mittel</th>
                   {tabelle.map((t) => (
                     <td key={t.day}>{dez(t.average)}</td>
                   ))}

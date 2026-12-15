@@ -69,7 +69,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     zeichne(uebung(), 4, 2)
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
     expect(kasten.textContent).toContain(
-      '4,0 Punkte je Durchgang im Schnitt beider Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
+      '4,0 Punkte je Durchgang im Mittel beider Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
     )
     expect(kasten.textContent).not.toContain('4,0 von 3 Punkten')
   })
@@ -78,7 +78,7 @@ describe('Beschreibung und Ziel neben dem Tisch', () => {
     zeichne(uebung(), 2, 5)
     const kasten = screen.getByRole('complementary', { name: 'Zur Übung' })
     expect(kasten.textContent).toContain(
-      '2,0 Punkte je Durchgang im Schnitt aller 5 Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
+      '2,0 Punkte je Durchgang im Mittel aller 5 Teile sind 100\u00A0% – hier sind bis zu 3 möglich',
     )
   })
 

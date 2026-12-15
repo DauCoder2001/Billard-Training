@@ -116,20 +116,22 @@ describe('Die Ergebnisseite eines SFA-Teils', () => {
     expect(zeilen).toHaveLength(10)
     expect(zeilen[0].textContent).toContain('Übung 01 · Geschwindigkeits-Kontrolle')
     expect(zeilen[0].querySelector('.sfa__points')?.textContent).toBe('93')
-    expect(zeilen[0].textContent).toContain('Schnitt 2,8 / 3,0')
+    expect(zeilen[0].textContent).toContain('Mittel 2,8 / 3,0')
     expect(zeilen[1].textContent).toContain('Übung 02 · folgt')
     expect(zeilen[3].querySelector('.sfa__points')?.textContent).toBe('50')
     expect(zeilen[3].textContent).toContain('ein Teil fehlt')
 
     // Die Kurve der zuerst gespielten Uebung: zwei Termine, zuletzt 2,8.
     const tabelle = document.querySelector('.sfa__table') as HTMLElement
-    const schnitt = within(tabelle).getByText('Schnitt').closest('tr')!
+    const schnitt = within(tabelle).getByText('Mittel').closest('tr')!
     expect([...schnitt.querySelectorAll('td')].map((td) => td.textContent)).toEqual(['2,0', '2,8'])
     expect(screen.getByText(/Zielwert 3,0 · höchstens 4,0 je Durchgang/)).toBeTruthy()
     // Die hoechsten Punkte: je Zeile, in der Summe und bei der Gesamtwertung.
     expect(screen.getAllByText(/höchstens \d+ Punkte/).length).toBeGreaterThan(0)
     expect(screen.getByText(/von höchstens [\d.]+$/)).toBeTruthy()
     expect(screen.getByText(/höchstens [\d.]+ möglich/)).toBeTruthy()
+    // Mittelwert heisst "Mittel", ein Spieltag nicht "Termin" (Begriffsregel).
+    expect(document.body.textContent).not.toMatch(/Schnitt|Termin/)
   })
 
   it('wechselt die Fieberkurve auf die angetippte Uebung', async () => {

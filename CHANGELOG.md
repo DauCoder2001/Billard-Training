@@ -6,6 +6,15 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.59.1 – 15.12.2026
+
+- Einheitliche Begriffe rund um die SFA: Der Mittelwert heißt überall „Mittel“ statt „Schnitt“ – auf der Ergebnisseite, in der Zusammenfassung („Mittel je Durchgang“), beim Spielen („im Mittel beider Teile“) und in den Hinweisen der Standardbälle und der Positionsübungen.
+- Auf der Ergebnisseite ist das Wort „Termin“ verschwunden: Oben steht „Es zählt jeweils, wie du die Übung zuletzt gespielt hast.“, die Kurve zeigt das „Mittel an jedem Spieltag“, die Tabelle darunter beginnt mit „Datum“, und ohne Spiel steht dort „Noch nicht gespielt“.
+- Der Knopf „Ganzen Teil spielen“ heißt jetzt „Teil starten“.
+- In einem laufenden Workout heißt ein „Abschnitt“ jetzt „Übung“: im Abbrechen-Dialog („Bereits beendete Übungen bleiben gespeichert“), in der Übersicht am Ende und auf der Seite einer Übung, die sich nicht bewerten lässt.
+
+**Innen.** Die Seed-Version steigt auf 48, damit die geänderten Hinweise der mitgelieferten Übungen auch auf Geräten ankommen, auf denen die App schon lief. Ein Test hält fest, dass auf der SFA-Ergebnisseite weder „Schnitt“ noch „Termin“ steht.
+
 ## 0.59.0 – 15.12.2026
 
 - Die Ergebnisseite eines SFA-Teils zeigt jetzt die höchsten möglichen Punkte: je Übung („höchstens 120 Punkte“), in der Summe und bei der Gesamtwertung. Für SFA-Teil 1 sind das wie in der PAT-Tabelle zusammen 1.549.

@@ -138,7 +138,7 @@ export function SessionSummaryPage() {
           // so wie sie auf dem Papierbogen steht.
           <>
             <Stat
-              label="Schnitt je Durchgang"
+              label="Mittel je Durchgang"
               value={`${averageHits(session.results).toLocaleString('de-DE', { maximumFractionDigits: 1 })} von ${countMax(shot.scoring)}`}
             />
             <Stat label="Punkte gesamt" value={totalHits(session.results)} />

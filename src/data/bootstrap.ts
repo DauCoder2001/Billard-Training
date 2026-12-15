@@ -170,8 +170,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    09: Langer gerader Ball, Langer winkliger Ball, Kugel vor der langen
  *    Bande, vor der Mitteltasche und vor der kurzen Bande.
  * 47: "9-Ball-Situation" kommt dazu (0.58.0), Uebung 10 von SFA-Teil 1.
+ * 48: In den Hinweisen der Standardbaelle und der Positionsuebungen heisst
+ *    der Mittelwert "Mittel" statt "Schnitt" (0.59.1).
  */
-export const SEED_VERSION = 47
+export const SEED_VERSION = 48
 
 let running: Promise<void> | null = null
 

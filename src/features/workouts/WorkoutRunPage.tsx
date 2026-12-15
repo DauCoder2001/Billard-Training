@@ -72,10 +72,10 @@ export function WorkoutRunPage() {
           n > 0
             ? `${plural(
                 n,
-                'erfasster Versuch dieses Abschnitts wird',
-                'erfasste Versuche dieses Abschnitts werden',
-              )} verworfen. Bereits beendete Abschnitte bleiben gespeichert.`
-            : 'Bereits beendete Abschnitte bleiben gespeichert.',
+                'erfasster Versuch dieser Übung wird',
+                'erfasste Versuche dieser Übung werden',
+              )} verworfen. Bereits beendete Übungen bleiben gespeichert.`
+            : 'Bereits beendete Übungen bleiben gespeichert.',
         confirmLabel: 'Abbrechen',
         cancelLabel: 'Fortsetzen',
         danger: true,
@@ -124,12 +124,12 @@ export function WorkoutRunPage() {
 
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
           <Stat label="Mittel" value={prozent(total)} />
-          <Stat label="Abschnitte" value={done.length} />
+          <Stat label="Übungen" value={done.length} />
           <Stat label="Versuche" value={done.reduce((a, s) => a + s.results.length, 0)} />
         </div>
 
         <div className="card stack">
-          <h3>Abschnitte</h3>
+          <h3>Übungen</h3>
           {done.map((session, i) => (
             <div key={session.id} className="row">
               <span style={{ flex: 1 }}>
@@ -186,15 +186,15 @@ export function WorkoutRunPage() {
   if (!isScorable(shot)) {
     return (
       <div className="page stack">
-        <h1>Abschnitt {step + 1} lässt sich nicht bewerten</h1>
+        <h1>Übung {step + 1} lässt sich nicht bewerten</h1>
         <p className="muted">
           „{shot.name}" hat weder eine Objektkugel noch eine Zielzone. Ohne Objektkugel
           gibt es nichts einzulochen, ohne Zielzone nichts zu messen. Im Baukasten lässt
-          sich das nachholen; die übrigen Abschnitte sind davon nicht betroffen.
+          sich das nachholen; die übrigen Übungen sind davon nicht betroffen.
         </p>
         <div className="row">
           <button className="btn btn--primary" onClick={() => setStep((s) => s + 1)}>
-            Abschnitt überspringen
+            Übung überspringen
           </button>
           <button className="btn" onClick={quit}>
             Workout verlassen
