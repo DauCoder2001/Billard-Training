@@ -7,8 +7,9 @@ import { useLeaveGuard } from '@/app/useLeaveGuard'
 import { useShot } from '@/data/hooks'
 import { storageErrorText } from '@/data/errors'
 import { finishSession, startSession } from '@/data/repositories/sessions'
-import { isScorable } from '@/domain/scoring'
+import { isScorable, shotMode } from '@/domain/scoring'
 import { plural } from '@/domain/text'
+import { formatAttempts } from '@/domain/types'
 import type { Attempt } from '@/domain/types'
 import { useDialogs } from '@/ui/Dialogs'
 import { plannedAttempts, sessionFormat } from './params'
@@ -24,7 +25,13 @@ export function TrainPage() {
 
   // Geprueft, nicht zugesichert: siehe params.ts.
   const format = sessionFormat(params.get('format'))
-  const planned = plannedAttempts(params.get('attempts'))
+  // Ohne gueltige Angabe - etwa aus dem Baukasten, der nur die Uebung
+  // nennt - die Laenge der gewaehlten Form, bei zaehlenden Uebungen in
+  // Durchgaengen (Befund 88).
+  const planned = plannedAttempts(
+    params.get('attempts'),
+    formatAttempts(format === 'custom' ? 'standard' : format, shot ? shotMode(shot) === 'count' : false),
+  )
 
   // Der Stand des Trainers, gemeldet von unten. Ein Ref, damit das Zaehlen
   // die Seite nicht bei jedem Versuch neu zeichnet.

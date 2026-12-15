@@ -30,9 +30,15 @@ export function sessionFormat(raw: string | null): SessionFormat {
  * am Speicher -, und `attempts=-5` ergibt eine Einheit, die bereits fertig ist,
  * bevor der erste Versuch erfasst werden kann. Eine zu grosse, aber gemeinte
  * Zahl wird dagegen nur gekuerzt.
+ *
+ * Der Ersatzwert kommt von der Seite, die die Uebung kennt: bei einer
+ * zaehlenden Uebung sind 20 Durchgaenge kein Standard (Befund 88).
  */
-export function plannedAttempts(raw: string | null): number {
+export function plannedAttempts(
+  raw: string | null,
+  ersatz: number = SESSION_ATTEMPTS.standard,
+): number {
   const n = Math.round(Number(raw))
-  if (!Number.isFinite(n) || n < MIN_ATTEMPTS) return SESSION_ATTEMPTS.standard
+  if (!Number.isFinite(n) || n < MIN_ATTEMPTS) return ersatz
   return clamp(n, MIN_ATTEMPTS, MAX_ATTEMPTS)
 }

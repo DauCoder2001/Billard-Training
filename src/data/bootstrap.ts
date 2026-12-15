@@ -3,6 +3,7 @@
 import { db } from './db'
 import { RETIRED_IDS, seedIdsSince, seedShots } from './seed/drills'
 import { PLAYER_COLORS } from './repositories/players'
+import { deleteShot } from './repositories/shots'
 import { DEFAULT_SETTINGS, getSettings, updateSettings } from './repositories/settings'
 import { newId } from '@/domain/shot'
 import type { Shot } from '@/domain/types'
@@ -304,11 +305,12 @@ export function speedScaleUpdates(shots: Shot[]): Shot[] {
  * Einen Versionszaehler braucht es nicht: nach dem ersten Lauf findet die
  * Regel nichts mehr.
  */
-async function migrateRetired(): Promise<void> {
-  const ids = Object.keys(RETIRED_IDS)
+export async function migrateRetired(ids: string[] = Object.keys(RETIRED_IDS)): Promise<void> {
   const stored = await db.shots.bulkGet(ids)
-  const weg = retiredRemovals(ids, stored)
-  if (weg.length > 0) await db.shots.bulkDelete(weg)
+  // Derselbe Weg wie das Loeschen von Hand: mit der Uebung gehen ihre
+  // Einheiten und ihre Eintraege in eigenen Workouts. Ein blosses
+  // bulkDelete liess dort "nicht mehr in deiner Sammlung" stehen (Befund 89).
+  for (const id of retiredRemovals(ids, stored)) await deleteShot(id)
 }
 
 /**

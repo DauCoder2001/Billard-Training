@@ -22,6 +22,7 @@ import { DEFAULT_MARKINGS, DEFAULT_THRESHOLDS } from '@/domain/types'
 import { frischeDatenbank, zeige } from '@/test/zeige'
 import type { Shot } from '@/domain/types'
 import { TrainPage } from './TrainPage'
+import { seedShotById } from '@/data/seed/drills'
 
 const ORT = { pfad: '/train/s1?format=quick&attempts=2', muster: '/train/:id' }
 
@@ -312,5 +313,23 @@ describe('Eine Einheit aus Läufen', () => {
     // Der naechste Lauf faengt bei null an - sonst zaehlte der vorige weiter.
     expect(screen.getByRole('button', { name: 'Lauf ohne Kugel eintragen' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Einen zurück' })).toHaveProperty('disabled', true)
+  })
+})
+
+describe('Ohne Angabe der Laenge (Befund 88)', () => {
+  it('plant bei einer zaehlenden Uebung 5 Durchgaenge, wie Standard auf der Uebungsseite', async () => {
+    const vorlage = seedShotById('builtin-press-bande-2')
+    if (!vorlage) throw new Error('Keine Vorlage zu builtin-press-bande-2')
+    await db.shots.put({ ...vorlage, id: 's1' })
+
+    zeige(<TrainPage />, { pfad: '/train/s1', muster: '/train/:id' })
+
+    expect(await screen.findByText('Durchgang 1 von 5')).toBeTruthy()
+  })
+
+  it('plant bei einer gewoehnlichen Uebung weiter 20 Versuche', async () => {
+    zeige(<TrainPage />, { pfad: '/train/s1', muster: '/train/:id' })
+
+    expect(await screen.findByText('Versuch 1 von 20')).toBeTruthy()
   })
 })

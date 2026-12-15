@@ -6,6 +6,14 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.60.1 – 15.12.2026
+
+- Die Workout-Seite markiert „Als Nächstes“ erst, wenn das Profil geladen ist. Vorher stand beim Öffnen kurz Teil 0 als nächster da, auch wenn er schon ein Abzeichen hatte (Befund 87).
+- „Trainieren“ im Baukasten plant bei zählenden Übungen 5 Durchgänge statt 20 – so viele wie „Standard“ auf der Übungsseite. Das gilt für jeden Start ohne Längenangabe (Befund 88).
+- Eine zurückgezogene mitgelieferte Übung verschwindet jetzt auch aus eigenen Workouts, so wie beim Löschen von Hand. Bisher blieb dort „nicht mehr in deiner Sammlung“ stehen und zählte bei den Versuchen mit (Befund 89).
+
+**Innen.** minimatch 11.0.9 → 11.0.13 (nur in den Werkzeugen für Prüfen und Bauen); `npm audit` meldet 0, der erzeugte `sw.js` ist Zeichen für Zeichen gleich (Befund 90). Neue Tests zu allen drei Korrekturen, je mit Gegenprobe.
+
 ## 0.60.0 – 15.12.2026
 
 - Die Workout-Seite zeigt, welcher SFA-Teil dran ist: der erste spielbare Teil ohne Abzeichen trägt „Als Nächstes“ und das hervorgehobene „Starten“. Ein Teil mit Abzeichen nennt es auf seiner Karte, etwa „Abzeichen Weiß · 640 Punkte“. Haben alle spielbaren Teile ein Abzeichen, ist keiner hervorgehoben.

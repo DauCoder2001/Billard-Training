@@ -6,7 +6,9 @@
 
 import { beforeEach, describe, expect, it } from 'vitest'
 import { screen, within } from '@testing-library/react'
+import { useApp } from '@/app/store'
 import { db } from '@/data/db'
+import { DEFAULT_SETTINGS } from '@/data/repositories/settings'
 import type { Workout } from '@/domain/types'
 import { frischeDatenbank, zeige } from '@/test/zeige'
 import { WorkoutsPage, naechsterSfaTeil } from './WorkoutsPage'
@@ -32,6 +34,8 @@ function karten(abschnitt: HTMLElement): string[] {
 beforeEach(async () => {
   await frischeDatenbank()
   await db.workouts.add(EIGENES)
+  await db.players.add({ id: 'p1', name: 'Spieler', color: '#e8b530', skillRatings: {}, createdAt: 0 })
+  useApp.setState({ settings: { ...DEFAULT_SETTINGS, activePlayerId: 'p1' }, ready: true, error: null })
 })
 
 describe('Die Seite Workouts', () => {
@@ -127,6 +131,13 @@ describe('Der naechste SFA-Teil', () => {
   it('ist keiner, wenn alle spielbaren Teile ein Abzeichen haben', () => {
     // Teil 2 und 3 haben noch keine Uebungen.
     expect(naechsterSfaTeil(teile, mitAbzeichen(0, 1))).toBe(-1)
+  })
+
+  it('steht nirgends, solange kein Spieler geladen ist (Befund 87)', async () => {
+    await db.players.clear()
+    zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+    expect(screen.queryByText('Als Nächstes')).toBeNull()
   })
 
   it('steht auf der Karte von Teil 0, wenn noch nichts gespielt ist', async () => {

@@ -21,10 +21,13 @@ export function WorkoutsPage() {
   const sessions = useSessions(player?.id ?? null)
   const sfaTeile = useMemo(() => BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa'), [])
   // Stand jedes SFA-Teils fuer den aktiven Spieler - dieselbe Rechnung wie
-  // auf der Ergebnisseite. Solange die Einheiten laden: undefined.
+  // auf der Ergebnisseite. Solange Spieler oder Einheiten laden: undefined.
+  // Ohne Spieler liefert useSessions sofort eine leere Liste; damit stuende
+  // kurz Teil 0 als naechster da, auch wenn er laengst ein Abzeichen hat
+  // (Befund 87).
   const sfaStand = useMemo(
     () =>
-      sessions === undefined
+      !player || sessions === undefined
         ? undefined
         : new Map(
             sfaTeile.flatMap((w) => {
@@ -32,7 +35,7 @@ export function WorkoutsPage() {
               return level ? [[w.id, levelResult(level, sfaSessions(sessions, w.id))] as const] : []
             }),
           ),
-    [sessions, sfaTeile],
+    [player, sessions, sfaTeile],
   )
   const naechster = sfaStand === undefined ? -1 : naechsterSfaTeil(sfaTeile, (id) => sfaStand.get(id))
 
