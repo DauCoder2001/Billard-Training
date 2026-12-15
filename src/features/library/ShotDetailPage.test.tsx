@@ -353,3 +353,32 @@ describe('Die Legende unter dem Tisch (Befund 86)', () => {
     expect(legende()).toEqual(['→ Laufweg', '▭ Zielfelder'])
   })
 })
+
+describe('Die Formen einer Einheit', () => {
+  const knoepfe = () =>
+    within(screen.getByRole('heading', { name: 'Trainieren' }).parentElement!)
+      .getAllByRole('button')
+      .map((b) => b.textContent)
+
+  it('bietet bei einer zaehlenden Uebung 3, 5 und 10 Durchgaenge an', async () => {
+    const vorlage = seedShotById('builtin-press-bande-2')
+    if (!vorlage) throw new Error('Keine Vorlage zu builtin-press-bande-2')
+    await db.shots.add({ ...vorlage, id: 's1' })
+
+    zeige(<ShotDetailPage />, ORT)
+
+    await screen.findByRole('heading', { name: 'Trainieren' })
+    expect(knoepfe()).toEqual(['Kurz · 3', 'Standard · 5', 'Intensiv · 10', 'Frei'])
+  })
+
+  it('behaelt bei einer gewoehnlichen Uebung 10, 20 und 30 Versuche', async () => {
+    const vorlage = seedShotById('builtin-stop-kurz')
+    if (!vorlage) throw new Error('Keine Vorlage zu builtin-stop-kurz')
+    await db.shots.add({ ...vorlage, id: 's1' })
+
+    zeige(<ShotDetailPage />, ORT)
+
+    await screen.findByRole('heading', { name: 'Trainieren' })
+    expect(knoepfe()).toEqual(['Kurz · 10', 'Standard · 20', 'Intensiv · 30', 'Frei'])
+  })
+})

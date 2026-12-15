@@ -6,6 +6,15 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.60.0 – 15.12.2026
+
+- Die Workout-Seite zeigt, welcher SFA-Teil dran ist: der erste spielbare Teil ohne Abzeichen trägt „Als Nächstes“ und das hervorgehobene „Starten“. Ein Teil mit Abzeichen nennt es auf seiner Karte, etwa „Abzeichen Weiß · 640 Punkte“. Haben alle spielbaren Teile ein Abzeichen, ist keiner hervorgehoben.
+- Zählende Übungen (Punkte je Durchgang, z. B. alle SFA-Übungen) bieten Kurz · 3, Standard · 5 und Intensiv · 10 Durchgänge statt 10, 20 und 30. „Frei“ fragt dort „Wie viele Durchgänge?“ und schlägt 3 vor. Auch „Kurze Einheit“ auf der Startseite plant bei ihnen 3 Durchgänge.
+- Auf der Startseite ist unter „Der Coach empfiehlt“ nur noch die erste „Kurze Einheit“ bernsteinfarben hervorgehoben.
+- Die Seite einer Workout-Übung, die sich nicht bewerten lässt, sagt „Abbrechen“ statt „Workout verlassen“ – mit derselben Rückfrage wie überall.
+
+**Innen.** `naechsterSfaTeil` (WorkoutsPage) und `formatAttempts` mit `COUNT_SESSION_ATTEMPTS` (domain/types.ts) sind getestet, ebenso die Knöpfe der Übungsseite für beide Wertungsarten.
+
 ## 0.59.2 – 15.12.2026
 
 - Auf der Seite Workouts ist je Abschnitt höchstens ein Knopf bernsteinfarben hervorgehoben: bei der SFA nur „Starten“ des ersten Teils, der sich spielen lässt, bei den eigenen Workouts nur „Neues Workout“. Gesperrte „Starten“-Knöpfe sind nicht mehr hervorgehoben.

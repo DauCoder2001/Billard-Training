@@ -9,7 +9,9 @@ import { screen, within } from '@testing-library/react'
 import { db } from '@/data/db'
 import type { Workout } from '@/domain/types'
 import { frischeDatenbank, zeige } from '@/test/zeige'
-import { WorkoutsPage } from './WorkoutsPage'
+import { WorkoutsPage, naechsterSfaTeil } from './WorkoutsPage'
+import { BUILTIN_WORKOUTS } from '@/data/seed/workouts'
+import { SFA_BADGES, type SfaLevelResult } from '@/domain/sfa'
 
 const ORT = { pfad: '/workouts' }
 
@@ -104,5 +106,35 @@ describe('Die Seite Workouts', () => {
     expect(within(eigene).getByRole('button', { name: 'Löschen' })).toBeTruthy()
     expect(within(eigene).getByText(/Erst locker\.\s+Dann schneller\./)).toBeTruthy()
     expect(await within(eigene).findByText('nicht mehr in deiner Sammlung · 5')).toBeTruthy()
+  })
+})
+
+describe('Der naechste SFA-Teil', () => {
+  const teile = BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa')
+  const mitAbzeichen = (...ids: number[]) => (id: string) =>
+    ids.some((n) => id.endsWith(`sfa-${n}`))
+      ? ({ badge: SFA_BADGES[0][0], total: 640, exercises: [], played: 10 } as SfaLevelResult)
+      : undefined
+
+  it('ist Teil 0, solange dort kein Abzeichen steht', () => {
+    expect(naechsterSfaTeil(teile, () => undefined)).toBe(0)
+  })
+
+  it('ist Teil 1, sobald Teil 0 ein Abzeichen hat', () => {
+    expect(naechsterSfaTeil(teile, mitAbzeichen(0))).toBe(1)
+  })
+
+  it('ist keiner, wenn alle spielbaren Teile ein Abzeichen haben', () => {
+    // Teil 2 und 3 haben noch keine Uebungen.
+    expect(naechsterSfaTeil(teile, mitAbzeichen(0, 1))).toBe(-1)
+  })
+
+  it('steht auf der Karte von Teil 0, wenn noch nichts gespielt ist', async () => {
+    zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+    const sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
+    const vermerk = within(sfa).getAllByText('Als Nächstes')
+    expect(vermerk).toHaveLength(1)
+    expect(vermerk[0].closest('.card')?.querySelector('strong')?.textContent).toBe('SFA-Teil 0')
   })
 })

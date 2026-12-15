@@ -197,7 +197,7 @@ export function WorkoutRunPage() {
             Übung überspringen
           </button>
           <button className="btn" onClick={quit}>
-            Workout verlassen
+            Abbrechen
           </button>
         </div>
       </div>

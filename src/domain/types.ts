@@ -401,6 +401,22 @@ export const SESSION_ATTEMPTS: Record<Exclude<SessionFormat, 'custom'>, number> 
 }
 
 /**
+ * Dieselben Formen bei einer zaehlenden Uebung: dort ist ein Versuch ein
+ * ganzer Durchgang mit bis zu zehn Kugeln. Das SFA-Buch spielt drei; dreissig
+ * Durchgaenge waeren ein ganzer Abend.
+ */
+export const COUNT_SESSION_ATTEMPTS: Record<Exclude<SessionFormat, 'custom'>, number> = {
+  quick: 3,
+  standard: 5,
+  deep: 10,
+}
+
+/** Versuche einer Form - bei zaehlenden Uebungen Durchgaenge. */
+export function formatAttempts(format: Exclude<SessionFormat, 'custom'>, gezaehlt: boolean): number {
+  return (gezaehlt ? COUNT_SESSION_ATTEMPTS : SESSION_ATTEMPTS)[format]
+}
+
+/**
  * Grenzen fuer die Anzahl geplanter Versuche einer Einheit. Weniger als einer
  * ist keine Einheit, mehr als zweihundert steht niemand am Tisch durch - und
  * die Zahl bestimmt die Laenge einer Liste in der Anzeige.

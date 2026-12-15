@@ -1,12 +1,13 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { storageErrorText } from '@/data/errors'
-import { useShots, useWorkouts } from '@/data/hooks'
+import { useActivePlayer } from '@/app/store'
+import { useSessions, useShots, useWorkouts } from '@/data/hooks'
 import { createWorkout, deleteWorkout, saveWorkout } from '@/data/repositories/workouts'
 import { plural } from '@/domain/text'
 import type { Shot, Workout } from '@/domain/types'
 import { BUILTIN_WORKOUTS, WORKOUT_GROUPS, sfaOf } from '@/data/seed/workouts'
-import { SFA_EXERCISES } from '@/domain/sfa'
+import { SFA_EXERCISES, levelResult, sfaSessions, type SfaLevelResult } from '@/domain/sfa'
 import { EmptyState } from '@/ui/bits'
 import { useDialogs } from '@/ui/Dialogs'
 import { Modal } from '@/ui/Modal'
@@ -16,6 +17,24 @@ export function WorkoutsPage() {
   const shots = useShots()
   const dialogs = useDialogs()
   const [editing, setEditing] = useState<Workout | null>(null)
+  const player = useActivePlayer()
+  const sessions = useSessions(player?.id ?? null)
+  const sfaTeile = useMemo(() => BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa'), [])
+  // Stand jedes SFA-Teils fuer den aktiven Spieler - dieselbe Rechnung wie
+  // auf der Ergebnisseite. Solange die Einheiten laden: undefined.
+  const sfaStand = useMemo(
+    () =>
+      sessions === undefined
+        ? undefined
+        : new Map(
+            sfaTeile.flatMap((w) => {
+              const level = sfaOf(w.id)
+              return level ? [[w.id, levelResult(level, sfaSessions(sessions, w.id))] as const] : []
+            }),
+          ),
+    [sessions, sfaTeile],
+  )
+  const naechster = sfaStand === undefined ? -1 : naechsterSfaTeil(sfaTeile, (id) => sfaStand.get(id))
 
   const add = async () => {
     const name = await dialogs.prompt({
@@ -58,8 +77,15 @@ export function WorkoutsPage() {
           </p>
         </div>
         <div className="grid">
-          {mitHervorhebung(BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa')).map(([w, vorn]) => (
-            <WorkoutCard key={w.id} workout={w} shots={shots} hervorheben={vorn} />
+          {sfaTeile.map((w, i) => (
+            <WorkoutCard
+              key={w.id}
+              workout={w}
+              shots={shots}
+              hervorheben={i === naechster}
+              naechster={i === naechster}
+              stand={sfaStand?.get(w.id)}
+            />
           ))}
         </div>
       </section>
@@ -134,17 +160,42 @@ export function mitHervorhebung(workouts: Workout[]): [Workout, boolean][] {
   return workouts.map((w, i) => [w, i === erste])
 }
 
+/**
+ * Welcher SFA-Teil dran ist: der erste, der sich spielen laesst und noch
+ * kein Abzeichen hat. Die Teile bauen aufeinander auf und werden der Reihe
+ * nach gespielt. Haben alle spielbaren Teile ein Abzeichen, ist keiner
+ * dran (-1), bis der naechste Teil Uebungen bekommt.
+ */
+export function naechsterSfaTeil(
+  teile: Workout[],
+  standVon: (id: string) => SfaLevelResult | undefined,
+): number {
+  return teile.findIndex((w) => w.entries.length > 0 && !standVon(w.id)?.badge)
+}
+
 interface CardProps {
   workout: Workout
   shots: Shot[] | undefined
   /** Traegt diese Karte die Hauptaktion ihres Abschnitts? */
   hervorheben?: boolean
+  /** Ist dieser SFA-Teil als Naechstes dran? */
+  naechster?: boolean
+  /** Stand eines SFA-Teils: zeigt das erreichte Abzeichen. */
+  stand?: SfaLevelResult
   /** Nur eigene Workouts lassen sich bearbeiten und loeschen. */
   onEdit?: () => void
   onRemove?: () => void
 }
 
-function WorkoutCard({ workout, shots, hervorheben = false, onEdit, onRemove }: CardProps) {
+function WorkoutCard({
+  workout,
+  shots,
+  hervorheben = false,
+  naechster = false,
+  stand,
+  onEdit,
+  onRemove,
+}: CardProps) {
   const navigate = useNavigate()
   const total = workout.entries.reduce((a, e) => a + e.attempts, 0)
   const eigen = onEdit !== undefined
@@ -158,7 +209,17 @@ function WorkoutCard({ workout, shots, hervorheben = false, onEdit, onRemove }: 
       : (shots.find((s) => s.id === shotId)?.name ?? 'nicht mehr in deiner Sammlung')
   return (
     <div className="card stack">
+      {naechster && (
+        <span className="tiny" style={{ color: 'var(--accent)' }}>
+          Als Nächstes
+        </span>
+      )}
       <strong>{workout.name}</strong>
+      {stand?.badge && (
+        <span className="small">
+          Abzeichen {stand.badge.name} · {stand.total.toLocaleString('de-DE')} Punkte
+        </span>
+      )}
       {!leer && (
         <span className="small muted">
           {sfa

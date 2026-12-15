@@ -29,7 +29,7 @@ import {
 import {
   MAX_ATTEMPTS,
   MIN_ATTEMPTS,
-  SESSION_ATTEMPTS,
+  formatAttempts,
   SHOT_TYPE_LABELS,
   type ScoringMode,
   type SessionFormat,
@@ -42,12 +42,15 @@ import { Sparkline } from '@/features/stats/charts'
 import { TemplateDialog } from './TemplateDialog'
 import { prozent } from '@/domain/text'
 
-const FORMATS: { id: SessionFormat; label: string; attempts: number | null }[] = [
-  { id: 'quick', label: 'Kurz', attempts: SESSION_ATTEMPTS.quick },
-  { id: 'standard', label: 'Standard', attempts: SESSION_ATTEMPTS.standard },
-  { id: 'deep', label: 'Intensiv', attempts: SESSION_ATTEMPTS.deep },
-  { id: 'custom', label: 'Frei', attempts: null },
-]
+/** Die Formen einer Einheit; bei zaehlenden Uebungen zaehlen Durchgaenge. */
+function formate(gezaehlt: boolean): { id: SessionFormat; label: string; attempts: number | null }[] {
+  return [
+    { id: 'quick', label: 'Kurz', attempts: formatAttempts('quick', gezaehlt) },
+    { id: 'standard', label: 'Standard', attempts: formatAttempts('standard', gezaehlt) },
+    { id: 'deep', label: 'Intensiv', attempts: formatAttempts('deep', gezaehlt) },
+    { id: 'custom', label: 'Frei', attempts: null },
+  ]
+}
 
 // Der Teilen-Dialog bringt den QR-Code-Erzeuger mit und wird nur auf Druck
 // geoeffnet: er kommt als eigenes Buendel nach.
@@ -154,16 +157,19 @@ export function ShotDetailPage() {
   const vorlage = seedShotById(shot.id)
   const ueberarbeitet = hasNewerTemplate(shot, vorlage)
 
+  const FORMATS = formate(shotMode(shot) === 'count')
+
   const startTraining = async (format: SessionFormat) => {
     let attempts = FORMATS.find((f) => f.id === format)?.attempts ?? null
+    const gezaehlt = shotMode(shot) === 'count'
     // Solange fragen, bis eine lesbare Zahl dasteht oder abgebrochen wird.
     // Eine Eingabe zu deuten, die keine Zahl ist, waere geraten: "abc" ergab
     // frueher stillschweigend eine Einheit mit einem einzigen Versuch.
-    let eingabe = '15'
+    let eingabe = gezaehlt ? '3' : '15'
     let hinweis = `Eine Zahl zwischen ${MIN_ATTEMPTS} und ${MAX_ATTEMPTS}.`
     while (attempts === null) {
       const answer = await dialogs.prompt({
-        title: 'Wie viele Versuche?',
+        title: gezaehlt ? 'Wie viele Durchgänge?' : 'Wie viele Versuche?',
         message: hinweis,
         label: 'Anzahl',
         initial: eingabe,

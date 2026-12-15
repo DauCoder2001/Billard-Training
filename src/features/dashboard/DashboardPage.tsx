@@ -6,7 +6,8 @@ import { usePlayers, useSessions, useShots } from '@/data/hooks'
 import { recommend } from '@/domain/coach'
 import { evaluateAchievements } from '@/domain/achievements'
 import { overallRating, rankedSkills } from '@/domain/skills'
-import { SKILL_LABELS } from '@/domain/types'
+import { SKILL_LABELS, formatAttempts } from '@/domain/types'
+import { shotMode } from '@/domain/scoring'
 import { Bars } from '@/features/stats/charts'
 import { EmptyState, Stat } from '@/ui/bits'
 import { useDialogs } from '@/ui/Dialogs'
@@ -109,7 +110,7 @@ export function DashboardPage() {
           </EmptyState>
         ) : (
           <div className="grid">
-            {recommendations.map((rec) => (
+            {recommendations.map((rec, i) => (
               <div key={rec.shot.id} className="card stack" style={{ gap: 10 }}>
                 <Link to={`/shot/${rec.shot.id}`} style={{ display: 'block' }}>
                   <ShotDiagram
@@ -122,9 +123,14 @@ export function DashboardPage() {
                 </Link>
                 <strong>{rec.shot.name}</strong>
                 <span className="small muted">{rec.reason}</span>
+                {/* Bernstein nur fuer die erste Empfehlung: eine Hauptaktion je Abschnitt. */}
                 <button
-                  className="btn btn--sm btn--primary"
-                  onClick={() => navigate(`/train/${rec.shot.id}?format=quick&attempts=10`)}
+                  className={i === 0 ? 'btn btn--sm btn--primary' : 'btn btn--sm'}
+                  onClick={() =>
+                    navigate(
+                      `/train/${rec.shot.id}?format=quick&attempts=${formatAttempts('quick', shotMode(rec.shot) === 'count')}`,
+                    )
+                  }
                 >
                   Kurze Einheit
                 </button>
