@@ -331,6 +331,16 @@ describe('Winkel-Staffel', () => {
     expect(schnitt.map((g) => Math.round(g))).toEqual([31, 37, 44, 54, 68])
   })
 
+  it('nennt im Hinweis die Spanne des Schnitts bei Kugel 5 aus den Ecken des Feldes', () => {
+    const g = ghostBall(kugel(5), ziel)
+    const f = s.fields![0]!
+    const schnitt = (x: number, y: number) => Math.round((Math.atan2(g.x - x, g.y - y) * 180) / Math.PI)
+    // Innen an der Bande am vollsten, aussen oben am duennsten.
+    expect(schnitt(f.x + f.w, R)).toBe(42)
+    expect(schnitt(f.x, f.y + f.h)).toBe(84)
+    expect(s.coachNotes).toContain('bei Kugel 5 zwischen etwa 42° und 84°')
+  })
+
   it('laesst den gezeichneten Weissen an jeder noch liegenden Kugel vorbei', () => {
     for (const p of s.paths.filter((q) => q.role === 'cue')) {
       const w = s.balls.find((b) => b.id === p.ballId)!

@@ -175,8 +175,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    der Mittelwert "Mittel" statt "Schnitt" (0.59.1).
  * 49: "Winkel-Staffel" kommt dazu (0.62.0), Uebung 1.0 von Technik-Level 0:
  *    fuenf Kugeln quer vor der Mitteltasche, Ball in Hand in zwei Feldern.
+ * 50: Der Hinweis der Winkel-Staffel sagt, wie die Lage des Weissen im Feld
+ *    den Schnitt bei Kugel 5 veraendert (0.62.2).
  */
-export const SEED_VERSION = 49
+export const SEED_VERSION = 50
 
 let running: Promise<void> | null = null
 

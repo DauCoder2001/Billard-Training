@@ -6,6 +6,15 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.62.2 – 15.12.2026
+
+- Der Hinweis der **Winkel-Staffel** sagt jetzt, wie stark die Lage des Weißen
+  im Feld den Schnitt verändert: Bei Kugel 5 liegt er zwischen etwa 42° (nah an
+  der Bande, zur Tischmitte hin) und 84° (obere äußere Ecke des Feldes).
+
+**Innen.** SEED_VERSION 50, damit der neue Hinweis auf jedes Gerät kommt. Ein
+Test rechnet beide Werte aus den Ecken des Feldes nach.
+
 ## 0.62.1 – 15.12.2026
 
 - Workouts mit zählenden Übungen nennen **Durchgänge** statt Versuche. Die Karte

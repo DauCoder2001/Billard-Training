@@ -2349,6 +2349,9 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nächsten Stoß zurücklegen, versenkte bleiben vom Tisch. Höchstens 5 Punkte je Durchgang. ' +
       'Achtung bei Kugel 1 und 2: Aus der Feldmitte streift der Weiße auf dem Weg die nächste ' +
       'Kugel. Ihn deshalb weiter zur Ecke hin aufsetzen. ' +
+      'Wo der Weiße im Feld steht, ändert den Schnitt deutlich – bei Kugel 5 zwischen etwa 42° ' +
+      'und 84°. Nah an der Bande und zur Tischmitte hin wird er am vollsten, in der oberen ' +
+      'äußeren Ecke des Feldes fast unspielbar dünn. ' +
       'Die Mitteltasche verzeiht im Schnitt weniger als die Ecke: lieber mit ruhigem Tempo auf ' +
       'die Mitte der Mündung spielen. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je versenkter Kugel.',
