@@ -58,6 +58,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-acht-ball-situation',
       'builtin-winkel-staffel',
       'builtin-taschen-ansage',
+      'builtin-stoppball',
     ])
   })
 
@@ -377,6 +378,60 @@ describe('Reihenfolge und Taschen-Ansage', () => {
   it('zeichnet keine Wege, weil der Spieler die Taschen waehlt', () => {
     expect(s.paths).toEqual([])
     expect(s.coachNotes).toContain('vor jedem Stoß angesagt')
+  })
+})
+
+describe('Stoppball', () => {
+  const s = layouts.find((x) => x.id === 'builtin-stoppball')!
+  const DIA = TABLE.length / 8
+  const ball = (id: string) => s.balls.find((b) => b.id === id)!
+
+  it('stellt sechs Weisse auf die dritte Diamantlinie von rechts', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse).toHaveLength(6)
+    for (const w of weisse) expect(w.x).toBe(62.5)
+    expect(weisse.map((w) => w.y)).toEqual([46.875, 40.625, 34.375, 3.125, 9.375, 15.625])
+    expect(s.scoring.countMax).toBe(12)
+  })
+
+  it('legt jede Kugel gerade zwischen Weissen und Ecke, oben etwa 25 Zoll, unten etwa 12,5 Zoll entfernt', () => {
+    const abstand: number[] = []
+    for (let nr = 1; nr <= 6; nr++) {
+      const w = ball(`w${nr}`)
+      const k = ball(`o${nr}`)
+      const z = pocketAimPoint(POCKET_BY_ID[nr <= 3 ? 'tl' : 'bl'])
+      // Gerade: Kreuzprodukt null, die drei Punkte liegen auf einer Linie.
+      const kreuz = (k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x)
+      expect(Math.abs(kreuz), `Kugel ${nr}`).toBeLessThan(1e-9)
+      expect(k.x).toBe(nr <= 3 ? 3 * DIA : 4 * DIA)
+      abstand.push(Math.hypot(k.x - w.x, k.y - w.y))
+    }
+    for (const a of abstand.slice(0, 3)) expect(a).toBeGreaterThan(25)
+    for (const a of abstand.slice(0, 3)) expect(a).toBeLessThan(26)
+    for (const a of abstand.slice(3)) expect(a).toBeGreaterThan(12.5)
+    for (const a of abstand.slice(3)) expect(a).toBeLessThan(13.5)
+  })
+
+  it('liegt nah an den gemessenen Lagen der Zeichnung', () => {
+    // Gemessen: oben 47,43 / 43,95 / 40,51, unten 2,82 / 7,57 / 12,28 Zoll.
+    const gemessen = [47.43, 43.95, 40.51, 2.82, 7.57, 12.28]
+    gemessen.forEach((y, i) => expect(Math.abs(ball(`o${i + 1}`).y - y), `Kugel ${i + 1}`).toBeLessThan(1))
+  })
+
+  it('zieht keine Linie durch eine fremde Kugel', () => {
+    for (const p of s.paths.filter((q) => q.role === 'cue')) {
+      const w = ball(p.ballId!)
+      const g = p.segments[0]!.to
+      for (const b of s.balls) {
+        if (b.id === p.ballId || b.id === `o${p.ballId!.slice(1)}`) continue
+        const vx = g.x - w.x
+        const vy = g.y - w.y
+        const t = Math.max(0, Math.min(1, ((b.x - w.x) * vx + (b.y - w.y) * vy) / (vx * vx + vy * vy)))
+        expect(Math.hypot(w.x + vx * t - b.x, w.y + vy * t - b.y), `${p.id} an ${b.id}`).toBeGreaterThanOrEqual(
+          TABLE.ballDiameter,
+        )
+      }
+    }
   })
 })
 

@@ -977,6 +977,44 @@ function staffelZiellinie(nr: number): BallPath {
   }
 }
 
+// ------------------------------------------------------------- Stoppball
+
+/**
+ * Die Objektkugel auf der Geraden vom Weissen zur Tasche, an der Stelle `x`.
+ *
+ * Ein Stoppball ist gerade: Weisser, Kugel und Zielpunkt der Tasche liegen
+ * auf einer Linie. Gemessen in der Zeichnung (4,235 px je Zoll laengs,
+ * 4,08 quer, Bandennasen bei 321,3 / 744,5 und 215,5 / 419,5 px) stehen die
+ * Weissen auf der dritten Diamantlinie von rechts, die oberen Kugeln auf der
+ * dritten von links (37,36 Zoll), die unteren auf der Mittellinie (49,78).
+ */
+function stoppKugel(weiss: Point, tasche: PocketId, x: number): Point {
+  const z = pocketAimPoint(POCKET_BY_ID[tasche])
+  const t = (x - z.x) / (weiss.x - z.x)
+  return { x, y: z.y + (weiss.y - z.y) * t }
+}
+
+/**
+ * Die sechs Weissen: ein Viertel, drei Viertel und fuenf Viertel Diamanten
+ * von der langen Bande (gemessen 3,14 / 9,24 / 15,32 Zoll oben, 3,24 / 9,22
+ * / 15,37 unten). Oben zuerst, jeweils von der Bande nach innen.
+ */
+const STOPP_WEISSE: Point[] = [
+  ...[1, 3, 5].map((k) => ({ x: 5 * DIA, y: TABLE.width - (k * DIA) / 4 })),
+  ...[1, 3, 5].map((k) => ({ x: 5 * DIA, y: (k * DIA) / 4 })),
+]
+
+/** Oben geht es in die Ecke oben links ueber 25 Zoll, unten in die Ecke unten links ueber 12,5. */
+const STOPP_TASCHE = (i: number): PocketId => (i < 3 ? 'tl' : 'bl')
+const STOPP_KUGELN: Point[] = STOPP_WEISSE.map((w, i) =>
+  stoppKugel(w, STOPP_TASCHE(i), i < 3 ? 3 * DIA : TABLE.length / 2),
+)
+
+const STOPPBALL: Ball[] = [
+  ...STOPP_WEISSE.map((w, i) => standardWeiss(i + 1, w.x, w.y)),
+  ...STOPP_KUGELN.map((k, i) => standardKugel(i + 1, k.x, k.y)),
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2402,6 +2440,42 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Im Training geht die Übung auch endlos: sind alle vier gefallen, wieder aufsetzen und vom ' +
       'Weißen aus weiterspielen, zum Beispiel dreimal abräumen um bis zu 12 Punkte. ' +
       'Drei Durchgänge á 4 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'stoppball',
+    level: 'B',
+    since: 52,
+    name: 'Stoppball',
+    description:
+      'Sechs gerade Stöße in die beiden Ecken links, jeder als Stoppball: Die Weißen stehen auf ' +
+      'der dritten Diamantlinie von rechts. Die drei oberen Kugeln liegen etwa 25 Zoll vor ihnen auf ' +
+      'der dritten Diamantlinie von links, die drei unteren nur etwa 12,5 Zoll davor auf der ' +
+      'Mittellinie. Der Weiße soll genau am Treffpunkt liegen bleiben.',
+    balls: STOPPBALL,
+    paths: standardWege(
+      STOPPBALL,
+      [1, 2, 3, 4, 5, 6].map((nr, i) => ({ weiss: `w${nr}`, kugel: `o${nr}`, tasche: STOPP_TASCHE(i) })),
+    ),
+    fields: [],
+    countMax: 12,
+    skills: ['stun'],
+    shotType: 'cut',
+    difficulty: 3,
+    speed: 2,
+    coachNotes:
+      'Kugeln und Weiße genau wie gezeichnet aufsetzen; der Weiße steht immer auf der dritten ' +
+      'Diamantlinie von rechts, auf einer Linie mit Kugel und Ecktasche. Jede der sechs Kugeln ' +
+      'wird gerade in ihre Ecke gespielt. ' +
+      'Jede versenkte Kugel zählt einen Punkt. Bleibt der Weiße dabei exakt am Treffpunkt ' +
+      'stehen, gibt es einen weiteren Punkt – aber nur, wenn die Kugel auch gefallen ist. ' +
+      'Höchstens 12 Punkte je Durchgang. ' +
+      'Exakt heißt: Der Weiße bleibt genau da liegen, wo er die Kugel getroffen hat, und dreht ' +
+      'sich auch auf der Stelle nicht mehr. Ein Stück vor- oder zurückrollen ist kein Stoppball. ' +
+      'Die Grenze beim Üben eng ziehen – das Buch warnt ausdrücklich vor lockeren Auslegungen. ' +
+      'Die oberen drei Kugeln liegen etwa 25 Zoll vor dem Weißen, die unteren nur etwa 12,5: oben ' +
+      'braucht es mehr Rückwirkung, damit der Weiße auf dem längeren Weg nicht ins Rollen kommt. ' +
+      'Drei Durchgänge á 6 Stöße. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
 ]

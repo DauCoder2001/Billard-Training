@@ -179,8 +179,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    den Schnitt bei Kugel 5 veraendert (0.62.2).
  * 51: "Reihenfolge und Taschen-Ansage" kommt dazu (0.63.0), Uebung 2.0 von
  *    Technik-Level 0: vier Kugeln in den Ecken, Tasche frei mit Ansage.
+ * 52: "Stoppball" kommt dazu (0.65.0), Uebung 1.0 von Technik-Level 1:
+ *    sechs gerade Stoesse in die linken Ecken, Zusatzpunkt fuer den exakten Stopp.
  */
-export const SEED_VERSION = 51
+export const SEED_VERSION = 52
 
 let running: Promise<void> | null = null
 

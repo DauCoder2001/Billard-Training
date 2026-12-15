@@ -126,8 +126,8 @@ describe('Die Seite Workouts', () => {
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
     expect(gesperrt(sfa)).toEqual([false, false, true, true])
-    // Technik-Level 0 hat die Winkel-Staffel, alle anderen sind noch leer.
-    expect(gesperrt(weitere)).toEqual([true, true, true, false, true, true, true])
+    // Technik-Level 0 und 1 haben Uebungen, alle anderen sind noch leer.
+    expect(gesperrt(weitere)).toEqual([true, true, true, false, false, true, true])
     expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(2)
     expect(within(sfa).getByText('Übung 01 · Geschwindigkeits-Kontrolle')).toBeTruthy()
     expect(

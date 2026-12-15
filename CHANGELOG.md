@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.65.0 – 15.12.2026
+
+- Neue Übung **Stoppball** in der Sammlung und als Übung 1.0 von
+  **Technik-Level 1**: sechs gerade Stöße in die beiden Ecken links. Die Weißen
+  stehen auf der dritten Diamantlinie von rechts, ¼, ¾ und 1¼ Diamanten von der
+  langen Bande. Die oberen drei Kugeln liegen etwa 25 Zoll vor ihnen, die
+  unteren drei nur etwa 12,5 Zoll. Jede versenkte Kugel zählt einen Punkt, ein
+  exakter Stopp gibt einen weiteren, höchstens 12 je Durchgang. Der Hinweis
+  sagt, was „exakt“ heißt: Der Weiße bleibt am Treffpunkt liegen und dreht sich
+  nicht mehr.
+- Technik-Level 1 lässt sich damit starten.
+
+**Innen.** SEED_VERSION 52. Die Lagen sind aus der Zeichnung gemessen und als
+gerade Linie Weißer – Kugel – Zielpunkt der Tasche gebaut. Tests prüfen das und
+den Abstand zur Messung (unter einem Zoll).
+
 ## 0.64.0 – 15.12.2026
 
 - Auf der Seite **Workouts** lässt sich jede Übung einzeln starten: Ein Klick

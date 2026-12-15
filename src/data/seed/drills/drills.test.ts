@@ -903,9 +903,10 @@ describe('mitgelieferte Uebungen', () => {
     // seinen zweiten Teil (27), den Grossen Positionsbereich (28) und
     // dessen zweiten Teil (29), Press-Bande (30) und die fuenf
     // Standardbaelle (31), die 8-Ball-Situation (32) und so weiter bis zur
-    // Winkel-Staffel (49) und der Reihenfolge und Taschen-Ansage (51).
+    // Winkel-Staffel (49), der Reihenfolge und Taschen-Ansage (51) und dem
+    // Stoppball (52).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(52)
+    expect(neuMitDrei.size).toBe(53)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 
