@@ -88,7 +88,8 @@ describe('Die Seite Workouts', () => {
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
     expect(gesperrt(sfa)).toEqual([false, false, true, true])
-    expect(gesperrt(weitere)).toEqual(Array(7).fill(true))
+    // Technik-Level 0 hat die Winkel-Staffel, alle anderen sind noch leer.
+    expect(gesperrt(weitere)).toEqual([true, true, true, false, true, true, true])
     expect(within(sfa).getAllByText('Übungen folgen.')).toHaveLength(2)
     expect(within(sfa).getByText('Übung 01 · Geschwindigkeits-Kontrolle')).toBeTruthy()
     expect(
@@ -116,7 +117,12 @@ describe('Die Seite Workouts', () => {
     const sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
     const starten = within(sfa).getAllByRole('button', { name: 'Starten' })
     expect(starten.map((b) => b.classList.contains('btn--primary'))).toEqual([true, false, false, false])
-    expect(hervorgehoben('Weitere Workouts')).toEqual([])
+    // Weitere: nur Technik-Level 0, das einzige, das sich starten laesst.
+    expect(hervorgehoben('Weitere Workouts')).toEqual(['Starten'])
+    const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
+    expect(weitere.querySelector('.btn--primary')?.closest('.card')?.querySelector('strong')?.textContent).toBe(
+      'Technik-Level 0',
+    )
     // Bei den eigenen ist Neues Workout die Hauptaktion, nicht Starten.
     expect(hervorgehoben('Eigene Workouts')).toEqual(['Neues Workout'])
   })

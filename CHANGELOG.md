@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.62.0 – 15.12.2026
+
+- Neue Übung **Winkel-Staffel** in der Sammlung und als erste Übung von
+  **Technik-Level 0**: Fünf Kugeln stehen quer auf der Mittellinie unter der
+  Mitteltasche. Sie gehen der Reihe nach in die Mitteltasche gegenüber, mit Ball
+  in Hand in einem von zwei Feldern links und rechts. Der Schnitt wird von
+  Kugel 1 bis Kugel 5 immer dünner, mit dem gezeichneten Weißen etwa 31°, 37°,
+  44°, 54° und 68°. Gezählt wird ein Punkt je versenkter Kugel, höchstens 5 je
+  Durchgang, im Workout drei Durchgänge.
+- Ein Hinweis weist darauf hin, dass der Weiße bei Kugel 1 und 2 aus der
+  Feldmitte die nächste Kugel streift und deshalb weiter zur Ecke hin gehört.
+
+**Innen.** SEED_VERSION 49. Die Abstände aus dem Buch („2 Kugelbreiten“) gelten
+als Lücke, die Kugelmitten stehen also drei Kugelbreiten auseinander. Tests
+prüfen Lage, Felder, Ziellinien, Schnittwinkel und den freien Weg des Weißen.
+
 ## 0.61.0 – 15.12.2026
 
 - Unter **Weitere Workouts** gibt es vier neue Felder: **Technik-Level 0** bis

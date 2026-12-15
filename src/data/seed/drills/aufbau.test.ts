@@ -56,6 +56,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-standardball-4',
       'builtin-standardball-5',
       'builtin-acht-ball-situation',
+      'builtin-winkel-staffel',
     ])
   })
 
@@ -278,6 +279,71 @@ describe('Winkel-Bälle', () => {
       const quer = Math.abs((naechste.x - a.x) * uy - (naechste.y - a.y) * ux)
       // Mehr als eine Kugelbreite quer zur Bahn: die Kugel kommt vorbei.
       expect(quer, `Kugel ${nr}`).toBeGreaterThan(D)
+    }
+  })
+})
+
+describe('Winkel-Staffel', () => {
+  const s = layouts.find((x) => x.id === 'builtin-winkel-staffel')!
+  const D = TABLE.ballDiameter
+  const ziel = pocketAimPoint(POCKET_BY_ID.tm)
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('stellt fuenf Kugeln quer unter die Mitteltasche, mit zwei Kugelbreiten Luecke', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5])
+    for (const b of kugeln) expect(b.x).toBe(50)
+    // Kugel 1: zwei Kugelbreiten Luecke zur oberen Bande.
+    expect(TABLE.width - kugeln[0]!.y - R).toBeCloseTo(2 * D, 9)
+    expect(kugeln[0]!.railGap).toBe(2)
+    for (let i = 1; i < 5; i++) expect(kugeln[i - 1]!.y - kugeln[i]!.y - D).toBeCloseTo(2 * D, 9)
+    expect(s.scoring.countMax).toBe(5)
+  })
+
+  it('setzt je einen Weissen in die beiden Felder links und rechts', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse.map((w) => w.id)).toEqual(['w1', 'w2'])
+    expect(s.fields!.map((f) => [f.x, f.y, f.w, f.h])).toEqual([
+      [25, 0, 12.5, 12.5],
+      [62.5, 0, 12.5, 12.5],
+    ])
+    weisse.forEach((w, i) => {
+      const f = s.fields![i]!
+      expect(w.x >= f.x && w.x <= f.x + f.w && w.y >= f.y && w.y <= f.y + f.h, w.id).toBe(true)
+      expect(f.label).toBe('Ball in Hand')
+    })
+  })
+
+  it('zielt abwechselnd von rechts und links auf den Geisterball unter jeder Kugel', () => {
+    const linien = s.paths.filter((p) => p.role === 'cue')
+    expect(linien.map((p) => p.ballId)).toEqual(['w2', 'w1', 'w2', 'w1', 'w2'])
+    linien.forEach((p, i) => {
+      expect(p.segments[0]!.to).toEqual(ghostBall(kugel(i + 1), ziel))
+    })
+  })
+
+  it('wird von Kugel 1 bis 5 immer duenner geschnitten', () => {
+    const w = s.balls.find((b) => b.id === 'w1')!
+    const schnitt = [1, 2, 3, 4, 5].map((nr) => {
+      const g = ghostBall(kugel(nr), ziel)
+      return (Math.atan2(Math.abs(g.x - w.x), g.y - w.y) * 180) / Math.PI
+    })
+    expect(schnitt.map((g) => Math.round(g))).toEqual([31, 37, 44, 54, 68])
+  })
+
+  it('laesst den gezeichneten Weissen an jeder noch liegenden Kugel vorbei', () => {
+    for (const p of s.paths.filter((q) => q.role === 'cue')) {
+      const w = s.balls.find((b) => b.id === p.ballId)!
+      const g = p.segments[0]!.to
+      const nr = Number(p.id.replace('linie', ''))
+      for (let j = nr + 1; j <= 5; j++) {
+        const k = kugel(j)
+        const vx = g.x - w.x
+        const vy = g.y - w.y
+        const t = Math.max(0, Math.min(1, ((k.x - w.x) * vx + (k.y - w.y) * vy) / (vx * vx + vy * vy)))
+        const abstand = Math.hypot(w.x + vx * t - k.x, w.y + vy * t - k.y)
+        expect(abstand, `${p.id} an Kugel ${j}`).toBeGreaterThanOrEqual(D)
+      }
     }
   })
 })

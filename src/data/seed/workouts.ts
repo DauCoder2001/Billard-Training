@@ -287,7 +287,15 @@ const SPECS: WorkoutSpec[] = [
     group: null,
     drills: [],
   },
-  ...([0, 1, 2, 3] as const).map((n) => ({
+  {
+    slug: 'technik-level-0',
+    name: 'Technik-Level 0',
+    description: '',
+    group: 'technik',
+    // Uebung 1.0: Winkel-Staffel, drei Durchgaenge wie die Winkel-Baelle.
+    drills: [{ drill: 'winkel-staffel', attempts: 3 }],
+  },
+  ...([1, 2, 3] as const).map((n) => ({
     slug: `technik-level-${n}`,
     name: `Technik-Level ${n}`,
     description: '',

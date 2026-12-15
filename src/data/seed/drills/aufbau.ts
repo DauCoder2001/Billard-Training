@@ -927,6 +927,56 @@ const VOR_KURZER_BANDE = [
   standardKugel(2, 3 * R, DIA, 1),
 ]
 
+// ------------------------------------------------------- Winkel-Staffel
+
+/**
+ * Die y-Lagen der Kugeln 1 bis 5, quer auf der Mittellinie unter der
+ * Mitteltasche oben.
+ *
+ * Das Buch nennt fuer beide Abstaende "2 Kugelbreiten": zwischen der langen
+ * Bande und Kugel 1 und zwischen den Kugeln. Gemeint ist die Luecke, wie die
+ * Zeichnung zeigt - die Mitten stehen also drei Kugelbreiten auseinander.
+ */
+const STAFFEL_Y = [0, 1, 2, 3, 4].map((i) => TABLE.width - R - 2 * TABLE.ballDiameter - i * 3 * TABLE.ballDiameter)
+
+/** Mittelpunkt der Kugel `nr` der Staffel. */
+function staffelOrt(nr: number): Point {
+  return { x: TABLE.length / 2, y: STAFFEL_Y[nr - 1] }
+}
+
+/** Die beiden Felder fuer Ball in Hand: ein Diamant im Quadrat an der unteren Bande, links und rechts. */
+const STAFFEL_FELDER: TargetField[] = [
+  { id: 'hand1', x: 2 * DIA, y: 0, w: DIA, h: DIA, label: 'Ball in Hand', labelAtRail: true },
+  { id: 'hand2', x: TABLE.length - 3 * DIA, y: 0, w: DIA, h: DIA, label: 'Ball in Hand', labelAtRail: true },
+]
+
+/**
+ * Die gezeichneten Weissen, ein Viertel Diamant von der aeusseren Feldkante.
+ *
+ * Nicht in der Feldmitte: Von dort laeuft der Weisse zu Kugel 1 und 2 an
+ * der naechsten Kugel nicht vorbei (gerechnet: von 529 Stellen im Feld
+ * kommt er zu Kugel 1 nur von 167 frei durch, alle zur Bandenecke hin).
+ * Von hier kommt er an jeder Kugel vorbei.
+ */
+const STAFFEL_WEISSE: Ball[] = [
+  { id: 'w1', kind: 'cue', mark: 1, x: 2 * DIA + DIA / 4, y: DIA / 2 },
+  { id: 'w2', kind: 'cue', mark: 2, x: TABLE.length - 2 * DIA - DIA / 4, y: DIA / 2 },
+]
+
+/**
+ * Die Ziellinie zu Kugel `nr`, abwechselnd von rechts und links wie in
+ * der Zeichnung des Buchs: Kugel 1 von rechts, Kugel 2 von links und so
+ * weiter. Sie endet am Geisterball unter der Kugel.
+ */
+function staffelZiellinie(nr: number): BallPath {
+  return {
+    id: `linie${nr}`,
+    ballId: nr % 2 === 1 ? 'w2' : 'w1',
+    role: 'cue',
+    segments: [{ to: ghostBall(staffelOrt(nr), MITTELLOCH_ZIEL) }],
+  }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2257,6 +2307,51 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'nächsten Stoß da. ' +
       'Drei Durchgänge á bis zu 6 Stöße, 3 von 6 Punkten je Durchgang sind 100 %. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'winkel-staffel',
+    level: 'B',
+    since: 49,
+    name: 'Winkel-Staffel',
+    description:
+      'Fünf Kugeln stehen quer auf der Mittellinie unter der Mitteltasche, mit zwei Kugelbreiten ' +
+      'Lücke zur Bande und untereinander. Der Weiße wird vor jedem Stoß frei in eines der beiden ' +
+      'Felder gesetzt; die Kugeln kommen der Reihe nach in die Mitteltasche gegenüber. Von Kugel 1 ' +
+      'bis Kugel 5 wird der Schnitt immer dünner.',
+    // Gerechnet mit dem gezeichneten Weissen: Schnitt etwa 31, 37, 44, 54
+    // und 68 Grad. Wo im Feld der Weisse steht, verschiebt das um einige
+    // Grad, an der Reihenfolge aendert es nichts.
+    balls: [
+      ...STAFFEL_WEISSE,
+      { id: 'o1', kind: 'object', number: 1, ...staffelOrt(1), railGap: 2 },
+      ...[2, 3, 4, 5].map((nr): Ball => ({ id: `o${nr}`, kind: 'object', number: nr, ...staffelOrt(nr) })),
+    ],
+    // Ein Weg fuer alle fuenf Kugeln: Kugel 5 laeuft zuletzt, wenn die
+    // anderen schon gefallen sind, ueber deren Plaetze in die Tasche.
+    paths: [
+      ...[1, 2, 3, 4, 5].map(staffelZiellinie),
+      { id: 'tasche', ballId: 'o5', role: 'object', segments: [{ to: MITTELLOCH_PFEIL }] },
+    ],
+    fields: STAFFEL_FELDER,
+    countMax: 5,
+    skills: ['cut', 'thinCut'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 1.5,
+    coachNotes:
+      'Der Weiße steht vor jedem Stoß frei in einem der beiden eingezeichneten Felder. Gespielt ' +
+      'wird der Reihe nach: zuerst Kugel 1, dann 2 bis 5, jede in die Mitteltasche gegenüber. ' +
+      'Einen Durchgang ganz von rechts, den nächsten ganz von links; oder abwechselnd die Seite ' +
+      'wechseln, wie gezeichnet. ' +
+      'Ein Punkt für jede Kugel, die auf direktem Weg in der Mitteltasche landet. ' +
+      'Foul ohne Punkt: die Kugel fällt nicht, der Weiße berührt eine unbeteiligte Kugel, oder ' +
+      'der Weiße fällt. Ein Foul kostet nur diesen Stoß; versehentlich bewegte Kugeln vor dem ' +
+      'nächsten Stoß zurücklegen, versenkte bleiben vom Tisch. Höchstens 5 Punkte je Durchgang. ' +
+      'Achtung bei Kugel 1 und 2: Aus der Feldmitte streift der Weiße auf dem Weg die nächste ' +
+      'Kugel. Ihn deshalb weiter zur Ecke hin aufsetzen. ' +
+      'Die Mitteltasche verzeiht im Schnitt weniger als die Ecke: lieber mit ruhigem Tempo auf ' +
+      'die Mitte der Mündung spielen. ' +
+      'Nach dem Durchgang die Punkte eintragen: einer je versenkter Kugel.',
   },
 ]
 

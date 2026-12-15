@@ -173,8 +173,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 47: "9-Ball-Situation" kommt dazu (0.58.0), Uebung 10 von SFA-Teil 1.
  * 48: In den Hinweisen der Standardbaelle und der Positionsuebungen heisst
  *    der Mittelwert "Mittel" statt "Schnitt" (0.59.1).
+ * 49: "Winkel-Staffel" kommt dazu (0.62.0), Uebung 1.0 von Technik-Level 0:
+ *    fuenf Kugeln quer vor der Mitteltasche, Ball in Hand in zwei Feldern.
  */
-export const SEED_VERSION = 48
+export const SEED_VERSION = 49
 
 let running: Promise<void> | null = null
 
