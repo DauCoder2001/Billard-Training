@@ -6,6 +6,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest'
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { useApp } from '@/app/store'
 import { db } from '@/data/db'
 import { DEFAULT_SETTINGS } from '@/data/repositories/settings'
@@ -74,6 +75,27 @@ describe('Die Seite Workouts', () => {
     // Das eigene Workout: seine Uebung fehlt, gezaehlt wird wie bisher in Versuchen.
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
     expect(within(eigene).getByText('1 Übung · 5 Versuche')).toBeTruthy()
+  })
+
+  it('startet mit einem Klick auf eine Uebung nur diese', async () => {
+    await db.shots.bulkAdd(
+      seedShots().filter((s) => ['builtin-winkel-staffel', 'builtin-taschen-ansage'].includes(s.id)),
+    )
+    const { adresseMitSuche } = zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+
+    const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
+    const zweite = await within(weitere).findByRole('button', { name: 'Reihenfolge und Taschen-Ansage · 3' })
+    expect(zweite.title).toBe('Nur diese Übung spielen')
+    await userEvent.click(zweite)
+    expect(adresseMitSuche()).toBe('/workout/builtin-workout-technik-level-0/run?uebung=2')
+  })
+
+  it('macht eine fehlende Uebung nicht anklickbar', async () => {
+    zeige(<WorkoutsPage />, ORT)
+    const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
+    const zeile = await within(eigene).findByText('nicht mehr in deiner Sammlung · 5')
+    expect(zeile.closest('button')).toBeNull()
   })
 
   it('stellt die Technik-Level in eine eigene Reihe unter den weiteren Workouts', async () => {

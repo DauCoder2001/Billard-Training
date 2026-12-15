@@ -35,9 +35,11 @@ Ruheposition der Weißen angetippt und dann *Eingelocht*, *Verfehlt* oder
 lange nicht geübte, schwache Ergebnisse, schwache Fähigkeiten, passend zum
 Niveau. Jeder Vorschlag nennt seinen Grund.
 
-**Workouts** — mehrere Übungen in fester Reihenfolge als eine Einheit. Sechs
+**Workouts** — mehrere Übungen in fester Reihenfolge als eine Einheit. Elf
 kommen mit der App: SFA-Teil 0 bis SFA-Teil 3 (Spieler-Fähigkeits-Aufbau, bauen
-aufeinander auf), Referenz-Linien und Banden-Systeme. Dazu eigene Workouts.
+aufeinander auf), Referenz-Linien, Banden-Systeme, Safe-Sicherheitsspiel und
+Technik-Level 0 bis 3. Dazu eigene Workouts. Ein Klick auf eine Übung der Karte
+spielt nur diese.
 
 **SFA-Wertung** — jeder SFA-Teil hat zehn Übungen mit Zielwert. Gezählt werden
 die Treffer je Durchgang; der Schnitt geteilt durch den Zielwert ergibt die

@@ -327,6 +327,26 @@ textarea {
   background: var(--surface-2);
 }
 
+/* Eine Uebung auf der Workout-Karte: sieht aus wie Text, startet aber
+   nur diese Uebung. Unterstrichen, damit man sieht, dass es geht. */
+.workout-uebung {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.workout-uebung:hover,
+.workout-uebung:focus-visible {
+  color: var(--text);
+  text-decoration-style: solid;
+}
+
 .btn--sm {
   min-height: 34px;
   padding: 0 10px;

@@ -6,6 +6,20 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.64.0 – 15.12.2026
+
+- Auf der Seite **Workouts** lässt sich jede Übung einzeln starten: Ein Klick
+  auf ihren Namen in der Karte, etwa „Reihenfolge und Taschen-Ansage · 3“,
+  spielt nur diese Übung. Die Kopfzeile sagt dann „Übung 2 von 2“.
+  **Starten** spielt wie bisher alle Übungen hintereinander. Das gilt für die
+  mitgelieferten und die eigenen Workouts; die SFA-Teile haben dafür weiter
+  den Knopf „Spielen“ auf ihrer Ergebnisseite.
+- Übungen, die nicht mehr in der Sammlung stehen, sind nicht anklickbar.
+- Das README nennt alle elf mitgelieferten Workouts.
+
+**Innen.** Die Ablaufseite versteht `?uebung=N` jetzt bei jedem Workout, als
+Stelle im Workout. Neue Tests für die Ablaufseite und den Klick auf der Karte.
+
 ## 0.63.0 – 15.12.2026
 
 - Neue Übung **Reihenfolge und Taschen-Ansage** in der Sammlung und als Übung 2.0

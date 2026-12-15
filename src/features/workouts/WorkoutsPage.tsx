@@ -265,7 +265,21 @@ function WorkoutCard({
         <ol className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
           {workout.entries.slice(0, 4).map((entry, i) => (
             <li key={i}>
-              {name(entry.shotId)} · {entry.attempts}
+              {/* Ein Klick spielt nur diese Uebung; fehlt sie, gibt es nichts zu spielen. */}
+              {shots?.some((s) => s.id === entry.shotId) ? (
+                <button
+                  type="button"
+                  className="workout-uebung"
+                  title="Nur diese Übung spielen"
+                  onClick={() => navigate(`/workout/${workout.id}/run?uebung=${i + 1}`)}
+                >
+                  {name(entry.shotId)} · {entry.attempts}
+                </button>
+              ) : (
+                <>
+                  {name(entry.shotId)} · {entry.attempts}
+                </>
+              )}
             </li>
           ))}
           {workout.entries.length > 4 && <li>…</li>}

@@ -41,6 +41,8 @@ export function zeige(seite: ReactElement, ort: Ort = { pfad: '/' }) {
     ),
     /** Zum Nachlesen, wo die Seite hingefuehrt hat. */
     adresse: () => router.state.location.pathname,
+    /** Dasselbe samt Suchteil, etwa "?uebung=2". */
+    adresseMitSuche: () => router.state.location.pathname + router.state.location.search,
   }
 }
 

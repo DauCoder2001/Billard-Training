@@ -27,8 +27,9 @@ export function WorkoutRunPage() {
   const [step, setStep] = useState(0)
   const [done, setDone] = useState<Session[]>([])
 
-  // Ein SFA-Teil laesst sich ganz oder Uebung fuer Uebung spielen
-  // (?uebung=3) - die Wertung nimmt ohnehin den letzten Termin jeder
+  // Jedes Workout laesst sich ganz oder Uebung fuer Uebung spielen
+  // (?uebung=3); bei einem SFA-Teil zaehlt die Nummer der Uebung, sonst
+  // ihre Stelle im Workout - die Wertung nimmt ohnehin den letzten Termin jeder
   // Uebung, egal an welchem Tag. Jeder Schritt kennt dann seine Uebung,
   // damit die Kopfzeile "Übung 03 · Teil 1 von 2" sagen kann.
   const sfa = sfaOf(id)
@@ -50,7 +51,16 @@ export function WorkoutRunPage() {
               teile: e.parts.length,
             })),
           )
-      : workout.entries.map((e) => ({ ...e, label: '', target: undefined, teile: 1 }))
+      : workout.entries
+          .map((e, i) => ({
+            ...e,
+            // Einzeln gestartet (?uebung=2): die Kopfzeile sagt, welche es ist.
+            label: nurUebung === null ? '' : `Übung ${i + 1} von ${workout.entries.length}`,
+            target: undefined as number | undefined,
+            teile: 1,
+            nr: i + 1,
+          }))
+          .filter((e) => nurUebung === null || e.nr === nurUebung)
     return roh.filter((e) => shots.some((s) => s.id === e.shotId))
   }, [workout, shots, sfa, nurUebung])
 
