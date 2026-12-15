@@ -12,7 +12,9 @@ import { countMax } from '@/domain/scoring'
 import {
   SFA_BADGES,
   SFA_EXERCISES,
+  exerciseMaxPoints,
   feverCurve,
+  levelMaxPoints,
   levelResult,
   sfaSessions,
 } from '@/domain/sfa'
@@ -92,6 +94,13 @@ export function SfaResultPage() {
     )
   }
 
+  // Hoechstzahl je Durchgang einer Teiluebung, aus der Sammlung.
+  const maxOf = (shotId: string) => {
+    const s = shots.find((x) => x.id === shotId)
+    return s ? countMax(s.scoring) : undefined
+  }
+  const hoechst = levelMaxPoints(sfa, maxOf)
+
   const maxVon = (e: SfaExercise) =>
     Math.max(
       ...e.parts.map((p) => {
@@ -121,6 +130,7 @@ export function SfaResultPage() {
           </div>
           <div className="small muted">
             {ergebnis.played} von {SFA_EXERCISES} Übungen gespielt
+            {hoechst !== null && ` · höchstens ${hoechst.toLocaleString('de-DE')} möglich`}
           </div>
         </div>
         <div className="card card--flat sfa__badge-card">
@@ -145,6 +155,7 @@ export function SfaResultPage() {
             key={nr}
             nr={nr}
             r={r}
+            max={r ? exerciseMaxPoints(r.exercise, maxOf) : null}
             aktiv={r !== null && r.exercise.nr === auswahl.nr}
             onWaehlen={() => setGewaehlt(nr)}
             onSpielen={() => navigate(`/workout/${workout.id}/run?uebung=${nr}`)}
@@ -152,7 +163,12 @@ export function SfaResultPage() {
         ))}
         <div className="sfa__sum">
           <span>Summe</span>
-          <strong>{ergebnis.total.toLocaleString('de-DE')}</strong>
+          <span>
+            <strong>{ergebnis.total.toLocaleString('de-DE')}</strong>
+            {hoechst !== null && (
+              <span className="small muted"> von höchstens {hoechst.toLocaleString('de-DE')}</span>
+            )}
+          </span>
         </div>
       </div>
 
@@ -243,12 +259,15 @@ function Leiter({ level, total }: { level: SfaLevelNr; total: number }) {
 function Zeile({
   nr,
   r,
+  max,
   aktiv,
   onWaehlen,
   onSpielen,
 }: {
   nr: number
   r: SfaExerciseResult | null
+  /** Die hoechsten Punkte dieser Uebung, oder null, wenn unbekannt. */
+  max: number | null
   aktiv: boolean
   onWaehlen: () => void
   onSpielen: () => void
@@ -279,6 +298,7 @@ function Zeile({
           {r.average === null
             ? 'noch nicht gespielt'
             : `Schnitt ${dez(r.average, zielStellen(e.target))} / ${zielwert(e.target)}${r.playedAt ? ` · ${datum(r.playedAt)}` : ''}${r.missing === 0 ? '' : r.missing === 1 ? ' · ein Teil fehlt' : ` · ${r.missing} Teile fehlen`}`}
+          {max !== null && ` · höchstens ${max} Punkte`}
         </span>
       </button>
       <div className="sfa__bar" aria-hidden="true">
@@ -325,7 +345,7 @@ function Fieberkurve({
           Übung {nummer(exercise.nr)} · {exercise.name} · Fieberkurve
         </h3>
         <span className="small muted">
-          Zielwert {zielwert(ziel)} · Maximalwert {dez(max)} ·{' '}
+          Zielwert {zielwert(ziel)} · höchstens {dez(max)} je Durchgang ·{' '}
           {teile > 1 ? `${teile} Teile, ` : ''}
           {durchgaenge} Durchgänge
         </span>

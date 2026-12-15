@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   SFA_BADGES,
   badgeFor,
+  exerciseMaxPoints,
   exerciseResult,
   feverCurve,
+  levelMaxPoints,
   levelResult,
   sfaPercent,
   sfaSessions,
@@ -76,6 +78,33 @@ describe('Prozent zum Zielwert', () => {
   it('zaehlt eine nie gespielte Uebung mit 0', () => {
     const r = exerciseResult(TEMPO, [])
     expect(r).toMatchObject({ average: null, percent: 0, points: 0, playedAt: null, complete: false })
+  })
+})
+
+describe('Hoechstwert einer Uebung', () => {
+  it('teilt den Hoechstwert je Durchgang durch den Zielwert und rundet', () => {
+    expect(exerciseMaxPoints(TEMPO, () => 4)).toBe(133)
+  })
+
+  it('mittelt bei mehreren Teilen ueber alle Durchgaenge', () => {
+    const zwei: SfaExercise = {
+      nr: 7,
+      name: 'Press Bande',
+      target: 4,
+      parts: [
+        { shotId: 'a', attempts: 3 },
+        { shotId: 'b', attempts: 3 },
+      ],
+    }
+    // (3 x 6 + 3 x 10) / 6 = 8, durch 4: 200.
+    expect(exerciseMaxPoints(zwei, (id) => (id === 'a' ? 6 : 10))).toBe(200)
+  })
+
+  it('ist unbekannt, wenn eine Teiluebung fehlt', () => {
+    expect(exerciseMaxPoints(TEMPO, () => undefined)).toBeNull()
+    const level: SfaLevel = { level: 0, exercises: [TEMPO] }
+    expect(levelMaxPoints(level, () => undefined)).toBeNull()
+    expect(levelMaxPoints(level, () => 4)).toBe(133)
   })
 })
 

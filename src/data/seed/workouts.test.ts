@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BUILTIN_WORKOUTS, builtinWorkout, isBuiltinWorkout, sfaOf } from './workouts'
 import { countMax } from '@/domain/scoring'
-import { SFA_EXERCISES } from '@/domain/sfa'
+import { SFA_EXERCISES, exerciseMaxPoints, levelMaxPoints } from '@/domain/sfa'
 import { seedShots } from './drills'
 
 describe('Die mitgelieferten Workouts', () => {
@@ -74,6 +74,19 @@ describe('Die SFA-Teile', () => {
         expect(e.target > 0 && e.target <= moeglich, `${w.name} ${e.nr}`).toBe(true)
       }
     }
+  })
+
+  it('ergeben in Teil 1 die Maximalwerte der PAT-Tabelle', () => {
+    // "Moegliche Punkt-Ausbeute in PAT 1": je Uebung und zusammen 1.549.
+    const teil1 = sfaOf('builtin-workout-sfa-1')!
+    const maxOf = (id: string) => {
+      const s = sammlung.get(id)
+      return s ? countMax(s.scoring) : undefined
+    }
+    expect(teil1.exercises.map((e) => exerciseMaxPoints(e, maxOf))).toEqual([
+      120, 120, 109, 120, 150, 180, 200, 200, 150, 200,
+    ])
+    expect(levelMaxPoints(teil1, maxOf)).toBe(1549)
   })
 
   it('nehmen jede Uebung der Sammlung hoechstens einmal je Teil', () => {

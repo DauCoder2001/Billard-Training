@@ -193,6 +193,45 @@ export function exerciseResult(
   }
 }
 
+/**
+ * Die hoechsten Punkte, die eine Uebung bringen kann: jeder Durchgang mit
+ * seinem Hoechstwert, gemittelt ueber alle Durchgaenge aller Teile, durch
+ * den Zielwert - gerundet wie die Punkte selbst. Das ist der "Maximalwert"
+ * der PAT-Tabelle (bei Zielwert 3,0 und 4 je Durchgang: 133).
+ *
+ * `maxOf` nennt die Hoechstzahl je Durchgang einer Teiluebung; kennt es eine
+ * nicht, ist der Hoechstwert unbekannt: null.
+ */
+export function exerciseMaxPoints(
+  exercise: SfaExercise,
+  maxOf: (shotId: string) => number | undefined,
+): number | null {
+  let summe = 0
+  let durchgaenge = 0
+  for (const part of exercise.parts) {
+    const max = maxOf(part.shotId)
+    if (max === undefined) return null
+    summe += part.attempts * max
+    durchgaenge += part.attempts
+  }
+  if (durchgaenge === 0) return null
+  return Math.round(sfaPercent(summe / durchgaenge, exercise.target))
+}
+
+/** Die hoechste Gesamtwertung eines Teils, oder null, wenn eine Uebung unbekannt ist. */
+export function levelMaxPoints(
+  level: SfaLevel,
+  maxOf: (shotId: string) => number | undefined,
+): number | null {
+  let summe = 0
+  for (const e of level.exercises) {
+    const max = exerciseMaxPoints(e, maxOf)
+    if (max === null) return null
+    summe += max
+  }
+  return summe
+}
+
 export interface SfaLevelResult {
   exercises: SfaExerciseResult[]
   /** Summe der Punkte aller Uebungen - die Gesamtwertung. */

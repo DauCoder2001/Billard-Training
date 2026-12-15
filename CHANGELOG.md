@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.59.0 – 15.12.2026
+
+- Die Ergebnisseite eines SFA-Teils zeigt jetzt die höchsten möglichen Punkte: je Übung („höchstens 120 Punkte“), in der Summe und bei der Gesamtwertung. Für SFA-Teil 1 sind das wie in der PAT-Tabelle zusammen 1.549.
+- In der Fieberkurve heißt „Maximalwert“ jetzt „höchstens … je Durchgang“, weil die Zahl die Punkte eines einzelnen Durchgangs meint und nicht die der Übung.
+
+**Innen.** Neue Rechnungen `exerciseMaxPoints` und `levelMaxPoints` in der SFA-Wertung; ein Test vergleicht Teil 1 mit der PAT-Tabelle.
+
 ## 0.58.0 – 14.12.2026
 
 - SFA-Teil 1 bekommt Übung 10 „9-Ball-Situation“: eine festgelegte Lage mit allen neun Kugeln, abgeräumt nach den 9-Ball-Regeln, ohne Ball in Hand. Ein Punkt je korrekt versenkter Kugel, eine Kombination auf die 9 zählt 9. Drei Durchgänge; 4,5 von 9 Punkten sind 100 %, höchstens 200 %.

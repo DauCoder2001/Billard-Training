@@ -125,7 +125,11 @@ describe('Die Ergebnisseite eines SFA-Teils', () => {
     const tabelle = document.querySelector('.sfa__table') as HTMLElement
     const schnitt = within(tabelle).getByText('Schnitt').closest('tr')!
     expect([...schnitt.querySelectorAll('td')].map((td) => td.textContent)).toEqual(['2,0', '2,8'])
-    expect(screen.getByText(/Zielwert 3,0 · Maximalwert 4,0/)).toBeTruthy()
+    expect(screen.getByText(/Zielwert 3,0 · höchstens 4,0 je Durchgang/)).toBeTruthy()
+    // Die hoechsten Punkte: je Zeile, in der Summe und bei der Gesamtwertung.
+    expect(screen.getAllByText(/höchstens \d+ Punkte/).length).toBeGreaterThan(0)
+    expect(screen.getByText(/von höchstens [\d.]+$/)).toBeTruthy()
+    expect(screen.getByText(/höchstens [\d.]+ möglich/)).toBeTruthy()
   })
 
   it('wechselt die Fieberkurve auf die angetippte Uebung', async () => {
