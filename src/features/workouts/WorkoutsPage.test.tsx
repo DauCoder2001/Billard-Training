@@ -14,6 +14,7 @@ import { frischeDatenbank, zeige } from '@/test/zeige'
 import { WorkoutsPage, naechsterSfaTeil } from './WorkoutsPage'
 import { BUILTIN_WORKOUTS } from '@/data/seed/workouts'
 import { SFA_BADGES, type SfaLevelResult } from '@/domain/sfa'
+import { seedShots } from '@/data/seed/drills'
 
 const ORT = { pfad: '/workouts' }
 
@@ -58,6 +59,19 @@ describe('Die Seite Workouts', () => {
     ])
     expect(karten(eigene)).toEqual(['Aufwärmen'])
     expect(within(eigene).getByRole('button', { name: 'Neues Workout' })).toBeTruthy()
+  })
+
+  it('zaehlt bei zaehlenden Uebungen Durchgaenge statt Versuche', async () => {
+    await db.shots.add(seedShots().find((s) => s.id === 'builtin-winkel-staffel')!)
+    zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+
+    const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
+    // Technik-Level 0: die Winkel-Staffel zaehlt Punkte je Durchgang.
+    expect(await within(weitere).findByText('1 Übung · 3 Durchgänge')).toBeTruthy()
+    // Das eigene Workout: seine Uebung fehlt, gezaehlt wird wie bisher in Versuchen.
+    const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
+    expect(within(eigene).getByText('1 Übung · 5 Versuche')).toBeTruthy()
   })
 
   it('stellt die Technik-Level in eine eigene Reihe unter den weiteren Workouts', async () => {

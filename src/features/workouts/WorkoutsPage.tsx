@@ -4,7 +4,8 @@ import { storageErrorText } from '@/data/errors'
 import { useActivePlayer } from '@/app/store'
 import { useSessions, useShots, useWorkouts } from '@/data/hooks'
 import { createWorkout, deleteWorkout, saveWorkout } from '@/data/repositories/workouts'
-import { plural } from '@/domain/text'
+import { shotMode } from '@/domain/scoring'
+import { plural, umfang } from '@/domain/text'
 import type { Shot, Workout } from '@/domain/types'
 import { BUILTIN_WORKOUTS, WORKOUT_GROUPS, sfaOf } from '@/data/seed/workouts'
 import { SFA_EXERCISES, levelResult, sfaSessions, type SfaLevelResult } from '@/domain/sfa'
@@ -215,6 +216,12 @@ function WorkoutCard({
   // Ein SFA-Teil zeigt seine Uebungen mit Nummer statt der Liste der
   // Teiluebungen - so heissen sie auch auf der Ergebnisseite.
   const sfa = sfaOf(workout.id)
+  // Zaehlende Uebungen spielen Durchgaenge, die anderen Versuche.
+  const gezaehlt = (shotId: string) => {
+    const shot = shots?.find((s) => s.id === shotId)
+    return shot !== undefined && shotMode(shot) === 'count'
+  }
+  const versuche = workout.entries.reduce((a, e) => a + (gezaehlt(e.shotId) ? 0 : e.attempts), 0)
   const name = (shotId: string) =>
     shots === undefined
       ? '…'
@@ -236,7 +243,7 @@ function WorkoutCard({
         <span className="small muted">
           {sfa
             ? `${sfa.exercises.length} von ${SFA_EXERCISES} Übungen · ${plural(total, 'Durchgang', 'Durchgänge')}`
-            : `${plural(workout.entries.length, 'Übung', 'Übungen')} · ${plural(total, 'Versuch', 'Versuche')}`}
+            : `${plural(workout.entries.length, 'Übung', 'Übungen')} · ${umfang(versuche, total - versuche)}`}
         </span>
       )}
       {workout.description && (

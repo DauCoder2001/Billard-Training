@@ -6,6 +6,17 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.62.1 – 15.12.2026
+
+- Workouts mit zählenden Übungen nennen **Durchgänge** statt Versuche. Die Karte
+  von Technik-Level 0 zeigt jetzt „1 Übung · 3 Durchgänge“ statt
+  „3 Versuche“. Ein Workout mit beiden Arten nennt beides, etwa
+  „3 Übungen · 20 Versuche · 3 Durchgänge“.
+- Dasselbe gilt in der Übersicht am Ende eines Workouts und in der Rückfrage
+  beim Abbrechen („erfasste Durchgänge dieser Übung werden verworfen“).
+
+**Innen.** Neue Hilfe `umfang()` in `domain/text.ts`.
+
 ## 0.62.0 – 15.12.2026
 
 - Neue Übung **Winkel-Staffel** in der Sammlung und als erste Übung von

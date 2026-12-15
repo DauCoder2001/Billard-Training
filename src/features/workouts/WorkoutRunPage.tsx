@@ -8,7 +8,7 @@ import { useShots, useWorkout } from '@/data/hooks'
 import { sfaOf } from '@/data/seed/workouts'
 import { storageErrorText } from '@/data/errors'
 import { finishSession, startSession } from '@/data/repositories/sessions'
-import { isScorable, proficiencyFor } from '@/domain/scoring'
+import { isScorable, proficiencyFor, shotMode } from '@/domain/scoring'
 import { plural, prozent } from '@/domain/text'
 import type { Attempt, Session } from '@/domain/types'
 import { useDialogs } from '@/ui/Dialogs'
@@ -66,21 +66,24 @@ export function WorkoutRunPage() {
     useCallback(() => {
       if (entries.length === 0 || step >= entries.length) return null
       const n = erfasst.current
+      // Bei einer zaehlenden Uebung ist jeder erfasste Eintrag ein Durchgang.
+      const shot = shots?.find((s) => s.id === entries[step]?.shotId)
+      const gezaehlt = shot !== undefined && shotMode(shot) === 'count'
       return {
         title: 'Workout abbrechen?',
         message:
           n > 0
-            ? `${plural(
-                n,
-                'erfasster Versuch dieser Übung wird',
-                'erfasste Versuche dieser Übung werden',
-              )} verworfen. Bereits beendete Übungen bleiben gespeichert.`
+            ? `${
+                gezaehlt
+                  ? plural(n, 'erfasster Durchgang dieser Übung wird', 'erfasste Durchgänge dieser Übung werden')
+                  : plural(n, 'erfasster Versuch dieser Übung wird', 'erfasste Versuche dieser Übung werden')
+              } verworfen. Bereits beendete Übungen bleiben gespeichert.`
             : 'Bereits beendete Übungen bleiben gespeichert.',
         confirmLabel: 'Abbrechen',
         cancelLabel: 'Fortsetzen',
         danger: true,
       }
-    }, [entries.length, step]),
+    }, [entries, shots, step]),
   )
 
   if (!workout || !shots || !player) {
@@ -112,6 +115,13 @@ export function WorkoutRunPage() {
   // Alle Abschnitte erledigt: Uebersicht ueber das ganze Workout.
   if (step >= entries.length) {
     const total = done.reduce((a, s) => a + s.score, 0) / Math.max(done.length, 1)
+    // Erfasste Eintraege, getrennt nach Versuchen und Durchgaengen.
+    const zaehlt = (s: Session) => {
+      const shot = shots.find((x) => x.id === s.shotId)
+      return shot !== undefined && shotMode(shot) === 'count'
+    }
+    const durchgaenge = done.filter(zaehlt).reduce((a, s) => a + s.results.length, 0)
+    const versuche = done.reduce((a, s) => a + s.results.length, 0) - durchgaenge
     return (
       <div className="page stack">
         <div className="page__head">
@@ -125,7 +135,8 @@ export function WorkoutRunPage() {
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
           <Stat label="Mittel" value={prozent(total)} />
           <Stat label="Übungen" value={done.length} />
-          <Stat label="Versuche" value={done.reduce((a, s) => a + s.results.length, 0)} />
+          {(versuche > 0 || durchgaenge === 0) && <Stat label="Versuche" value={versuche} />}
+          {durchgaenge > 0 && <Stat label="Durchgänge" value={durchgaenge} />}
         </div>
 
         <div className="card stack">
