@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.65.1 – 15.12.2026
+
+- Auf den Workout-Karten steht hinter den Übungsnamen keine Zahl mehr. Das
+  „· 3“ war die Zahl der Durchgänge oder Versuche, ließ sich aber ohne
+  Einheit nicht lesen. Wie viel ein Workout umfasst, steht weiter in der Zeile
+  darüber, etwa „2 Übungen · 6 Durchgänge“.
+
 ## 0.65.0 – 15.12.2026
 
 - Neue Übung **Stoppball** in der Sammlung und als Übung 1.0 von

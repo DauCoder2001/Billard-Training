@@ -273,12 +273,10 @@ function WorkoutCard({
                   title="Nur diese Übung spielen"
                   onClick={() => navigate(`/workout/${workout.id}/run?uebung=${i + 1}`)}
                 >
-                  {name(entry.shotId)} · {entry.attempts}
+                  {name(entry.shotId)}
                 </button>
               ) : (
-                <>
-                  {name(entry.shotId)} · {entry.attempts}
-                </>
+                name(entry.shotId)
               )}
             </li>
           ))}

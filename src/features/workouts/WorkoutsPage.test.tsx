@@ -85,7 +85,7 @@ describe('Die Seite Workouts', () => {
     await screen.findByText('Aufwärmen')
 
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
-    const zweite = await within(weitere).findByRole('button', { name: 'Reihenfolge und Taschen-Ansage · 3' })
+    const zweite = await within(weitere).findByRole('button', { name: 'Reihenfolge und Taschen-Ansage' })
     expect(zweite.title).toBe('Nur diese Übung spielen')
     await userEvent.click(zweite)
     expect(adresseMitSuche()).toBe('/workout/builtin-workout-technik-level-0/run?uebung=2')
@@ -94,7 +94,7 @@ describe('Die Seite Workouts', () => {
   it('macht eine fehlende Uebung nicht anklickbar', async () => {
     zeige(<WorkoutsPage />, ORT)
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
-    const zeile = await within(eigene).findByText('nicht mehr in deiner Sammlung · 5')
+    const zeile = await within(eigene).findByText('nicht mehr in deiner Sammlung')
     expect(zeile.closest('button')).toBeNull()
   })
 
@@ -173,7 +173,7 @@ describe('Die Seite Workouts', () => {
     expect(within(eigene).getByRole('button', { name: 'Bearbeiten' })).toBeTruthy()
     expect(within(eigene).getByRole('button', { name: 'Löschen' })).toBeTruthy()
     expect(within(eigene).getByText(/Erst locker\.\s+Dann schneller\./)).toBeTruthy()
-    expect(await within(eigene).findByText('nicht mehr in deiner Sammlung · 5')).toBeTruthy()
+    expect(await within(eigene).findByText('nicht mehr in deiner Sammlung')).toBeTruthy()
   })
 })
 
