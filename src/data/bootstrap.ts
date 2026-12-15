@@ -177,8 +177,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    fuenf Kugeln quer vor der Mitteltasche, Ball in Hand in zwei Feldern.
  * 50: Der Hinweis der Winkel-Staffel sagt, wie die Lage des Weissen im Feld
  *    den Schnitt bei Kugel 5 veraendert (0.62.2).
+ * 51: "Reihenfolge und Taschen-Ansage" kommt dazu (0.63.0), Uebung 2.0 von
+ *    Technik-Level 0: vier Kugeln in den Ecken, Tasche frei mit Ansage.
  */
-export const SEED_VERSION = 50
+export const SEED_VERSION = 51
 
 let running: Promise<void> | null = null
 

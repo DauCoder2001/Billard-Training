@@ -2356,6 +2356,54 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'die Mitte der Mündung spielen. ' +
       'Nach dem Durchgang die Punkte eintragen: einer je versenkter Kugel.',
   },
+  {
+    slug: 'taschen-ansage',
+    level: 'B',
+    since: 51,
+    name: 'Reihenfolge und Taschen-Ansage',
+    description:
+      'Vier Kugeln liegen je einen Diamanten von der kurzen und der langen Bande, eine in jeder ' +
+      'Ecke des Tisches. Der Reihe nach von 1 bis 4 versenken; die Tasche ist frei, wird aber ' +
+      'vor jedem Stoß angesagt. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der ' +
+      'erste Stoß kommt aus der Hand.',
+    // Gemessen in der Zeichnung (4,27 px je Zoll, Mittellinie bei 304 px):
+    // alle vier Kugeln 12,5 bis 13 Zoll von beiden Banden - ein Diamant. Die
+    // Reihenfolge laeuft zweimal diagonal ueber den Tisch: 1 oben links,
+    // 2 unten rechts, 3 unten links, 4 oben rechts. Der Weisse steht da, wo
+    // ihn das Buch zeichnet (gemessen 43,0 / 19,6): ein Beispiel, denn der
+    // erste Stoss kommt aus der Hand. Keine Wege: die Taschen waehlt der
+    // Spieler.
+    balls: [
+      { id: 'w', kind: 'cue', x: 3.5 * DIA, y: 1.5 * DIA },
+      { id: 'o1', kind: 'object', number: 1, x: DIA, y: TABLE.width - DIA },
+      { id: 'o2', kind: 'object', number: 2, x: TABLE.length - DIA, y: DIA },
+      { id: 'o3', kind: 'object', number: 3, x: DIA, y: DIA },
+      { id: 'o4', kind: 'object', number: 4, x: TABLE.length - DIA, y: TABLE.width - DIA },
+    ],
+    paths: [],
+    fields: [],
+    countMax: 4,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 4,
+    // Die Wege gehen ueber den ganzen Tisch.
+    speed: 2,
+    coachNotes:
+      'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach geht es von dort weiter, ' +
+      'wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 4. Die Tasche ist ' +
+      'frei, wird aber vor jedem Stoß angesagt. ' +
+      'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens vier je Durchgang. ' +
+      'Foul ohne Punkt: die Kugel fällt nicht in die angesagte Tasche, der Weiße berührt eine ' +
+      'unbeteiligte Kugel oder fällt in eine Tasche. Schon erzielte Punkte bleiben stehen; nach ' +
+      'einem Foul beginnt der nächste Durchgang neu mit allen vier Kugeln und Ball in Hand. ' +
+      'Worum es geht: Jede Kugel lässt sich in mehrere Taschen spielen. Vor dem Stoß die Tasche ' +
+      'wählen, nach der der Weiße am leichtesten zur nächsten Kugel kommt. Die Kugeln liegen ' +
+      'weit auseinander, und trotzdem ist der Trick, den Weißen nicht weiter zu bewegen als nötig. ' +
+      'Im Training geht die Übung auch endlos: sind alle vier gefallen, wieder aufsetzen und vom ' +
+      'Weißen aus weiterspielen, zum Beispiel dreimal abräumen um bis zu 12 Punkte. ' +
+      'Drei Durchgänge á 4 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

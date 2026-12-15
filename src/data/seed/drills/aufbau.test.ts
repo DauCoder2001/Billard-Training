@@ -57,6 +57,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-standardball-5',
       'builtin-acht-ball-situation',
       'builtin-winkel-staffel',
+      'builtin-taschen-ansage',
     ])
   })
 
@@ -355,6 +356,27 @@ describe('Winkel-Staffel', () => {
         expect(abstand, `${p.id} an Kugel ${j}`).toBeGreaterThanOrEqual(D)
       }
     }
+  })
+})
+
+describe('Reihenfolge und Taschen-Ansage', () => {
+  const s = layouts.find((x) => x.id === 'builtin-taschen-ansage')!
+  const DIA = TABLE.length / 8
+
+  it('legt vier Kugeln je einen Diamanten von beiden Banden, eine in jede Ecke', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => [b.number, b.x, b.y])).toEqual([
+      [1, DIA, TABLE.width - DIA],
+      [2, TABLE.length - DIA, DIA],
+      [3, DIA, DIA],
+      [4, TABLE.length - DIA, TABLE.width - DIA],
+    ])
+    expect(s.scoring.countMax).toBe(4)
+  })
+
+  it('zeichnet keine Wege, weil der Spieler die Taschen waehlt', () => {
+    expect(s.paths).toEqual([])
+    expect(s.coachNotes).toContain('vor jedem Stoß angesagt')
   })
 })
 

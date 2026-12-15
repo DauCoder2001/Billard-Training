@@ -62,13 +62,15 @@ describe('Die Seite Workouts', () => {
   })
 
   it('zaehlt bei zaehlenden Uebungen Durchgaenge statt Versuche', async () => {
-    await db.shots.add(seedShots().find((s) => s.id === 'builtin-winkel-staffel')!)
+    await db.shots.bulkAdd(
+      seedShots().filter((s) => ['builtin-winkel-staffel', 'builtin-taschen-ansage'].includes(s.id)),
+    )
     zeige(<WorkoutsPage />, ORT)
     await screen.findByText('Aufwärmen')
 
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
-    // Technik-Level 0: die Winkel-Staffel zaehlt Punkte je Durchgang.
-    expect(await within(weitere).findByText('1 Übung · 3 Durchgänge')).toBeTruthy()
+    // Technik-Level 0: beide Uebungen zaehlen Punkte je Durchgang.
+    expect(await within(weitere).findByText('2 Übungen · 6 Durchgänge')).toBeTruthy()
     // Das eigene Workout: seine Uebung fehlt, gezaehlt wird wie bisher in Versuchen.
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
     expect(within(eigene).getByText('1 Übung · 5 Versuche')).toBeTruthy()

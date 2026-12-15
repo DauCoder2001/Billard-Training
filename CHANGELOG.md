@@ -6,6 +6,21 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.63.0 – 15.12.2026
+
+- Neue Übung **Reihenfolge und Taschen-Ansage** in der Sammlung und als Übung 2.0
+  von **Technik-Level 0**: Vier Kugeln liegen je einen Diamanten von der kurzen
+  und der langen Bande, eine in jeder Ecke des Tisches. Sie werden der Reihe
+  nach von 1 bis 4 versenkt, zweimal diagonal über den Tisch. Die Tasche ist
+  frei, wird aber vor jedem Stoß angesagt. Ball in Hand gibt es nur auf
+  Kugel 1. Ein Punkt je Kugel, höchstens 4 je Durchgang, im Workout drei
+  Durchgänge. Der Hinweis beschreibt auch die Endlos-Fassung mit bis zu
+  12 Punkten.
+- Technik-Level 0 hat damit zwei Übungen, die Karte zeigt
+  „2 Übungen · 6 Durchgänge“.
+
+**Innen.** SEED_VERSION 51.
+
 ## 0.62.2 – 15.12.2026
 
 - Der Hinweis der **Winkel-Staffel** sagt jetzt, wie stark die Lage des Weißen
