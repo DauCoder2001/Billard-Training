@@ -78,6 +78,23 @@ describe('Die Seite Workouts', () => {
     expect(within(sfa).getByText('10 von 10 Übungen · 41 Durchgänge')).toBeTruthy()
   })
 
+  it('hebt je Abschnitt hoechstens einen Knopf in Bernstein hervor, nie einen gesperrten', async () => {
+    zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+
+    const hervorgehoben = (name: string) =>
+      [...screen.getByRole('region', { name }).querySelectorAll('.btn--primary')].map(
+        (b) => b.textContent,
+      )
+    // SFA: nur der erste Teil, der sich starten laesst.
+    const sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
+    const starten = within(sfa).getAllByRole('button', { name: 'Starten' })
+    expect(starten.map((b) => b.classList.contains('btn--primary'))).toEqual([true, false, false, false])
+    expect(hervorgehoben('Weitere Workouts')).toEqual([])
+    // Bei den eigenen ist Neues Workout die Hauptaktion, nicht Starten.
+    expect(hervorgehoben('Eigene Workouts')).toEqual(['Neues Workout'])
+  })
+
   it('zeigt eigene Workouts mit Bearbeiten und Loeschen, Absaetzen und fehlenden Uebungen', async () => {
     zeige(<WorkoutsPage />, ORT)
     await screen.findByText('Aufwärmen')

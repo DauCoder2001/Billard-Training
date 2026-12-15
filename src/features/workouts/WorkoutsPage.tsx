@@ -58,8 +58,8 @@ export function WorkoutsPage() {
           </p>
         </div>
         <div className="grid">
-          {BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa').map((w) => (
-            <WorkoutCard key={w.id} workout={w} shots={shots} />
+          {mitHervorhebung(BUILTIN_WORKOUTS.filter((w) => w.group === 'sfa')).map(([w, vorn]) => (
+            <WorkoutCard key={w.id} workout={w} shots={shots} hervorheben={vorn} />
           ))}
         </div>
       </section>
@@ -67,8 +67,8 @@ export function WorkoutsPage() {
       <section className="stack" aria-labelledby="w-weitere">
         <h2 id="w-weitere">Weitere Workouts</h2>
         <div className="grid">
-          {BUILTIN_WORKOUTS.filter((w) => w.group === null).map((w) => (
-            <WorkoutCard key={w.id} workout={w} shots={shots} />
+          {mitHervorhebung(BUILTIN_WORKOUTS.filter((w) => w.group === null)).map(([w, vorn]) => (
+            <WorkoutCard key={w.id} workout={w} shots={shots} hervorheben={vorn} />
           ))}
         </div>
       </section>
@@ -124,15 +124,27 @@ export function WorkoutsPage() {
   )
 }
 
+/**
+ * Bernstein ist die eine Hauptaktion eines Abschnitts: von mehreren Karten
+ * traegt nur die erste, die sich starten laesst, den hervorgehobenen
+ * "Starten"-Knopf. Gesperrte Karten werden nie hervorgehoben.
+ */
+export function mitHervorhebung(workouts: Workout[]): [Workout, boolean][] {
+  const erste = workouts.findIndex((w) => w.entries.length > 0)
+  return workouts.map((w, i) => [w, i === erste])
+}
+
 interface CardProps {
   workout: Workout
   shots: Shot[] | undefined
+  /** Traegt diese Karte die Hauptaktion ihres Abschnitts? */
+  hervorheben?: boolean
   /** Nur eigene Workouts lassen sich bearbeiten und loeschen. */
   onEdit?: () => void
   onRemove?: () => void
 }
 
-function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
+function WorkoutCard({ workout, shots, hervorheben = false, onEdit, onRemove }: CardProps) {
   const navigate = useNavigate()
   const total = workout.entries.reduce((a, e) => a + e.attempts, 0)
   const eigen = onEdit !== undefined
@@ -186,7 +198,7 @@ function WorkoutCard({ workout, shots, onEdit, onRemove }: CardProps) {
       )}
       <div className="row row--tight">
         <button
-          className="btn btn--sm btn--primary"
+          className={hervorheben && !leer ? 'btn btn--sm btn--primary' : 'btn btn--sm'}
           disabled={leer}
           onClick={() => navigate(`/workout/${workout.id}/run`)}
         >

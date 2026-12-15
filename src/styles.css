@@ -1394,7 +1394,39 @@ textarea {
   font-weight: 700;
 }
 
+/* Die Namen der Abzeichen unter der Leiter - nur auf schmalen Schirmen,
+   wo sie in den Stufen abgeschnitten wuerden. */
+.sfa__ladder-legend {
+  display: none;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sfa__ladder-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfa__ladder-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
 @media (max-width: 560px) {
+  .sfa__ladder-step span {
+    display: none;
+  }
+
+  .sfa__ladder-legend {
+    display: flex;
+  }
+
   .sfa__row {
     grid-template-columns: minmax(0, 1fr) 44px auto;
   }

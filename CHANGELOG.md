@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.59.2 – 15.12.2026
+
+- Auf der Seite Workouts ist je Abschnitt höchstens ein Knopf bernsteinfarben hervorgehoben: bei der SFA nur „Starten“ des ersten Teils, der sich spielen lässt, bei den eigenen Workouts nur „Neues Workout“. Gesperrte „Starten“-Knöpfe sind nicht mehr hervorgehoben.
+- Auf schmalen Bildschirmen wurden in der Abzeichen-Leiter der SFA-Ergebnisseite die Namen abgeschnitten, etwa „Dunkelgrün“. Bis 560 Pixel Breite stehen sie jetzt mit Farbfeld und Punktgrenze unter der Leiter („Dunkelgrün ab 800“); auf breiteren Schirmen bleiben sie in den Stufen.
+
+**Innen.** Neuer Test, dass je Abschnitt der Workout-Seite höchstens ein Knopf hervorgehoben ist und nie ein gesperrter; die Namen unter der Leiter sind im Test der Ergebnisseite festgehalten.
+
 ## 0.59.1 – 15.12.2026
 
 - Einheitliche Begriffe rund um die SFA: Der Mittelwert heißt überall „Mittel“ statt „Schnitt“ – auf der Ergebnisseite, in der Zusammenfassung („Mittel je Durchgang“), beim Spielen („im Mittel beider Teile“) und in den Hinweisen der Standardbälle und der Positionsübungen.

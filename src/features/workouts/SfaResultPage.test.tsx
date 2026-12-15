@@ -111,6 +111,11 @@ describe('Die Ergebnisseite eines SFA-Teils', () => {
     // = 1,0 bei Zielwert 2 -> 50. Summe 143, also noch kein Abzeichen.
     await waitFor(() => expect(document.querySelector('.sfa__sum')?.textContent).toContain('143'))
     expect(screen.getByText('Noch keins')).toBeTruthy()
+    // Die Namen der Abzeichen stehen auch unter der Leiter (sichtbar auf schmalen Schirmen).
+    expect([...document.querySelectorAll('.sfa__ladder-legend li')].map((li) => li.textContent)).toEqual([
+      'Weiß ab 600',
+      'Schwarz-Weiß ab 800',
+    ])
 
     const zeilen = [...document.querySelectorAll('.sfa__row')]
     expect(zeilen).toHaveLength(10)

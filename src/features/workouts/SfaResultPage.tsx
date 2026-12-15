@@ -249,6 +249,23 @@ function Leiter({ level, total }: { level: SfaLevelNr; total: number }) {
         ))}
         <span style={{ left: '100%' }}>1.000+</span>
       </div>
+      {/* Auf schmalen Schirmen passen die Namen nicht in die Stufen
+          (Dunkelgruen, Schwarz-Weiss, die drei 150er-Stufen von Teil 3):
+          dort stehen sie hier darunter. */}
+      <ul className="sfa__ladder-legend small">
+        {stufen.map((b) => (
+          <li key={b.name}>
+            <i
+              style={{
+                background: b.colors[1]
+                  ? `linear-gradient(90deg, ${b.colors[0]} 50%, ${b.colors[1]} 50%)`
+                  : b.colors[0],
+              }}
+            />
+            {b.name} ab {b.from.toLocaleString('de-DE')}
+          </li>
+        ))}
+      </ul>
       <span className="small muted">
         Du stehst bei {total.toLocaleString('de-DE')} Punkten.
       </span>
