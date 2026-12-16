@@ -227,13 +227,11 @@ function WorkoutCard({
       ? '…'
       : (shots.find((s) => s.id === shotId)?.name ?? 'nicht mehr in deiner Sammlung')
   return (
-    <div className="card stack">
-      {naechster && (
-        <span className="tiny" style={{ color: 'var(--accent)' }}>
-          Als Nächstes
-        </span>
-      )}
+    <div className="card stack workout-karte">
       <strong>{workout.name}</strong>
+      {/* Rechts neben dem Namen, damit der Name in einer Flucht mit den
+          anderen Karten bleibt. */}
+      {naechster && <span className="tiny workout-vermerk">Als Nächstes</span>}
       {stand?.badge && (
         <span className="small">
           Abzeichen {stand.badge.name} · {stand.total.toLocaleString('de-DE')} Punkte

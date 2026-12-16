@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.67.3 – 16.12.2026
+
+- Der Vermerk „Als Nächstes“ steht auf der SFA-Karte jetzt rechts neben dem Namen statt darüber. So steht „SFA-Teil …“ in einer Flucht mit den Namen der anderen Karten.
+
 ## 0.67.2 – 16.12.2026
 
 - Auch die Karten der SFA-Teile zeigen jetzt alle Übungen statt nur der ersten vier mit „…“. Die Liste rollt ab der fünften Übung, und jede Übung lässt sich anklicken und einzeln spielen – wie bei den anderen Workouts.

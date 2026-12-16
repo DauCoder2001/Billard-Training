@@ -212,6 +212,19 @@ textarea {
   padding: 16px;
 }
 
+/* Eine Workout-Karte traegt ihren Vermerk ("Als Nächstes") oben rechts,
+   auf der Hoehe des Namens, ohne den Namen zu verschieben. */
+.workout-karte {
+  position: relative;
+}
+
+.workout-vermerk {
+  position: absolute;
+  top: 18.5px;
+  right: 16px;
+  color: var(--accent);
+}
+
 .card--flat {
   background: var(--surface-2);
 }

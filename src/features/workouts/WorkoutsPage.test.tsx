@@ -240,5 +240,9 @@ describe('Der naechste SFA-Teil', () => {
     const vermerk = within(sfa).getAllByText('Als Nächstes')
     expect(vermerk).toHaveLength(1)
     expect(vermerk[0].closest('.card')?.querySelector('strong')?.textContent).toBe('SFA-Teil 0')
+    // Der Name steht zuerst, der Vermerk rechts daneben: so bleiben die
+    // Namen aller Karten in einer Flucht.
+    expect(vermerk[0].closest('.card')?.firstElementChild?.tagName).toBe('STRONG')
+    expect(vermerk[0].className).toContain('workout-vermerk')
   })
 })
