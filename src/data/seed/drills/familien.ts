@@ -74,7 +74,32 @@ export const DRILL_FAMILIES: readonly DrillFamily[] = [
       { id: 'builtin-stop-mittel', label: 'mittel' },
     ],
   },
+  {
+    // Stop-, Replacement-, Draw- und Follow-Shot auf demselben Tisch (0.66.0).
+    id: 'vier-amigos',
+    name: 'Die Vier Amigos',
+    members: [
+      { id: 'builtin-stoppball', label: 'Stoppball' },
+      { id: 'builtin-austauschball', label: 'Austauschball' },
+      { id: 'builtin-zugball', label: 'Zugball' },
+      { id: 'builtin-nachlaeufer', label: 'Nachläufer' },
+    ],
+  },
 ]
+
+/**
+ * Uebungen, die nur in einem Workout vorkommen und nicht in der Liste.
+ *
+ * "Nachlauf in die Ecke" ist Uebung 03 von SFA-Teil 1 und bleibt dort
+ * spielbar, mit ihrem Verlauf; in der Liste steht seit 0.66.0 der
+ * Nachlaeufer der Vier Amigos.
+ */
+export const NUR_IM_WORKOUT: ReadonlySet<string> = new Set(['builtin-nachlauf-ecke'])
+
+/** Steht die Uebung in der Liste der Uebungen? */
+export function inDerListe(shot: Shot): boolean {
+  return !NUR_IM_WORKOUT.has(shot.id)
+}
 
 const FAMILY_OF = new Map<string, DrillFamily>(
   DRILL_FAMILIES.flatMap((f) => f.members.map((m) => [m.id, f] as const)),

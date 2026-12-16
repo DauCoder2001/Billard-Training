@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShotDiagram } from '@/components/table/ShotDiagram'
 import { useShotStats, useShots } from '@/data/hooks'
-import { groupFamilies } from '@/data/seed/drills/familien'
+import { groupFamilies, inDerListe } from '@/data/seed/drills/familien'
 import type { LibraryEntry } from '@/data/seed/drills/familien'
 import { proficiencyFor } from '@/domain/scoring'
 import {
@@ -32,7 +32,9 @@ function levelRank(shot: Shot): number {
 }
 
 export function LibraryPage() {
-  const shots = useShots()
+  const alle = useShots()
+  // Uebungen, die nur im Workout vorkommen, zaehlen hier nicht mit.
+  const shots = useMemo(() => alle?.filter(inDerListe), [alle])
   const player = useActivePlayer()
   const settings = useApp((s) => s.settings)
   const stats = useShotStats(player?.id ?? null)

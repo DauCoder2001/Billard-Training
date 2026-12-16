@@ -21,6 +21,16 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
+  it('fuehren in Technik-Level 1 die Vier Amigos als Uebung 1.0 bis 4.0', () => {
+    const w = builtinWorkout('builtin-workout-technik-level-1')!
+    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
+      ['builtin-stoppball', 3],
+      ['builtin-austauschball', 3],
+      ['builtin-zugball', 3],
+      ['builtin-nachlaeufer', 3],
+    ])
+  })
+
   it('haben eindeutige Kennungen, die sich von eigenen Workouts unterscheiden', () => {
     const ids = BUILTIN_WORKOUTS.map((w) => w.id)
     expect(new Set(ids).size).toBe(ids.length)

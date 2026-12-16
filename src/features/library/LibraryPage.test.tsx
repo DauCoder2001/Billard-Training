@@ -110,6 +110,14 @@ describe('Die Seite Stoesse', () => {
     )
   })
 
+  it('laesst den Nachlauf in die Ecke weg, der nur noch in SFA-Teil 1 steht', async () => {
+    await db.shots.add(stoss({ id: 'builtin-nachlauf-ecke', name: 'Nachlauf in die Ecke', level: 'B' }))
+    zeige(<LibraryPage />, ORT)
+
+    expect(await screen.findByText('3 von 3')).toBeTruthy()
+    expect(namen()).not.toContain('Nachlauf in die Ecke')
+  })
+
   it('sucht im Namen und zaehlt nur noch die Treffer', async () => {
     zeige(<LibraryPage />, ORT)
     await screen.findByText('3 von 3')

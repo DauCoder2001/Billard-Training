@@ -980,7 +980,9 @@ function staffelZiellinie(nr: number): BallPath {
 // ------------------------------------------------------------- Stoppball
 
 /**
- * Die Objektkugel auf der Geraden vom Weissen zur Tasche, an der Stelle `x`.
+ * Der Punkt an der Stelle `x` auf der Geraden vom Zielpunkt der Tasche
+ * durch `punkt`: die Objektkugel vor dem Weissen oder der Weisse hinter
+ * der Kugel.
  *
  * Ein Stoppball ist gerade: Weisser, Kugel und Zielpunkt der Tasche liegen
  * auf einer Linie. Gemessen in der Zeichnung (4,235 px je Zoll laengs,
@@ -988,10 +990,10 @@ function staffelZiellinie(nr: number): BallPath {
  * Weissen auf der dritten Diamantlinie von rechts, die oberen Kugeln auf der
  * dritten von links (37,36 Zoll), die unteren auf der Mittellinie (49,78).
  */
-function stoppKugel(weiss: Point, tasche: PocketId, x: number): Point {
+function aufTaschenlinie(punkt: Point, tasche: PocketId, x: number): Point {
   const z = pocketAimPoint(POCKET_BY_ID[tasche])
-  const t = (x - z.x) / (weiss.x - z.x)
-  return { x, y: z.y + (weiss.y - z.y) * t }
+  const t = (x - z.x) / (punkt.x - z.x)
+  return { x, y: z.y + (punkt.y - z.y) * t }
 }
 
 /**
@@ -1007,12 +1009,53 @@ const STOPP_WEISSE: Point[] = [
 /** Oben geht es in die Ecke oben links ueber 25 Zoll, unten in die Ecke unten links ueber 12,5. */
 const STOPP_TASCHE = (i: number): PocketId => (i < 3 ? 'tl' : 'bl')
 const STOPP_KUGELN: Point[] = STOPP_WEISSE.map((w, i) =>
-  stoppKugel(w, STOPP_TASCHE(i), i < 3 ? 3 * DIA : TABLE.length / 2),
+  aufTaschenlinie(w, STOPP_TASCHE(i), i < 3 ? 3 * DIA : TABLE.length / 2),
 )
 
 const STOPPBALL: Ball[] = [
   ...STOPP_WEISSE.map((w, i) => standardWeiss(i + 1, w.x, w.y)),
   ...STOPP_KUGELN.map((k, i) => standardKugel(i + 1, k.x, k.y)),
+]
+
+/** Die sechs geraden Stoesse des Stoppballs, Weisser `wN` auf Kugel `oN`. */
+const STOPP_STOESSE = [1, 2, 3, 4, 5, 6].map((nr, i) => ({ weiss: `w${nr}`, kugel: `o${nr}`, tasche: STOPP_TASCHE(i) }))
+
+// ------------------------------------------------------- Die Vier Amigos
+
+/*
+ * Austauschball und Zugball stehen wie der Stoppball. Gemessen in ihren
+ * Zeichnungen: Weisse bei 62,3 bis 62,7 auf 46,8 / 40,8 / 34,7 und 15,5 /
+ * 9,5 / 3,4, Kugeln bei 37,1 auf 47,1 bis 47,3 / 43,6 bis 43,9 / 40,3 bis
+ * 40,5 und bei 50,0 auf 11,6 bis 12,4 / 7,6 / 3,0 - hoechstens 0,7 neben
+ * dem gebauten Stoppball.
+ */
+
+/**
+ * Zugball: der Weg des Weissen vom Treffpunkt zurueck an die Kopfbande,
+ * auf der Geraden durch seinen Platz, und von dort ein Stueck in die Zone.
+ */
+function zugWeg(nr: number): BallPath {
+  const i = nr - 1
+  const g = ghostBall(STOPP_KUGELN[i]!, pocketAimPoint(POCKET_BY_ID[STOPP_TASCHE(i)]))
+  const w = STOPP_WEISSE[i]!
+  const bande = { x: FUSSBANDE, y: g.y + ((w.y - g.y) * (FUSSBANDE - g.x)) / (w.x - g.x) }
+  return { id: `zug${nr}`, ballId: null, from: g, role: 'cue', segments: [{ to: bande }, { to: { x: 7 * DIA, y: bande.y } }] }
+}
+
+/**
+ * Nachlaeufer: oben wie der Stoppball, unten eine Diamantlinie weiter
+ * rechts - die Kugeln auf der dritten Diamantlinie von rechts, gemessen bei
+ * 62,5 auf 3,02 / 7,72 / 12,06, die Weissen auf der zweiten (75,0 auf
+ * 3,66 / 8,89 / 14,11), gerade dahinter.
+ */
+const NACHLAUF_KUGELN: Point[] = [...STOPP_KUGELN.slice(0, 3), ...[3, 7.7, 12.1].map((y) => ({ x: 5 * DIA, y }))]
+const NACHLAUF_WEISSE: Point[] = [
+  ...STOPP_WEISSE.slice(0, 3),
+  ...NACHLAUF_KUGELN.slice(3).map((k) => aufTaschenlinie(k, 'bl', 6 * DIA)),
+]
+const NACHLAEUFER: Ball[] = [
+  ...NACHLAUF_WEISSE.map((w, i) => standardWeiss(i + 1, w.x, w.y)),
+  ...NACHLAUF_KUGELN.map((k, i) => standardKugel(i + 1, k.x, k.y)),
 ]
 
 export const AUFBAUTEN: LayoutSpec[] = [
@@ -2453,10 +2496,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'der dritten Diamantlinie von links, die drei unteren nur etwa 12,5 Zoll davor auf der ' +
       'Mittellinie. Der Weiße soll genau am Treffpunkt liegen bleiben.',
     balls: STOPPBALL,
-    paths: standardWege(
-      STOPPBALL,
-      [1, 2, 3, 4, 5, 6].map((nr, i) => ({ weiss: `w${nr}`, kugel: `o${nr}`, tasche: STOPP_TASCHE(i) })),
-    ),
+    paths: standardWege(STOPPBALL, STOPP_STOESSE),
     fields: [],
     countMax: 12,
     skills: ['stun'],
@@ -2475,6 +2515,118 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Die Grenze beim Üben eng ziehen – das Buch warnt ausdrücklich vor lockeren Auslegungen. ' +
       'Die oberen drei Kugeln liegen etwa 25 Zoll vor dem Weißen, die unteren nur etwa 12,5: oben ' +
       'braucht es mehr Rückwirkung, damit der Weiße auf dem längeren Weg nicht ins Rollen kommt. ' +
+      'Drei Durchgänge á 6 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'austauschball',
+    level: 'B',
+    since: 53,
+    name: 'Austauschball',
+    description:
+      'Derselbe Aufbau wie beim Stoppball: sechs gerade Stöße in die beiden Ecken links. ' +
+      'Diesmal soll der Weiße nach dem Treffer genau dort liegen bleiben, wo die Kugel lag – ' +
+      'er tauscht den Platz mit ihr.',
+    balls: STOPPBALL,
+    paths: standardWege(STOPPBALL, STOPP_STOESSE),
+    fields: [],
+    countMax: 12,
+    skills: ['stun', 'follow'],
+    shotType: 'cut',
+    difficulty: 4,
+    speed: 2,
+    coachNotes:
+      'Kugeln und Weiße genau wie gezeichnet aufsetzen; der Weiße steht immer auf der dritten ' +
+      'Diamantlinie von rechts, auf einer Linie mit Kugel und Ecktasche. ' +
+      'Jede versenkte Kugel zählt einen Punkt. Für jeden gelungenen Austauschball gibt es einen ' +
+      'weiteren – aber nur, wenn die Kugel auch gefallen ist. Höchstens 12 Punkte je Durchgang. ' +
+      'Gelungen heißt: Der Weiße bleibt an der Stelle liegen, an der die Kugel lag. ' +
+      'Beim Üben die Grenze eng ziehen. Bei den unteren Kugeln, einen Diamanten vor dem Weißen, ' +
+      'sollte das klappen; bei den oberen, zwei Diamanten entfernt, ist etwas Spiel vertretbar. ' +
+      'Drei Durchgänge á 6 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'zugball',
+    level: 'B',
+    since: 53,
+    name: 'Zugball',
+    description:
+      'Derselbe Aufbau wie beim Stoppball, diesmal mit Zugball: Die Kugel fällt in ihre Ecke, ' +
+      'der Weiße läuft zurück an die Kopfbande hinter sich und von dort in die Positionszone davor.',
+    balls: STOPPBALL,
+    // Wie beim Ruecklauf ueber die Bande nur der Rueckweg: die Ziellinie
+    // davor laege darunter.
+    paths: [
+      ...[1, 2, 3, 4, 5, 6].map(zugWeg),
+      ...standardWege(STOPPBALL, STOPP_STOESSE).filter((p) => p.role === 'object'),
+    ],
+    // Gemessen: die weisse Zone von 81,6 bis 98,5 ueber fast die ganze Breite.
+    fields: [
+      {
+        id: 'zone',
+        x: 6.5 * DIA,
+        y: 0,
+        w: 1.5 * DIA,
+        h: TABLE.width,
+        label: 'Positionszone',
+        labels: [{ text: 'Positionszone', at: { x: 7.25 * DIA, y: TABLE.width / 2 } }],
+      },
+    ],
+    countMax: 12,
+    skills: ['draw'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 3,
+    coachNotes:
+      'Kugeln und Weiße genau wie gezeichnet aufsetzen; der Weiße steht immer auf der dritten ' +
+      'Diamantlinie von rechts, auf einer Linie mit Kugel und Ecktasche. ' +
+      'Jede versenkte Kugel zählt einen Punkt. Liegt die Mitte des Weißen danach in der ' +
+      'Positionszone, gibt es einen weiteren – aber nur, wenn die Kugel auch gefallen ist. ' +
+      'Höchstens 12 Punkte je Durchgang. ' +
+      'Der Weiße muss die Kopfbande hinter sich berühren, sonst gibt es keinen Positionspunkt. ' +
+      'Die Übung erweitert den Rücklauf über die Bande aus SFA-Teil 1 mit anderen Abständen und ' +
+      'einer schmaleren Zone; sonst gelten dieselben Regeln: Eine lange Bande darf der Weiße nur ' +
+      'bei den beiden äußeren Kugeln, 1 und 4, berühren. ' +
+      'Deutlich unterhalb der Mitte treffen, ohne Effet zur Seite. Die oberen Kugeln liegen ' +
+      'etwa 25 Zoll vor dem Weißen, die unteren nur etwa 12,5: oben braucht der Zugball mehr Kraft. ' +
+      'Drei Durchgänge á 6 Stöße. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  },
+  {
+    slug: 'nachlaeufer',
+    level: 'B',
+    since: 53,
+    name: 'Nachläufer',
+    description:
+      'Sechs gerade Stöße in die beiden Ecken links, jeder mit Nachlauf. Oben steht alles wie ' +
+      'beim Stoppball. Unten liegen die Kugeln auf der dritten Diamantlinie von rechts und die ' +
+      'Weißen auf der zweiten, gerade dahinter. Der Weiße läuft der Kugel in die Positionszone ' +
+      'vor ihrer Ecke nach.',
+    balls: NACHLAEUFER,
+    paths: standardWege(NACHLAEUFER, STOPP_STOESSE),
+    // Gemessen: Zone 1 von 7,1 bis 24,6 auf 39,5 bis 48,5, Zone 2 von 31,7
+    // bis 49,9 auf etwa 1 bis 12,5.
+    fields: [
+      { id: 'zone-oben', x: DIA / 2, y: TABLE.width - 10.5, w: 1.5 * DIA, h: 9, label: 'Positionszone 1' },
+      { id: 'zone-unten', x: 2.5 * DIA, y: 1, w: 1.5 * DIA, h: 11.5, label: 'Positionszone 2' },
+    ],
+    countMax: 12,
+    skills: ['follow'],
+    shotType: 'position',
+    difficulty: 4,
+    speed: 3,
+    coachNotes:
+      'Kugeln und Weiße genau wie gezeichnet aufsetzen, jeder Weiße auf einer Linie mit Kugel ' +
+      'und Ecktasche. ' +
+      'Jede versenkte Kugel zählt einen Punkt. Liegt die Mitte des Weißen danach in der ' +
+      'Positionszone vor der Ecke – Zone 1 für die oberen Kugeln, Zone 2 für die unteren –, gibt ' +
+      'es einen weiteren, aber nur, wenn die Kugel auch gefallen ist. Höchstens 12 Punkte je ' +
+      'Durchgang. ' +
+      'Die Übung erweitert den Nachlauf in die Ecke aus SFA-Teil 1 mit anderen Abständen und ' +
+      'Zonen; sonst gelten dieselben Regeln. ' +
+      'Oberhalb der Mitte treffen, ohne Effet zur Seite. Unten liegt die Kugel gut 60 Zoll vor ' +
+      'ihrer Ecke: hier entscheidet das Tempo, ob der Weiße bis in die Zone nachläuft. ' +
       'Drei Durchgänge á 6 Stöße. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },

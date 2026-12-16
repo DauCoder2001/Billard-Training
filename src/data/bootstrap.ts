@@ -181,8 +181,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 0: vier Kugeln in den Ecken, Tasche frei mit Ansage.
  * 52: "Stoppball" kommt dazu (0.65.0), Uebung 1.0 von Technik-Level 1:
  *    sechs gerade Stoesse in die linken Ecken, Zusatzpunkt fuer den exakten Stopp.
+ * 53: "Austauschball", "Zugball" und "Nachlaeufer" kommen dazu (0.66.0); mit
+ *    dem Stoppball bilden sie die Familie "Die Vier Amigos".
  */
-export const SEED_VERSION = 52
+export const SEED_VERSION = 53
 
 let running: Promise<void> | null = null
 

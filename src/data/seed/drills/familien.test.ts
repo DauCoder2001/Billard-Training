@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createShot } from '@/domain/shot'
-import { DRILL_FAMILIES, groupFamilies } from './familien'
+import { BUILTIN_WORKOUTS } from '@/data/seed/workouts'
+import { DRILL_FAMILIES, NUR_IM_WORKOUT, groupFamilies, inDerListe } from './familien'
 import { RETIRED_IDS, seedShotById } from './index'
 
 describe('Die Familien der Uebungsliste', () => {
@@ -16,6 +17,15 @@ describe('Die Familien der Uebungsliste', () => {
         return shot!.level
       })
       expect(new Set(stufen).size).toBe(1)
+    }
+  })
+
+  it('nimmt den Nachlauf in die Ecke aus der Liste, laesst ihn aber in SFA-Teil 1', () => {
+    expect(inDerListe(seedShotById('builtin-nachlauf-ecke')!)).toBe(false)
+    expect(inDerListe(seedShotById('builtin-nachlaeufer')!)).toBe(true)
+    for (const id of NUR_IM_WORKOUT) {
+      const inWorkouts = BUILTIN_WORKOUTS.some((w) => w.entries.some((e) => e.shotId === id))
+      expect(inWorkouts, id).toBe(true)
     }
   })
 

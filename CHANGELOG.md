@@ -6,6 +6,30 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.66.0 – 16.12.2026
+
+- Neue Karte **Die Vier Amigos** in der Liste der Übungen: Stoppball,
+  Austauschball, Zugball und Nachläufer auf einer Karte, die Übung wählt man
+  wie beim Schnittball mit Knöpfen darunter. Drei der vier sind neu:
+  - **Austauschball:** Aufbau wie beim Stoppball, der Weiße soll dort liegen
+    bleiben, wo die Kugel lag.
+  - **Zugball:** Aufbau wie beim Stoppball, der Weiße läuft zurück an die
+    Kopfbande und von dort in die Positionszone davor.
+  - **Nachläufer:** Oben wie beim Stoppball, unten eine Diamantlinie weiter
+    rechts; der Weiße läuft der Kugel in eine von zwei Positionszonen nach.
+
+  Jede versenkte Kugel zählt einen Punkt, das Ziel der Übung einen weiteren,
+  höchstens 12 je Durchgang.
+- **Technik-Level 1** hat jetzt alle Vier Amigos als Übung 1.0 bis 4.0, je
+  drei Durchgänge.
+- **Nachlauf in die Ecke** steht nicht mehr in der Liste der Übungen. Als
+  Übung 03 von SFA-Teil 1 bleibt sie spielbar, mit ihrem Verlauf.
+
+**Innen.** SEED_VERSION 53. Die Lagen sind aus den Zeichnungen gemessen;
+Austauschball und Zugball stehen höchstens 0,7 Zoll neben dem Stoppball und
+nutzen dessen Aufbau. Ausgeblendete Übungen stehen in `NUR_IM_WORKOUT`
+(familien.ts).
+
 ## 0.65.1 – 15.12.2026
 
 - Auf den Workout-Karten steht hinter den Übungsnamen keine Zahl mehr. Das

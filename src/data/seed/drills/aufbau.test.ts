@@ -59,6 +59,9 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-winkel-staffel',
       'builtin-taschen-ansage',
       'builtin-stoppball',
+      'builtin-austauschball',
+      'builtin-zugball',
+      'builtin-nachlaeufer',
     ])
   })
 
@@ -432,6 +435,61 @@ describe('Stoppball', () => {
         )
       }
     }
+  })
+})
+
+describe('Die Vier Amigos', () => {
+  const stopp = layouts.find((x) => x.id === 'builtin-stoppball')!
+  const hole = (id: string) => layouts.find((x) => x.id === id)!
+  const DIA = TABLE.length / 8
+  const lage = (s: typeof stopp) => s.balls.map((b) => [b.id, b.x, b.y])
+
+  it('stellt Austauschball und Zugball genau wie den Stoppball auf, mit 12 Punkten', () => {
+    for (const id of ['builtin-austauschball', 'builtin-zugball', 'builtin-nachlaeufer']) {
+      expect(hole(id).scoring.countMax, id).toBe(12)
+      expect(hole(id).level, id).toBe('B')
+    }
+    expect(lage(hole('builtin-austauschball'))).toEqual(lage(stopp))
+    expect(lage(hole('builtin-zugball'))).toEqual(lage(stopp))
+  })
+
+  it('schickt den Weissen beim Zugball an die Kopfbande und zurueck in die Zone', () => {
+    const s = hole('builtin-zugball')
+    const zone = s.fields!.find((f) => f.id === 'zone')!
+    // Gemessen: die Zone beginnt bei 81,6.
+    expect(Math.abs(zone.x - 81.6)).toBeLessThan(0.5)
+    const wege = s.paths.filter((p) => p.role === 'cue')
+    expect(wege).toHaveLength(6)
+    for (const p of wege) {
+      const [bande, ende] = p.segments.map((x) => x.to)
+      expect(bande!.x).toBe(TABLE.length - TABLE.ballDiameter / 2)
+      expect(ende!.x).toBeGreaterThan(zone.x)
+      expect(ende!.y).toBeGreaterThan(0)
+      expect(ende!.y).toBeLessThan(TABLE.width)
+    }
+  })
+
+  it('legt beim Nachlaeufer die untere Gruppe eine Diamantlinie weiter rechts, gerade auf die Ecke', () => {
+    const s = hole('builtin-nachlaeufer')
+    const ball = (id: string) => s.balls.find((b) => b.id === id)!
+    // Oben wie beim Stoppball.
+    for (const id of ['w1', 'w2', 'w3', 'o1', 'o2', 'o3']) {
+      expect([ball(id).x, ball(id).y]).toEqual([stopp.balls.find((b) => b.id === id)!.x, stopp.balls.find((b) => b.id === id)!.y])
+    }
+    // Gemessen: Kugeln 3,02 / 7,72 / 12,06 auf Diamant 5, Weisse 3,66 / 8,89 / 14,11 auf Diamant 6.
+    const kugeln = [3.02, 7.72, 12.06]
+    const weisse = [3.66, 8.89, 14.11]
+    for (let i = 0; i < 3; i++) {
+      const k = ball(`o${i + 4}`)
+      const w = ball(`w${i + 4}`)
+      expect(k.x).toBe(5 * DIA)
+      expect(w.x).toBe(6 * DIA)
+      expect(Math.abs(k.y - kugeln[i]!), `Kugel ${i + 4}`).toBeLessThan(0.1)
+      expect(Math.abs(w.y - weisse[i]!), `Weisser ${i + 4}`).toBeLessThan(0.5)
+      const z = pocketAimPoint(POCKET_BY_ID.bl)
+      expect(Math.abs((k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x))).toBeLessThan(1e-9)
+    }
+    expect(s.fields!.map((f) => f.label)).toEqual(['Positionszone 1', 'Positionszone 2'])
   })
 })
 

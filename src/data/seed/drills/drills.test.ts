@@ -904,9 +904,9 @@ describe('mitgelieferte Uebungen', () => {
     // dessen zweiten Teil (29), Press-Bande (30) und die fuenf
     // Standardbaelle (31), die 8-Ball-Situation (32) und so weiter bis zur
     // Winkel-Staffel (49), der Reihenfolge und Taschen-Ansage (51) und dem
-    // Stoppball (52).
+    // Stoppball (52) und den drei anderen der Vier Amigos (53).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(53)
+    expect(neuMitDrei.size).toBe(56)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

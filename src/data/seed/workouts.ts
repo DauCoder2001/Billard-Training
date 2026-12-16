@@ -304,8 +304,13 @@ const SPECS: WorkoutSpec[] = [
     name: 'Technik-Level 1',
     description: '',
     group: 'technik',
-    // Uebung 1.0: Stoppball, drei Durchgaenge.
-    drills: [{ drill: 'stoppball', attempts: 3 }],
+    // Uebung 1.0 bis 4.0: die Vier Amigos, je drei Durchgaenge.
+    drills: [
+      { drill: 'stoppball', attempts: 3 },
+      { drill: 'austauschball', attempts: 3 },
+      { drill: 'zugball', attempts: 3 },
+      { drill: 'nachlaeufer', attempts: 3 },
+    ],
   },
   ...([2, 3] as const).map((n) => ({
     slug: `technik-level-${n}`,
