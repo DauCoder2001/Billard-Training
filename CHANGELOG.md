@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.67.2 – 16.12.2026
+
+- Auch die Karten der SFA-Teile zeigen jetzt alle Übungen statt nur der ersten vier mit „…“. Die Liste rollt ab der fünften Übung, und jede Übung lässt sich anklicken und einzeln spielen – wie bei den anderen Workouts.
+
 ## 0.67.1 – 16.12.2026
 
 - Die Workout-Karten zeigen jetzt alle Übungen statt nur der ersten vier und

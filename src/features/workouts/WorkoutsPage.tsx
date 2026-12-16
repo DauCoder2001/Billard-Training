@@ -252,13 +252,29 @@ function WorkoutCard({
         </span>
       )}
       {!leer && sfa && (
-        <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
-          {sfa.exercises.slice(0, 4).map((e) => (
-            <li key={e.nr}>
-              Übung {String(e.nr).padStart(2, '0')} · {e.name}
-            </li>
-          ))}
-          {sfa.exercises.length > 4 && <li>…</li>}
+        // Wie bei den anderen Workouts: alle Uebungen, jede anklickbar, die
+        // Liste rollt ab der fuenften. Beim SFA-Teil zaehlt die Uebungsnummer.
+        <ul className="small muted workout-liste">
+          {sfa.exercises.map((e) => {
+            const text = `Übung ${String(e.nr).padStart(2, '0')} · ${e.name}`
+            const spielbar = e.parts.every((p) => shots?.some((s) => s.id === p.shotId))
+            return (
+              <li key={e.nr}>
+                {spielbar ? (
+                  <button
+                    type="button"
+                    className="workout-uebung"
+                    title="Nur diese Übung spielen"
+                    onClick={() => navigate(`/workout/${workout.id}/run?uebung=${e.nr}`)}
+                  >
+                    {text}
+                  </button>
+                ) : (
+                  text
+                )}
+              </li>
+            )
+          })}
         </ul>
       )}
       {!leer && !sfa && (

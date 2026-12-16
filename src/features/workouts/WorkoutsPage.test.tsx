@@ -103,6 +103,24 @@ describe('Die Seite Workouts', () => {
     expect(adresseMitSuche()).toBe('/workout/builtin-workout-technik-level-1/run?uebung=12')
   })
 
+  it('zeigt auch beim SFA-Teil alle Uebungen, jede anklickbar ueber ihre Nummer', async () => {
+    // Ohne Stoesse ist nichts spielbar: die Uebungen stehen nur als Text da.
+    const erst = zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+    let sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
+    expect(within(sfa).queryByRole('button', { name: 'Übung 10 · 8-Ball-Situation' })).toBeNull()
+    erst.unmount()
+
+    await db.shots.bulkAdd(seedShots())
+    const { adresseMitSuche } = zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+    sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
+    const zehnte = await within(sfa).findByRole('button', { name: 'Übung 10 · 8-Ball-Situation' })
+    expect(zehnte.closest('ul')?.className).toContain('workout-liste')
+    await userEvent.click(zehnte)
+    expect(adresseMitSuche()).toBe('/workout/builtin-workout-sfa-0/run?uebung=10')
+  })
+
   it('macht eine fehlende Uebung nicht anklickbar', async () => {
     zeige(<WorkoutsPage />, ORT)
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
@@ -147,11 +165,10 @@ describe('Die Seite Workouts', () => {
     ).toBeTruthy()
     expect(within(sfa).getByText('Übung 03 · Winkel-Bälle')).toBeTruthy()
     expect(within(sfa).getByText('Übung 04 · Nachlauf-Wirkung')).toBeTruthy()
-    // Die Liste zeigt hoechstens vier Uebungen, dann drei Punkte.
-    expect(within(sfa).queryByText('Übung 05 · Rücklauf-Wirkung')).toBeNull()
-    expect(within(sfa).queryByText('Übung 06 · Kleiner Positionsbereich')).toBeNull()
-    // Teil 0 hat zehn Uebungen, Teil 1 inzwischen fuenf: beide kuerzen ab.
-    expect(within(sfa).getAllByText('…')).toHaveLength(2)
+    // Die Liste zeigt alle Uebungen (sie rollt), ohne drei Punkte.
+    expect(within(sfa).getAllByText('Übung 05 · Rücklauf-Wirkung').length).toBeGreaterThan(0)
+    expect(within(sfa).getAllByText('Übung 06 · Kleiner Positionsbereich').length).toBeGreaterThan(0)
+    expect(within(sfa).queryByText('…')).toBeNull()
     expect(within(sfa).getByText('10 von 10 Übungen · 41 Durchgänge')).toBeTruthy()
   })
 
