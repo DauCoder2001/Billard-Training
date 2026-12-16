@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.68.0 – 16.12.2026
+
+- Neue Übung „4x4 Kugeln versenken“ als Übung 6.0 von Technik-Level 1, drei Durchgänge. Vier Gruppen zu je vier Kugeln liegen einen Diamanten vor den langen Banden; Kugel 1 geht in die Mitteltasche, die Kugeln 2 bis 4 in die Ecke ihrer Seite. Der Weiße liegt für jeden Stoß auf dem Mittelpunkt des Tisches, höchstens 16 Punkte je Durchgang.
+
 ## 0.67.3 – 16.12.2026
 
 - Der Vermerk „Als Nächstes“ steht auf der SFA-Karte jetzt rechts neben dem Namen statt darüber. So steht „SFA-Teil …“ in einer Flucht mit den Namen der anderen Karten.

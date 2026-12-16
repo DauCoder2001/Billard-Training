@@ -185,8 +185,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    dem Stoppball bilden sie die Familie "Die Vier Amigos".
  * 54: "Standard-Position 1" bis "8" kommen dazu (0.67.0), Uebung 5.0 von
  *    Technik-Level 1: acht Lagen mit je einer Positionszone.
+ * 55: "4x4 Kugeln versenken" kommt dazu (0.68.0), Uebung 6.0 von
+ *    Technik-Level 1: 16 Stoesse vom Mittelpunkt in alle sechs Taschen.
  */
-export const SEED_VERSION = 54
+export const SEED_VERSION = 55
 
 let running: Promise<void> | null = null
 

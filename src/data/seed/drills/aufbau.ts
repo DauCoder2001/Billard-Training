@@ -1255,6 +1255,73 @@ function standardPositionSpec(p: StandardPosition, i: number): LayoutSpec {
   }
 }
 
+// ------------------------------------------------------- 4x4 Baelle senken
+
+/**
+ * Zwei Reihen zu sieben Kugeln, einen Diamanten vor jeder langen Bande, auf
+ * den Diamanten 1 bis 7 (im Buch gemessen: 12,1 Zoll von der Mittellinie,
+ * Diamantabstand auf 0,1 Zoll genau). Die Kugel auf der Mitte ist fuer
+ * beide Haelften Kugel 1 - so werden aus 14 gezeichneten Kugeln vier
+ * Gruppen zu vier, 16 Stoesse. Der Weisse liegt fuer jeden Stoss auf dem
+ * Mittelpunkt.
+ */
+const VIER_REIHEN = [
+  { reihe: 'o', y: TABLE.width - DIA, mitte: 'tm', links: 'tl', rechts: 'tr' },
+  { reihe: 'u', y: DIA, mitte: 'bm', links: 'bl', rechts: 'br' },
+] as const
+
+/** Kugel auf Diamant `k` (1 bis 7): Nummer, Ort und ihre Tasche. */
+const VIER_KUGELN = VIER_REIHEN.flatMap(({ reihe, y, mitte, links, rechts }) =>
+  [1, 2, 3, 4, 5, 6, 7].map((k) => ({
+    ball: { id: `o${reihe}${k}`, kind: 'object' as const, number: Math.abs(k - 4) + 1, x: k * DIA, y },
+    tasche: (k === 4 ? mitte : k < 4 ? links : rechts) as PocketId,
+  })),
+  // Kugel 1 oben zuerst: Auf die erste Objektkugel zeigt die Ziellinie des
+  // Weissen - sonst zeigte sie auf die Kugel ganz links.
+).sort((a, b) => Number(b.ball.id === 'oo4') - Number(a.ball.id === 'oo4'))
+
+const VIER_MAL_VIER: LayoutSpec = {
+  slug: 'vier-mal-vier',
+  level: 'B',
+  since: 55,
+  name: '4x4 Kugeln versenken',
+  description:
+    'Vier Gruppen zu je vier Kugeln, einen Diamanten vor den langen Banden. Kugel 1 liegt auf ' +
+    'der Mitte und geht in die Mitteltasche, die Kugeln 2 bis 4 in die Ecke ihrer Seite. Der ' +
+    'Weiße wird für jeden Stoß auf dem Mittelpunkt des Tisches aufgesetzt.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.length / 2, y: TABLE.width / 2 },
+    ...VIER_KUGELN.map((v) => v.ball),
+  ],
+  // Wie im Buch nur die Wege der Kugeln; 14 Wege des Weissen dazu
+  // machten die Zeichnung unlesbar.
+  paths: VIER_KUGELN.map(({ ball, tasche }) => ({
+    id: `tasche-${ball.id}`,
+    ballId: ball.id,
+    role: 'object' as const,
+    segments: [{ to: grossZiel(tasche) }],
+  })),
+  fields: [],
+  countMax: 16,
+  skills: ['cut'],
+  shotType: 'cut',
+  difficulty: 3,
+  speed: 2,
+  coachNotes:
+    'Zum Üben immer nur eine Gruppe aufbauen: Kugel 1 auf der Mitte, dazu die Kugeln 2 bis 4 ' +
+    'zu einer Seite – oben links, oben rechts, unten links, unten rechts. Kugel 1 geht in die ' +
+    'Mitteltasche, 2 bis 4 in die Ecke ihrer Seite. Der Weiße wird vor jedem Stoß auf dem ' +
+    'Mittelpunkt aufgesetzt. ' +
+    'Ein Punkt für jede versenkte Kugel, höchstens 16 je Durchgang. ' +
+    'Foul ohne Punkt: die Kugel fällt nicht, der Weiße berührt eine unbeteiligte Kugel, oder ' +
+    'der Weiße fällt. Ein Foul kostet nur diesen Stoß. ' +
+    'Die Reihenfolge innerhalb der Gruppe ist frei. Vom Mittelpunkt aus ist Kugel 1 gerade, ' +
+    'Kugel 3 fast gerade (2°), Kugel 2 und 4 sind rund 30° geschnitten – von kurz bis über ' +
+    'drei Diamanten Weg. ' +
+    'Die Übung wirkt leichter, als sie ist. ' +
+    'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2828,6 +2895,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
   ...STANDARD_POSITIONEN.map(standardPositionSpec),
+  VIER_MAL_VIER,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

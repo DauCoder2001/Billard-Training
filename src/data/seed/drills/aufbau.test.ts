@@ -63,6 +63,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-zugball',
       'builtin-nachlaeufer',
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standard-position-${n}`),
+      'builtin-vier-mal-vier',
     ])
   })
 
@@ -1379,5 +1380,58 @@ describe('8-Ball-Situation', () => {
     expect(s.paths).toEqual([])
     expect(s.scoring.countMax).toBe(6)
     expect(feasibilityHints(s)).toEqual([])
+  })
+})
+
+describe('4x4 Kugeln versenken', () => {
+  const s = layouts.find((x) => x.id === 'builtin-vier-mal-vier')!
+  const w = s.balls.find((b) => b.kind === 'cue')!
+  const kugel = (id: string) => s.balls.find((b) => b.id === id)!
+  /** Schnittwinkel in Grad, wenn der Weisse vom Mittelpunkt die Kugel in die Tasche spielt. */
+  const schnitt = (id: string, tasche: 'tm' | 'tr') => {
+    const k = kugel(id)
+    const z = pocketAimPoint(POCKET_BY_ID[tasche])
+    const g = ghostBall(k, z)
+    const a = Math.atan2(g.y - w.y, g.x - w.x) - Math.atan2(z.y - k.y, z.x - k.x)
+    return Math.abs((a * 180) / Math.PI)
+  }
+  /** Abstand der Kugel `id` von der Laufbahn der Kugel `von` in ihre Tasche. */
+  const abstandVonBahn = (von: string, id: string, tasche: 'tr') => {
+    const a = kugel(von)
+    const z = pocketAimPoint(POCKET_BY_ID[tasche])
+    const p = kugel(id)
+    const l = Math.hypot(z.x - a.x, z.y - a.y)
+    return Math.abs((z.x - a.x) * (p.y - a.y) - (z.y - a.y) * (p.x - a.x)) / l
+  }
+
+  it('liegt wie gemessen: Weisser auf dem Mittelpunkt, je sieben Kugeln einen Diamanten vor den langen Banden', () => {
+    expect([w.x, w.y]).toEqual([50, 25])
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln).toHaveLength(14)
+    // Gemessen: Reihen 12,1 Zoll von der Mittellinie, Kugeln auf den Diamanten 1 bis 7.
+    for (const k of kugeln) {
+      expect(Math.abs(Math.abs(k.y - 25) - 12.1), k.id).toBeLessThan(0.5)
+      expect(k.x % 12.5, k.id).toBe(0)
+    }
+    // Kugel 1 oben zuerst: auf sie zeigt die Ziellinie des Weissen.
+    expect(kugeln[0]!.id).toBe('oo4')
+    const oben = kugeln.filter((b) => b.y > 25).sort((a, b) => a.x - b.x)
+    expect(oben.map((b) => b.number)).toEqual([4, 3, 2, 1, 2, 3, 4])
+    expect(s.scoring.countMax).toBe(16)
+    expect(s.paths).toHaveLength(14)
+  })
+
+  it('stimmt mit den Hinweisen: 1 gerade, 3 fast gerade, 2 und 4 rund 30 Grad', () => {
+    expect(schnitt('oo4', 'tm')).toBeLessThan(0.5)
+    expect(Math.abs(schnitt('oo6', 'tr') - 2)).toBeLessThan(0.5)
+    expect(Math.abs(schnitt('oo5', 'tr') - 30)).toBeLessThan(3)
+    expect(Math.abs(schnitt('oo7', 'tr') - 30)).toBeLessThan(3)
+  })
+
+  it('laesst jeder Kugel freie Bahn in die Ecke - die Reihenfolge ist frei', () => {
+    // Beruehrt wuerde erst unter einem Kugeldurchmesser Abstand der Mitten.
+    expect(abstandVonBahn('oo5', 'oo6', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
+    expect(abstandVonBahn('oo6', 'oo7', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
+    expect(abstandVonBahn('oo5', 'oo7', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
   })
 })
