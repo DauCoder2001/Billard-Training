@@ -1384,6 +1384,57 @@ const TREFFSICHERHEIT_2: LayoutSpec = {
     'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
 }
 
+// ------------------------------------------------ 6-Kugeln-Positionsuebung 1
+
+/**
+ * Sechs Kugeln in zwei Reihen einen Diamanten vor den langen Banden, je
+ * einen Diamanten vor den kurzen Banden und auf der Mitte (gemessen 13,1 /
+ * 49,9 bis 50,0 / 87,1 laengs, 12,6 und 36,9 bis 37,3 quer). Die Nummern
+ * dienen nur der Unterscheidung - ohne Nummer zeichnet die App eine
+ * Objektkugel weiss wie den Spielball. Die Reihenfolge ist frei.
+ * Den Weissen zeichnet das Buch bei 84,3 / 29,4 -
+ * ein Beispiel, er startet aus der Hand.
+ */
+const SECHS_KUGELN: LayoutSpec = {
+  slug: 'sechs-kugeln-position-1',
+  level: 'B',
+  since: 57,
+  name: '6-Kugeln-Positionsübung 1',
+  description:
+    'Sechs Kugeln liegen einen Diamanten vor den langen Banden: je eine vor den vier Ecken und ' +
+    'zwei vor den Mitteltaschen. Alle sechs versenken, in beliebiger Reihenfolge und in eine ' +
+    'frei gewählte, angesagte Tasche. Der erste Stoß kommt aus der Hand.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 84.5, y: 29.5 },
+    ...[DIA, TABLE.length / 2, TABLE.length - DIA].flatMap((x, i) => [
+      { id: `o${2 * i + 1}`, kind: 'object' as const, number: 2 * i + 1, x, y: TABLE.width - DIA },
+      { id: `o${2 * i + 2}`, kind: 'object' as const, number: 2 * i + 2, x, y: DIA },
+    ]),
+  ],
+  paths: [],
+  fields: [],
+  countMax: 6,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 4,
+  speed: 2,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch. Danach geht es von dort weiter, wo der Weiße ' +
+    'liegen bleibt. Die Reihenfolge ist frei – die Nummern dienen nur der Unterscheidung –, ' +
+    'die Tasche auch; sie wird aber vor jedem Stoß angesagt. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+    'Foul ohne Punkt: die Kugel fällt nicht in die angesagte Tasche, der Weiße berührt eine ' +
+    'unbeteiligte Kugel oder fällt in eine Tasche. Ein Foul beendet den Durchgang; die Punkte ' +
+    'bis dahin bleiben stehen. ' +
+    'Worum es geht: Vor dem ersten Stoß den ganzen Weg planen – welche Kugel zuerst, und in ' +
+    'welche Tasche, damit der Weiße bequem zur nächsten kommt. Die beiden Kugeln vor den ' +
+    'Mitteltaschen sind die Verbindungsstücke zwischen den Tischhälften. ' +
+    'Für Fortgeschrittene endlos: sind alle sechs gefallen, wieder aufsetzen und vom Weißen aus ' +
+    'weiterspielen, so lange die Serie hält. Dann die Punkte über sechs hinaus im Kopf ' +
+    'behalten – eingetragen werden höchstens sechs je Durchgang. ' +
+    'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2959,6 +3010,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...STANDARD_POSITIONEN.map(standardPositionSpec),
   VIER_MAL_VIER,
   TREFFSICHERHEIT_2,
+  SECHS_KUGELN,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

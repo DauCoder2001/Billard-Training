@@ -189,8 +189,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 1: 16 Stoesse vom Mittelpunkt in alle sechs Taschen.
  * 56: "Treffsicherheit fuer Einsteiger II" kommt dazu (0.69.0), Uebung 8.0 von
  *    Technik-Level 1: eine Kugel von 20 Stellen in dieselbe Ecke.
+ * 57: "6-Kugeln-Positionsuebung 1" kommt dazu (0.70.0), Uebung 9.0 von
+ *    Technik-Level 1: sechs Kugeln, Reihenfolge und Tasche frei.
  */
-export const SEED_VERSION = 56
+export const SEED_VERSION = 57
 
 let running: Promise<void> | null = null
 

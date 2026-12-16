@@ -65,6 +65,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standard-position-${n}`),
       'builtin-vier-mal-vier',
       'builtin-treffsicherheit-2',
+      'builtin-sechs-kugeln-position-1',
     ])
   })
 
@@ -1476,5 +1477,28 @@ describe('Treffsicherheit fuer Einsteiger II', () => {
     expect(Math.round(schnitt(1))).toBe(53)
     expect(Math.round(schnitt(3))).toBe(53)
     for (let nr = 1; nr <= 20; nr++) expect(schnitt(nr), `Punkt ${nr}`).toBeLessThan(54)
+  })
+})
+
+describe('6-Kugeln-Positionsuebung 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-sechs-kugeln-position-1')!
+  const kugeln = s.balls.filter((b) => b.kind === 'object')
+  // Gemessen in der Zeichnung (4,29 px je Zoll laengs, 4,21 quer).
+  const gemessen: [number, number][] = [
+    [13.1, 36.9], [13.1, 12.6], [49.9, 37.0], [50.0, 12.6], [87.1, 37.3], [87.1, 12.6],
+  ]
+
+  it('liegt hoechstens einen Zoll neben der Messung, ohne Wege', () => {
+    expect(kugeln).toHaveLength(6)
+    kugeln.forEach((k, i) => {
+      const [x, y] = gemessen[i]!
+      expect(Math.hypot(k.x - x, k.y - y), k.id).toBeLessThan(1)
+      // Ohne Nummer zeichnete die App die Kugel weiss wie den Spielball.
+      expect(k.number, k.id).toBe(i + 1)
+    })
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect(Math.hypot(w.x - 84.3, w.y - 29.4)).toBeLessThan(1)
+    expect(s.paths).toEqual([])
+    expect(s.scoring.countMax).toBe(6)
   })
 })

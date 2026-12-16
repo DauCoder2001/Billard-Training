@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.70.0 – 16.12.2026
+
+- Neue Übung „6-Kugeln-Positionsübung 1“ als Übung 9.0 von Technik-Level 1, drei Durchgänge. Sechs Kugeln liegen einen Diamanten vor den langen Banden, vor den vier Ecken und vor den Mitteltaschen; alle sechs versenken, Reihenfolge und Tasche frei, mit Ansage. Der erste Stoß kommt aus der Hand, höchstens 6 Punkte je Durchgang. Die Endlos-Variante für Fortgeschrittene steht in den Hinweisen.
+
 ## 0.69.0 – 16.12.2026
 
 - Neue Übung „Treffsicherheit für Einsteiger II“ als Übung 8.0 von Technik-Level 1, ein Durchgang. Eine Kugel liegt einen Diamanten vor Kopf- und langer Bande und geht 20-mal in die Ecke daneben; der Weiße steht dabei nacheinander auf 20 Punkten, von gerade bis gut 50° geschnitten und von kurz bis über den halben Tisch. Höchstens 20 Punkte je Durchgang.
