@@ -21,13 +21,14 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 1 die Vier Amigos als Uebung 1.0 bis 4.0', () => {
+  it('fuehren in Technik-Level 1 die Vier Amigos und die acht Drills der Standard-Position', () => {
     const w = builtinWorkout('builtin-workout-technik-level-1')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-stoppball', 3],
       ['builtin-austauschball', 3],
       ['builtin-zugball', 3],
       ['builtin-nachlaeufer', 3],
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`builtin-standard-position-${n}`, 1]),
     ])
   })
 

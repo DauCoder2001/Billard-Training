@@ -1058,6 +1058,203 @@ const NACHLAEUFER: Ball[] = [
   ...NACHLAUF_KUGELN.map((k, i) => standardKugel(i + 1, k.x, k.y)),
 ]
 
+// ----------------------------------------------------- Standard-Position
+
+/**
+ * Ein Drill der Standard-Position: ein Weisser, eine Kugel, eine Tasche,
+ * meist eine Zone, in die der Weisse nach dem Treffer soll.
+ *
+ * Gemessen in der Zeichnung (acht Tische zu je 283 x 147 Pixeln, 2,83
+ * Pixel je Zoll laengs, 2,94 quer); die Lagen sind auf halbe Zoll gerundet
+ * und liegen hoechstens 0,7 Zoll neben der Messung. Der Stosspunkt steht im
+ * Kugelsymbol links, als Bruchteil des Radius gemessen.
+ */
+interface StandardPosition {
+  weiss: Point
+  kugel: Point
+  tasche: PocketId
+  /** Die Positionszone; Drill 8 hat keine. */
+  zone?: Omit<TargetField, 'id' | 'label'>
+  /** Weg des Weissen ab dem Treffpunkt, ueber Banden in die Zone. */
+  weg?: Point[]
+  description: string
+  stosspunkt: string
+  skills: SkillTag[]
+  difficulty: number
+  speed: number
+}
+
+/** Die Zone in der Tischmitte (Drill 1, 2, 3, 5, 6): gemessen 37,6 bis 61,8 auf 13,4 bis 36,6. */
+const MITTELZONE = { x: 3 * DIA, y: 13, w: 2 * DIA, h: 24 }
+
+const STANDARD_POSITIONEN: StandardPosition[] = [
+  {
+    // Gemessen: Weisser 74,2 / 25,2, Kugel 95,3 / 37,1, Stosspunkt 0,27 rechts.
+    weiss: { x: 6 * DIA, y: 25 },
+    kugel: { x: 95, y: 37 },
+    tasche: 'tr',
+    zone: MITTELZONE,
+    weg: [{ x: 56, y: 28 }],
+    description:
+      'Die Kugel liegt einen Diamanten vor der oberen Bande, dicht vor der kurzen Bande rechts; ' +
+      'der Weiße steht auf der Längsmitte, zwei Diamanten vor der rechten Bande. Schnitt in die ' +
+      'Ecke oben rechts, der Weiße kommt in die Positionszone in der Tischmitte.',
+    stosspunkt: 'etwas rechts der Mitte',
+    skills: ['cut', 'sidespin'],
+    difficulty: 4,
+    speed: 2.5,
+  },
+  {
+    // Gemessen: Weisser 86,6 / 13,8, Kugel 95,4 / 25,5, Stosspunkt mittig.
+    weiss: { x: 86.5, y: 13.5 },
+    kugel: { x: 95, y: 25 },
+    tasche: 'tr',
+    zone: MITTELZONE,
+    weg: [{ x: 56, y: 26 }],
+    description:
+      'Die Kugel liegt auf der Längsmitte dicht vor der kurzen Bande rechts, der Weiße einen ' +
+      'Diamanten vor der unteren Bande. Die Kugel geht an der kurzen Bande entlang in die Ecke ' +
+      'oben rechts, der Weiße in die Positionszone in der Tischmitte.',
+    stosspunkt: 'mittig',
+    skills: ['cut'],
+    difficulty: 4,
+    speed: 2.5,
+  },
+  {
+    // Gemessen: Weisser 86,1 / 13,5, Kugel 94,6 / 36,7, Stosspunkt 0,44 links.
+    weiss: { x: 86, y: 13.5 },
+    kugel: { x: 95, y: 37 },
+    tasche: 'tr',
+    zone: MITTELZONE,
+    weg: [{ x: 72, y: OBEN }, { x: 55, y: 30 }],
+    description:
+      'Die Kugel liegt wie bei Drill 1 einen Diamanten vor der oberen Bande, dicht vor der ' +
+      'kurzen Bande rechts; der Weiße einen Diamanten vor der unteren Bande. Nach dem Schnitt ' +
+      'in die Ecke oben rechts läuft der Weiße über die obere Bande in die Positionszone.',
+    stosspunkt: 'links der Mitte',
+    skills: ['cut', 'sidespin'],
+    difficulty: 5,
+    speed: 3,
+  },
+  {
+    // Gemessen: Weisser 27,7 / 3,0, Kugel 13,5 / 3,1, Stosspunkt 0,5 unten;
+    // Zone 50,5 bis 74,1 auf 2,9 bis 13,1.
+    weiss: { x: 27.5, y: 3 },
+    kugel: { x: 13.5, y: 3 },
+    tasche: 'bl',
+    zone: { x: 4 * DIA, y: 3, w: 2 * DIA, h: 10 },
+    weg: [{ x: 62, y: 8 }],
+    description:
+      'Kugel und Weißer liegen dicht an der unteren Bande, die Kugel gut einen Diamanten vor der ' +
+      'Ecke unten links, der Weiße gut einen weiteren dahinter. Die Kugel geht an der Bande ' +
+      'entlang in die Ecke, der Weiße zurück in die Positionszone hinter der Mitteltasche.',
+    stosspunkt: 'unterhalb der Mitte (Rückläufer)',
+    skills: ['draw'],
+    difficulty: 5,
+    speed: 3,
+  },
+  {
+    // Gemessen: Weisser 80,8 / 13,5, Kugel 86,3 / 25,0, Stosspunkt 0,39 unten, 0,15 rechts.
+    weiss: { x: 81, y: 13.5 },
+    kugel: { x: 86.5, y: 25 },
+    tasche: 'tr',
+    zone: MITTELZONE,
+    weg: [{ x: 70, y: UNTEN }, { x: 55, y: 22 }],
+    description:
+      'Die Kugel liegt auf der Längsmitte, gut einen Diamanten vor der kurzen Bande rechts, der ' +
+      'Weiße schräg darunter. Schnitt in die Ecke oben rechts; der Weiße läuft über die untere ' +
+      'Bande in die Positionszone in der Tischmitte.',
+    stosspunkt: 'unterhalb der Mitte, leicht rechts',
+    skills: ['cut', 'draw'],
+    difficulty: 5,
+    speed: 3,
+  },
+  {
+    // Gemessen: Weisser 63,2 / 36,3, Kugel 74,3 / 46,0, Stosspunkt 0,48 links.
+    weiss: { x: 63, y: 36.5 },
+    kugel: { x: 74.5, y: 46 },
+    tasche: 'tr',
+    zone: MITTELZONE,
+    weg: [{ x: 60, y: UNTEN }, { x: 53, y: 25 }],
+    description:
+      'Die Kugel liegt knapp vor der oberen Bande, zwei Diamanten vor der Ecke oben rechts, der ' +
+      'Weiße tiefer und links davon. Die Kugel geht an der Bande entlang in die Ecke; der Weiße ' +
+      'läuft an die untere Bande und zurück in die Positionszone in der Tischmitte.',
+    stosspunkt: 'links der Mitte',
+    skills: ['cut', 'sidespin'],
+    difficulty: 6,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 25,6 / 4,1, Kugel 37,9 / 4,3, Stosspunkt 0,25 oben;
+    // Zone 86,8 bis 97,4 auf 2,9 bis 24,7.
+    weiss: { x: 25.5, y: 4 },
+    kugel: { x: 38, y: 4 },
+    tasche: 'br',
+    zone: { x: 87, y: 3, w: 10.5, h: 21.5 },
+    weg: [{ x: 92, y: 12 }],
+    description:
+      'Weißer und Kugel liegen dicht an der unteren Bande, gut zwei und drei Diamanten von der ' +
+      'Ecke unten links. Die Kugel geht die ganze Bande entlang in die Ecke unten rechts, der ' +
+      'Weiße läuft ihr in die Positionszone vor dieser Ecke nach.',
+    stosspunkt: 'oberhalb der Mitte (Nachläufer)',
+    skills: ['follow'],
+    difficulty: 6,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 75,7 / 24,1, Kugel 38,2 / 12,9, Stosspunkt 0,41 unten.
+    weiss: { x: 75.5, y: 24 },
+    kugel: { x: 38, y: 13 },
+    tasche: 'bl',
+    description:
+      'Die Kugel liegt drei Diamanten vor der kurzen Bande links und einen vor der unteren, der ' +
+      'Weiße auf der Längsmitte, zwei Diamanten vor der rechten Bande. Ein langer, fast gerader ' +
+      'Ball in die Ecke unten links. Die Zeichnung zeigt keine Positionszone.',
+    stosspunkt: 'unterhalb der Mitte (Rückläufer)',
+    skills: ['draw'],
+    difficulty: 5,
+    speed: 3,
+  },
+]
+
+function standardPositionSpec(p: StandardPosition, i: number): LayoutSpec {
+  const nr = i + 1
+  const balls = [standardWeiss(undefined, p.weiss.x, p.weiss.y), standardKugel(1, p.kugel.x, p.kugel.y)]
+  const wege = standardWege(balls, [{ weiss: 'w', kugel: 'o1', tasche: p.tasche }])
+  const treffpunkt = ghostBall(p.kugel, pocketAimPoint(POCKET_BY_ID[p.tasche]))
+  return {
+    slug: `standard-position-${nr}`,
+    level: 'B',
+    since: 54,
+    name: `Standard-Position ${nr}`,
+    description: p.description,
+    balls,
+    paths: p.weg
+      ? [...wege, { id: 'position', ballId: null, from: treffpunkt, role: 'cue', segments: p.weg.map((to) => ({ to })) }]
+      : wege,
+    // In der schmalen Zone von Drill 7 haette "Positionszone" keinen Platz.
+    fields: p.zone ? [{ id: 'zone', label: p.zone.w < 15 ? 'Zone' : 'Positionszone', ...p.zone }] : [],
+    countMax: 14,
+    skills: p.skills,
+    shotType: 'position',
+    difficulty: p.difficulty,
+    speed: p.speed,
+    coachNotes:
+      `Drill ${nr} von 8. Weißen und Kugel wie gezeichnet aufsetzen, Stoßpunkt laut Zeichnung: ` +
+      `${p.stosspunkt}. Ein Durchgang sind sieben Stöße aus derselben Lage. ` +
+      'Jede versenkte Kugel zählt einen Punkt, jede erreichte Position einen weiteren – aber nur ' +
+      'zusammen mit der versenkten Kugel. Höchstens 14 Punkte je Durchgang. ' +
+      (p.zone
+        ? 'Position heißt: Die Mitte des Weißen liegt in der Positionszone. '
+        : 'Für diesen Drill zeichnet das Buch keine Positionszone; den Positionspunkt nach eigener ' +
+          'Vorgabe vergeben, etwa für einen sauberen Rückläufer. ') +
+      'Auch spiegelbildlich auf der anderen Tischseite üben. ' +
+      'Als langfristige Kontrolle einmal im Monat alle acht Drills spielen; 80 % sind gut 11 von 14. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2630,6 +2827,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Drei Durchgänge á 6 Stöße. ' +
       'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
   },
+  ...STANDARD_POSITIONEN.map(standardPositionSpec),
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

@@ -183,8 +183,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    sechs gerade Stoesse in die linken Ecken, Zusatzpunkt fuer den exakten Stopp.
  * 53: "Austauschball", "Zugball" und "Nachlaeufer" kommen dazu (0.66.0); mit
  *    dem Stoppball bilden sie die Familie "Die Vier Amigos".
+ * 54: "Standard-Position 1" bis "8" kommen dazu (0.67.0), Uebung 5.0 von
+ *    Technik-Level 1: acht Lagen mit je einer Positionszone.
  */
-export const SEED_VERSION = 53
+export const SEED_VERSION = 54
 
 let running: Promise<void> | null = null
 

@@ -6,6 +6,22 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.67.0 – 16.12.2026
+
+- Neue Karte **Standard-Position** in der Liste der Übungen: acht Drills mit
+  typischen Lagen aus dem Spiel, gewählt mit den Knöpfen 1 bis 8. Je Drill
+  liegen ein Weißer und eine Kugel; der Weiße soll nach dem Treffer in eine
+  Positionszone, meist in der Tischmitte. Der Hinweis nennt den Stoßpunkt
+  aus der Zeichnung.
+- Gewertet wird einfacher als mit dem Protokoll des Buches: ein Durchgang
+  sind sieben Stöße, eingetragen wird die Summe aus versenkten Kugeln und
+  erreichten Positionen, höchstens 14 Punkte.
+- **Technik-Level 1** hat die acht Drills als Übung 5.0, je ein Durchgang.
+
+**Innen.** SEED_VERSION 54. Die Lagen sind aus der Zeichnung gemessen und
+liegen höchstens einen Zoll daneben; die acht Drills entstehen aus einer
+Liste in aufbau.ts (`STANDARD_POSITIONEN`).
+
 ## 0.66.0 – 16.12.2026
 
 - Neue Karte **Die Vier Amigos** in der Liste der Übungen: Stoppball,

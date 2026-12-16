@@ -85,6 +85,12 @@ export const DRILL_FAMILIES: readonly DrillFamily[] = [
       { id: 'builtin-nachlaeufer', label: 'Nachläufer' },
     ],
   },
+  {
+    // Die acht Drills der Standard-Position (0.67.0).
+    id: 'standard-position',
+    name: 'Standard-Position',
+    members: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `builtin-standard-position-${n}`, label: `${n}` })),
+  },
 ]
 
 /**

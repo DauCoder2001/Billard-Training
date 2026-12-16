@@ -62,6 +62,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-austauschball',
       'builtin-zugball',
       'builtin-nachlaeufer',
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standard-position-${n}`),
     ])
   })
 
@@ -490,6 +491,49 @@ describe('Die Vier Amigos', () => {
       expect(Math.abs((k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x))).toBeLessThan(1e-9)
     }
     expect(s.fields!.map((f) => f.label)).toEqual(['Positionszone 1', 'Positionszone 2'])
+  })
+})
+
+describe('Standard-Position', () => {
+  const drills = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => layouts.find((x) => x.id === `builtin-standard-position-${n}`)!)
+  // Gemessen in der Zeichnung: Weisser und Kugel je Drill.
+  const gemessen: [number, number, number, number][] = [
+    [74.2, 25.2, 95.3, 37.1],
+    [86.6, 13.8, 95.4, 25.5],
+    [86.1, 13.5, 94.6, 36.7],
+    [27.7, 3.0, 13.5, 3.1],
+    [80.8, 13.5, 86.3, 25.0],
+    [63.2, 36.3, 74.3, 46.0],
+    [25.6, 4.1, 37.9, 4.3],
+    [75.7, 24.1, 38.2, 12.9],
+  ]
+
+  it('liegt hoechstens einen Zoll neben der Messung, mit 14 Punkten je Durchgang', () => {
+    drills.forEach((s, i) => {
+      const [wx, wy, kx, ky] = gemessen[i]!
+      const w = s.balls.find((b) => b.kind === 'cue')!
+      const k = s.balls.find((b) => b.kind === 'object')!
+      expect(Math.hypot(w.x - wx, w.y - wy), `Weisser ${i + 1}`).toBeLessThan(1)
+      expect(Math.hypot(k.x - kx, k.y - ky), `Kugel ${i + 1}`).toBeLessThan(1)
+      expect(s.scoring.countMax).toBe(14)
+    })
+  })
+
+  it('fuehrt den Weissen in seine Zone, nur Drill 8 hat keine', () => {
+    drills.forEach((s, i) => {
+      const zone = s.fields?.[0]
+      const weg = s.paths.find((p) => p.id === 'position')
+      if (i === 7) {
+        expect(zone).toBeUndefined()
+        expect(weg).toBeUndefined()
+        return
+      }
+      const ende = weg!.segments.at(-1)!.to
+      expect(ende.x, `Drill ${i + 1}`).toBeGreaterThan(zone!.x)
+      expect(ende.x).toBeLessThan(zone!.x + zone!.w)
+      expect(ende.y).toBeGreaterThan(zone!.y)
+      expect(ende.y).toBeLessThan(zone!.y + zone!.h)
+    })
   })
 })
 
