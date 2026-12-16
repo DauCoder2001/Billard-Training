@@ -262,8 +262,9 @@ function WorkoutCard({
         </ul>
       )}
       {!leer && !sfa && (
-        <ol className="small muted" style={{ margin: 0, paddingLeft: 18 }}>
-          {workout.entries.slice(0, 4).map((entry, i) => (
+        // Alle Uebungen, jede anklickbar; ab der fuenften rollt die Liste.
+        <ol className="small muted workout-liste">
+          {workout.entries.map((entry, i) => (
             <li key={i}>
               {/* Ein Klick spielt nur diese Uebung; fehlt sie, gibt es nichts zu spielen. */}
               {shots?.some((s) => s.id === entry.shotId) ? (
@@ -280,7 +281,6 @@ function WorkoutCard({
               )}
             </li>
           ))}
-          {workout.entries.length > 4 && <li>…</li>}
         </ol>
       )}
       {leer && (

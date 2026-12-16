@@ -6,6 +6,13 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.67.1 – 16.12.2026
+
+- Die Workout-Karten zeigen jetzt alle Übungen statt nur der ersten vier und
+  „…“. Hat ein Workout mehr als vier, lässt sich die Liste auf der Karte
+  rollen; so ist auch in Technik-Level 1 jeder Drill der Standard-Position
+  einzeln anklickbar.
+
 ## 0.67.0 – 16.12.2026
 
 - Neue Karte **Standard-Position** in der Liste der Übungen: acht Drills mit

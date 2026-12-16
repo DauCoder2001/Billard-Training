@@ -329,6 +329,16 @@ textarea {
 
 /* Eine Uebung auf der Workout-Karte: sieht aus wie Text, startet aber
    nur diese Uebung. Unterstrichen, damit man sieht, dass es geht. */
+/* Hoechstens vier Zeilen und ein Stueck der fuenften: so sieht man, dass
+   die Liste weitergeht. */
+.workout-liste {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 4.6lh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .workout-uebung {
   padding: 0;
   border: 0;

@@ -91,6 +91,18 @@ describe('Die Seite Workouts', () => {
     expect(adresseMitSuche()).toBe('/workout/builtin-workout-technik-level-0/run?uebung=2')
   })
 
+  it('zeigt alle Uebungen eines langen Workouts, auch die fuenfte und folgende', async () => {
+    await db.shots.bulkAdd(seedShots().filter((s) => s.id.startsWith('builtin-standard-position-')))
+    const { adresseMitSuche } = zeige(<WorkoutsPage />, ORT)
+    await screen.findByText('Aufwärmen')
+
+    const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
+    const achte = await within(weitere).findByRole('button', { name: 'Standard-Position 8' })
+    expect(within(weitere).queryByText('…')).toBeNull()
+    await userEvent.click(achte)
+    expect(adresseMitSuche()).toBe('/workout/builtin-workout-technik-level-1/run?uebung=12')
+  })
+
   it('macht eine fehlende Uebung nicht anklickbar', async () => {
     zeige(<WorkoutsPage />, ORT)
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
