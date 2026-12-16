@@ -1435,6 +1435,64 @@ const SECHS_KUGELN: LayoutSpec = {
     'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
 }
 
+// ----------------------------------------- Endlos-Position im kleinen Bereich
+
+/**
+ * Drei Kugeln vor der Ecke unten rechts (gemessen 4,30 px je Zoll laengs,
+ * 4,21 quer): 8 bei 86,9 / 13,2, 7 auf derselben Hoehe 2,7 Zoll vor der
+ * Fussbande, 9 unter der 8, 2,8 Zoll vor der langen Bande. Alle drei gehen
+ * in diese Ecke, der Reihe nach 7, 8, 9.
+ */
+const KLEIN_ENDLOS_VOR_BANDE = 2.75
+const KLEIN_ENDLOS: Ball[] = [
+  { id: 'w', kind: 'cue', x: 91.5, y: 23 },
+  { id: 'o7', kind: 'object', number: 7, x: TABLE.length - KLEIN_ENDLOS_VOR_BANDE, y: DIA },
+  { id: 'o8', kind: 'object', number: 8, x: 7 * DIA, y: DIA },
+  { id: 'o9', kind: 'object', number: 9, x: 7 * DIA, y: KLEIN_ENDLOS_VOR_BANDE },
+]
+
+const ENDLOS_KLEINER_BEREICH: LayoutSpec = {
+  slug: 'endlos-kleiner-bereich',
+  level: 'B',
+  since: 58,
+  name: 'Endlos-Position im kleinen Bereich',
+  description:
+    'Drei Kugeln liegen dicht vor einer Ecktasche: 7 vor der kurzen Bande, 8 einen Diamanten ' +
+    'von beiden Banden, 9 vor der langen Bande. Der Reihe nach – 7, 8, 9 – alle in diese Ecke. ' +
+    'Sind alle drei gefallen, werden sie wieder aufgesetzt, und es geht von dort weiter, wo der ' +
+    'Weiße liegen blieb. Bis zu dreimal abräumen je Durchgang.',
+  balls: KLEIN_ENDLOS,
+  paths: [7, 8, 9].map((nr) => ({
+    id: `tasche${nr}`,
+    ballId: `o${nr}`,
+    role: 'object' as const,
+    segments: [{ to: grossZiel('br') }],
+  })),
+  fields: [],
+  // Dreimal abraeumen zu je drei Kugeln - so rechnet auch das Buch.
+  countMax: 9,
+  skills: ['position', 'stun', 'draw'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 1,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 7. Danach geht es von dort weiter, ' +
+    'wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 7, 8, 9, alle in dieselbe ' +
+    'Ecktasche. ' +
+    'Sind alle drei weg, werden sie wieder aufgesetzt, und die Aufnahme läuft weiter: Kugel 9 ' +
+    'muss dafür die Stellung auf die neue Kugel 7 liefern. Der Durchgang endet nach dem dritten ' +
+    'vollständigen Abräumen. Liegt der Weiße so, dass eine Kugel nicht wieder aufgesetzt werden ' +
+    'kann, ist der Durchgang zu Ende. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens neun je Durchgang. ' +
+    'Foul ohne Punkt: die Kugel fällt nicht in die Ecke, der Weiße berührt eine unbeteiligte ' +
+    'Kugel oder fällt in eine Tasche. Ein Foul beendet den Durchgang; die Punkte bis dahin ' +
+    'bleiben stehen. ' +
+    'Worum es geht: den kleinstmöglichen Bereich. Der Weiße darf das Feld vor der Ecke kaum ' +
+    'verlassen – kurze Stopp-, Zieh- und Nachlaufstöße mit genauer Dosierung. ' +
+    'Auch spiegelbildlich an den anderen Ecken üben. ' +
+    'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3011,6 +3069,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   VIER_MAL_VIER,
   TREFFSICHERHEIT_2,
   SECHS_KUGELN,
+  ENDLOS_KLEINER_BEREICH,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

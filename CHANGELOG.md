@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.71.0 – 16.12.2026
+
+- Neue Übung „Endlos-Position im kleinen Bereich“ als Übung 7.0 von Technik-Level 1, drei Durchgänge. Die Kugeln 7, 8 und 9 liegen dicht vor einer Ecktasche und fallen der Reihe nach alle in diese Ecke; danach wieder aufsetzen und vom Weißen aus weiterspielen, höchstens dreimal – also bis zu 9 Punkte je Durchgang.
+
 ## 0.70.0 – 16.12.2026
 
 - Neue Übung „6-Kugeln-Positionsübung 1“ als Übung 9.0 von Technik-Level 1, drei Durchgänge. Sechs Kugeln liegen einen Diamanten vor den langen Banden, vor den vier Ecken und vor den Mitteltaschen; alle sechs versenken, Reihenfolge und Tasche frei, mit Ansage. Der erste Stoß kommt aus der Hand, höchstens 6 Punkte je Durchgang. Die Endlos-Variante für Fortgeschrittene steht in den Hinweisen.

@@ -66,6 +66,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-vier-mal-vier',
       'builtin-treffsicherheit-2',
       'builtin-sechs-kugeln-position-1',
+      'builtin-endlos-kleiner-bereich',
     ])
   })
 
@@ -1500,5 +1501,36 @@ describe('6-Kugeln-Positionsuebung 1', () => {
     expect(Math.hypot(w.x - 84.3, w.y - 29.4)).toBeLessThan(1)
     expect(s.paths).toEqual([])
     expect(s.scoring.countMax).toBe(6)
+  })
+})
+
+describe('Endlos-Position im kleinen Bereich', () => {
+  const s = layouts.find((x) => x.id === 'builtin-endlos-kleiner-bereich')!
+  const kugel = (nr: number) => s.balls.find((b) => b.number === nr)!
+  // Gemessen in der Zeichnung (4,30 px je Zoll laengs, 4,21 quer).
+  const gemessen: [number, number, number][] = [
+    [7, 97.3, 13.2],
+    [8, 86.9, 13.2],
+    [9, 86.9, 2.8],
+  ]
+
+  it('liegt hoechstens einen Zoll neben der Messung, alle drei mit Weg in die Ecke unten rechts', () => {
+    for (const [nr, x, y] of gemessen) {
+      expect(Math.hypot(kugel(nr).x - x, kugel(nr).y - y), `Kugel ${nr}`).toBeLessThan(1)
+    }
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect(Math.hypot(w.x - 91.5, w.y - 22.9)).toBeLessThan(1)
+    const ecke = pocketAimPoint(POCKET_BY_ID.br)
+    expect(s.paths.map((p) => p.ballId)).toEqual(['o7', 'o8', 'o9'])
+    for (const p of s.paths) {
+      const ziel = p.segments.at(-1)!.to
+      expect(Math.hypot(ziel.x - ecke.x, ziel.y - ecke.y), p.id).toBeLessThan(0.01)
+    }
+    expect(s.scoring.countMax).toBe(9)
+  })
+
+  it('bleibt im kleinen Bereich: alle Kugeln weniger als 14 Zoll voneinander', () => {
+    const k = [7, 8, 9].map(kugel)
+    for (const a of k) for (const b of k) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThan(14)
   })
 })

@@ -191,8 +191,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 1: eine Kugel von 20 Stellen in dieselbe Ecke.
  * 57: "6-Kugeln-Positionsuebung 1" kommt dazu (0.70.0), Uebung 9.0 von
  *    Technik-Level 1: sechs Kugeln, Reihenfolge und Tasche frei.
+ * 58: "Endlos-Position im kleinen Bereich" kommt dazu (0.71.0), Uebung 7.0
+ *    von Technik-Level 1: 7, 8, 9 vor einer Ecke, endlos, hoechstens dreimal.
  */
-export const SEED_VERSION = 57
+export const SEED_VERSION = 58
 
 let running: Promise<void> | null = null
 
