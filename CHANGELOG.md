@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.69.0 – 16.12.2026
+
+- Neue Übung „Treffsicherheit für Einsteiger II“ als Übung 8.0 von Technik-Level 1, ein Durchgang. Eine Kugel liegt einen Diamanten vor Kopf- und langer Bande und geht 20-mal in die Ecke daneben; der Weiße steht dabei nacheinander auf 20 Punkten, von gerade bis gut 50° geschnitten und von kurz bis über den halben Tisch. Höchstens 20 Punkte je Durchgang.
+
 ## 0.68.0 – 16.12.2026
 
 - Neue Übung „4x4 Kugeln versenken“ als Übung 6.0 von Technik-Level 1, drei Durchgänge. Vier Gruppen zu je vier Kugeln liegen einen Diamanten vor den langen Banden; Kugel 1 geht in die Mitteltasche, die Kugeln 2 bis 4 in die Ecke ihrer Seite. Der Weiße liegt für jeden Stoß auf dem Mittelpunkt des Tisches, höchstens 16 Punkte je Durchgang.

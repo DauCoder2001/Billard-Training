@@ -187,8 +187,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 1: acht Lagen mit je einer Positionszone.
  * 55: "4x4 Kugeln versenken" kommt dazu (0.68.0), Uebung 6.0 von
  *    Technik-Level 1: 16 Stoesse vom Mittelpunkt in alle sechs Taschen.
+ * 56: "Treffsicherheit fuer Einsteiger II" kommt dazu (0.69.0), Uebung 8.0 von
+ *    Technik-Level 1: eine Kugel von 20 Stellen in dieselbe Ecke.
  */
-export const SEED_VERSION = 55
+export const SEED_VERSION = 56
 
 let running: Promise<void> | null = null
 

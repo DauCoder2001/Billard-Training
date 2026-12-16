@@ -64,6 +64,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-nachlaeufer',
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standard-position-${n}`),
       'builtin-vier-mal-vier',
+      'builtin-treffsicherheit-2',
     ])
   })
 
@@ -1433,5 +1434,47 @@ describe('4x4 Kugeln versenken', () => {
     expect(abstandVonBahn('oo5', 'oo6', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
     expect(abstandVonBahn('oo6', 'oo7', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
     expect(abstandVonBahn('oo5', 'oo7', 'tr')).toBeGreaterThan(2 * TABLE.ballRadius)
+  })
+})
+
+describe('Treffsicherheit fuer Einsteiger II', () => {
+  const s = layouts.find((x) => x.id === 'builtin-treffsicherheit-2')!
+  const weisse = s.balls.filter((b) => b.kind === 'cue')
+  const kugel = s.balls.find((b) => b.kind === 'object')!
+  const z = pocketAimPoint(POCKET_BY_ID.bl)
+  /** Schnittwinkel in Grad vom Weissen `nr` aus. */
+  const schnitt = (nr: number) => {
+    const w = weisse[nr - 1]!
+    const g = ghostBall(kugel, z)
+    const a = Math.atan2(g.y - w.y, g.x - w.x) - Math.atan2(z.y - kugel.y, z.x - kugel.x)
+    let grad = Math.abs((a * 180) / Math.PI)
+    if (grad > 180) grad = 360 - grad
+    return grad
+  }
+
+  it('liegt wie gemessen: Kugel und 20 Weisse auf den Diamantkreuzungen, in Buchreihenfolge', () => {
+    // Gemessen: Kugel 13,0 / 13,1 Zoll von Kopf- und langer Bande.
+    expect(Math.hypot(kugel.x - 13.0, kugel.y - 13.1)).toBeLessThan(1)
+    expect(weisse).toHaveLength(20)
+    expect(weisse.map((w) => w.mark)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1))
+    // Punkt 2 oben in Spalte 1, Punkt 3 unten in Spalte 2, Punkt 20 oben in Spalte 7.
+    expect([weisse[1]!.x, weisse[1]!.y]).toEqual([12.5, 37.5])
+    expect([weisse[2]!.x, weisse[2]!.y]).toEqual([25, 12.5])
+    expect([weisse[19]!.x, weisse[19]!.y]).toEqual([87.5, 37.5])
+    expect(new Set(s.balls.map((b) => `${b.x},${b.y}`)).size).toBe(21)
+    expect(s.scoring.countMax).toBe(20)
+  })
+
+  it('stimmt mit den Hinweisen: 4 und 8 gerade, untere Reihe und erste Spalte 45 bis 53 Grad', () => {
+    expect(schnitt(4)).toBeLessThan(1)
+    expect(schnitt(8)).toBeLessThan(1)
+    for (const nr of [1, 2, 3, 6, 9, 12, 15, 18]) {
+      expect(schnitt(nr), `Punkt ${nr}`).toBeGreaterThan(45)
+      expect(schnitt(nr), `Punkt ${nr}`).toBeLessThan(54)
+    }
+    // Am duennsten die nahen Punkte 1 und 3; sonst ist nichts so stark geschnitten.
+    expect(Math.round(schnitt(1))).toBe(53)
+    expect(Math.round(schnitt(3))).toBe(53)
+    for (let nr = 1; nr <= 20; nr++) expect(schnitt(nr), `Punkt ${nr}`).toBeLessThan(54)
   })
 })

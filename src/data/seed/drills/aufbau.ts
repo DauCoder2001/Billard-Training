@@ -1322,6 +1322,68 @@ const VIER_MAL_VIER: LayoutSpec = {
     'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
 }
 
+// ------------------------------------------- Treffsicherheit fuer Einsteiger II
+
+/**
+ * Eine Kugel, einen Diamanten vor Kopf- und unterer langer Bande (gemessen
+ * 13,0 / 13,1 Zoll), geht 20-mal in die Ecke unten links. Der Weisse steht
+ * nacheinander auf den 20 uebrigen Kreuzungen der Diamanten 1 bis 7 laengs
+ * und 1 bis 3 quer, spaltenweise nummeriert wie im Buch: in der ersten
+ * Spalte nur 1 und 2 (unten liegt die Kugel), dann je drei von unten nach oben.
+ */
+const TREFF_KUGEL: Point = { x: DIA, y: DIA }
+const TREFF_WEISSE: Point[] = [
+  { x: DIA, y: 2 * DIA },
+  { x: DIA, y: 3 * DIA },
+  ...[2, 3, 4, 5, 6, 7].flatMap((k) => [1, 2, 3].map((r) => ({ x: k * DIA, y: r * DIA }))),
+]
+
+/** Die drei Anlaeufe, die das Buch beispielhaft zeichnet: von 1, 3 und 4. */
+const TREFF_BEISPIELE = [1, 3, 4]
+
+const TREFFSICHERHEIT_2: LayoutSpec = {
+  slug: 'treffsicherheit-2',
+  level: 'B',
+  since: 56,
+  name: 'Treffsicherheit für Einsteiger II',
+  description:
+    'Eine Kugel liegt einen Diamanten vor Kopf- und langer Bande und geht in die Ecke daneben – ' +
+    '20-mal, jedes Mal von einer anderen Stelle. Der Weiße steht nacheinander auf den ' +
+    'Punkten 1 bis 20, von gerade bis gut 50° geschnitten und von kurz bis über den halben Tisch.',
+  balls: [
+    ...TREFF_WEISSE.map((w, i) => standardWeiss(i + 1, w.x, w.y)),
+    standardKugel(1, TREFF_KUGEL.x, TREFF_KUGEL.y),
+  ],
+  paths: [
+    { id: 'tasche', ballId: 'o1', role: 'object', segments: [{ to: grossZiel('bl') }] },
+    ...TREFF_BEISPIELE.map((nr) => ({
+      id: `weg${nr}`,
+      ballId: `w${nr}`,
+      role: 'cue' as const,
+      segments: [{ to: ghostBall(TREFF_KUGEL, pocketAimPoint(POCKET_BY_ID.bl)) }],
+    })),
+  ],
+  fields: [],
+  countMax: 20,
+  skills: ['cut'],
+  shotType: 'cut',
+  difficulty: 2,
+  speed: 2,
+  coachNotes:
+    'Die Kugel liegt immer an derselben Stelle; nach jedem Stoß wieder aufsetzen. Den Weißen ' +
+    'der Reihe nach auf die Punkte 1 bis 20 legen, ein Stoß je Punkt. ' +
+    'Ein Punkt für jede Kugel, die in der Ecke landet, höchstens 20 je Durchgang. Fällt der ' +
+    'Weiße, zählt der Stoß nicht. ' +
+    'Die Übung zeigt schnell, bei welchen Winkeln oder Entfernungen es hakt: Die Punkte 4 und 8 ' +
+    'liegen gerade, die untere Reihe und die erste Spalte am stärksten geschnitten (45° bis ' +
+    '53°, am dünnsten die nahen Punkte 1 und 3), Punkt 20 gut sechs Diamanten weit weg. ' +
+    'Wer den Verdacht auf einen Problem-Winkel hat, notiert ' +
+    'sich nebenbei, welche Punkte nicht gefallen sind. Bleibt ein Winkel hartnäckig schwierig, ' +
+    'lohnt ein Blick mit dem Trainer – oft steckt das dominante Auge dahinter. ' +
+    'Auch spiegelbildlich in den anderen Ecken üben. ' +
+    'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -2896,6 +2958,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   },
   ...STANDARD_POSITIONEN.map(standardPositionSpec),
   VIER_MAL_VIER,
+  TREFFSICHERHEIT_2,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
