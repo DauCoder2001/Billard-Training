@@ -307,10 +307,10 @@ const SPECS: WorkoutSpec[] = [
     // Uebung 1.0 bis 4.0: die Vier Amigos, je drei Durchgaenge. Uebung 5.0:
     // die Standard-Position, acht Drills mit je einem Durchgang zu 7 Stoessen.
     // Uebung 6.0: 4x4 Kugeln versenken, drei Durchgaenge zu 16 Stoessen.
-    // Uebung 7.0: Endlos-Position im kleinen Bereich, drei Durchgaenge zu
-    // hoechstens 9 Kugeln. Uebung 8.0: Treffsicherheit fuer Einsteiger II,
-    // ein Durchgang zu 20 Stoessen. Uebung 9.0: 6-Kugeln-Positionsuebung 1,
-    // drei Durchgaenge zu hoechstens 6 Kugeln.
+    // Uebung 7.0: 6-Kugeln-Positionsuebung 1, drei Durchgaenge zu hoechstens
+    // 6 Kugeln. Uebung 8.0: Treffsicherheit fuer Einsteiger II, ein Durchgang
+    // zu 20 Stoessen. Uebung 9.0: Endlos-Position im kleinen Bereich, drei
+    // Durchgaenge zu hoechstens 9 Kugeln.
     drills: [
       { drill: 'stoppball', attempts: 3 },
       { drill: 'austauschball', attempts: 3 },
@@ -318,9 +318,9 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'nachlaeufer', attempts: 3 },
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ drill: `standard-position-${n}`, attempts: 1 })),
       { drill: 'vier-mal-vier', attempts: 3 },
-      { drill: 'endlos-kleiner-bereich', attempts: 3 },
-      { drill: 'treffsicherheit-2', attempts: 1 },
       { drill: 'sechs-kugeln-position-1', attempts: 3 },
+      { drill: 'treffsicherheit-2', attempts: 1 },
+      { drill: 'endlos-kleiner-bereich', attempts: 3 },
     ],
   },
   ...([2, 3] as const).map((n) => ({

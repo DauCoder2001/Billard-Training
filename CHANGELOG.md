@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.71.1 – 16.12.2026
+
+- Technik-Level 1: Übung 7.0 und 9.0 getauscht, wie im Buch. Übung 7.0 ist jetzt die „6-Kugeln-Positionsübung 1“, Übung 9.0 die „Endlos-Position im kleinen Bereich“.
+
 ## 0.71.0 – 16.12.2026
 
 - Neue Übung „Endlos-Position im kleinen Bereich“ als Übung 7.0 von Technik-Level 1, drei Durchgänge. Die Kugeln 7, 8 und 9 liegen dicht vor einer Ecktasche und fallen der Reihe nach alle in diese Ecke; danach wieder aufsetzen und vom Weißen aus weiterspielen, höchstens dreimal – also bis zu 9 Punkte je Durchgang.

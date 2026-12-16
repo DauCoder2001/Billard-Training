@@ -30,9 +30,9 @@ describe('Die mitgelieferten Workouts', () => {
       ['builtin-nachlaeufer', 3],
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`builtin-standard-position-${n}`, 1]),
       ['builtin-vier-mal-vier', 3],
-      ['builtin-endlos-kleiner-bereich', 3],
-      ['builtin-treffsicherheit-2', 1],
       ['builtin-sechs-kugeln-position-1', 3],
+      ['builtin-treffsicherheit-2', 1],
+      ['builtin-endlos-kleiner-bereich', 3],
     ])
   })
 
