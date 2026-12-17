@@ -201,8 +201,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    drei Diamanten Anlauf, Position zaehlt nur in der Tasche.
  * 62: "Ruecklauf in die Zone" kommt dazu (0.75.0), Uebung 04 von SFA-Teil 2:
  *    Kugeln dicht an der Bande, langer Zugball, Fussbande erlaubt.
+ * 63: "Kleiner Positionsbereich 3" kommt dazu (0.76.0), Uebung 05 von
+ *    SFA-Teil 2: zehn Kugeln der Reihe nach in eine Ecke.
  */
-export const SEED_VERSION = 62
+export const SEED_VERSION = 63
 
 let running: Promise<void> | null = null
 

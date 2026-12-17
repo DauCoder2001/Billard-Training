@@ -133,6 +133,12 @@ describe('Die SFA-Teile', () => {
     expect(e.parts).toEqual([{ shotId: 'builtin-ruecklauf-zone', attempts: 3 }])
   })
 
+  it('fuehren in Teil 2 als Uebung 05 den Kleinen Positionsbereich 3, Zielwert 6', () => {
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[4]
+    expect(e).toMatchObject({ nr: 5, name: 'Kleiner Positionsbereich', target: 6 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-kleiner-positionsbereich-3', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

@@ -907,7 +907,7 @@ describe('mitgelieferte Uebungen', () => {
     // Stoppball (52), den drei anderen der Vier Amigos (53) und den acht
     // Drills der Standard-Position (54).
     const neuMitDrei = seedIdsSince(2)
-    expect(neuMitDrei.size).toBe(71)
+    expect(neuMitDrei.size).toBe(72)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

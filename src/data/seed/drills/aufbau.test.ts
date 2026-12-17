@@ -70,6 +70,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-stoss-geradlinigkeit-speed-3',
       'builtin-nachlauf-tasche',
       'builtin-ruecklauf-zone',
+      'builtin-kleiner-positionsbereich-3',
     ])
   })
 
@@ -1088,6 +1089,53 @@ describe('Rücklauf in die Zone', () => {
       expect(ende.y).toBeLessThan(TABLE.width - TABLE.ballRadius)
     }
     expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Kleiner Positionsbereich 3', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-3')!
+
+  it('legt zehn Kugeln wie im Buchbild, jede weniger als einen Zoll daneben', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    // Gemessen: 6 bis 10 bei 24,75 auf 28,7 / 33,1 / 37,5 / 42,4 / 46,8.
+    // Kugel 1 bis 5 liegen im Bild auf einer Linie und verschmelzen mit ihr;
+    // messbar waren nur die Mitten von 1 bis 3 (7,0) und von 4 und 5 (18,0).
+    // Die Werte hier sind die gleichmaessige Reihe dazu.
+    const gemessen = [
+      [2.6, 25],
+      [7.2, 25],
+      [11.8, 25],
+      [16.4, 25],
+      [21.0, 25],
+      [24.75, 28.7],
+      [24.75, 33.1],
+      [24.75, 37.5],
+      [24.75, 42.4],
+      [24.75, 46.8],
+    ]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    kugeln.forEach((b, i) => {
+      expect(Math.hypot(b.x - gemessen[i]![0]!, b.y - gemessen[i]![1]!), b.id).toBeLessThan(1)
+    })
+    // Zwischen den Kugeln bleibt Platz: keine beruehrt eine andere.
+    for (const a of kugeln) {
+      for (const b of kugeln) {
+        if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(TABLE.ballDiameter)
+      }
+    }
+  })
+
+  it('trifft die gemessenen Mitten der Reihe 1 bis 5', () => {
+    const x = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!.x
+    expect(Math.abs((x(1) + x(2) + x(3)) / 3 - 7.0)).toBeLessThan(0.5)
+    expect(Math.abs((x(4) + x(5)) / 2 - 18.0)).toBeLessThan(0.5)
+  })
+
+  it('schickt die Kugeln in die Ecke oben links und beginnt mit Ball in Hand', () => {
+    const ziel = pocketAimPoint(POCKET_BY_ID.tl)
+    for (const p of s.paths.filter((x) => x.role === 'object')) expect(p.segments.map((g) => g.to)).toEqual([ziel])
+    expect(s.scoring.countMax).toBe(10)
+    expect(s.coachNotes).toContain('Ball in Hand')
   })
 })
 
