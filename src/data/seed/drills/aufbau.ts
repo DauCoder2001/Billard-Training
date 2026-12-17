@@ -1618,6 +1618,113 @@ const NACHLAUF_TASCHE: LayoutSpec = {
     'Drei Durchgänge á 6 Kugeln; 10 von 12 Punkten je Durchgang sind 100 %.',
 }
 
+/**
+ * Ruecklauf in die Zone (SFA-Teil 2). Gemessen am Bild der Uebung (3,49
+ * Pixel je Zoll laengs, 3,34 quer): die Kugeln oben bei 24,7 auf 48,4 / 44,8 /
+ * 41,3 - Diamant 2 -, unten bei 12,3 auf 1,4 / 4,2 / 7,1 - Diamant 1. Die
+ * erste liegt hier 1,75 von der Bande (so noch innerhalb der Geraden zum
+ * Taschen-Zielpunkt), die naechsten wie gemessen oben je 3,5, unten je 2,75
+ * weiter. Bei gleichen Abstaenden stuenden die Weissen 3 und 6 ineinander.
+ * Alle sechs Weissen stehen bei 62,3, Diamant 5, hier auf der Geraden aus
+ * Tasche und Kugel. Die Positionszone ist der weisse Bereich ab 81,7 bis an
+ * die Fussbande, ueber die ganze Breite; hier ab Diamant 6 1/2.
+ */
+const RUECKLAUF_ZONE_X = 6.5 * DIA
+const RUECKLAUF_ZONE_ENDE = 86
+
+function ruecklaufZoneKugel(nr: number): Ball {
+  const k = ((nr - 1) % 3) + 1
+  const abstand = 1.75 + (nr <= 3 ? 3.5 : 2.75) * (k - 1)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: (nr <= 3 ? 2 : 1) * DIA,
+    y: nr <= 3 ? TABLE.width - abstand : abstand,
+  }
+}
+
+/** Ein Punkt auf der Geraden aus Taschen-Zielpunkt und Kugel `nr`, bei `x`. */
+function ruecklaufZoneGerade(nr: number, x: number): { x: number; y: number } {
+  const k = ruecklaufZoneKugel(nr)
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  const t = (x - ziel.x) / (k.x - ziel.x)
+  return { x, y: ziel.y + (k.y - ziel.y) * t }
+}
+
+function ruecklaufZoneWeisser(nr: number): Ball {
+  return { id: `w${nr}`, kind: 'cue', mark: nr, ...ruecklaufZoneGerade(nr, 5 * DIA) }
+}
+
+/**
+ * Der Rueckweg des Weissen `nr` vom Kontaktpunkt gerade zurueck in die Zone.
+ * Das Buch zeichnet ihn an die Fussbande und zurueck; die Gerade von Kugel 6
+ * traefe aber die lange Bande vor der Fussbande, und die Bande ist hier
+ * erlaubt, keine Pflicht.
+ */
+function ruecklaufZoneWeg(nr: number): BallPath {
+  const k = ruecklaufZoneKugel(nr)
+  return {
+    id: `ruecklauf${nr}`,
+    ballId: null,
+    from: ghostBall(k, pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])),
+    role: 'cue',
+    segments: [{ to: ruecklaufZoneGerade(nr, RUECKLAUF_ZONE_ENDE) }],
+  }
+}
+
+function ruecklaufZoneTasche(nr: number): BallPath {
+  return {
+    id: `tasche${nr}`,
+    ballId: `o${nr}`,
+    role: 'object',
+    segments: [{ to: pocketAimPoint(POCKET_BY_ID[eckTasche(nr)]) }],
+  }
+}
+
+const RUECKLAUF_ZONE: LayoutSpec = {
+  slug: 'ruecklauf-zone',
+  level: 'B',
+  since: 62,
+  name: 'Rücklauf in die Zone',
+  description:
+    'Sechs Kugeln liegen dicht an der langen Bande vor den beiden Ecktaschen an der ' +
+    'Kopfbande: oben auf Diamant 2, unten auf Diamant 1. Der Weiße steht auf Diamant 5 gerade ' +
+    'dahinter. Mit Zugball fällt die Kugel, und der Weiße läuft weit zurück in die ' +
+    'Positionszone vor der Fußbande.',
+  balls: [...[1, 2, 3, 4, 5, 6].map(ruecklaufZoneWeisser), ...[1, 2, 3, 4, 5, 6].map(ruecklaufZoneKugel)],
+  paths: [...[1, 2, 3, 4, 5, 6].map(ruecklaufZoneWeg), ...[1, 2, 3, 4, 5, 6].map(ruecklaufZoneTasche)],
+  fields: [
+    {
+      id: 'zone',
+      x: RUECKLAUF_ZONE_X,
+      y: 0,
+      w: TABLE.length - RUECKLAUF_ZONE_X,
+      h: TABLE.width,
+      label: 'Positionszone',
+      labels: [{ text: 'Positionszone', at: { x: 7.25 * DIA, y: 1.5 * DIA } }],
+    },
+  ],
+  countMax: 12,
+  skills: ['draw'],
+  shotType: 'position',
+  difficulty: 5,
+  // Der Weisse laeuft nach dem Treffer 60 bis 75 Zoll zurueck.
+  speed: 3,
+  coachNotes:
+    'Ein Durchgang sind die sechs Kugeln, jede mit Zugball in ihre Ecktasche. Der Weiße ' +
+    'darf vor jedem Stoß auf der Linie von Diamant 5 verlegt werden. ' +
+    'Je Kugel gibt es bis zu zwei Punkte: einen für den Treffer, wenn die Kugel fällt, und ' +
+    'einen für die Position, wenn die Mitte des Weißen danach in der Positionszone liegt. ' +
+    'Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
+    'Die Fußbande darf der Weiße auf dem Weg in die Zone berühren, er muss aber nicht. Eine ' +
+    'lange Bande darf er nur bei den beiden äußeren Kugeln, 1 und 4, berühren – sonst gibt es ' +
+    'keinen Positionspunkt. ' +
+    'Unten ist der Weg zurück fast sechs Diamanten lang: kräftig und deutlich unterhalb der ' +
+    'Mitte treffen, ohne Effet zur Seite. ' +
+    'Drei Durchgänge á 6 Kugeln; 10 von 12 Punkten je Durchgang sind 100 %.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3198,6 +3305,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ENDLOS_KLEINER_BEREICH,
   GERADLINIGKEIT_SPEED_3,
   NACHLAUF_TASCHE,
+  RUECKLAUF_ZONE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

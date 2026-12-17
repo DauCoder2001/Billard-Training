@@ -199,8 +199,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 2: dreimal durch die Gasse, Zone am Kopfende.
  * 61: "Nachlauf in die Tasche" kommt dazu (0.74.0), Uebung 03 von SFA-Teil 2:
  *    drei Diamanten Anlauf, Position zaehlt nur in der Tasche.
+ * 62: "Ruecklauf in die Zone" kommt dazu (0.75.0), Uebung 04 von SFA-Teil 2:
+ *    Kugeln dicht an der Bande, langer Zugball, Fussbande erlaubt.
  */
-export const SEED_VERSION = 61
+export const SEED_VERSION = 62
 
 let running: Promise<void> | null = null
 

@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.75.0 – 17.12.2026
+
+- Neue Übung „Rücklauf in die Zone“ als Übung 04 von SFA-Teil 2 („Rücklauf-Wirkung“), drei Durchgänge á 6 Kugeln. Sechs Kugeln dicht an der langen Bande vor den beiden Ecken an der Kopfbande, oben auf Diamant 2, unten auf Diamant 1; der Weiße steht auf Diamant 5 und läuft mit Zugball weit zurück in die Positionszone ab Diamant 6½. Die Fußbande darf er berühren, muss aber nicht. Zielwert 10 von 12 Punkten je Durchgang, höchstens 120 %.
+
 ## 0.74.0 – 17.12.2026
 
 - Neue Übung „Nachlauf in die Tasche“ als Übung 03 von SFA-Teil 2 („Nachlauf-Wirkung“), drei Durchgänge á 6 Kugeln. Sechs Kugeln vor den beiden Ecken an der Kopfbande, oben auf Diamant 2, unten auf Diamant 3; der Weiße steht jeweils drei Diamanten dahinter. Ein Punkt für den Treffer, einer für die Position – aber nur, wenn der Weiße in dieselbe Tasche nachläuft. Zielwert 10 von 12 Punkten je Durchgang, höchstens 120 %.

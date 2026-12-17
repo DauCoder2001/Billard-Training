@@ -127,6 +127,12 @@ describe('Die SFA-Teile', () => {
     expect(e.parts).toEqual([{ shotId: 'builtin-nachlauf-tasche', attempts: 3 }])
   })
 
+  it('fuehren in Teil 2 als Uebung 04 den Ruecklauf in die Zone, Zielwert 10', () => {
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[3]
+    expect(e).toMatchObject({ nr: 4, name: 'Rücklauf-Wirkung', target: 10 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-ruecklauf-zone', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

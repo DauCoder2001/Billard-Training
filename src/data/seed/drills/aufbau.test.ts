@@ -69,6 +69,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-endlos-kleiner-bereich',
       'builtin-stoss-geradlinigkeit-speed-3',
       'builtin-nachlauf-tasche',
+      'builtin-ruecklauf-zone',
     ])
   })
 
@@ -1031,6 +1032,61 @@ describe('Nachlauf in die Tasche', () => {
 
   it('hat keine Positionszone: Position zaehlt nur in der Tasche', () => {
     expect(s.fields ?? []).toEqual([])
+    expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Rücklauf in die Zone', () => {
+  const s = layouts.find((x) => x.id === 'builtin-ruecklauf-zone')!
+  const DIA = TABLE.length / 8
+
+  it('legt die Kugeln oben auf Diamant 2 und unten auf Diamant 1, nahe am Buchbild', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    // Gemessen: oben 24,7 auf 48,4 / 44,8 / 41,3, unten 12,3 auf 1,4 / 4,2 / 7,1.
+    const gemessen = [
+      [24.7, 48.4],
+      [24.7, 44.8],
+      [24.7, 41.3],
+      [12.3, 1.4],
+      [12.3, 4.2],
+      [12.3, 7.1],
+    ]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
+    kugeln.forEach((b, i) => {
+      expect(Math.abs(b.x - gemessen[i]![0]!), b.id).toBeLessThan(1)
+      expect(Math.abs(b.y - gemessen[i]![1]!), b.id).toBeLessThan(1)
+    })
+    // Keine Kugel liegt auf einer anderen oder in der Bande.
+    for (const a of kugeln) {
+      expect(a.y).toBeGreaterThan(TABLE.ballRadius)
+      expect(a.y).toBeLessThan(TABLE.width - TABLE.ballRadius)
+      for (const b of kugeln) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(TABLE.ballDiameter)
+    }
+  })
+
+  it('stellt alle Weissen auf Diamant 5, gerade hinter Kugel und Tasche', () => {
+    for (const p of s.paths.filter((x) => x.role === 'object')) {
+      const k = s.balls.find((b) => b.id === p.ballId)!
+      const w = s.balls.find((b) => b.kind === 'cue' && b.mark === k.number)!
+      const ziel = pocketAimPoint(k.number! <= 3 ? POCKET_BY_ID.tl : POCKET_BY_ID.bl)
+      expect(p.segments.map((g) => g.to)).toEqual([ziel])
+      expect(w.x).toBe(5 * DIA)
+      const kreuz = (k.x - w.x) * (ziel.y - w.y) - (k.y - w.y) * (ziel.x - w.x)
+      expect(kreuz).toBeCloseTo(0, 9)
+    }
+  })
+
+  it('fuehrt jeden Rueckweg ohne Bande in die Zone ab Diamant 6 1/2', () => {
+    const zone = s.fields![0]!
+    expect([zone.x, zone.y, zone.w, zone.h]).toEqual([6.5 * DIA, 0, TABLE.length - 6.5 * DIA, TABLE.width])
+    const wege = s.paths.filter((x) => x.role === 'cue')
+    expect(wege).toHaveLength(6)
+    for (const p of wege) {
+      const ende = p.segments.at(-1)!.to
+      expect(ende.x).toBeGreaterThan(zone.x)
+      expect(ende.y).toBeGreaterThan(TABLE.ballRadius)
+      expect(ende.y).toBeLessThan(TABLE.width - TABLE.ballRadius)
+    }
     expect(s.scoring.countMax).toBe(12)
   })
 })

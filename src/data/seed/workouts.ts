@@ -296,6 +296,14 @@ const SPECS: WorkoutSpec[] = [
           target: 10,
           parts: [{ drill: 'nachlauf-tasche', attempts: 3 }],
         },
+        {
+          nr: 4,
+          // Im Buch "Ruecklauf-Wirkung" wie Uebung 04 von Teil 1; 10,00 mit
+          // dem Faktor 10,00, hoechstens 12 Punkte, also bis 120 %.
+          name: 'Rücklauf-Wirkung',
+          target: 10,
+          parts: [{ drill: 'ruecklauf-zone', attempts: 3 }],
+        },
       ],
     },
   },
