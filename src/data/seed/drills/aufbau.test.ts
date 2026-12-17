@@ -68,6 +68,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-sechs-kugeln-position-1',
       'builtin-endlos-kleiner-bereich',
       'builtin-stoss-geradlinigkeit-speed-3',
+      'builtin-nachlauf-tasche',
     ])
   })
 
@@ -987,6 +988,49 @@ describe('Nachlauf in die Ecke', () => {
       [0, TABLE.width - DIA, DIA, DIA],
       [0, 0, DIA, DIA],
     ])
+    expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Nachlauf in die Tasche', () => {
+  const s = layouts.find((x) => x.id === 'builtin-nachlauf-tasche')!
+  const DIA = TABLE.length / 8
+
+  it('legt die Kugeln oben auf Diamant 2 und unten auf Diamant 3, nahe am Buchbild', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    // Gemessen: oben 24,6 auf 47,4 / 44,0 / 40,6, unten 37,2 auf 3,4 / 7,1 / 10,6.
+    // Kugel 1 und 4 liegen jeweils an der langen Bande.
+    const gemessen = [
+      [24.6, 47.4],
+      [24.6, 44.0],
+      [24.6, 40.6],
+      [37.2, 3.4],
+      [37.2, 7.1],
+      [37.2, 10.6],
+    ]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
+    kugeln.forEach((b, i) => {
+      expect(Math.abs(b.x - gemessen[i]![0]!), b.id).toBeLessThan(1)
+      expect(Math.abs(b.y - gemessen[i]![1]!), b.id).toBeLessThan(1)
+    })
+  })
+
+  it('stellt jeden Weissen drei Diamanten hinter seine Kugel, gerade auf die Tasche', () => {
+    for (const p of s.paths.filter((x) => x.role === 'object')) {
+      const k = s.balls.find((b) => b.id === p.ballId)!
+      const w = s.balls.find((b) => b.kind === 'cue' && b.mark === k.number)!
+      const ziel = pocketAimPoint(k.number! <= 3 ? POCKET_BY_ID.tl : POCKET_BY_ID.bl)
+      expect(p.segments.map((g) => g.to)).toEqual([ziel])
+      expect(w.x).toBe(k.number! <= 3 ? 5 * DIA : 6 * DIA)
+      const kreuz = (k.x - w.x) * (ziel.y - w.y) - (k.y - w.y) * (ziel.x - w.x)
+      expect(kreuz).toBeCloseTo(0, 9)
+      const linie = s.paths.find((x) => x.role === 'cue' && x.ballId === w.id)!
+      expect(linie.segments[0]!.to).toEqual(ghostBall(k, ziel))
+    }
+  })
+
+  it('hat keine Positionszone: Position zaehlt nur in der Tasche', () => {
+    expect(s.fields ?? []).toEqual([])
     expect(s.scoring.countMax).toBe(12)
   })
 })

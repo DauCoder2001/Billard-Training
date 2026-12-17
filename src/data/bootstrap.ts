@@ -197,8 +197,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    sie steht jetzt auch in SFA-Teil 2, dort mit 4 statt 3,33.
  * 60: "Stoss-Geradlinigkeit Speed 3" kommt dazu (0.73.0), Uebung 02 von
  *    SFA-Teil 2: dreimal durch die Gasse, Zone am Kopfende.
+ * 61: "Nachlauf in die Tasche" kommt dazu (0.74.0), Uebung 03 von SFA-Teil 2:
+ *    drei Diamanten Anlauf, Position zaehlt nur in der Tasche.
  */
-export const SEED_VERSION = 60
+export const SEED_VERSION = 61
 
 let running: Promise<void> | null = null
 

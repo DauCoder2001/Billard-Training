@@ -121,6 +121,12 @@ describe('Die SFA-Teile', () => {
     expect(e.parts).toEqual([{ shotId: 'builtin-stoss-geradlinigkeit-speed-3', attempts: 4 }])
   })
 
+  it('fuehren in Teil 2 als Uebung 03 den Nachlauf in die Tasche, Zielwert 10', () => {
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[2]
+    expect(e).toMatchObject({ nr: 3, name: 'Nachlauf-Wirkung', target: 10 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-nachlauf-tasche', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

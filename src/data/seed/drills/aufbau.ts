@@ -1555,6 +1555,69 @@ const GERADLINIGKEIT_SPEED_3: LayoutSpec = {
     'Vier Durchgänge; 1,5 von 3 Punkten je Durchgang sind 100 %, das Beste ist 3-3-3-3.',
 }
 
+/**
+ * Nachlauf in die Tasche (SFA-Teil 2). Gemessen am Bild der Uebung (3,49
+ * Pixel je Zoll laengs, 3,5 quer): die Kugeln oben bei 24,6 auf 47,4 / 44,0 /
+ * 40,6 - Diamant 2 -, unten bei 37,2 auf 10,6 / 7,1 / 3,4 - Diamant 3 -,
+ * je anderthalb Kugelbreiten voneinander wie bei "Nachlauf in die Ecke".
+ * Die Weissen stehen oben bei rund 63 (Diamant 5), unten bei rund 75
+ * (Diamant 6), also immer drei Diamanten hinter der Kugel. Ihre Lage quer
+ * war unter den Pfeilen nicht genau zu messen; sie stehen hier auf der
+ * Geraden aus Tasche und Kugel, der Stoss ist gerade.
+ */
+function nachlaufTascheKugel(nr: number): Ball {
+  return { ...eckKugel(nr), x: (nr <= 3 ? 2 : 3) * DIA }
+}
+
+function nachlaufTascheWeisser(nr: number): Ball {
+  const k = nachlaufTascheKugel(nr)
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  const x = k.x + 3 * DIA
+  const t = (x - ziel.x) / (k.x - ziel.x)
+  return { id: `w${nr}`, kind: 'cue', mark: nr, x, y: ziel.y + (k.y - ziel.y) * t }
+}
+
+function nachlaufTascheLinie(nr: number): BallPath {
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  return {
+    id: `linie${nr}`,
+    ballId: `w${nr}`,
+    role: 'cue',
+    segments: [{ to: ghostBall(nachlaufTascheKugel(nr), ziel) }],
+  }
+}
+
+const NACHLAUF_TASCHE: LayoutSpec = {
+  slug: 'nachlauf-tasche',
+  level: 'B',
+  since: 61,
+  name: 'Nachlauf in die Tasche',
+  description:
+    'Sechs Kugeln liegen vor den beiden Ecktaschen an der Kopfbande, je drei anderthalb ' +
+    'Kugelbreiten voneinander: oben auf Diamant 2, unten auf Diamant 3. Der Weiße steht drei ' +
+    'Diamanten dahinter auf der Geraden durch Kugel und Ecktasche. Mit Nachlauf fällt die ' +
+    'Kugel, und der Weiße läuft ihr in dieselbe Tasche nach.',
+  balls: [...[1, 2, 3, 4, 5, 6].map(nachlaufTascheWeisser), ...[1, 2, 3, 4, 5, 6].map(nachlaufTascheKugel)],
+  paths: [...[1, 2, 3, 4, 5, 6].map(nachlaufTascheLinie), ...[1, 2, 3, 4, 5, 6].map(eckWeg)],
+  fields: [],
+  countMax: 12,
+  skills: ['follow'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 3,
+  coachNotes:
+    'Ein Durchgang sind die sechs Kugeln, jede mit Nachlauf in ihre Ecktasche. Der Weiße ' +
+    'darf vor jedem Stoß auf seiner Diamantenlinie verlegt werden – oben Diamant 5, unten ' +
+    'Diamant 6. ' +
+    'Je Kugel gibt es bis zu zwei Punkte: einen für den Treffer, wenn die Kugel fällt, und ' +
+    'einen für die Position – aber nur, wenn der Weiße der Kugel in dieselbe Tasche nachläuft. ' +
+    'Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
+    'Oben bleiben dem Weißen nach dem Treffer knapp zwei Diamanten bis in die Tasche, unten ' +
+    'knapp drei: oberhalb der Mitte treffen, ohne Effet zur Seite, und das Tempo darauf ' +
+    'abstimmen. ' +
+    'Drei Durchgänge á 6 Kugeln; 10 von 12 Punkten je Durchgang sind 100 %.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3134,6 +3197,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SECHS_KUGELN,
   ENDLOS_KLEINER_BEREICH,
   GERADLINIGKEIT_SPEED_3,
+  NACHLAUF_TASCHE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

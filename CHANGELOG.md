@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.74.0 – 17.12.2026
+
+- Neue Übung „Nachlauf in die Tasche“ als Übung 03 von SFA-Teil 2 („Nachlauf-Wirkung“), drei Durchgänge á 6 Kugeln. Sechs Kugeln vor den beiden Ecken an der Kopfbande, oben auf Diamant 2, unten auf Diamant 3; der Weiße steht jeweils drei Diamanten dahinter. Ein Punkt für den Treffer, einer für die Position – aber nur, wenn der Weiße in dieselbe Tasche nachläuft. Zielwert 10 von 12 Punkten je Durchgang, höchstens 120 %.
+
 ## 0.73.0 – 17.12.2026
 
 - Neue Übung „Stoß-Geradlinigkeit Speed 3“ als Übung 02 von SFA-Teil 2, vier Durchgänge. Aufbau wie bei der Stoß-Geradlinigkeit aus SFA-Teil 1, aber der Weiße läuft mit Speed 3 dreimal durch die Gasse und bleibt in der Zone vor der Kopfbande liegen. Zielwert 1,5 von 3 Punkten je Durchgang, das Beste ist 3-3-3-3 (200 %).
