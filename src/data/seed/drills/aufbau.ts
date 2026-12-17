@@ -2194,6 +2194,62 @@ const PRESS_BANDE_4: LayoutSpec = {
     'im Schnitt aller sechs Durchgänge sind 100\u00a0%.',
 }
 
+/**
+ * Endlos-Uebung (SFA-Teil 2). Gemessen am grossen Bild der Uebung (5,24
+ * Pixel je Zoll laengs, an den Diamanten geeicht): alle fuenf Kugeln auf
+ * der Laengsmitte, 5 bei 3,5, 7 bei 24,9, 9 bei 50,1, 8 bei 75,2 und 6 bei
+ * 96,6. Laut Text liegen 5 und 6 eine Kugelbreite vor der kurzen Bande -
+ * die Zeichnung zeigt die Luecke als leeren Kreis -, 7 und 8 auf den beiden
+ * Punkten, 9 auf dem Mittelpunkt. Wie bei der Endlos-Positionsuebung von
+ * Teil 1 gelten die Seiten der Zeichnung: 7 links, 8 rechts. Der Weisse
+ * liegt da, wo ihn das Buch zeichnet (9,8 / 17,3): ein Beispiel, denn die
+ * Uebung beginnt mit Ball in Hand. Keine Wege - die Taschen sagt der
+ * Spieler an, das Buch zeichnet keine.
+ */
+const ENDLOS_UEBUNG: LayoutSpec = {
+  slug: 'endlos-uebung',
+  level: 'B',
+  since: 69,
+  name: 'Endlos-Übung',
+  description:
+    'Fünf Kugeln auf der Längsmitte: 5 und 6 je eine Kugelbreite vor den kurzen Banden, 7 und ' +
+    '8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der Reihe nach – 5, 6, 7, 8, 9 – in die ' +
+    'angesagte Tasche versenken. Nach der 9 werden alle fünf wieder aufgesetzt, und es geht ' +
+    'von dort weiter, wo der Weiße liegen blieb. Bis zu 15 Kugeln je Durchgang.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 9.8, y: 17.3 },
+    { id: 'o5', kind: 'object', number: 5, x: 3 * R, y: TABLE.width / 2 },
+    { id: 'o6', kind: 'object', number: 6, x: TABLE.length - 3 * R, y: TABLE.width / 2 },
+    { id: 'o7', kind: 'object', number: 7, x: TABLE.headSpot.x, y: TABLE.width / 2 },
+    { id: 'o8', kind: 'object', number: 8, x: TABLE.footSpot.x, y: TABLE.width / 2 },
+    { id: 'o9', kind: 'object', number: 9, x: TABLE.length / 2, y: TABLE.width / 2 },
+  ],
+  paths: [],
+  fields: [],
+  countMax: 15,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Kein Tempo vorgegeben. Das Buch rechnet die Uebung zum grossen
+  // Positionsbereich; der Weisse muss jede Runde an beide Tischenden.
+  speed: 3,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, danach wird jeder Stoß von dort gespielt, wo ' +
+    'der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 5, 6, 7, 8, 9, jede in eine ' +
+    'angesagte Tasche – alle Taschen sind erlaubt, Banker nicht. Nach der 9 werden alle fünf ' +
+    'wieder auf ihre Plätze gesetzt, und es geht weiter: mit der 5, von dort, wo der Weiße ' +
+    'nach der 9 liegt. ' +
+    'Der Weiße darf keine andere Kugel berühren als die, die gerade gespielt wird, und nicht ' +
+    'in eine Tasche fallen. Dann zählt eine dabei versenkte Kugel nicht, und der Durchgang ist ' +
+    'zu Ende – ebenso nach einer verfehlten Kugel. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt. Im Test endet ein Durchgang nach 15 ' +
+    'Kugeln, das sind drei volle Runden. ' +
+    'Worum es geht: das Spiel im großen Positionsbereich, aber ohne Ende. Ein Fehler kostet ' +
+    'nicht nur die Kugeln, die noch liegen, sondern alle, die danach noch hätten kommen ' +
+    'können – und die letzte Kugel vor einer neuen Runde ist damit mehr wert als sich selbst. ' +
+    'Drei Durchgänge; 7 von 15 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3781,6 +3837,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GROSSER_POSITIONSBEREICH_4,
   PRESS_BANDE_3,
   PRESS_BANDE_4,
+  ENDLOS_UEBUNG,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

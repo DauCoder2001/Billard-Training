@@ -76,6 +76,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-4',
       'builtin-press-bande-3',
       'builtin-press-bande-4',
+      'builtin-endlos-uebung',
     ])
   })
 
@@ -1287,6 +1288,30 @@ describe('Bälle Press Bande 4', () => {
     }
     expect(s.paths.find((p) => p.role === 'object')!.segments[0]!.to.x).toBe(TABLE.length - TABLE.ballRadius)
     expect(s.scoring.countMax).toBe(5)
+  })
+})
+
+describe('Endlos-Übung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-endlos-uebung')!
+
+  it('legt fuenf Kugeln auf die Laengsmitte wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<number, number> = { 5: 3.5, 6: 96.6, 7: 24.9, 8: 75.2, 9: 50.1 }
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.number).sort()).toEqual([5, 6, 7, 8, 9])
+    for (const b of kugeln) {
+      expect(b.y, b.id).toBe(TABLE.width / 2)
+      expect(Math.abs(b.x - gemessen[b.number!]!), b.id).toBeLessThan(0.5)
+    }
+    // 5 und 6 liegen eine Kugelbreite vor der kurzen Bande.
+    const x = (nr: number) => kugeln.find((b) => b.number === nr)!.x
+    expect(x(5) - TABLE.ballRadius).toBeCloseTo(TABLE.ballDiameter, 9)
+    expect(TABLE.length - TABLE.ballRadius - x(6)).toBeCloseTo(TABLE.ballDiameter, 9)
+  })
+
+  it('zaehlt bis 15 Kugeln, beginnt mit Ball in Hand und zeichnet keine Wege', () => {
+    expect(s.scoring.countMax).toBe(15)
+    expect(s.paths).toEqual([])
+    expect(s.coachNotes).toContain('Ball in Hand')
   })
 })
 

@@ -214,8 +214,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 68: "Baelle Press Bande 4" kommt dazu (0.81.0), erster Teil von Uebung 07
  *    in SFA-Teil 2: eine Kugel press an der Bande, der Weisse durch fuenf
  *    Gassen.
+ * 69: "Endlos-Uebung" kommt dazu (0.82.0), Uebung 08 von SFA-Teil 2: fuenf
+ *    Kugeln auf der Laengsmitte, bis 15 in Serie.
  */
-export const SEED_VERSION = 68
+export const SEED_VERSION = 69
 
 let running: Promise<void> | null = null
 

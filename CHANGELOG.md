@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.82.0 – 17.12.2026
+
+- Neue Übung „Endlos-Übung“ als Übung 08 von SFA-Teil 2, drei Durchgänge. Fünf Kugeln auf der Längsmitte: 5 und 6 je eine Kugelbreite vor den kurzen Banden, 7 und 8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der Reihe nach in die angesagte Tasche, nach der 9 werden alle wieder aufgesetzt und es geht vom Weißen aus weiter; ein Fehler beendet den Durchgang, höchstens 15 Kugeln. Zielwert 7 von 15, höchstens 214 %.
+
 ## 0.81.0 – 17.12.2026
 
 - Neue Übung „Bälle Press Bande 4“ als erster Teil von Übung 07 in SFA-Teil 2 (im Buch „7.a“), drei Durchgänge á 5 Stöße. Eine Kugel liegt fest mitten an der kurzen Bande, vier Kugeln auf der Linie zwischen den Mitteltaschen bilden fünf Gassen. Mit jedem Stoß fällt die Kugel in die nahe Ecke, und der Weiße läuft durch die nächste Gasse, ohne eine Gassenkugel zu berühren. „Bälle Press Bande 3“ ist jetzt der zweite Teil; beide werden zusammen gewertet, Zielwert 3,33, höchstens 165 %.

@@ -340,6 +340,13 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'press-bande-3', attempts: 3 },
           ],
         },
+        {
+          nr: 8,
+          // Im Buch 7,00 von 15 mit dem Faktor 14,29, hoechstens 214 %.
+          name: 'Endlos-Übung',
+          target: 7,
+          parts: [{ drill: 'endlos-uebung', attempts: 3 }],
+        },
       ],
     },
   },
