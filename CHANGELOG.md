@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.81.0 – 17.12.2026
+
+- Neue Übung „Bälle Press Bande 4“ als erster Teil von Übung 07 in SFA-Teil 2 (im Buch „7.a“), drei Durchgänge á 5 Stöße. Eine Kugel liegt fest mitten an der kurzen Bande, vier Kugeln auf der Linie zwischen den Mitteltaschen bilden fünf Gassen. Mit jedem Stoß fällt die Kugel in die nahe Ecke, und der Weiße läuft durch die nächste Gasse, ohne eine Gassenkugel zu berühren. „Bälle Press Bande 3“ ist jetzt der zweite Teil; beide werden zusammen gewertet, Zielwert 3,33, höchstens 165 %.
+
 ## 0.80.0 – 17.12.2026
 
 - Neue Übung „Bälle Press Bande 3“ als Übung 07 von SFA-Teil 2 („Bälle Press Bande“), drei Durchgänge á 6 Kugeln. Sechs Kugeln fest an einer langen Bande, genau auf den Diamanten 7, 6, 5 und 1, 2, 3; der Weiße startet auf dem Mittelpunkt. 1 bis 3 gehen der Reihe nach in die Ecke rechts, 4 bis 6 in die Ecke links an derselben Bande. Das Bild zeigt die beiden Positionswege A über drei und B über zwei Banden. Zielwert 3,33 von 6 Punkten je Durchgang (Faktor 30), höchstens 180 %.

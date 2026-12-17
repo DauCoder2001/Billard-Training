@@ -330,12 +330,15 @@ const SPECS: WorkoutSpec[] = [
         },
         {
           nr: 7,
-          // Im Buch von Hand verbessert; fest steht der Faktor 30,00, also
-          // 3,33 je Durchgang. Laut Buch kommt ein zweiter Teil dazu, der
-          // zusammen gewertet wird.
+          // Zwei Teile, zusammen gewertet: die Summe der sechs Durchgaenge
+          // durch 6, mal 30,00. Teil a (im Buch "7.a") hat hoechstens 5,
+          // Teil b hoechstens 6 Punkte, im Schnitt also 5,5: 165 %.
           name: 'Bälle Press Bande',
           target: 10 / 3,
-          parts: [{ drill: 'press-bande-3', attempts: 3 }],
+          parts: [
+            { drill: 'press-bande-4', attempts: 3 },
+            { drill: 'press-bande-3', attempts: 3 },
+          ],
         },
       ],
     },

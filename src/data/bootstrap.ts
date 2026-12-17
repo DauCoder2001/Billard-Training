@@ -211,8 +211,11 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Uebung 06 in SFA-Teil 2: zehn Kugeln auf der Laengsmitte.
  * 67: "Baelle Press Bande 3" kommt dazu (0.80.0), Uebung 07 von SFA-Teil 2:
  *    sechs Kugeln an einer langen Bande, Start auf dem Mittelpunkt.
+ * 68: "Baelle Press Bande 4" kommt dazu (0.81.0), erster Teil von Uebung 07
+ *    in SFA-Teil 2: eine Kugel press an der Bande, der Weisse durch fuenf
+ *    Gassen.
  */
-export const SEED_VERSION = 67
+export const SEED_VERSION = 68
 
 let running: Promise<void> | null = null
 

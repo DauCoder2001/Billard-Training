@@ -151,11 +151,14 @@ describe('Die SFA-Teile', () => {
     ])
   })
 
-  it('fuehren in Teil 2 als Uebung 07 die Baelle Press Bande 3, Zielwert 3,33', () => {
+  it('fuehren in Teil 2 als Uebung 07 die Baelle Press Bande 4 und 3, Zielwert 3,33', () => {
     const e = sfaOf('builtin-workout-sfa-2')!.exercises[6]
     expect(e).toMatchObject({ nr: 7, name: 'Bälle Press Bande' })
     expect(100 / e.target).toBeCloseTo(30, 9)
-    expect(e.parts).toEqual([{ shotId: 'builtin-press-bande-3', attempts: 3 }])
+    expect(e.parts).toEqual([
+      { shotId: 'builtin-press-bande-4', attempts: 3 },
+      { shotId: 'builtin-press-bande-3', attempts: 3 },
+    ])
   })
 
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {

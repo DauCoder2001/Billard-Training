@@ -2108,6 +2108,92 @@ const PRESS_BANDE_3: LayoutSpec = {
     'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Baelle Press Bande 4 (SFA-Teil 2, im Buch "7.a"). Gemessen am grossen
+ * Bild der Uebung (5,24 Pixel je Zoll laengs, 5,04 quer, an den Diamanten
+ * geeicht): vier Gassenkugeln auf der Mittellinie zwischen den Mitteltaschen
+ * bei 43,8 / 31,1 / 18,4 / 5,8 - laut Text je zwischen den Diamantlinien,
+ * also 43,75 / 31,25 / 18,75 / 6,25. Die Objektkugel liegt press mitten an
+ * der Fussbande (das Buch nennt sie dort Kopfbande) und laeuft an ihr
+ * entlang in die Ecke oben rechts. Der Weisse steht laut Text auf Diamant 1
+ * der langen Bande und einem halben Diamanten der kurzen (gemessen 87,4 /
+ * 6,6). Die Pfeile durch die Gassen enden bei 47,2; durch Gasse 1 und 5
+ * zeichnet das Buch den Weissen ueber die lange Bande bei etwa 53,5.
+ */
+const PRESS_VIER_GASSEN_Y = [3.5, 2.5, 1.5, 0.5].map((d) => d * DIA)
+
+/** Ziel des Weissen in Gasse 1 bis 5: die Mitte der Gasse, kurz hinter ihrer Linie. */
+const PRESS_VIER_ZIELE: readonly Point[] = [
+  { x: 47.25, y: (PRESS_VIER_GASSEN_Y[0]! + TABLE.width) / 2 },
+  ...[3, 2, 1].map((d) => ({ x: 47.25, y: d * DIA })),
+  { x: 47.25, y: PRESS_VIER_GASSEN_Y[3]! / 2 },
+]
+
+/** Treffpunkt an der Objektkugel: an der Bande entlang, Kugel und Bande zugleich. */
+const PRESS_VIER_TREFFPUNKT: Point = { x: TABLE.length - R, y: TABLE.width / 2 - TABLE.ballDiameter }
+
+function pressVierWeg(gasse: number): BallPath {
+  const ziel = PRESS_VIER_ZIELE[gasse - 1]!
+  // Gasse 1 und 5 duerfen ueber die lange Bande angespielt werden.
+  const bande = gasse === 1 ? TABLE.width - R : gasse === 5 ? R : null
+  return {
+    id: `gasse${gasse}`,
+    ballId: null,
+    from: PRESS_VIER_TREFFPUNKT,
+    role: 'cue',
+    segments: bande === null ? [{ to: ziel }] : [{ to: { x: 53.5, y: bande } }, { to: ziel }],
+  }
+}
+
+const PRESS_BANDE_4: LayoutSpec = {
+  slug: 'press-bande-4',
+  level: 'B',
+  since: 68,
+  name: 'Bälle Press Bande 4',
+  description:
+    'Eine Kugel liegt fest mitten an der kurzen Bande, der Weiße einen Diamanten davor und ' +
+    'einen halben Diamanten vor der langen Bande. Auf der Linie zwischen den Mitteltaschen ' +
+    'bilden vier Kugeln fünf Gassen. Mit jedem Stoß die Kugel in die nahe Ecke versenken und ' +
+    'den Weißen dabei durch die nächste Gasse schicken, von Gasse 1 bis 5.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.length - DIA, y: DIA / 2 },
+    { id: 'o1', kind: 'object', number: 1, x: TABLE.length - R, y: TABLE.width / 2 },
+    ...PRESS_VIER_GASSEN_Y.map((y, i) => ({
+      id: `g${i + 1}`,
+      kind: 'obstacle' as const,
+      number: i + 2,
+      x: TABLE.length / 2,
+      y,
+    })),
+  ],
+  paths: [
+    { id: 'weiss', ballId: 'w', role: 'cue', segments: [{ to: PRESS_VIER_TREFFPUNKT }] },
+    { id: 'tasche', ballId: 'o1', role: 'object', segments: [{ to: { x: TABLE.length - R, y: pocketAimPoint(POCKET_BY_ID.tr).y } }] },
+    ...[1, 2, 3, 4, 5].map(pressVierWeg),
+  ],
+  fields: [],
+  countMax: 5,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Kein Tempo vorgegeben. Der Weisse laeuft rund einen halben Tisch weit.
+  speed: 2.5,
+  coachNotes:
+    'Ein Stoß je Gasse, der Reihe nach von Gasse 1 (an der oberen langen Bande) bis Gasse 5. ' +
+    'Jedes Mal muss die Kugel an der Bande entlang in die Ecke oben rechts fallen und der ' +
+    'Weiße mit demselben Stoß durch die Gasse laufen, ohne eine der Gassenkugeln zu berühren. ' +
+    'Durch die drei mittleren Gassen muss er direkt laufen, durch Gasse 1 und 5 darf er auch ' +
+    'über die lange Bande. ' +
+    'Gelingt beides, zählt ein Punkt, höchstens fünf je Durchgang. Danach werden Kugel und ' +
+    'Weißer wieder aufgesetzt, ob es gelungen ist oder nicht. ' +
+    'Worum es geht: Eine Kugel fest an der Bande fällt nur, wenn der Weiße Kugel und Bande ' +
+    'etwa zugleich trifft – genau zugleich geht nicht. Ob er zuerst die Bande oder zuerst die ' +
+    'Kugel trifft, verändert seinen Lauf deutlich, mit Effet, Nachläufer, Rückläufer oder ' +
+    'Stoppball noch mehr. Hier lernt man, genau das zu unterscheiden. ' +
+    'Drei Durchgänge á 5 Stöße. Gewertet wird zusammen mit „Bälle Press Bande 3“: 3,33 Punkte ' +
+    'im Schnitt aller sechs Durchgänge sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3694,6 +3780,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GROSSER_POSITIONSBEREICH_3,
   GROSSER_POSITIONSBEREICH_4,
   PRESS_BANDE_3,
+  PRESS_BANDE_4,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

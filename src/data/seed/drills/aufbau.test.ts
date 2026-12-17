@@ -75,6 +75,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-3',
       'builtin-grosser-positionsbereich-4',
       'builtin-press-bande-3',
+      'builtin-press-bande-4',
     ])
   })
 
@@ -1253,6 +1254,39 @@ describe('Bälle Press Bande 3', () => {
     expect(b.segments[0]!.to.y).toBe(TABLE.ballRadius)
     expect(s.scoring.countMax).toBe(6)
     expect(s.coachNotes).not.toContain('Ball in Hand auf')
+  })
+})
+
+describe('Bälle Press Bande 4', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-4')!
+
+  it('legt Kugel, Weissen und Gassenkugeln wie im Buchbild', () => {
+    expect(s.balls.find((b) => b.kind === 'object')).toMatchObject({ x: TABLE.length - TABLE.ballRadius, y: 25 })
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect(Math.hypot(w.x - 87.4, w.y - 6.6)).toBeLessThan(0.5)
+    const gassen = s.balls.filter((b) => b.kind === 'obstacle')
+    const gemessen = [43.8, 31.1, 18.4, 5.8]
+    expect(gassen).toHaveLength(4)
+    gassen.forEach((b, i) => {
+      expect(b.x, b.id).toBe(TABLE.length / 2)
+      expect(Math.abs(b.y - gemessen[i]!), b.id).toBeLessThan(0.5)
+    })
+  })
+
+  it('schickt den Weissen durch fuenf Gassen, durch 1 und 5 auch ueber die lange Bande', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'obstacle').map((b) => b.y)
+    const grenzen = [TABLE.width, ...kugeln, 0]
+    for (let n = 1; n <= 5; n++) {
+      const p = s.paths.find((x) => x.id === `gasse${n}`)!
+      const ziel = p.segments.at(-1)!.to
+      // Das Ziel liegt in der Gasse, mit Platz fuer den Weissen zu beiden Seiten.
+      expect(ziel.y, p.id).toBeLessThan(grenzen[n - 1]! - TABLE.ballRadius)
+      expect(ziel.y, p.id).toBeGreaterThan(grenzen[n]! + TABLE.ballRadius)
+      expect(ziel.x).toBeLessThan(TABLE.length / 2)
+      expect(p.segments, p.id).toHaveLength(n === 1 || n === 5 ? 2 : 1)
+    }
+    expect(s.paths.find((p) => p.role === 'object')!.segments[0]!.to.x).toBe(TABLE.length - TABLE.ballRadius)
+    expect(s.scoring.countMax).toBe(5)
   })
 })
 
