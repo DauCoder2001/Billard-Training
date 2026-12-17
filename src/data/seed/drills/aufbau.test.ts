@@ -67,6 +67,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-treffsicherheit-2',
       'builtin-sechs-kugeln-position-1',
       'builtin-endlos-kleiner-bereich',
+      'builtin-stoss-geradlinigkeit-speed-3',
     ])
   })
 
@@ -916,6 +917,32 @@ describe('Stoß-Geradlinigkeit', () => {
       expect(Math.abs(bande.y - w.y)).toBeLessThan(D)
       expect(Math.abs(ende.y - w.y)).toBeLessThan(D)
       expect(ende.x).toBe(feld.x + feld.w / 2)
+    }
+    expect(s.scoring.countMax).toBe(3)
+  })
+})
+
+describe('Stoß-Geradlinigkeit Speed 3', () => {
+  const s = layouts.find((x) => x.id === 'builtin-stoss-geradlinigkeit-speed-3')!
+  const speed2 = layouts.find((x) => x.id === 'builtin-stoss-geradlinigkeit')!
+  const DIA = TABLE.length / 8
+  const D = TABLE.ballDiameter
+
+  it('baut Weisse und Gassen auf wie bei Speed 2 (gemessen: 74,9 und 24,8)', () => {
+    expect(s.balls).toEqual(speed2.balls)
+  })
+
+  it('schickt jeden Weissen dreimal durch seine Gasse in die Zone am Kopfende', () => {
+    const feld = s.fields![0]!
+    expect([feld.x, feld.y, feld.w, feld.h]).toEqual([0, 0, 2 * DIA, TABLE.width])
+    for (const p of s.paths) {
+      const w = s.balls.find((b) => b.id === p.ballId)!
+      const ziele = p.segments.map((g) => g.to)
+      expect(ziele.map((z) => z.x)).toEqual([TABLE.ballRadius, TABLE.length - TABLE.ballRadius, DIA])
+      // Auf allen drei Wegen bleibt der Weisse in der Gasse.
+      for (const z of ziele) expect(Math.abs(z.y - w.y)).toBeLessThan(D)
+      // Das Ende liegt im Zielfeld, die Gasse auf Diamant 2 an dessen Rand.
+      expect(ziele[2]!.x).toBeLessThan(feld.x + feld.w)
     }
     expect(s.scoring.countMax).toBe(3)
   })

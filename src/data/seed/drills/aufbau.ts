@@ -1493,6 +1493,68 @@ const ENDLOS_KLEINER_BEREICH: LayoutSpec = {
     'Nach dem Durchgang eintragen, wie viele Kugeln gefallen sind.',
 }
 
+/**
+ * Stoss-Geradlinigkeit mit Speed 3 (SFA-Teil 2). Gemessen am Bild der Uebung
+ * (3,49 Pixel je Zoll laengs, 3,36 quer): die Weissen bei 74,9, die Gassen bei
+ * 24,8 auf den Linien 37,7 / 25,2 / 12,7, halbe Gassenweite 3,42 - derselbe
+ * Aufbau wie bei Speed 2. Das Zielfeld ist hier der weisse Bereich am
+ * Kopfende, 0 bis 24,1, also bis an die Gasse.
+ */
+function geradeWegSpeed3(nr: number): BallPath {
+  const y = GERADE_Y[nr - 1]!
+  return {
+    id: `weg${nr}`,
+    ballId: `w${nr}`,
+    role: 'route',
+    segments: [
+      { to: { x: KOPFBANDE, y: y - 0.6 } },
+      { to: { x: FUSSBANDE, y: y - 1.2 } },
+      { to: { x: DIA, y: y - 1.8 } },
+    ],
+  }
+}
+
+const GERADLINIGKEIT_SPEED_3: LayoutSpec = {
+  slug: 'stoss-geradlinigkeit-speed-3',
+  level: 'B',
+  since: 60,
+  name: 'Stoß-Geradlinigkeit Speed 3',
+  description:
+    'Drei Weiße liegen auf Diamant 6, je einer auf einer Längs-Diamant-Linie; auf Diamant 2 ' +
+    'steht vor jedem eine Gasse aus zwei Kugeln. Der Weiße läuft mit Speed 3 durch die Gasse ' +
+    'an die Kopfbande, durch dieselbe Gasse zurück an die Fußbande, ein drittes Mal hindurch ' +
+    'und bleibt in der Zone vor der Kopfbande liegen.',
+  balls: [...[1, 2, 3].map(geradeWeisser), ...[1, 2, 3].flatMap(geradeGasse)],
+  paths: [1, 2, 3].map(geradeWegSpeed3),
+  fields: [
+    {
+      id: 'ziel',
+      x: 0,
+      y: 0,
+      w: 2 * DIA,
+      h: TABLE.width,
+      label: 'Speed 3',
+      // Wie im Bild: zwischen dem ersten und dem zweiten Weg.
+      labels: [{ text: 'Speed 3', at: { x: DIA, y: 2.5 * DIA } }],
+    },
+  ],
+  countMax: 3,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 3,
+  coachNotes:
+    'Ein Durchgang sind die drei Weißen, einer nach dem anderen, effetfrei mit Speed 3. ' +
+    'Ein Punkt für jeden Stoß, bei dem der Weiße durch die Gasse an die Kopfbande läuft, ' +
+    'durch dieselbe Gasse zurück an die Fußbande, ein drittes Mal hindurch und in der Zone ' +
+    'vor der Kopfbande liegen bleibt – die Kugelmitte entscheidet. ' +
+    'Foul ohne Punkt: eine Gassenkugel berührt, auf einem der drei Wege, der Weiße gefallen ' +
+    'oder außerhalb der Zone liegen geblieben. Verschobene Gassenkugeln vor dem nächsten Stoß ' +
+    'zurücklegen. ' +
+    'Über drei Tischlängen trägt schon wenig ungewolltes Effet den Weißen aus der Gasse. ' +
+    'Vier Durchgänge; 1,5 von 3 Punkten je Durchgang sind 100 %, das Beste ist 3-3-3-3.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3071,6 +3133,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   TREFFSICHERHEIT_2,
   SECHS_KUGELN,
   ENDLOS_KLEINER_BEREICH,
+  GERADLINIGKEIT_SPEED_3,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

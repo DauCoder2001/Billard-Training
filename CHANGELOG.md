@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.73.0 – 17.12.2026
+
+- Neue Übung „Stoß-Geradlinigkeit Speed 3“ als Übung 02 von SFA-Teil 2, vier Durchgänge. Aufbau wie bei der Stoß-Geradlinigkeit aus SFA-Teil 1, aber der Weiße läuft mit Speed 3 dreimal durch die Gasse und bleibt in der Zone vor der Kopfbande liegen. Zielwert 1,5 von 3 Punkten je Durchgang, das Beste ist 3-3-3-3 (200 %).
+
 ## 0.72.0 – 17.12.2026
 
 - SFA-Teil 2 hat seine erste Übung: Übung 01 „Stoß-Geschwindigkeit 1–4“, drei Durchgänge. Es ist dieselbe Übung wie in SFA-Teil 1, nur mit höherem Zielwert: Für 100 % müssen alle vier Kugeln in ihrem Feld liegen bleiben (4,0 statt 3,33 je Durchgang). Die Einheiten der beiden Teile werden getrennt gewertet.

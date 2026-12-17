@@ -195,8 +195,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von Technik-Level 1: 7, 8, 9 vor einer Ecke, endlos, hoechstens dreimal.
  * 59: "Stoss-Geschwindigkeit 1-4" nennt keinen festen Zielwert mehr (0.72.0):
  *    sie steht jetzt auch in SFA-Teil 2, dort mit 4 statt 3,33.
+ * 60: "Stoss-Geradlinigkeit Speed 3" kommt dazu (0.73.0), Uebung 02 von
+ *    SFA-Teil 2: dreimal durch die Gasse, Zone am Kopfende.
  */
-export const SEED_VERSION = 59
+export const SEED_VERSION = 60
 
 let running: Promise<void> | null = null
 

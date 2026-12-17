@@ -280,6 +280,14 @@ const SPECS: WorkoutSpec[] = [
           target: 4,
           parts: [{ drill: 'tempo-eins-bis-vier', attempts: 3 }],
         },
+        {
+          nr: 2,
+          name: 'Stoß-Geradlinigkeit Speed 3',
+          // Im Buch 1,50 mit dem Faktor 66,67; vier Durchgaenge, hoechstens
+          // 3-3-3-3, also bis 200 %.
+          target: 1.5,
+          parts: [{ drill: 'stoss-geradlinigkeit-speed-3', attempts: 4 }],
+        },
       ],
     },
   },
