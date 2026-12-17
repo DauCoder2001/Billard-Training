@@ -71,6 +71,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-nachlauf-tasche',
       'builtin-ruecklauf-zone',
       'builtin-kleiner-positionsbereich-3',
+      'builtin-kleiner-positionsbereich-4',
     ])
   })
 
@@ -1136,6 +1137,32 @@ describe('Kleiner Positionsbereich 3', () => {
     for (const p of s.paths.filter((x) => x.role === 'object')) expect(p.segments.map((g) => g.to)).toEqual([ziel])
     expect(s.scoring.countMax).toBe(10)
     expect(s.coachNotes).toContain('Ball in Hand')
+  })
+})
+
+describe('Kleiner Positionsbereich 4', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-4')!
+
+  it('legt zwei Spalten auf Diamant 3 wie im Buchbild, jede Kugel weniger als einen halben Zoll daneben', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    const gemessen = [47.6, 44.3, 41.1, 37.7, 34.4, 2.6, 5.9, 9.2, 12.6, 15.9]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    kugeln.forEach((b, i) => {
+      expect(b.x, b.id).toBe(37.5)
+      expect(Math.abs(b.y - gemessen[i]!), b.id).toBeLessThan(0.5)
+    })
+    // Eine halbe Kugelbreite Luft zur Bande und zwischen den Kugeln.
+    expect(TABLE.width - TABLE.ballRadius - kugeln[0]!.y).toBeCloseTo(TABLE.ballRadius, 9)
+    expect(kugeln[5]!.y - TABLE.ballRadius).toBeCloseTo(TABLE.ballRadius, 9)
+    expect(kugeln[0]!.y - kugeln[1]!.y - TABLE.ballDiameter).toBeCloseTo(TABLE.ballRadius, 9)
+  })
+
+  it('schickt 1 bis 5 in die Ecke oben rechts und 6 bis 10 in die unten rechts', () => {
+    const o = s.paths.find((p) => p.role === 'object')!
+    expect(o.ballId).toBe('o1')
+    expect(o.segments.map((g) => g.to)).toEqual([pocketAimPoint(POCKET_BY_ID.tr)])
+    expect(s.coachNotes).toContain('erst 6 bis 10')
+    expect(s.scoring.countMax).toBe(10)
   })
 })
 

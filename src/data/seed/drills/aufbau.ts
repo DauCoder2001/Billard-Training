@@ -1791,6 +1791,76 @@ const KLEINER_POSITIONSBEREICH_3: LayoutSpec = {
     'Drei Durchgänge á 10 Kugeln; 6 von 10 Punkten je Durchgang sind 100 %.',
 }
 
+/**
+ * Kleiner Positionsbereich 4 (SFA-Teil 2). Gemessen am grossen Bild der
+ * Uebung (5,24 Pixel je Zoll laengs, 5,08 quer, an den Diamanten geeicht):
+ * zwei Spalten genau auf Diamant 3 (37,5), oben 1 bis 5 auf 47,6 / 44,3 /
+ * 41,1 / 37,7 / 34,4, unten 6 bis 10 auf 2,6 / 5,9 / 9,2 / 12,6 / 15,9. Die
+ * Kugel an der Bande hat eine halbe Kugelbreite Luft, die anderen je eine
+ * halbe Kugelbreite zueinander - so sagt es auch der Text. 1 bis 5 gehen in
+ * die Ecke oben rechts, 6 bis 10 in die unten rechts. Der Weisse liegt da,
+ * wo ihn das Buch oben zeichnet (28,2 / 46,2): ein Beispiel, die Uebung
+ * beginnt mit Ball in Hand.
+ */
+function positionVierKugel(nr: number): Ball {
+  // Mitte der Kugel an der Bande: Radius plus eine halbe Kugelbreite Luft.
+  const abstand = 2 * R + 1.5 * TABLE.ballDiameter * ((nr - 1) % 5)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: 3 * DIA,
+    y: nr <= 5 ? TABLE.width - abstand : abstand,
+  }
+}
+
+function positionVierTasche(nr: number): { x: number; y: number } {
+  return pocketAimPoint(POCKET_BY_ID[nr <= 5 ? 'tr' : 'br'])
+}
+
+const KLEINER_POSITIONSBEREICH_4: LayoutSpec = {
+  slug: 'kleiner-positionsbereich-4',
+  level: 'B',
+  since: 64,
+  name: 'Kleiner Positionsbereich 4',
+  description:
+    'Zehn Kugeln in zwei Spalten auf Diamant 3, je fünf an einer langen Bande, eine halbe ' +
+    'Kugelbreite voneinander. Kugel 1 bis 5 gehen in die ferne Ecke auf ihrer Seite, 6 bis 10 ' +
+    'in die ferne Ecke auf der anderen. Gestoßen wird von dort, wo der Weiße liegen bleibt; ' +
+    'nur der erste Stoß jeder Spalte kommt aus der Hand.',
+  balls: [{ id: 'w', kind: 'cue', x: 28.25, y: 46.25 }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(positionVierKugel)],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(positionVierKugel(1), positionVierTasche(1)) }],
+    },
+    { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: positionVierTasche(1) }] },
+  ],
+  fields: [],
+  countMax: 10,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Das Buch nennt fuer den kleinen Positionsbereich im Schnitt etwa Speed 2.
+  speed: 2,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo der Weiße liegen bleibt. Kugel 1 bis 5 gehen nur in die ferne Ecke auf ihrer ' +
+    'Seite, 6 bis 10 nur in die ferne Ecke auf der anderen Seite. ' +
+    'Die Reihenfolge ist 1 bis 10; im zweiten Durchgang umgekehrt nach Gruppen: erst 6 bis 10, ' +
+    'dann 1 bis 5. Sind die ersten fünf gefallen, geht es im selben Durchgang mit Ball in Hand ' +
+    'auf die erste Kugel der anderen Spalte weiter. ' +
+    'Der Weiße darf jede Bande berühren, aber keine andere Kugel als die, die gerade gespielt ' +
+    'wird. Fällt eine Kugel, nachdem der Weiße eine andere berührt hat, zählt sie nicht. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens zehn je Durchgang. Jeder ' +
+    'Durchgang beginnt wieder von vorn mit allen zehn Kugeln. ' +
+    'Entscheidend sind hier zugespitzte Winkel mit Seiteneffet und die Toleranz der Taschen, ' +
+    'wenn der Weiße einmal knapp aus der Position gerät. ' +
+    'Drei Durchgänge á 10 Kugeln; 6 von 10 Punkten je Durchgang sind 100 %.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3373,6 +3443,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   NACHLAUF_TASCHE,
   RUECKLAUF_ZONE,
   KLEINER_POSITIONSBEREICH_3,
+  KLEINER_POSITIONSBEREICH_4,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

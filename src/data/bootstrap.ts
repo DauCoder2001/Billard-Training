@@ -203,8 +203,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Kugeln dicht an der Bande, langer Zugball, Fussbande erlaubt.
  * 63: "Kleiner Positionsbereich 3" kommt dazu (0.76.0), Uebung 05 von
  *    SFA-Teil 2: zehn Kugeln der Reihe nach in eine Ecke.
+ * 64: "Kleiner Positionsbereich 4" kommt dazu (0.77.0), zweiter Teil von
+ *    Uebung 05 in SFA-Teil 2: zwei Spalten, lange Stoesse in die fernen Ecken.
  */
-export const SEED_VERSION = 63
+export const SEED_VERSION = 64
 
 let running: Promise<void> | null = null
 

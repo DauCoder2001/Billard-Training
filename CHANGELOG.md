@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.77.0 – 17.12.2026
+
+- Neue Übung „Kleiner Positionsbereich 4“ als zweiter Teil von Übung 05 in SFA-Teil 2, drei Durchgänge á 10 Kugeln. Zehn Kugeln in zwei Spalten auf Diamant 3, je fünf an einer langen Bande; 1 bis 5 gehen in die ferne Ecke auf ihrer Seite, 6 bis 10 in die auf der anderen. Im zweiten Durchgang erst 6 bis 10, dann 1 bis 5. Beide Teile werden zusammen gewertet, Zielwert 6 von 10, höchstens 167 %.
+
 ## 0.76.0 – 17.12.2026
 
 - Neue Übung „Kleiner Positionsbereich 3“ als Übung 05 von SFA-Teil 2 („Kleiner Positionsbereich“), drei Durchgänge á 10 Kugeln. Zehn Kugeln vor der Ecke oben links: 1 bis 5 auf der Längsmitte vor der Kopfbande, 6 bis 10 in einer Spalte auf Diamant 2. Alle der Reihe nach in diese Ecke, der Weiße darf jede Bande berühren, aber keine andere Kugel. Zielwert 6 von 10 Punkten je Durchgang, höchstens 167 %.
