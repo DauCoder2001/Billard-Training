@@ -74,6 +74,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-4',
       'builtin-grosser-positionsbereich-3',
       'builtin-grosser-positionsbereich-4',
+      'builtin-press-bande-3',
     ])
   })
 
@@ -1217,6 +1218,41 @@ describe('Großer Positionsbereich 4', () => {
     expect(ziele('o2')).toEqual([pocketAimPoint(POCKET_BY_ID.bl), pocketAimPoint(POCKET_BY_ID.tl)])
     expect(s.coachNotes).toContain('Ball in Hand')
     expect(s.scoring.countMax).toBe(10)
+  })
+})
+
+describe('Bälle Press Bande 3', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-3')!
+
+  it('legt sechs Kugeln fest an die obere Bande, genau auf die Diamanten wie im Buchbild', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    const gemessen = [87.4, 74.9, 62.4, 12.5, 25.0, 37.5]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6])
+    kugeln.forEach((b, i) => {
+      expect(b.y, b.id).toBe(TABLE.width - TABLE.ballRadius)
+      expect(Math.abs(b.x - gemessen[i]!), b.id).toBeLessThan(0.5)
+    })
+    expect(s.balls.find((b) => b.kind === 'cue')).toMatchObject({ x: TABLE.length / 2, y: TABLE.width / 2 })
+  })
+
+  it('schickt 1 bis 3 in die Ecke oben rechts, 4 bis 6 in die oben links, an der Bande entlang', () => {
+    for (const p of s.paths.filter((x) => x.role === 'object')) {
+      const nr = Number(p.ballId!.slice(1))
+      const ziel = pocketAimPoint(POCKET_BY_ID[nr <= 3 ? 'tr' : 'tl'])
+      expect(p.segments.map((g) => g.to), p.id).toEqual([{ x: ziel.x, y: TABLE.width - TABLE.ballRadius }])
+    }
+  })
+
+  it('zeichnet die beiden Wege A und B ueber drei bzw. zwei Banden', () => {
+    const a = s.paths.find((p) => p.id === 'weg-a')!
+    const b = s.paths.find((p) => p.id === 'weg-b')!
+    expect(a.segments).toHaveLength(3)
+    expect(a.segments[0]!.to.x).toBe(TABLE.length - TABLE.ballRadius)
+    expect(a.segments[1]!.to.y).toBe(TABLE.ballRadius)
+    expect(b.segments).toHaveLength(2)
+    expect(b.segments[0]!.to.y).toBe(TABLE.ballRadius)
+    expect(s.scoring.countMax).toBe(6)
+    expect(s.coachNotes).not.toContain('Ball in Hand auf')
   })
 })
 

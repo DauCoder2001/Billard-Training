@@ -209,8 +209,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 2: zehn Kugeln auf Kopf- und Fusspunkt, quer ueber den Tisch.
  * 66: "Grosser Positionsbereich 4" kommt dazu (0.79.0), zweiter Teil von
  *    Uebung 06 in SFA-Teil 2: zehn Kugeln auf der Laengsmitte.
+ * 67: "Baelle Press Bande 3" kommt dazu (0.80.0), Uebung 07 von SFA-Teil 2:
+ *    sechs Kugeln an einer langen Bande, Start auf dem Mittelpunkt.
  */
-export const SEED_VERSION = 66
+export const SEED_VERSION = 67
 
 let running: Promise<void> | null = null
 

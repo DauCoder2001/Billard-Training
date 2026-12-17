@@ -2024,6 +2024,90 @@ const GROSSER_POSITIONSBEREICH_4: LayoutSpec = {
     'Drei Durchgänge á 10 Kugeln; 5,5 von 10 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Baelle Press Bande 3 (SFA-Teil 2). Gemessen am grossen Bild der Uebung
+ * (5,24 Pixel je Zoll laengs, 5,05 quer, an den Diamanten geeicht): alle
+ * sechs Kugeln fest an der oberen langen Bande (48,8), genau auf den
+ * Diamanten - 1, 2, 3 auf 7, 6, 5 (87,4 / 74,9 / 62,4), 4, 5, 6 auf 1, 2, 3
+ * (12,5 / 25,0 / 37,5). 1 bis 3 gehen in die Ecke oben rechts, 4 bis 6 in
+ * die oben links. Der Weisse steht fest auf dem Mittelpunkt (50,0 / 25,0).
+ *
+ * Das Buch zeichnet nach Kugel 1 zwei Positionswege des Weissen: A ueber
+ * die Fussbande (98,8 / 26,9) und die untere lange Bande (86,9 / 1,2) bis
+ * 55,1 / 38,3, B nur ueber die untere lange Bande (66,1 / 0,9) bis 52,8 /
+ * 37,1. Beide beginnen hier am Treffpunkt vor Kugel 1; die Zeichnung setzt
+ * A ein Stueck weiter rechts an.
+ */
+function pressDreiKugel(nr: number): Ball {
+  const diamant = [7, 6, 5, 1, 2, 3][nr - 1]!
+  return { id: `o${nr}`, kind: 'object', number: nr, x: diamant * DIA, y: TABLE.width - R }
+}
+
+function pressDreiTasche(nr: number): PocketId {
+  return nr <= 3 ? 'tr' : 'tl'
+}
+
+/** Treffpunkt des Weissen an Kugel 1: an der Bande entlang, Kugel und Bande zugleich. */
+const PRESS_DREI_TREFFPUNKT: Point = { x: 7 * DIA - TABLE.ballDiameter, y: TABLE.width - R }
+
+const PRESS_BANDE_3: LayoutSpec = {
+  slug: 'press-bande-3',
+  level: 'B',
+  since: 67,
+  name: 'Bälle Press Bande 3',
+  description:
+    'Sechs Kugeln liegen fest an einer langen Bande, genau auf den Diamanten: 1, 2 und 3 auf ' +
+    'Diamant 7, 6 und 5, 4, 5 und 6 auf Diamant 1, 2 und 3. Der Weiße startet auf dem ' +
+    'Mittelpunkt. Alle sechs der Reihe nach direkt versenken – 1 bis 3 in die Ecke rechts, 4 ' +
+    'bis 6 in die Ecke links an derselben Bande.',
+  balls: [{ id: 'w', kind: 'cue', x: TABLE.length / 2, y: TABLE.width / 2 }, ...[1, 2, 3, 4, 5, 6].map(pressDreiKugel)],
+  paths: [
+    { id: 'weiss', ballId: 'w', role: 'cue', segments: [{ to: PRESS_DREI_TREFFPUNKT }] },
+    {
+      id: 'weg-a',
+      ballId: null,
+      from: PRESS_DREI_TREFFPUNKT,
+      role: 'cue',
+      segments: [{ to: { x: TABLE.length - R, y: 26.9 } }, { to: { x: 86.9, y: R } }, { to: { x: 55.1, y: 38.3 } }],
+    },
+    {
+      id: 'weg-b',
+      ballId: null,
+      from: PRESS_DREI_TREFFPUNKT,
+      role: 'cue',
+      segments: [{ to: { x: 66.1, y: R } }, { to: { x: 52.8, y: 37.1 } }],
+    },
+    // Jede Kugel laeuft an ihrer Bande entlang in die Ecke.
+    ...[1, 2, 3, 4, 5, 6].map((nr) => ({
+      id: `tasche${nr}`,
+      ballId: `o${nr}`,
+      role: 'object' as const,
+      segments: [{ to: { x: pocketAimPoint(POCKET_BY_ID[pressDreiTasche(nr)]).x, y: TABLE.width - R } }],
+    })),
+  ],
+  fields: [],
+  countMax: 6,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Kein Tempo vorgegeben. Weg A fuehrt ueber drei Banden quer ueber den Tisch.
+  speed: 3,
+  coachNotes:
+    'Kein Ball in Hand: der Weiße startet auf dem Mittelpunkt, danach wird jeder Stoß von dort ' +
+    'gespielt, wo er liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 6, direkt – keine ' +
+    'Kombinationen, keine Banker: 1 bis 3 nur in die Ecke rechts, 4 bis 6 nur in die Ecke links ' +
+    'an derselben Bande. ' +
+    'Der Weiße darf keine andere Kugel berühren als die, die gerade gespielt wird; eine Kugel, ' +
+    'die dabei fällt, zählt nicht. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens sechs je Durchgang. ' +
+    'Worum es geht: Eine Kugel fest an der Bande fällt nur, wenn der Weiße Kugel und Bande ' +
+    'etwa zugleich trifft – genau zugleich geht nicht. Was zuerst getroffen wird, verändert ' +
+    'den Lauf des Weißen deutlich, mit Effet, Nachläufer, Rückläufer oder Stoppball noch mehr. ' +
+    'Das Bild zeigt nach Kugel 1 zwei Wege: A über drei Banden, B über zwei. Welcher besser ' +
+    'liegt, entscheidet jeder selbst – im Training sollten beide probiert werden. ' +
+    'Drei Durchgänge á 6 Kugeln; 3,33 von 6 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3609,6 +3693,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   KLEINER_POSITIONSBEREICH_4,
   GROSSER_POSITIONSBEREICH_3,
   GROSSER_POSITIONSBEREICH_4,
+  PRESS_BANDE_3,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

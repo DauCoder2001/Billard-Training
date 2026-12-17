@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.80.0 – 17.12.2026
+
+- Neue Übung „Bälle Press Bande 3“ als Übung 07 von SFA-Teil 2 („Bälle Press Bande“), drei Durchgänge á 6 Kugeln. Sechs Kugeln fest an einer langen Bande, genau auf den Diamanten 7, 6, 5 und 1, 2, 3; der Weiße startet auf dem Mittelpunkt. 1 bis 3 gehen der Reihe nach in die Ecke rechts, 4 bis 6 in die Ecke links an derselben Bande. Das Bild zeigt die beiden Positionswege A über drei und B über zwei Banden. Zielwert 3,33 von 6 Punkten je Durchgang (Faktor 30), höchstens 180 %.
+
 ## 0.79.0 – 17.12.2026
 
 - Neue Übung „Großer Positionsbereich 4“ als zweiter Teil von Übung 06 in SFA-Teil 2, drei Durchgänge á 10 Kugeln. Zehn Kugeln auf der Längsmitte: 1, 3, 5, 7 und 9 vom Fußpunkt bis kurz vor die Fußbande, 2, 4, 6, 8 und 10 vom Kopfpunkt bis kurz vor die Kopfbande. Die ungeraden gehen in eine der beiden Ecken rechts, die geraden in eine der beiden links. Beide Teile werden zusammen gewertet, Zielwert 5,5 von 10, höchstens 182 %.

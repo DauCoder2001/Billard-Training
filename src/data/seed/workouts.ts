@@ -328,6 +328,15 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'grosser-positionsbereich-4', attempts: 3 },
           ],
         },
+        {
+          nr: 7,
+          // Im Buch von Hand verbessert; fest steht der Faktor 30,00, also
+          // 3,33 je Durchgang. Laut Buch kommt ein zweiter Teil dazu, der
+          // zusammen gewertet wird.
+          name: 'Bälle Press Bande',
+          target: 10 / 3,
+          parts: [{ drill: 'press-bande-3', attempts: 3 }],
+        },
       ],
     },
   },
