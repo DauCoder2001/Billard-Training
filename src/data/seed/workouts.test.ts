@@ -108,6 +108,19 @@ describe('Die SFA-Teile', () => {
     expect(levelMaxPoints(teil1, maxOf)).toBe(1549)
   })
 
+  it('ergeben in Teil 2 die Maximalwerte der PAT-Tabelle', () => {
+    // "Moegliche Punkt-Ausbeute" von PAT 2: je Uebung und zusammen 1.568.
+    const teil2 = sfaOf('builtin-workout-sfa-2')!
+    const maxOf = (id: string) => {
+      const s = sammlung.get(id)
+      return s ? countMax(s.scoring) : undefined
+    }
+    expect(teil2.exercises.map((e) => exerciseMaxPoints(e, maxOf))).toEqual([
+      100, 200, 120, 120, 167, 182, 165, 214, 150, 150,
+    ])
+    expect(levelMaxPoints(teil2, maxOf)).toBe(1568)
+  })
+
   it('fuehren in Teil 2 als Uebung 01 die Stoss-Geschwindigkeit mit Zielwert 4,0', () => {
     // Wie in Teil 1, nur muessen fuer 100 % alle vier Kugeln liegen bleiben.
     const e = sfaOf('builtin-workout-sfa-2')!.exercises[0]
