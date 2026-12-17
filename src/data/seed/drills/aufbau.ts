@@ -1692,7 +1692,8 @@ export const AUFBAUTEN: LayoutSpec[] = [
       'Foul ohne Punkt: eine andere Kugel berührt, Kugel gefallen oder ihre Mitte außerhalb des ' +
       'Feldes. Gespielte Kugeln bleiben liegen. ' +
       'Die Kontrolle der Stoß-Geschwindigkeit ist der Schlüssel zum Positionsspiel. ' +
-      'Drei Durchgänge; 3,33 von 4 Punkten je Durchgang sind 100 %.',
+      'Drei Durchgänge. Den Zielwert für 100 % setzt der SFA-Teil: in Teil 1 sind es 3,33, ' +
+      'in Teil 2 alle 4 Punkte je Durchgang.',
   },
   {
     slug: 'stoss-geradlinigkeit',

@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.72.0 – 17.12.2026
+
+- SFA-Teil 2 hat seine erste Übung: Übung 01 „Stoß-Geschwindigkeit 1–4“, drei Durchgänge. Es ist dieselbe Übung wie in SFA-Teil 1, nur mit höherem Zielwert: Für 100 % müssen alle vier Kugeln in ihrem Feld liegen bleiben (4,0 statt 3,33 je Durchgang). Die Einheiten der beiden Teile werden getrennt gewertet.
+- Die Hinweise zu „Stoß-Geschwindigkeit 1–4“ nennen keinen festen Zielwert mehr, sondern beide: 3,33 in Teil 1, 4 in Teil 2.
+
 ## 0.71.1 – 16.12.2026
 
 - Technik-Level 1: Übung 7.0 und 9.0 getauscht, wie im Buch. Übung 7.0 ist jetzt die „6-Kugeln-Positionsübung 1“, Übung 9.0 die „Endlos-Position im kleinen Bereich“.

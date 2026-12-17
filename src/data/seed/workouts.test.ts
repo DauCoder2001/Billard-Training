@@ -108,6 +108,32 @@ describe('Die SFA-Teile', () => {
     expect(levelMaxPoints(teil1, maxOf)).toBe(1549)
   })
 
+  it('fuehren in Teil 2 als Uebung 01 die Stoss-Geschwindigkeit mit Zielwert 4,0', () => {
+    // Wie in Teil 1, nur muessen fuer 100 % alle vier Kugeln liegen bleiben.
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[0]
+    expect(e).toMatchObject({ nr: 1, name: 'Stoß-Geschwindigkeit 1–4', target: 4 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-tempo-eins-bis-vier', attempts: 3 }])
+  })
+
+  it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
+    // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
+    // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.
+    // Bei mehreren Teilen gilt der Zielwert fuer den Schnitt aller Teile, ein
+    // einzelner Teil darf dort einen eigenen Wert nennen.
+    for (const w of teile) {
+      for (const e of w.sfa?.exercises ?? []) {
+        if (e.parts.length > 1) continue
+        for (const p of e.parts) {
+          const text = sammlung.get(p.shotId)?.coachNotes ?? ''
+          for (const m of text.matchAll(/([\d,]+) von \d+ Punkten je Durchgang sind 100/g)) {
+            const wert = Number(m[1].replace(',', '.'))
+            expect(Math.abs(wert - e.target), `${w.name} ${e.nr}: ${m[0]}`).toBeLessThan(0.01)
+          }
+        }
+      }
+    }
+  })
+
   it('nehmen jede Uebung der Sammlung hoechstens einmal je Teil', () => {
     // Die Wertung findet die Einheiten einer Teiluebung ueber die Kennung der
     // Uebung. Staende dieselbe zweimal in einem Teil, zaehlte jede ihrer

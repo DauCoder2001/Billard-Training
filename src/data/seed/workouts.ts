@@ -268,7 +268,20 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: 'sfa',
     drills: [],
-    sfa: { level: 2, exercises: [] },
+    sfa: {
+      level: 2,
+      exercises: [
+        {
+          nr: 1,
+          name: 'Stoß-Geschwindigkeit 1–4',
+          // Dieselbe Uebung wie in SFA-Teil 1, im Buch nur mit anderem
+          // Sollwert: 4,0 mit dem Faktor 25,00, also alle vier Kugeln je
+          // Durchgang fuer 100 %. Drei Durchgaenge wie in Teil 1.
+          target: 4,
+          parts: [{ drill: 'tempo-eins-bis-vier', attempts: 3 }],
+        },
+      ],
+    },
   },
   {
     slug: 'sfa-3',

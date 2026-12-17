@@ -193,8 +193,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 1: sechs Kugeln, Reihenfolge und Tasche frei.
  * 58: "Endlos-Position im kleinen Bereich" kommt dazu (0.71.0), Uebung 7.0
  *    von Technik-Level 1: 7, 8, 9 vor einer Ecke, endlos, hoechstens dreimal.
+ * 59: "Stoss-Geschwindigkeit 1-4" nennt keinen festen Zielwert mehr (0.72.0):
+ *    sie steht jetzt auch in SFA-Teil 2, dort mit 4 statt 3,33.
  */
-export const SEED_VERSION = 58
+export const SEED_VERSION = 59
 
 let running: Promise<void> | null = null
 
