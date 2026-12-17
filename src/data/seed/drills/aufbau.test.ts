@@ -73,6 +73,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-3',
       'builtin-kleiner-positionsbereich-4',
       'builtin-grosser-positionsbereich-3',
+      'builtin-grosser-positionsbereich-4',
     ])
   })
 
@@ -1187,6 +1188,33 @@ describe('Großer Positionsbereich 3', () => {
     const ziel = (id: string) => s.paths.find((p) => p.ballId === id)!.segments.map((g) => g.to)
     expect(ziel('o1')).toEqual([pocketAimPoint(POCKET_BY_ID.tr)])
     expect(ziel('o2')).toEqual([pocketAimPoint(POCKET_BY_ID.bl)])
+    expect(s.coachNotes).toContain('Ball in Hand')
+    expect(s.scoring.countMax).toBe(10)
+  })
+})
+
+describe('Großer Positionsbereich 4', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-4')!
+
+  it('legt alle zehn Kugeln auf die Laengsmitte wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    // Gemessen; 6 und 8 verdeckt im Bild das Dreieck.
+    const gemessen: (number | null)[] = [75.0, 24.8, 80.6, 19.2, 86.1, null, 91.6, null, 97.7, 2.5]
+    expect(kugeln.map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    kugeln.forEach((b, i) => {
+      expect(b.y, b.id).toBe(TABLE.width / 2)
+      if (gemessen[i] !== null) expect(Math.abs(b.x - gemessen[i]!), b.id).toBeLessThan(0.5)
+    })
+    // Eine halbe Kugelbreite Luft zwischen Kugel 9 bzw. 10 und der Bande.
+    expect(TABLE.length - TABLE.ballRadius - kugeln[8]!.x).toBeCloseTo(TABLE.ballRadius, 9)
+    expect(kugeln[9]!.x - TABLE.ballRadius).toBeCloseTo(TABLE.ballRadius, 9)
+  })
+
+  it('zeichnet Kugel 1 in beide Ecken rechts und Kugel 2 in beide Ecken links', () => {
+    const ziele = (id: string) =>
+      s.paths.filter((p) => p.ballId === id).map((p) => p.segments.map((g) => g.to)[0])
+    expect(ziele('o1')).toEqual([pocketAimPoint(POCKET_BY_ID.tr), pocketAimPoint(POCKET_BY_ID.br)])
+    expect(ziele('o2')).toEqual([pocketAimPoint(POCKET_BY_ID.bl), pocketAimPoint(POCKET_BY_ID.tl)])
     expect(s.coachNotes).toContain('Ball in Hand')
     expect(s.scoring.countMax).toBe(10)
   })

@@ -318,11 +318,15 @@ const SPECS: WorkoutSpec[] = [
         },
         {
           nr: 6,
-          // Im Buch 5,50 von 10 mit dem Faktor 18,18, also hoechstens 182 %.
-          // Laut Buch kommt ein zweiter Teil dazu, der zusammen gewertet wird.
+          // Zwei Teile, zusammen gewertet wie Uebung 05. Beide haben im Buch
+          // 5,50 von 10 mit dem Faktor 18,18, zusammen also auch: hoechstens
+          // 182 %.
           name: 'Großer Positionsbereich',
           target: 5.5,
-          parts: [{ drill: 'grosser-positionsbereich-3', attempts: 3 }],
+          parts: [
+            { drill: 'grosser-positionsbereich-3', attempts: 3 },
+            { drill: 'grosser-positionsbereich-4', attempts: 3 },
+          ],
         },
       ],
     },
