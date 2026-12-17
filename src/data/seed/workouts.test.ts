@@ -142,6 +142,12 @@ describe('Die SFA-Teile', () => {
     ])
   })
 
+  it('fuehren in Teil 2 als Uebung 06 den Grossen Positionsbereich 3, Zielwert 5,5', () => {
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[5]
+    expect(e).toMatchObject({ nr: 6, name: 'Großer Positionsbereich', target: 5.5 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-grosser-positionsbereich-3', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

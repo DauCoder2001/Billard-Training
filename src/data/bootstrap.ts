@@ -205,8 +205,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 2: zehn Kugeln der Reihe nach in eine Ecke.
  * 64: "Kleiner Positionsbereich 4" kommt dazu (0.77.0), zweiter Teil von
  *    Uebung 05 in SFA-Teil 2: zwei Spalten, lange Stoesse in die fernen Ecken.
+ * 65: "Grosser Positionsbereich 3" kommt dazu (0.78.0), Uebung 06 von
+ *    SFA-Teil 2: zehn Kugeln auf Kopf- und Fusspunkt, quer ueber den Tisch.
  */
-export const SEED_VERSION = 64
+export const SEED_VERSION = 65
 
 let running: Promise<void> | null = null
 

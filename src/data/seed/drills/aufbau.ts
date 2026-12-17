@@ -1861,6 +1861,84 @@ const KLEINER_POSITIONSBEREICH_4: LayoutSpec = {
     'Drei Durchgänge á 10 Kugeln; 6 von 10 Punkten je Durchgang sind 100 %.',
 }
 
+/**
+ * Grosser Positionsbereich 3 (SFA-Teil 2). Gemessen am grossen Bild der
+ * Uebung (5,24 Pixel je Zoll laengs, 5,06 quer, an den Diamanten geeicht):
+ * Kugel 1, 3, 5, 7 und 9 auf Diamant 6 (Fusspunkt) bei 25,0 / 30,8 / 36,5 /
+ * 42,3 / 47,7, Kugel 2, 4, 6, 8 und 10 auf Diamant 2 (Kopfpunkt) bei 25,1 /
+ * 19,4 / 13,8 / 8,1 / 2,4. Gleichmaessig von der Laengsmitte bis eine halbe
+ * Kugelbreite vor die lange Bande, wie der Text sagt. Die ungeraden gehen in
+ * die Ecke oben rechts, die geraden in die unten links. Der Weisse liegt da,
+ * wo ihn das Buch zeichnet (71,6 / 17,2): ein Beispiel, denn die Uebung
+ * beginnt mit Ball in Hand. Sein Weg endet wie die Pfeilspitze bei etwa
+ * 45,0 / 31,1. Das Dreieck im Bild zeigt nur, wo es nicht liegt.
+ */
+function grossDreiKugel(nr: number): Ball {
+  const oben = nr % 2 === 1
+  // Mitte der Kugel an der Bande: Radius plus eine halbe Kugelbreite Luft.
+  const weit = ((TABLE.width / 2 - 2 * R) / 4) * Math.floor((nr - 1) / 2)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: oben ? TABLE.footSpot.x : TABLE.headSpot.x,
+    y: oben ? TABLE.width / 2 + weit : TABLE.width / 2 - weit,
+  }
+}
+
+function grossDreiTasche(nr: number): { x: number; y: number } {
+  return pocketAimPoint(POCKET_BY_ID[nr % 2 === 1 ? 'tr' : 'bl'])
+}
+
+const GROSSER_POSITIONSBEREICH_3: LayoutSpec = {
+  slug: 'grosser-positionsbereich-3',
+  level: 'B',
+  since: 65,
+  name: 'Großer Positionsbereich 3',
+  description:
+    'Zehn Kugeln in zwei Spalten: 1, 3, 5, 7 und 9 auf dem Fußpunkt und darüber bis kurz vor ' +
+    'die lange Bande, 2, 4, 6, 8 und 10 auf dem Kopfpunkt und darunter. Alle zehn der Reihe ' +
+    'nach direkt versenken – die ungeraden in die Ecke oben rechts, die geraden in die Ecke ' +
+    'unten links. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste Stoß ' +
+    'kommt aus der Hand.',
+  balls: [{ id: 'w', kind: 'cue', x: 71.6, y: 17.2 }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(grossDreiKugel)],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(grossDreiKugel(1), grossDreiTasche(1)) }, { to: { x: 45, y: 31.1 } }],
+    },
+    ...[1, 2].map((nr) => ({
+      id: `tasche${nr}`,
+      ballId: `o${nr}`,
+      role: 'object' as const,
+      segments: [{ to: grossDreiTasche(nr) }],
+    })),
+  ],
+  fields: [],
+  countMax: 10,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Das Buch nennt fuer den grossen Positionsbereich im Schnitt etwa Speed 3.
+  speed: 3,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 10, und ' +
+    'nur in die bezeichneten Ecken: 1, 3, 5, 7 und 9 oben rechts, 2, 4, 6, 8 und 10 unten ' +
+    'links. ' +
+    'Der Weiße darf keine andere Kugel berühren und nicht in eine Tasche fallen; eine Kugel, ' +
+    'die dabei fällt, zählt nicht. Danach – und ebenso nach einer verfehlten Kugel – beginnt ' +
+    'der nächste Durchgang mit allen zehn Kugeln von vorn. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens zehn je Durchgang. ' +
+    'Kennzeichen des großen Positionsbereichs: lange Wege des Weißen über einen halben bis ' +
+    'zwei Tische, mehr Tempo, längere Stöße und dadurch weniger Genauigkeit. Es hilft, ein ' +
+    'Gefühl für das Tempo zu entwickeln, die Tangente nach dem Treffer zu kennen und die ' +
+    'natürlichen Laufwege einzuschätzen. Eigene Lösungen sind ausdrücklich erwünscht. ' +
+    'Drei Durchgänge á 10 Kugeln; 5,5 von 10 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3444,6 +3522,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   RUECKLAUF_ZONE,
   KLEINER_POSITIONSBEREICH_3,
   KLEINER_POSITIONSBEREICH_4,
+  GROSSER_POSITIONSBEREICH_3,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
