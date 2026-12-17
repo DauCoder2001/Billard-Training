@@ -2250,6 +2250,303 @@ const ENDLOS_UEBUNG: LayoutSpec = {
     'Drei Durchgänge; 7 von 15 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+// ------------------------------------------ Standardpositionsbaelle (SFA-Teil 2)
+
+/**
+ * Die fuenf Standardpositionsbaelle von SFA-Teil 2: wie die Standardbaelle
+ * je drei Stoesse, aber ein Punkt zaehlt nur, wenn die Kugel faellt und der
+ * Weisse die verlangte Position erreicht. Gemessen an den fuenf kleinen
+ * Tischen der Uebung (2,45 Pixel je Zoll, an den Diamanten geeicht); bei der
+ * Groesse liegen die Messungen auf etwa einen halben Zoll genau. Wo der Text
+ * eine Lage nennt, gilt der Text.
+ */
+const STANDARDPOSITION_NOTIZ =
+  'Standardpositionsbälle sind keine leichten Bälle, sondern solche, die im Spiel oft ' +
+  'vorkommen. Kugel und Weißer werden wie gezeichnet aufgesetzt, drei Stöße. Ein Stoß zählt ' +
+  'nur, wenn die Kugel fällt und der Weiße die verlangte Position erreicht – beides muss ' +
+  'gelingen, sonst ist es ein Fehlstoß. Höchstens drei Punkte; der Weiße darf in keine ' +
+  'Tasche fallen. ' +
+  'Die fünf Standardpositionsbälle sind zusammen Übung 09: gewertet wird das Mittel aus allen ' +
+  'fünf, 2 von 3 Punkten sind 100\u00a0%. ' +
+  'Zum Trainieren: immer wieder dieselben Lagen spielen, bis sich ein gleichmäßiger ' +
+  'Bewegungsablauf einstellt, und auf das Ziel hinarbeiten, alle fünf gleich beim ersten ' +
+  'Versuch zu treffen. ' +
+  'Nach den drei Stößen eintragen, wie viele gelungen sind.'
+
+/** Weg des Weissen vom Treffpunkt an `kugel` (Richtung `tasche`) ueber die Punkte `weg`. */
+function positionsWeg(id: string, kugel: Ball, tasche: PocketId, weg: Point[]): BallPath {
+  return {
+    id,
+    ballId: null,
+    from: ghostBall(kugel, pocketAimPoint(POCKET_BY_ID[tasche])),
+    role: 'cue',
+    segments: weg.map((to) => ({ to })),
+  }
+}
+
+/**
+ * Ball 1: Weisser auf "1-1" (87,5 / 37,5, gemessen 87,5 / 37,8), Kugel auf
+ * Diamant 6 eine Kugelbreite vor der langen Bande (gemessen 75,0 / 46,9).
+ * Der Weisse laeuft ueber die obere Bande (76,7) und die untere (41,7) bis
+ * 31,7 / 17,2 in die Zone von Diamant 1 bis 3 in beiden Richtungen.
+ * Gespiegelt auf der unteren Seite.
+ */
+const SPB_1 = [
+  standardWeiss(1, TABLE.length - DIA, 3 * DIA),
+  standardWeiss(2, TABLE.length - DIA, DIA),
+  standardKugel(1, 6 * DIA, TABLE.width - 3 * R),
+  standardKugel(2, 6 * DIA, 3 * R),
+]
+
+/**
+ * Ball 2: Weisser auf dem Mittelpunkt, Kugel 1 auf 37,7 / 25,2 (Diamant 3),
+ * Kugel 2 press mitten an der rechten kurzen Bande (98,9). Der Weisse
+ * laeuft ueber vier Banden - oben 16,6, links 33,2, unten 34,9, oben 85,9 -
+ * bis 92,5 / 42,3. Das Buch zeichnet die Zonen als Dreiecke in den rechten
+ * Ecken, von der langen Bande bei 78 schraeg bis zur Mitte der kurzen; hier
+ * stehen die groessten Rechtecke, die hineinpassen.
+ */
+const SPB_2 = [
+  standardWeiss(undefined, TABLE.length / 2, TABLE.width / 2),
+  standardKugel(1, 3 * DIA, TABLE.width / 2),
+  standardKugel(2, TABLE.length - R, TABLE.width / 2),
+]
+
+/**
+ * Ball 3: Kugel auf dem Kopfpunkt (gemessen 24,9 / 25), die Weissen hinter
+ * der Kopflinie frei verlegbar, gezeichnet bei 76,2 / 43,3 und 76,2 / 6,2 -
+ * hier direkt hinter der Linie auf 3,5 und 0,5 Diamanten. Nach dem Treffer
+ * laeuft der Weisse an die lange Bande (16,8 oben, 15,8 unten) und bleibt
+ * vor der kurzen Bande liegen (15,3 / 39,8 und 13,9 / 17,4).
+ */
+const SPB_3 = [
+  standardWeiss(1, TABLE.footSpot.x + R, 3.5 * DIA),
+  standardWeiss(2, TABLE.footSpot.x + R, 0.5 * DIA),
+  standardKugel(1, TABLE.headSpot.x, TABLE.headSpot.y),
+]
+
+/**
+ * Ball 4: Kugel vor der Mitteltasche (gemessen 49,6 / 46,4 - eine
+ * Kugelbreite vor der Bande), der Weisse auf der Linie von der Ecke durch
+ * die Kugel, eine Kugelbreite vor der kurzen Bande (gemessen 96,3 / 44,2).
+ * Zone ein Diamant im Quadrat hinter der Kugel (gemessen 50,1 bis 62,3 auf
+ * 37,4 bis 49,7): ein gestochener Ball. Gespiegelt auf der unteren Seite.
+ */
+function spb4Weiss(mark: number, kugel: Point, tasche: PocketId): Ball {
+  const ziel = pocketAimPoint(POCKET_BY_ID[tasche])
+  const x = TABLE.length - 3 * R
+  return standardWeiss(mark, x, ziel.y + ((kugel.y - ziel.y) * (x - ziel.x)) / (kugel.x - ziel.x))
+}
+const SPB_4_KUGELN = [
+  standardKugel(1, TABLE.length / 2, TABLE.width - 3 * R),
+  standardKugel(2, TABLE.length / 2, 3 * R),
+]
+const SPB_4 = [spb4Weiss(1, SPB_4_KUGELN[0]!, 'tl'), spb4Weiss(2, SPB_4_KUGELN[1]!, 'bl'), ...SPB_4_KUGELN]
+
+/**
+ * Ball 5: Kugeln zwischen den Mitteltaschen auf Diamant 3 und 1 (gemessen
+ * 50,2 / 37,5 und 50,2 / 12,3), die Weissen hinter der Kopflinie frei
+ * verlegbar, gezeichnet bei 76,4 / 36,2 und 76,4 / 13,6. Der Weisse laeuft
+ * an die linke kurze Bande (31,9 und 20,4) und zurueck bis 70,6 / 30,3 und
+ * 69,6 / 22,1 in die Zone ab Diamant 5 (gemessen 62,9 bis 100 auf 12,3 bis
+ * 37,5).
+ */
+const SPB_5 = [
+  standardWeiss(1, 76.25, 36.25),
+  standardWeiss(2, 76.25, 13.75),
+  standardKugel(1, TABLE.length / 2, 3 * DIA),
+  standardKugel(2, TABLE.length / 2, DIA),
+]
+
+const STANDARDPOSITIONSBAELLE: LayoutSpec[] = [
+  {
+    slug: 'standardpositionsball-1',
+    level: 'B',
+    since: 70,
+    name: 'Standardpositionsball 1',
+    description:
+      'Die Kugel liegt auf Diamant 6, eine Kugelbreite vor der langen Bande, der Weiße einen ' +
+      'Diamanten von der kurzen und einen von der langen Bande. Die Kugel geht an der Bande ' +
+      'entlang in die ferne Ecke, der Weiße über zwei Banden quer über den Tisch in die ' +
+      'Positionszone. Dreimal, abwechselnd von beiden Seiten.',
+    balls: SPB_1,
+    paths: [
+      ...standardWege(SPB_1, [
+        { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+        { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+      ]),
+      positionsWeg('position1', SPB_1[2]!, 'tl', [
+        { x: 76.7, y: OBEN },
+        { x: 41.7, y: UNTEN },
+        { x: 31.7, y: 17.2 },
+      ]),
+      positionsWeg('position2', SPB_1[3]!, 'bl', [
+        { x: 76.7, y: UNTEN },
+        { x: 41.7, y: OBEN },
+        { x: 31.7, y: 32.8 },
+      ]),
+    ],
+    fields: [{ id: 'zone', label: 'Positionszone', x: DIA, y: DIA, w: 2 * DIA, h: 2 * DIA }],
+    countMax: 3,
+    skills: ['cut', 'position'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 3,
+    coachNotes:
+      'Bedingung: Der Weiße muss nach der ersten Bande direkt die Längsmitte kreuzen und in ' +
+      'der Positionszone liegen bleiben. ' +
+      STANDARDPOSITION_NOTIZ,
+  },
+  {
+    slug: 'standardpositionsball-2',
+    level: 'B',
+    since: 70,
+    name: 'Standardpositionsball 2',
+    description:
+      'Der Weiße liegt auf dem Mittelpunkt, Kugel 1 einen Diamanten links davon, Kugel 2 fest ' +
+      'mitten an der rechten kurzen Bande. Kugel 1 in eine Ecke links, der Weiße über drei oder ' +
+      'mehr Banden in eine Zone an den Ecken rechts; dann Kugel 2 in eine Ecke an ihrer Bande.',
+    balls: SPB_2,
+    paths: [
+      ...standardWege(SPB_2, [{ weiss: 'w', kugel: 'o1', tasche: 'bl' }]),
+      positionsWeg('position', SPB_2[1]!, 'bl', [
+        { x: 16.6, y: OBEN },
+        { x: R, y: 33.15 },
+        { x: 34.9, y: UNTEN },
+        { x: 85.9, y: OBEN },
+        { x: 92.5, y: 42.3 },
+      ]),
+      {
+        id: 'tasche-kugel2',
+        ballId: 'o2',
+        role: 'object',
+        segments: [{ to: { x: TABLE.length - R, y: pocketAimPoint(POCKET_BY_ID.tr).y } }],
+      },
+    ],
+    // Im Buch Dreiecke von der langen Bande bei 78 bis zur Mitte der kurzen;
+    // hier die groessten Rechtecke, die hineinpassen.
+    fields: [
+      { id: 'zone-oben', label: 'Zone', x: 89, y: 3 * DIA, w: TABLE.length - 89, h: DIA },
+      { id: 'zone-unten', label: 'Zone', x: 89, y: 0, w: TABLE.length - 89, h: DIA },
+    ],
+    countMax: 3,
+    skills: ['cut', 'position'],
+    shotType: 'position',
+    difficulty: 6,
+    speed: 3.5,
+    coachNotes:
+      'Bedingung: Kugel 1 fällt in eine der Ecken links, der Weiße läuft über drei ' +
+      'oder mehr Banden und bleibt in einer der Zonen an den Ecken rechts liegen. Erst dann ' +
+      'wird Kugel 2 gespielt, und auch sie muss in eine Ecke an ihrer Bande fallen – nur ' +
+      'beides zusammen ist ein Punkt. Im Buch sind die Zonen Dreiecke, die von der langen ' +
+      'Bande bei Diamant 6¼ schräg bis zur Mitte der kurzen Bande reichen; die Rechtecke hier ' +
+      'sind der Kern davon. ' +
+      STANDARDPOSITION_NOTIZ,
+  },
+  {
+    slug: 'standardpositionsball-3',
+    level: 'B',
+    since: 70,
+    name: 'Standardpositionsball 3',
+    description:
+      'Die Kugel liegt auf dem Punkt bei Diamant 2, der Weiße frei verlegbar rechts der Linie ' +
+      'durch Diamant 6. Die Kugel geht in eine Ecke links; danach darf der Weiße die linke ' +
+      'kurze Bande nicht berühren. Dreimal, abwechselnd in beide Ecken.',
+    balls: SPB_3,
+    paths: [
+      ...standardWege(SPB_3, [
+        { weiss: 'w1', kugel: 'o1', tasche: 'bl' },
+        { weiss: 'w2', kugel: 'o1', tasche: 'tl' },
+      ]),
+      positionsWeg('position1', SPB_3[2]!, 'bl', [
+        { x: 16.8, y: OBEN },
+        { x: 15.3, y: 39.8 },
+      ]),
+      positionsWeg('position2', SPB_3[2]!, 'tl', [
+        { x: 15.8, y: UNTEN },
+        { x: 13.9, y: 17.4 },
+      ]),
+    ],
+    fields: [],
+    countMax: 3,
+    skills: ['cut', 'position'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 2,
+    coachNotes:
+      'Der Weiße ist rechts der Linie durch Diamant 6 frei verlegbar. Bedingung: Nach dem ' +
+      'Versenken darf er die linke kurze Bande nicht berühren. ' +
+      STANDARDPOSITION_NOTIZ,
+  },
+  {
+    slug: 'standardpositionsball-4',
+    level: 'B',
+    since: 70,
+    name: 'Standardpositionsball 4',
+    description:
+      'Die Kugel liegt vor der Mitteltasche, eine Kugelbreite vor der langen Bande; der Weiße ' +
+      'eine Kugelbreite vor der kurzen Bande, in gerader Linie mit Kugel und Ecke. Die Kugel ' +
+      'geht in die ferne Ecke, der Weiße bleibt gestochen in der Zone gleich hinter ihr. ' +
+      'Dreimal, abwechselnd von beiden Seiten.',
+    balls: SPB_4,
+    paths: standardWege(SPB_4, [
+      { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+      { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+    ]),
+    fields: [
+      { id: 'zone-oben', label: 'Zone', x: TABLE.length / 2, y: 3 * DIA, w: DIA, h: DIA },
+      { id: 'zone-unten', label: 'Zone', x: TABLE.length / 2, y: 0, w: DIA, h: DIA },
+    ],
+    countMax: 3,
+    skills: ['stun', 'position'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 3,
+    coachNotes:
+      'Bedingung: Der Weiße bleibt in der Zone hinter der Kugel liegen – ein gestochener Ball, ' +
+      'der Weiße läuft nach dem Treffer kaum weiter. ' +
+      STANDARDPOSITION_NOTIZ,
+  },
+  {
+    slug: 'standardpositionsball-5',
+    level: 'B',
+    since: 70,
+    name: 'Standardpositionsball 5',
+    description:
+      'Die Kugel liegt zwischen den Mitteltaschen, einen Diamanten neben der Längsmitte, der ' +
+      'Weiße frei verlegbar rechts der Linie durch Diamant 6. Die Kugel geht in die Ecke links, ' +
+      'der Weiße an die linke kurze Bande und zurück in die Zone rechts – ohne eine lange Bande. ' +
+      'Dreimal, abwechselnd von beiden Seiten.',
+    balls: SPB_5,
+    paths: [
+      ...standardWege(SPB_5, [
+        { weiss: 'w1', kugel: 'o1', tasche: 'tl' },
+        { weiss: 'w2', kugel: 'o2', tasche: 'bl' },
+      ]),
+      positionsWeg('position1', SPB_5[2]!, 'tl', [
+        { x: R, y: 31.9 },
+        { x: 70.6, y: 30.3 },
+      ]),
+      positionsWeg('position2', SPB_5[3]!, 'bl', [
+        { x: R, y: 20.4 },
+        { x: 69.6, y: 22.1 },
+      ]),
+    ],
+    fields: [{ id: 'zone', label: 'Positionszone', x: 5 * DIA, y: DIA, w: 3 * DIA, h: 2 * DIA }],
+    countMax: 3,
+    skills: ['draw', 'position'],
+    shotType: 'position',
+    difficulty: 6,
+    speed: 3,
+    coachNotes:
+      'Der Weiße ist rechts der Linie durch Diamant 6 frei verlegbar – selbst einschätzen, mit ' +
+      'wie viel Winkel oder Effet die Position zu erreichen ist. Bedingung: Der Weiße läuft an ' +
+      'die linke kurze Bande und zurück in die Positionszone, ohne eine der langen Banden zu ' +
+      'berühren. ' +
+      STANDARDPOSITION_NOTIZ,
+  },
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -3838,6 +4135,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   PRESS_BANDE_3,
   PRESS_BANDE_4,
   ENDLOS_UEBUNG,
+  ...STANDARDPOSITIONSBAELLE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

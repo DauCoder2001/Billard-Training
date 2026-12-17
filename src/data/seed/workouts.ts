@@ -347,6 +347,15 @@ const SPECS: WorkoutSpec[] = [
           target: 7,
           parts: [{ drill: 'endlos-uebung', attempts: 3 }],
         },
+        {
+          nr: 9,
+          name: 'Standardpositionsbälle',
+          // Fuenf Aufbauten, jeder ein Teil mit einem Durchgang zu drei
+          // Stoessen, wie die Standardbaelle von Teil 0 und 1. 2,0 von 3 sind
+          // 100 % (Faktor 50,00), hoechstens 3,0: 150 %.
+          target: 2,
+          parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardpositionsball-${n}`, attempts: 1 })),
+        },
       ],
     },
   },

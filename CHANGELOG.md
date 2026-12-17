@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.83.0 – 17.12.2026
+
+- Neue Übung 09 in SFA-Teil 2: fünf „Standardpositionsbälle“, je ein Durchgang zu drei Stößen. Ein Punkt zählt nur, wenn die Kugel fällt und der Weiße die verlangte Position erreicht: über zwei Banden quer in die Tischmitte, über drei oder mehr Banden in eine Ecke und dann die zweite Kugel, ohne Berührung der kurzen Bande, gestochen gleich hinter die Kugel, und über die kurze Bande zurück ohne lange Bande. Zielwert 2 von 3, höchstens 150 %. Die dreieckigen Zonen bei Ball 2 sind als größtes Rechteck darin gezeichnet.
+
 ## 0.82.0 – 17.12.2026
 
 - Neue Übung „Endlos-Übung“ als Übung 08 von SFA-Teil 2, drei Durchgänge. Fünf Kugeln auf der Längsmitte: 5 und 6 je eine Kugelbreite vor den kurzen Banden, 7 und 8 auf den beiden Punkten, 9 auf dem Mittelpunkt. Der Reihe nach in die angesagte Tasche, nach der 9 werden alle wieder aufgesetzt und es geht vom Weißen aus weiter; ein Fehler beendet den Durchgang, höchstens 15 Kugeln. Zielwert 7 von 15, höchstens 214 %.

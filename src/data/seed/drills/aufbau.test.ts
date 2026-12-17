@@ -77,6 +77,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-press-bande-3',
       'builtin-press-bande-4',
       'builtin-endlos-uebung',
+      ...[1, 2, 3, 4, 5].map((n) => `builtin-standardpositionsball-${n}`),
     ])
   })
 
@@ -1312,6 +1313,58 @@ describe('Endlos-Übung', () => {
     expect(s.scoring.countMax).toBe(15)
     expect(s.paths).toEqual([])
     expect(s.coachNotes).toContain('Ball in Hand')
+  })
+})
+
+describe('Standardpositionsbälle', () => {
+  const ball = (n: number) => layouts.find((x) => x.id === `builtin-standardpositionsball-${n}`)!
+  const lage = (n: number, id: string) => ball(n).balls.find((b) => b.id === id)!
+  const nah = (n: number, id: string, x: number, y: number) =>
+    expect(Math.hypot(lage(n, id).x - x, lage(n, id).y - y), `${n} ${id}`).toBeLessThan(1)
+
+  it('legen Kugeln und Weisse wie in den fuenf Buchbildern, jede weniger als einen Zoll daneben', () => {
+    nah(1, 'w1', 87.5, 37.8)
+    nah(1, 'o1', 75.0, 46.9)
+    nah(2, 'w', 50.2, 25)
+    nah(2, 'o1', 37.7, 25.2)
+    nah(2, 'o2', 98.9, 25)
+    nah(3, 'o1', 24.9, 25)
+    nah(3, 'w1', 76.2, 43.3)
+    nah(3, 'w2', 76.2, 6.2)
+    nah(4, 'o1', 49.6, 46.4)
+    nah(4, 'w1', 96.3, 44.2)
+    nah(5, 'o1', 50.2, 37.5)
+    nah(5, 'o2', 50.2, 12.3)
+    nah(5, 'w1', 76.4, 36.2)
+    nah(5, 'w2', 76.4, 13.6)
+  })
+
+  it('setzen Weissen, Kugel und Ecke bei Ball 4 auf eine Gerade', () => {
+    for (const [w, o, t] of [['w1', 'o1', 'tl'], ['w2', 'o2', 'bl']] as const) {
+      const a = lage(4, w)
+      const b = lage(4, o)
+      const z = pocketAimPoint(POCKET_BY_ID[t])
+      expect((b.x - a.x) * (z.y - a.y) - (b.y - a.y) * (z.x - a.x)).toBeCloseTo(0, 9)
+    }
+  })
+
+  it('enden mit dem Weg des Weissen in der Zone, wo es eine gibt', () => {
+    for (const n of [1, 2, 5]) {
+      const s = ball(n)
+      for (const p of s.paths.filter((x) => x.id.startsWith('position'))) {
+        const ende = p.segments.at(-1)!.to
+        const drin = s.fields!.some((f) => ende.x >= f.x && ende.x <= f.x + f.w && ende.y >= f.y && ende.y <= f.y + f.h)
+        expect(drin, `${n} ${p.id}`).toBe(true)
+      }
+    }
+    expect(ball(3).fields).toEqual([])
+  })
+
+  it('zaehlen je drei Stoesse und verlangen Kugel und Position', () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      expect(ball(n).scoring.countMax).toBe(3)
+      expect(ball(n).coachNotes).toContain('beides muss')
+    }
   })
 })
 

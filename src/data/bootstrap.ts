@@ -216,8 +216,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Gassen.
  * 69: "Endlos-Uebung" kommt dazu (0.82.0), Uebung 08 von SFA-Teil 2: fuenf
  *    Kugeln auf der Laengsmitte, bis 15 in Serie.
+ * 70: die fuenf "Standardpositionsbaelle" kommen dazu (0.83.0), Uebung 09
+ *    von SFA-Teil 2: ein Punkt nur mit Kugel und Position.
  */
-export const SEED_VERSION = 69
+export const SEED_VERSION = 70
 
 let running: Promise<void> | null = null
 

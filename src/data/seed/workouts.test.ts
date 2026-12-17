@@ -167,6 +167,12 @@ describe('Die SFA-Teile', () => {
     expect(e.parts).toEqual([{ shotId: 'builtin-endlos-uebung', attempts: 3 }])
   })
 
+  it('fuehren in Teil 2 als Uebung 09 die fuenf Standardpositionsbaelle, Zielwert 2', () => {
+    const e = sfaOf('builtin-workout-sfa-2')!.exercises[8]
+    expect(e).toMatchObject({ nr: 9, name: 'Standardpositionsbälle', target: 2 })
+    expect(e.parts).toEqual([1, 2, 3, 4, 5].map((n) => ({ shotId: `builtin-standardpositionsball-${n}`, attempts: 1 })))
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.
