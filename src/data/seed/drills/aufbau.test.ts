@@ -78,6 +78,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-press-bande-4',
       'builtin-endlos-uebung',
       ...[1, 2, 3, 4, 5].map((n) => `builtin-standardpositionsball-${n}`),
+      'builtin-neun-ball-situation-2',
     ])
   })
 
@@ -1365,6 +1366,32 @@ describe('Standardpositionsbälle', () => {
       expect(ball(n).scoring.countMax).toBe(3)
       expect(ball(n).coachNotes).toContain('beides muss')
     }
+  })
+})
+
+describe('9-Ball-Situation 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-neun-ball-situation-2')!
+
+  it('legt alle neun Kugeln und den Weissen wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [62.4, 25.0],
+      o1: [87.4, 12.5],
+      o2: [12.4, 1.2],
+      o3: [12.4, 48.9],
+      o4: [49.9, 25.0],
+      o5: [24.9, 25.0],
+      o6: [74.9, 25.0],
+      o7: [98.9, 37.5],
+      o8: [98.9, 12.4],
+      o9: [1.2, 25.0],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.5)
+    }
+    expect(s.scoring.countMax).toBe(9)
+    expect(s.paths).toEqual([])
   })
 })
 

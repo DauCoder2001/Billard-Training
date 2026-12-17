@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.84.0 – 17.12.2026
+
+- Neue Übung „9-Ball-Situation 2“ als Übung 10 von SFA-Teil 2, drei Durchgänge. Eine neue feste 9-Ball-Lage mit allen neun Kugeln, fünf davon fest an der Bande; abgeräumt wird nach den WPA-Regeln vom Weißen aus, ohne Ball in Hand. Zielwert 6 von 9, höchstens 150 %. Damit ist SFA-Teil 2 mit allen zehn Übungen vollständig.
+
 ## 0.83.0 – 17.12.2026
 
 - Neue Übung 09 in SFA-Teil 2: fünf „Standardpositionsbälle“, je ein Durchgang zu drei Stößen. Ein Punkt zählt nur, wenn die Kugel fällt und der Weiße die verlangte Position erreicht: über zwei Banden quer in die Tischmitte, über drei oder mehr Banden in eine Ecke und dann die zweite Kugel, ohne Berührung der kurzen Bande, gestochen gleich hinter die Kugel, und über die kurze Bande zurück ohne lange Bande. Zielwert 2 von 3, höchstens 150 %. Die dreieckigen Zonen bei Ball 2 sind als größtes Rechteck darin gezeichnet.

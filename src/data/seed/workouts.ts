@@ -356,6 +356,13 @@ const SPECS: WorkoutSpec[] = [
           target: 2,
           parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardpositionsball-${n}`, attempts: 1 })),
         },
+        {
+          nr: 10,
+          name: '9-Ball-Situation',
+          // Im Buch 6,00 von 9 mit dem Faktor 16,67, hoechstens 150 %.
+          target: 6,
+          parts: [{ drill: 'neun-ball-situation-2', attempts: 3 }],
+        },
       ],
     },
   },
