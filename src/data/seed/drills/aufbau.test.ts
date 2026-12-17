@@ -79,6 +79,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-endlos-uebung',
       ...[1, 2, 3, 4, 5].map((n) => `builtin-standardpositionsball-${n}`),
       'builtin-neun-ball-situation-2',
+      'builtin-geradlinigkeit-fokussierung-1',
     ])
   })
 
@@ -1392,6 +1393,35 @@ describe('9-Ball-Situation 2', () => {
     }
     expect(s.scoring.countMax).toBe(9)
     expect(s.paths).toEqual([])
+  })
+})
+
+describe('Geradlinigkeit und Fokussierung 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-geradlinigkeit-fokussierung-1')!
+
+  it('legt 15 Kugeln auf die Laengsmitte wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen = [3.4, 8.8, 14.0, 19.5, 25.0, 37.4, 43.8, 49.9, 56.4, 62.6, 75.1, 80.4, 85.8, 91.3, 96.7]
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.number)).toEqual(gemessen.map((_, i) => i + 1))
+    kugeln.forEach((b, i) => {
+      expect(b.y, b.id).toBe(TABLE.width / 2)
+      expect(Math.abs(b.x - gemessen[i]!), b.id).toBeLessThan(0.5)
+    })
+  })
+
+  it('legt den Weissen fest an die lange Bande, gerade hinter Kugel und Tasche', () => {
+    const tasche = { o1: 'tl', o6: 'tm', o11: 'tr' } as const
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse).toHaveLength(3)
+    for (const p of s.paths.filter((x) => x.role === 'cue')) {
+      const w = s.balls.find((b) => b.id === p.ballId)!
+      const k = s.balls.find((b) => b.id === s.paths.find((q) => q.id === p.id.replace('weg', 'tasche'))!.ballId)!
+      const z = pocketAimPoint(POCKET_BY_ID[tasche[k.id as keyof typeof tasche]])
+      expect(w.y).toBe(TABLE.ballRadius)
+      expect((k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x), w.id).toBeCloseTo(0, 9)
+    }
+    expect(s.scoring.countMax).toBe(15)
+    expect(s.attributes.elevation).toBe(10)
   })
 })
 

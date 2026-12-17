@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.85.0 – 17.12.2026
+
+- Neue Übung „Geradlinigkeit und Fokussierung 1“ als Übung 1.0 von Technik-Level 2, fünf Durchgänge. 15 Kugeln auf der Längsmitte in drei Gruppen zu fünf; jede wird gerade versenkt, der Weiße liegt dafür jedes Mal fest an der langen Bande. Gezählt wird bis zum ersten Fehler, höchstens 15 Kugeln je Durchgang; ein festes Ziel gibt es nicht.
+- Die Prüfung eines Aufbaus meldet einen Weißen an der Bande nicht mehr, wenn die Übung ausdrücklich eine Queue-Erhöhung nennt – dort ist die Enge gewollt.
+
 ## 0.84.0 – 17.12.2026
 
 - Neue Übung „9-Ball-Situation 2“ als Übung 10 von SFA-Teil 2, drei Durchgänge. Eine neue feste 9-Ball-Lage mit allen neun Kugeln, fünf davon fest an der Bande; abgeräumt wird nach den WPA-Regeln vom Weißen aus, ohne Ball in Hand. Zielwert 6 von 9, höchstens 150 %. Damit ist SFA-Teil 2 mit allen zehn Übungen vollständig.

@@ -44,6 +44,8 @@ export interface LayoutSpec {
   shotType: ShotType
   difficulty: number
   speed: number
+  /** Queue-Erhoehung in Grad; fehlt sie, wird flach gespielt. */
+  elevation?: number
   coachNotes: string
 }
 
@@ -2601,6 +2603,91 @@ const NEUN_BALL_SITUATION_2: LayoutSpec = {
     'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Geradlinigkeit und Fokussierung 1 (Technik-Level 2, im Buch "Straight &
+ * Focus drill 1"). Gemessen in der Zeichnung (3,50 Pixel je Zoll laengs,
+ * 3,36 quer, an den Diamanten geeicht): 15 Kugeln auf der Laengsmitte in
+ * drei Fuenfergruppen - links 3,4 / 8,8 / 14,0 / 19,5 / 25,0, in der Mitte
+ * 37,4 / 43,8 / 49,9 / 56,4 / 62,6, rechts 75,1 / 80,4 / 85,8 / 91,3 /
+ * 96,7. Die aeusseren Gruppen reichen vom Punkt gleichmaessig bis eine
+ * Kugelbreite vor die kurze Bande, die mittlere liegt auf halben
+ * Diamanten. Links geht alles in die Ecke oben links, Mitte in die
+ * Mitteltasche oben, rechts in die Ecke oben rechts. Der Weisse liegt fest
+ * an der unteren langen Bande, auf der Geraden von der Tasche durch die
+ * Kugel; gezeichnet ist er fuer die erste Kugel jeder Gruppe - alle 15
+ * zugleich gehen nicht, manche Lagen liegen ineinander.
+ */
+const FOKUS_SCHRITT = (TABLE.headSpot.x - 3 * R) / 4
+
+function fokusKugel(nr: number): Ball {
+  const k = (nr - 1) % 5
+  const x =
+    nr <= 5
+      ? 3 * R + FOKUS_SCHRITT * k
+      : nr <= 10
+        ? 3 * DIA + (DIA / 2) * k
+        : TABLE.footSpot.x + FOKUS_SCHRITT * k
+  return standardKugel(nr, x, TABLE.width / 2)
+}
+
+function fokusTasche(nr: number): PocketId {
+  return nr <= 5 ? 'tl' : nr <= 10 ? 'tm' : 'tr'
+}
+
+/** Der Weisse zur Kugel `nr`: fest an der unteren Bande, gerade hinter der Kugel. */
+function fokusWeiss(mark: number, nr: number): Ball {
+  const k = fokusKugel(nr)
+  const z = pocketAimPoint(POCKET_BY_ID[fokusTasche(nr)])
+  return standardWeiss(mark, k.x + ((k.x - z.x) * (k.y - R)) / (z.y - k.y), R)
+}
+
+const FOKUS_ERSTE = [1, 6, 11]
+const FOKUS_BALLS = [
+  ...FOKUS_ERSTE.map((nr, i) => fokusWeiss(i + 1, nr)),
+  ...Array.from({ length: 15 }, (_, i) => fokusKugel(i + 1)),
+]
+
+const GERADLINIGKEIT_FOKUSSIERUNG_1: LayoutSpec = {
+  slug: 'geradlinigkeit-fokussierung-1',
+  level: 'B',
+  since: 72,
+  name: 'Geradlinigkeit und Fokussierung 1',
+  description:
+    '15 Kugeln auf der Längsmitte, in drei Gruppen zu fünf. Jede wird gerade versenkt, der ' +
+    'Weiße liegt dafür jedes Mal fest an der langen Bande: die linke Gruppe in die Ecke oben ' +
+    'links, die mittlere in die Mitteltasche oben, die rechte in die Ecke oben rechts. Alle ' +
+    '15 der Reihe nach, bis zum ersten Fehler.',
+  balls: FOKUS_BALLS,
+  paths: standardWege(
+    FOKUS_BALLS,
+    FOKUS_ERSTE.map((nr, i) => ({ weiss: `w${i + 1}`, kugel: `o${nr}`, tasche: fokusTasche(nr) })),
+  ),
+  fields: [],
+  countMax: 15,
+  skills: ['stun'],
+  shotType: 'cut',
+  difficulty: 5,
+  speed: 2,
+  // Der Weisse liegt fest an der Bande, der Stoss fuehrt von ihr weg: flach
+  // geht das Queue nicht an. Das ist die "Spezialbruecke" des Buchs - die
+  // Erhoehung gehoert zur Uebung und haelt die Pruefung auf Machbarkeit still.
+  elevation: 10,
+  coachNotes:
+    'Für jede Kugel wird der Weiße fest an die lange Bande gelegt, genau auf die Gerade von der ' +
+    'Tasche durch die Kugel. Gespielt wird der Reihe nach, von links nach rechts oder ' +
+    'umgekehrt; die Taschen bleiben: die linken fünf in die Ecke oben links, die mittleren in ' +
+    'die Mitteltasche oben, die rechten in die Ecke oben rechts. Das Bild zeigt den Weißen nur ' +
+    'für die erste Kugel jeder Gruppe. ' +
+    'Ein Fehler beendet die Aufnahme. Für die nächste werden alle Kugeln neu aufgesetzt, und es ' +
+    'geht mit der zuletzt verschossenen weiter. ' +
+    'Jede versenkte Kugel zählt einen Punkt, höchstens 15 je Durchgang. Ein festes Ziel gibt ' +
+    'es nicht – es wird nach Anspruch gesetzt, etwa dreimal über 7,5 in fünf Durchgängen. ' +
+    'Worum es geht: Die Kugeln an den Enden sind verhältnismäßig leicht; die quer über den ' +
+    'halben Tisch sind es nicht, und die Lage des Weißen an der Bande verlangt so manche ' +
+    'Spezialbrücke mit leicht erhöhtem Queue. Eine Übung für einen geraden Stoß und die Konzentration bis zur letzten ' +
+    'Kugel.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4191,6 +4278,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ENDLOS_UEBUNG,
   ...STANDARDPOSITIONSBAELLE,
   NEUN_BALL_SITUATION_2,
+  GERADLINIGKEIT_FOKUSSIERUNG_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
@@ -4210,7 +4298,7 @@ export function buildLayout(spec: LayoutSpec): Shot {
       spin: { x: 0, y: 0 },
       speed: spec.speed,
       difficulty: spec.difficulty,
-      elevation: 0,
+      elevation: spec.elevation ?? 0,
       skills: spec.skills,
     },
     scoring: {

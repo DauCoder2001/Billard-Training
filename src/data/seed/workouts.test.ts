@@ -36,6 +36,11 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
+  it('fuehren in Technik-Level 2 als Uebung 1.0 Geradlinigkeit und Fokussierung 1, fuenf Durchgaenge', () => {
+    const w = builtinWorkout('builtin-workout-technik-level-2')!
+    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([['builtin-geradlinigkeit-fokussierung-1', 5]])
+  })
+
   it('haben eindeutige Kennungen, die sich von eigenen Workouts unterscheiden', () => {
     const ids = BUILTIN_WORKOUTS.map((w) => w.id)
     expect(new Set(ids).size).toBe(ids.length)

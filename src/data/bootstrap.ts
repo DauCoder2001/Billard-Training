@@ -220,8 +220,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von SFA-Teil 2: ein Punkt nur mit Kugel und Position.
  * 71: "9-Ball-Situation 2" kommt dazu (0.84.0), Uebung 10 von SFA-Teil 2:
  *    eine neue feste 9-Ball-Lage, fuenf Kugeln an der Bande.
+ * 72: "Geradlinigkeit und Fokussierung 1" kommt dazu (0.85.0), Uebung 1.0
+ *    von Technik-Level 2: 15 gerade Baelle, der Weisse an der Bande.
  */
-export const SEED_VERSION = 71
+export const SEED_VERSION = 72
 
 let running: Promise<void> | null = null
 

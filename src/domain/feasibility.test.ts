@@ -259,6 +259,15 @@ describe('Platz fuer das Queue', () => {
     expect(checks(shot)).not.toContain('cueRoom')
   })
 
+  it('schweigt, wenn die Uebung das Queue ausdruecklich erhoeht', () => {
+    // Dieselbe Lage wie oben, aber erhoeht gespielt: die Enge ist gewollt.
+    const flach = aufbau([weisser(30, R + 0.2), objekt(30, 40)], {
+      target: { pocketId: 'tl', cheat: 0 },
+    })
+    const shot = { ...flach, attributes: { ...flach.attributes, elevation: 10 } }
+    expect(checks(shot)).not.toContain('cueRoom')
+  })
+
   it('schweigt bei einem Weissen mit Luft zur Bande', () => {
     const shot = aufbau([weisser(30, 20), objekt(30, 40)], {
       target: { pocketId: 'tl', cheat: 0 },

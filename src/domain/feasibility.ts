@@ -29,7 +29,9 @@ export const MAX_CUT_ANGLE = 85
 /**
  * Luft zwischen Ballkante und Bande, unter der das Queue nicht mehr flach
  * anzusetzen ist: ein Zoll. Darunter muss erhoeht werden - eine andere
- * Technik als die, die eine Uebung beschreibt.
+ * Technik als die, die eine Uebung beschreibt. Nennt die Uebung selbst eine
+ * Queue-Erhoehung, ist genau das gewollt, und die Pruefung schweigt (seit
+ * 0.85.0, "Geradlinigkeit und Fokussierung 1": der Weisse fest an der Bande).
  */
 export const MIN_CUE_ROOM = 1
 
@@ -353,7 +355,7 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
 
   const erstesStueck = cueFirstLeg(shot)
 
-  if (cue) {
+  if (cue && !(shot.attributes.elevation > 0)) {
     const stoss = norm(richtung(at(cue), erstesStueck))
     const bande = stoss ? engeBande(at(cue), stoss) : null
     if (bande) {

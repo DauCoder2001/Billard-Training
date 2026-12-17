@@ -419,13 +419,22 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'endlos-kleiner-bereich', attempts: 3 },
     ],
   },
-  ...([2, 3] as const).map((n) => ({
-    slug: `technik-level-${n}`,
-    name: `Technik-Level ${n}`,
+  {
+    slug: 'technik-level-2',
+    name: 'Technik-Level 2',
     description: '',
-    group: 'technik' as const,
+    group: 'technik',
+    // Uebung 1.0: Geradlinigkeit und Fokussierung 1, fuenf Durchgaenge zu
+    // hoechstens 15 Kugeln - das Buch verlangt fuenf Aufnahmen.
+    drills: [{ drill: 'geradlinigkeit-fokussierung-1', attempts: 5 }],
+  },
+  {
+    slug: 'technik-level-3',
+    name: 'Technik-Level 3',
+    description: '',
+    group: 'technik',
     drills: [],
-  })),
+  },
 ]
 
 /** Ueberschrift und Unterzeile der Gruppe auf der Seite. */
