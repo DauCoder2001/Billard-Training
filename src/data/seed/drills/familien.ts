@@ -91,6 +91,15 @@ export const DRILL_FAMILIES: readonly DrillFamily[] = [
     name: 'Standard-Position',
     members: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `builtin-standard-position-${n}`, label: `${n}` })),
   },
+  {
+    // Die acht Standardpositionen fuer Fortgeschrittene (0.89.0).
+    id: 'standardposition-fortgeschritten',
+    name: 'Standardpositionen für Fortgeschrittene',
+    members: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+      id: `builtin-standardposition-fortgeschritten-${n}`,
+      label: `${n}`,
+    })),
+  },
 ]
 
 /**

@@ -2877,6 +2877,264 @@ const ENDLOS_PRESS_BANDE: LayoutSpec = {
     'Ende. Der wichtigste Stoß ist die 9, denn mit ihr beginnt die nächste Runde.',
 }
 
+/**
+ * Standardpositionen fuer Fortgeschrittene (Technik-Level 2, Technik-
+ * Uebungsblatt 8): acht Drills mit je einem Weissen, einer Kugel, einer
+ * Tasche und einer Positionszone. Andere Lagen als die Standard-Position
+ * aus Technik-Level 1, oft mit Bandenwegen ueber den ganzen Tisch.
+ *
+ * Gemessen in den acht kleinen Tischen des Blatts (2,4 Pixel je Zoll in
+ * beiden Richtungen, am Mittelpunkt und den Diamanten jedes Tischs
+ * ausgerichtet); die Lagen sind auf das Raster gerundet und liegen
+ * hoechstens 0,9 Zoll neben der Messung. Gestrichelte Kugeln im Blatt
+ * heissen eine Kugelbreite Abstand zur Bande (railGap 1).
+ *
+ * Die Zonen von Drill 1 bis 3 sind im Blatt rechtwinklige Dreiecke in der
+ * Ecke. Die App kennt nur Rechtecke; ersetzt wird jedes Dreieck durch das
+ * groesste Rechteck, das hineinpasst: halbe Schenkel, im rechten Winkel.
+ */
+interface FortgeschrittenePosition {
+  weiss: Point
+  weissGap?: number
+  kugel: Point
+  kugelGap?: number
+  tasche: PocketId
+  /**
+   * Die Kugel liegt fest an der Bande und geht an ihr entlang in die Ecke
+   * (Drill 7). Der Treffpunkt liegt dann gerade hinter ihr auf der Bande:
+   * auf die Mitte der Muendung gerechnet kaeme der Weisse neben die
+   * Spielflaeche (siehe PRESS_DREI_TREFFPUNKT und DrillSpec.cheat in build.ts).
+   */
+  anBande?: boolean
+  /** Die naechste Kugel an der Bande, auf die die Zone zielt (Drill 1 bis 3). */
+  naechste?: { kugel: Point; tasche: PocketId }
+  zone: Omit<TargetField, 'id' | 'label'>
+  /** Weg des Weissen ab dem Treffpunkt; Drill 8 ist ein Stoppball und hat keinen. */
+  weg?: Point[]
+  description: string
+  stosspunkt: string
+  /** Was ueber die Lage hinaus zu beachten ist, als ganzer Satz. */
+  zusatz?: string
+  skills: SkillTag[]
+  difficulty: number
+  speed: number
+}
+
+const FORTGESCHRITTEN_RECHTS = { x: TABLE.length - R, y: TABLE.width / 2 }
+
+const FORTGESCHRITTENE_POSITIONEN: FortgeschrittenePosition[] = [
+  {
+    // Gemessen: Weisser 25,3 / 12,1, Kugel 17,4 / 24,6, naechste 98,9 / 25,1;
+    // Dreieck 75 bis 100 auf 30 bis 50, Weg ueber 36,8 unten und 86,4 oben.
+    weiss: { x: 2 * DIA, y: DIA },
+    kugel: { x: 17.5, y: 25 },
+    tasche: 'tl',
+    naechste: { kugel: FORTGESCHRITTEN_RECHTS, tasche: 'br' },
+    zone: { x: 87.5, y: 40, w: 12.5, h: 10 },
+    weg: [{ x: 37, y: UNTEN }, { x: 86.5, y: OBEN }, { x: 95, y: 43 }],
+    description:
+      'Die Kugel liegt auf der Längsmitte zwischen linker Bande und Punkt, der Weiße schräg ' +
+      'darunter. Schnitt in die Ecke oben links; der Weiße läuft über die untere und die obere ' +
+      'Bande in die Ecke oben rechts – von dort geht die Kugel an der rechten Bande in die Ecke ' +
+      'unten rechts.',
+    stosspunkt: 'unterhalb der Mitte, leicht links',
+    skills: ['cut', 'draw', 'position'],
+    difficulty: 6,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 27,4 / 11,9, Kugel 17,1 / 24,9, naechste 98,9 / 25,1;
+    // Dreieck 75 bis 100 auf 0 bis 24; Weg ueber linke Bande (36,3), obere
+    // (12,5) und untere Bande (86,8).
+    weiss: { x: 27.5, y: 12 },
+    kugel: { x: 17.5, y: 25 },
+    tasche: 'tl',
+    naechste: { kugel: FORTGESCHRITTEN_RECHTS, tasche: 'tr' },
+    zone: { x: 87.5, y: 0, w: 12.5, h: 12 },
+    weg: [{ x: R, y: 36.25 }, { x: DIA, y: OBEN }, { x: 86.75, y: UNTEN }, { x: 93.75, y: 8.5 }],
+    description:
+      'Kugel und Weißer liegen fast wie bei Drill 1. Schnitt in die Ecke oben links; der Weiße ' +
+      'läuft über die linke, die obere und die untere Bande in die Ecke unten rechts – von dort ' +
+      'geht die Kugel an der rechten Bande in die Ecke oben rechts.',
+    stosspunkt: 'mittig',
+    skills: ['cut', 'position'],
+    difficulty: 7,
+    speed: 4,
+  },
+  {
+    // Gemessen: Weisser 1,9 / 11,8, Kugel 3,5 / 24,6 (gestrichelt zur Bande),
+    // naechste 98,9 / 25,3; Dreieck wie Drill 2, Weg ueber 73,2 unten.
+    weiss: { x: 2, y: 12 },
+    kugel: { x: 3 * R, y: TABLE.width / 2 },
+    kugelGap: 1,
+    tasche: 'tl',
+    naechste: { kugel: FORTGESCHRITTEN_RECHTS, tasche: 'tr' },
+    zone: { x: 87.5, y: 0, w: 12.5, h: 12 },
+    weg: [{ x: 73, y: UNTEN }, { x: 94, y: 9.5 }],
+    description:
+      'Die Kugel liegt eine Kugelbreite vor der linken Bande auf der Mitte, der Weiße dicht an ' +
+      'derselben Bande darunter. Die Kugel geht fast gerade an der Bande entlang in die Ecke ' +
+      'oben links; der Weiße läuft quer über den Tisch an die untere Bande und in die Ecke unten ' +
+      'rechts.',
+    stosspunkt: 'leicht unterhalb der Mitte',
+    skills: ['draw', 'sidespin', 'position'],
+    difficulty: 7,
+    speed: 4,
+  },
+  {
+    // Gemessen: Weisser 76,4 / 14,6 (mit "?": quer frei), Kugel 50,0 / 12,5;
+    // Zone 62,5 bis 100 auf 12,9 bis 37,6, Weg ueber 19,2 links.
+    weiss: { x: 76.5, y: 14.5 },
+    kugel: { x: TABLE.length / 2, y: DIA },
+    tasche: 'bl',
+    zone: { x: 5 * DIA, y: DIA, w: 3 * DIA, h: 2 * DIA },
+    weg: [{ x: R, y: 19.25 }, { x: 69.5, y: 24.5 }],
+    description:
+      'Die Kugel liegt einen Diamanten vor der unteren Bande, genau unter der Mitteltasche; der ' +
+      'Weiße rechts davon, gut zwei Diamanten weiter. Schnitt in die Ecke unten links; der Weiße ' +
+      'läuft an die linke Bande und zurück in die Positionszone rechts.',
+    stosspunkt: 'oberhalb der Mitte (Nachläufer)',
+    zusatz: 'Den Weißen auf seiner Linie quer frei setzen, so dass der Schnitt passt.',
+    skills: ['cut', 'follow'],
+    difficulty: 5,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 50,0 / 12,4, Kugel 25,1 / 45,3 (gestrichelt zur
+    // Bande); Zone 62,5 bis 86,8 auf 13 bis 49,6, Weg ueber 26,8 oben und
+    // 62,2 unten.
+    weiss: { x: TABLE.length / 2, y: DIA },
+    kugel: { x: 2 * DIA, y: TABLE.width - 3 * R },
+    kugelGap: 1,
+    tasche: 'tl',
+    zone: { x: 5 * DIA, y: DIA, w: 2 * DIA, h: 3 * DIA },
+    weg: [{ x: 27, y: OBEN }, { x: 62, y: UNTEN }, { x: 71, y: 18.5 }],
+    description:
+      'Die Kugel liegt eine Kugelbreite vor der oberen Bande auf Diamant 2, der Weiße einen ' +
+      'Diamanten vor der unteren Bande unter der Mitteltasche. Schnitt in die Ecke oben links; ' +
+      'der Weiße läuft an die obere Bande, quer über den Tisch an die untere und von dort in ' +
+      'die Positionszone rechts.',
+    stosspunkt: 'unterhalb der Mitte, rechts',
+    skills: ['cut', 'draw', 'sidespin'],
+    difficulty: 6,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 76,25 / 3,75 (mit "?": quer frei), Kugel auf dem
+    // linken Punkt; Zone 3,3 bis 30,6 ueber die ganze Breite, Weg zur
+    // unteren Bande bei 18,3 und zurueck.
+    weiss: { x: 76.25, y: 3.75 },
+    kugel: { x: TABLE.headSpot.x, y: TABLE.headSpot.y },
+    tasche: 'tl',
+    zone: { x: DIA / 4, y: 0, w: 27.5, h: TABLE.width },
+    weg: [{ x: 21.5, y: 18.5 }, { x: 18.5, y: UNTEN }, { x: 17.5, y: 11.5 }],
+    description:
+      'Die Kugel liegt auf dem linken Punkt, der Weiße weit rechts dicht vor der unteren Bande. ' +
+      'Schnitt in die Ecke oben links; der Weiße zieht an die untere Bande und bleibt im Streifen ' +
+      'vor der linken Bande – ohne die linke Bande zu berühren.',
+    stosspunkt: 'unterhalb der Mitte (Rückläufer)',
+    zusatz:
+      'Den Weißen auf seiner Linie quer frei setzen. Berührt der Weiße die linke kurze Bande, ' +
+      'gibt es keinen Positionspunkt.',
+    skills: ['cut', 'draw'],
+    difficulty: 6,
+    speed: 3,
+  },
+  {
+    // Gemessen: Weisser 62,8 / 2,9 (gestrichelt zur Bande), Kugel 37,5 /
+    // 0,4 fest an der unteren Bande; Zone 87,9 bis 99,7 auf 12,9 bis 49,4.
+    weiss: { x: 5 * DIA, y: 3 * R },
+    weissGap: 1,
+    kugel: { x: 3 * DIA, y: UNTEN },
+    tasche: 'bl',
+    anBande: true,
+    zone: { x: 7 * DIA, y: DIA, w: DIA, h: 3 * DIA },
+    weg: [{ x: 41.5, y: 3 }, { x: 91, y: 23 }],
+    description:
+      'Die Kugel liegt fest an der unteren Bande auf Diamant 3, der Weiße eine Kugelbreite vor ' +
+      'derselben Bande auf Diamant 5. Die Kugel geht an der Bande entlang in die Ecke unten ' +
+      'links; der Weiße kommt zurück und läuft quer in die Zone vor der rechten Bande.',
+    stosspunkt: 'unterhalb der Mitte (Rückläufer)',
+    skills: ['draw', 'rail'],
+    difficulty: 6,
+    speed: 3.5,
+  },
+  {
+    // Gemessen: Weisser 96,8 / 6,9 (gestrichelt zur rechten Bande), Kugel
+    // 49,9 / 3,9; Zone 50,3 bis 62,1 auf 0,4 bis 11,8. Der Weisse bleibt
+    // dort stehen, wo die Kugel lag.
+    weiss: { x: TABLE.length - 3 * R, y: 7 },
+    weissGap: 1,
+    kugel: { x: TABLE.length / 2, y: 3.75 },
+    tasche: 'bl',
+    zone: { x: 4 * DIA, y: 0, w: DIA, h: DIA },
+    description:
+      'Die Kugel liegt knapp vor der unteren Bande unter der Mitteltasche, der Weiße eine ' +
+      'Kugelbreite vor der rechten Bande, fast in Linie. Ein langer Ball an der Bande entlang ' +
+      'in die Ecke unten links; der Weiße bleibt stehen.',
+    stosspunkt: 'leicht unterhalb der Mitte (Stoppball)',
+    skills: ['stun'],
+    difficulty: 5,
+    speed: 3,
+  },
+]
+
+function fortgeschrittenSpec(p: FortgeschrittenePosition, i: number): LayoutSpec {
+  const nr = i + 1
+  const balls: Ball[] = [
+    { id: 'w', kind: 'cue', ...p.weiss, ...(p.weissGap ? { railGap: p.weissGap } : {}) },
+    standardKugel(1, p.kugel.x, p.kugel.y, p.kugelGap),
+    ...(p.naechste ? [standardKugel(2, p.naechste.kugel.x, p.naechste.kugel.y)] : []),
+  ]
+  const ziel = pocketAimPoint(POCKET_BY_ID[p.tasche])
+  const richtung = Math.sign(p.kugel.x - ziel.x)
+  const treffpunkt = p.anBande
+    ? { x: p.kugel.x + richtung * TABLE.ballDiameter, y: p.kugel.y }
+    : ghostBall(p.kugel, ziel)
+  const wege: BallPath[] = p.anBande
+    ? [
+        { id: 'weg1', ballId: 'w', role: 'cue', segments: [{ to: treffpunkt }] },
+        { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: { x: ziel.x, y: p.kugel.y } }] },
+      ]
+    : standardWege(balls, [{ weiss: 'w', kugel: 'o1', tasche: p.tasche }])
+  return {
+    slug: `standardposition-fortgeschritten-${nr}`,
+    level: 'C',
+    since: 76,
+    name: `Standardposition für Fortgeschrittene ${nr}`,
+    description: p.description,
+    balls,
+    paths: [
+      ...wege,
+      ...(p.naechste
+        ? [{ id: 'naechste', ballId: 'o2', role: 'object' as const, segments: [{ to: grossZiel(p.naechste.tasche) }] }]
+        : []),
+      ...(p.weg
+        ? [{ id: 'position', ballId: null, from: treffpunkt, role: 'cue' as const, segments: p.weg.map((to) => ({ to })) }]
+        : []),
+    ],
+    // In den schmalen Zonen haette "Positionszone" keinen Platz.
+    fields: [{ id: 'zone', label: p.zone.w < 15 ? 'Zone' : 'Positionszone', ...p.zone }],
+    countMax: 20,
+    skills: p.skills,
+    shotType: 'position',
+    difficulty: p.difficulty,
+    speed: p.speed,
+    coachNotes:
+      `Drill ${nr} von 8. Weißen und Kugel wie gezeichnet aufsetzen, Stoßpunkt laut Zeichnung: ` +
+      `${p.stosspunkt}. ` +
+      (p.zusatz ? `${p.zusatz} ` : '') +
+      (p.naechste ? 'Die zweite Kugel an der Bande zeigt, wofür die Position gut ist; sie wird nicht gespielt. ' : '') +
+      'Ein Durchgang sind zehn Stöße aus derselben Lage. Jede versenkte Kugel zählt einen Punkt, ' +
+      'jede erreichte Position einen weiteren – aber nur zusammen mit der versenkten Kugel. ' +
+      'Höchstens 20 Punkte je Durchgang. Position heißt: Die Mitte des Weißen liegt in der Zone. ' +
+      'Alle Drills auch spiegelbildlich auf der anderen Tischseite üben. ' +
+      'Als langfristige Kontrolle etwa einmal im Monat alle acht Drills spielen. Zielempfehlung: ' +
+      '80\u00a0% der Kugeln versenkt, davon 80\u00a0% mit Position – gut 14 von 20 Punkten. ' +
+      'Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  }
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4471,6 +4729,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   WINKEL_FOKUSSIERUNG_1,
   ALTERNATIVE_NEUN_BALL,
   ENDLOS_PRESS_BANDE,
+  ...FORTGESCHRITTENE_POSITIONEN.map(fortgeschrittenSpec),
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

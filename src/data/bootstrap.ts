@@ -228,8 +228,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 2: eine feste 9-Ball-Lage.
  * 75: "Endlos Press Bande" kommt dazu (0.88.0), Uebung 4.0 von
  *    Technik-Level 2: vier Kugeln fest an der Bande, endlos.
+ * 76: die acht "Standardpositionen fuer Fortgeschrittene" kommen dazu
+ *    (0.89.0), Uebung 5.0 von Technik-Level 2.
  */
-export const SEED_VERSION = 75
+export const SEED_VERSION = 76
 
 let running: Promise<void> | null = null
 

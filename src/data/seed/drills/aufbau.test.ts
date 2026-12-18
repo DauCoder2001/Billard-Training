@@ -83,6 +83,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-winkel-fokussierung-1',
       'builtin-alternative-neun-ball-situation',
       'builtin-endlos-press-bande',
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standardposition-fortgeschritten-${n}`),
     ])
   })
 
@@ -1513,6 +1514,54 @@ describe('Endlos Press Bande', () => {
     expect(Math.hypot(w.x - 53.1, w.y - 44.3)).toBeLessThan(1)
     expect(s.scoring.countMax).toBe(12)
     expect(s.paths).toEqual([])
+  })
+})
+
+describe('Standardpositionen für Fortgeschrittene', () => {
+  const drills = [1, 2, 3, 4, 5, 6, 7, 8].map(
+    (n) => layouts.find((x) => x.id === `builtin-standardposition-fortgeschritten-${n}`)!,
+  )
+  // Gemessen in den kleinen Tischen des Blatts: Weisser und Kugel je Drill.
+  const gemessen: [number, number, number, number][] = [
+    [25.3, 12.1, 17.4, 24.6],
+    [27.4, 11.9, 17.1, 24.9],
+    [1.9, 11.8, 3.5, 24.6],
+    [76.4, 14.6, 50.0, 12.5],
+    [50.0, 12.4, 25.1, 45.3],
+    [76.25, 3.75, 25.0, 25.0],
+    [62.8, 2.9, 37.5, 0.4],
+    [96.8, 6.9, 49.9, 3.9],
+  ]
+
+  it('liegt hoechstens 1,4 Zoll neben der Messung, mit 20 Punkten je Durchgang', () => {
+    drills.forEach((s, i) => {
+      const [wx, wy, kx, ky] = gemessen[i]!
+      const w = s.balls.find((b) => b.kind === 'cue')!
+      const k = s.balls.find((b) => b.id === 'o1')!
+      expect(Math.hypot(w.x - wx, w.y - wy), `Weisser ${i + 1}`).toBeLessThan(1.4)
+      expect(Math.hypot(k.x - kx, k.y - ky), `Kugel ${i + 1}`).toBeLessThan(1.4)
+      expect(s.scoring.countMax).toBe(20)
+    })
+  })
+
+  it('fuehrt den Weissen in seine Zone; im Stoppball von Drill 8 liegt schon der Treffpunkt darin', () => {
+    drills.forEach((s, i) => {
+      const zone = s.fields![0]!
+      const weg = s.paths.find((p) => p.id === 'position')
+      const ende = i === 7 ? s.paths.find((p) => p.id === 'weg1')!.segments.at(-1)!.to : weg!.segments.at(-1)!.to
+      expect(ende.x, `Drill ${i + 1}`).toBeGreaterThan(zone.x)
+      expect(ende.x, `Drill ${i + 1}`).toBeLessThan(zone.x + zone.w)
+      expect(ende.y, `Drill ${i + 1}`).toBeGreaterThan(zone.y)
+      expect(ende.y, `Drill ${i + 1}`).toBeLessThan(zone.y + zone.h)
+    })
+  })
+
+  it('ersetzt die Dreiecke von Drill 1 bis 3 durch das groesste Rechteck im rechten Winkel', () => {
+    // Drill 1: Dreieck 75-100 / 30-50; Drill 2 und 3: 75-100 / 0-24.
+    expect(drills[0]!.fields![0]).toMatchObject({ x: 87.5, y: 40, w: 12.5, h: 10 })
+    for (const s of drills.slice(1, 3)) expect(s.fields![0]).toMatchObject({ x: 87.5, y: 0, w: 12.5, h: 12 })
+    // Dort zeigt eine zweite Kugel an der rechten Bande, wofuer die Position gut ist.
+    expect(drills.map((s) => s.balls.some((b) => b.id === 'o2'))).toEqual([true, true, true, false, false, false, false, false])
   })
 })
 

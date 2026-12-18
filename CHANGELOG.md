@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.89.0 – 18.12.2026
+
+- Neu: die acht „Standardpositionen für Fortgeschrittene“ als Übung 5.0 von Technik-Level 2, je ein Durchgang zu zehn Stößen. Jede versenkte Kugel zählt einen Punkt, jede erreichte Position einen weiteren, höchstens 20 je Drill. In der Übungsliste stehen sie als eigene Familie.
+- Die dreieckigen Positionszonen von Drill 1 bis 3 sind durch das größte Rechteck ersetzt, das hineinpasst.
+
 ## 0.88.0 – 18.12.2026
 
 - Neue Übung „Endlos Press Bande“ als Übung 4.0 von Technik-Level 2, fünf Durchgänge. Vier Kugeln fest an den langen Banden auf Diamant 2 und 6, der Reihe nach 6, 7, 8, 9; nach der 9 wird neu aufgesetzt und weitergespielt. Höchstens 12 Kugeln je Durchgang; ein festes Ziel gibt es nicht.
