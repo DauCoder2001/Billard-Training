@@ -2688,6 +2688,84 @@ const GERADLINIGKEIT_FOKUSSIERUNG_1: LayoutSpec = {
     'Kugel.',
 }
 
+/**
+ * Winkelball und Fokussierung 1 (Technik-Level 2, im Buch "Angle & Focus
+ * drill 1"). Gemessen in der Zeichnung (3,51 Pixel je Zoll laengs, 3,38
+ * quer): links Kugel 1 bei 12,8 / 25, 2 bei 2,7 / 25, 3 bei 18,6 / 37,5,
+ * 4 bei 12,5 / 46,7, 5 bei 25,4 / 25; rechts gespiegelt 87,4 / 97,7 /
+ * 81,5 / 87,2 / 74,9. Gesetzt auf das Raster: 1 einen Diamanten vor der
+ * kurzen Bande auf der Mitte, 2 und 4 eine Kugelbreite vor der Bande - das
+ * zeigen die gestrichelten Kugeln im Buch -, 3 auf anderthalb Diamanten
+ * und der Diamantlinie 37,5, 5 auf dem Punkt. Kugel 2 rueckt dabei um 0,7
+ * bzw. 1,1 Zoll gegenueber der Zeichnung, Kugel 4 zeigt die Kugelbreite
+ * genau. Der Weisse liegt fest an der unteren Langbande auf Diamant 2 bzw.
+ * 6 (gemessen 25,4 / 1,24 und 75,1), die Kugeln gehen in die Ecke oben
+ * auf ihrer Seite.
+ */
+const WINKEL_FOKUS_LINKS: [number, number, number, number?][] = [
+  [1, DIA, TABLE.width / 2],
+  [2, 3 * R, TABLE.width / 2, 1],
+  [3, 1.5 * DIA, 3 * DIA],
+  [4, DIA, TABLE.width - 3 * R, 1],
+  [5, TABLE.headSpot.x, TABLE.headSpot.y],
+]
+
+function winkelFokusKugel(seite: 'l' | 'r', [nr, x, y, gap]: [number, number, number, number?]): Ball {
+  return {
+    id: `${seite}${nr}`,
+    kind: 'object',
+    number: nr,
+    x: seite === 'l' ? x : TABLE.length - x,
+    y,
+    ...(gap ? { railGap: gap } : {}),
+  }
+}
+
+const WINKEL_FOKUS_BALLS = [
+  standardWeiss(1, TABLE.headSpot.x, R),
+  standardWeiss(2, TABLE.footSpot.x, R),
+  ...WINKEL_FOKUS_LINKS.map((k) => winkelFokusKugel('l', k)),
+  ...WINKEL_FOKUS_LINKS.map((k) => winkelFokusKugel('r', k)),
+]
+
+const WINKEL_FOKUSSIERUNG_1: LayoutSpec = {
+  slug: 'winkel-fokussierung-1',
+  level: 'B',
+  since: 73,
+  name: 'Winkelball und Fokussierung 1',
+  description:
+    'Zwei Gruppen zu fünf Kugeln, je eine an jedem Ende. Der Weiße liegt fest an der langen ' +
+    'Bande auf Diamant 2 bzw. 6, genau zwischen Ecke und Mitteltasche; jede Kugel geht mit ' +
+    'eigenem Winkel in die Ecke oben auf ihrer Seite. 1 bis 5, dann in derselben Aufnahme die ' +
+    'andere Gruppe.',
+  balls: WINKEL_FOKUS_BALLS,
+  paths: standardWege(WINKEL_FOKUS_BALLS, [
+    ...[1, 2, 3, 4, 5].map((nr) => ({ weiss: 'w1', kugel: `l${nr}`, tasche: 'tl' as const })),
+    ...[1, 2, 3, 4, 5].map((nr) => ({ weiss: 'w2', kugel: `r${nr}`, tasche: 'tr' as const })),
+  ]),
+  fields: [],
+  countMax: 10,
+  skills: ['cut', 'stun'],
+  shotType: 'cut',
+  difficulty: 5,
+  speed: 2,
+  // Wie bei Geradlinigkeit und Fokussierung 1: der Weisse fest an der
+  // Bande, der Stoss fuehrt von ihr weg - gespielt mit erhoehtem Queue.
+  elevation: 10,
+  coachNotes:
+    'Der Weiße liegt für jeden Stoß fest an der langen Bande, auf Diamant 2 für die linke ' +
+    'Gruppe, auf Diamant 6 für die rechte – immer genau in der Mitte zwischen Ecke und ' +
+    'Mitteltasche. Die Kugeln einer Gruppe gehen der Reihe nach von 1 bis 5 in die Ecke oben ' +
+    'auf ihrer Seite; mit welcher Gruppe man anfängt, ist egal. Nach der fünften Kugel geht ' +
+    'es in derselben Aufnahme mit der anderen Gruppe weiter. ' +
+    'Ein Fehler beendet die Aufnahme. Jede versenkte Kugel zählt einen Punkt, höchstens 10 ' +
+    'je Durchgang. Ein festes Ziel gibt es nicht – es wird nach Anspruch gesetzt, etwa ' +
+    'dreimal über 5,0 in fünf Durchgängen. ' +
+    'Worum es geht: Winkel richtig einschätzen, und das mit dem Weißen an der Bande – ' +
+    'Spezialbrücke mit leicht erhöhtem Queue. Das verlangt Konzentration bis zur letzten ' +
+    'Kugel.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4279,6 +4357,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...STANDARDPOSITIONSBAELLE,
   NEUN_BALL_SITUATION_2,
   GERADLINIGKEIT_FOKUSSIERUNG_1,
+  WINKEL_FOKUSSIERUNG_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

@@ -222,8 +222,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    eine neue feste 9-Ball-Lage, fuenf Kugeln an der Bande.
  * 72: "Geradlinigkeit und Fokussierung 1" kommt dazu (0.85.0), Uebung 1.0
  *    von Technik-Level 2: 15 gerade Baelle, der Weisse an der Bande.
+ * 73: "Winkelball und Fokussierung 1" kommt dazu (0.86.0), Uebung 2.0 von
+ *    Technik-Level 2: zwei Fuenfergruppen, der Weisse an der Bande.
  */
-export const SEED_VERSION = 72
+export const SEED_VERSION = 73
 
 let running: Promise<void> | null = null
 

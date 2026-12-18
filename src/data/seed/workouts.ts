@@ -425,8 +425,12 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: 'technik',
     // Uebung 1.0: Geradlinigkeit und Fokussierung 1, fuenf Durchgaenge zu
-    // hoechstens 15 Kugeln - das Buch verlangt fuenf Aufnahmen.
-    drills: [{ drill: 'geradlinigkeit-fokussierung-1', attempts: 5 }],
+    // hoechstens 15 Kugeln - das Buch verlangt fuenf Aufnahmen. Uebung 2.0:
+    // Winkelball und Fokussierung 1, fuenf Durchgaenge zu hoechstens 10.
+    drills: [
+      { drill: 'geradlinigkeit-fokussierung-1', attempts: 5 },
+      { drill: 'winkel-fokussierung-1', attempts: 5 },
+    ],
   },
   {
     slug: 'technik-level-3',

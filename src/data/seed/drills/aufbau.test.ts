@@ -80,6 +80,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       ...[1, 2, 3, 4, 5].map((n) => `builtin-standardpositionsball-${n}`),
       'builtin-neun-ball-situation-2',
       'builtin-geradlinigkeit-fokussierung-1',
+      'builtin-winkel-fokussierung-1',
     ])
   })
 
@@ -1422,6 +1423,35 @@ describe('Geradlinigkeit und Fokussierung 1', () => {
     }
     expect(s.scoring.countMax).toBe(15)
     expect(s.attributes.elevation).toBe(10)
+  })
+})
+
+describe('Winkelball und Fokussierung 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-winkel-fokussierung-1')!
+
+  it('legt je fuenf Kugeln an beide Enden wie im Buchbild, jede hoechstens 1,3 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      l1: [12.8, 25], l2: [2.7, 25], l3: [18.6, 37.5], l4: [12.5, 46.7], l5: [25.4, 25],
+      r1: [87.4, 25.5], r2: [97.7, 25.7], r3: [81.5, 38], r4: [87.2, 47.2], r5: [74.9, 25.5],
+    }
+    const kugeln = s.balls.filter((b) => b.kind === 'object')
+    expect(kugeln.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of kugeln) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(1.3)
+    }
+    // Die gestrichelten Kugeln im Buch: 2 und 4 eine Kugelbreite vor der Bande.
+    expect(kugeln.filter((b) => b.railGap === 1).map((b) => b.id).sort()).toEqual(['l2', 'l4', 'r2', 'r4'])
+  })
+
+  it('legt die Weissen fest an die lange Bande auf Diamant 2 und 6, erhoeht gespielt', () => {
+    const weisse = s.balls.filter((b) => b.kind === 'cue')
+    expect(weisse.map((b) => [b.x, b.y])).toEqual([
+      [2 * 12.5, TABLE.ballRadius],
+      [6 * 12.5, TABLE.ballRadius],
+    ])
+    expect(s.attributes.elevation).toBe(10)
+    expect(s.scoring.countMax).toBe(10)
   })
 })
 
