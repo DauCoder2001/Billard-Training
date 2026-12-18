@@ -250,8 +250,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 87: "Lange Baelle 1" kommt dazu (0.100.0), Uebung 6a von SFA-Teil 3.
  * 88: "Lange Baelle 2" kommt dazu (0.101.0), Uebung 6b von SFA-Teil 3.
  * 89: "9-Ball-Situation 3" kommt dazu (0.102.0), Uebung 7a von SFA-Teil 3.
+ * 90: "9-Ball-Situation 4" kommt dazu (0.103.0), Uebung 7b von SFA-Teil 3.
  */
-export const SEED_VERSION = 89
+export const SEED_VERSION = 90
 
 let running: Promise<void> | null = null
 

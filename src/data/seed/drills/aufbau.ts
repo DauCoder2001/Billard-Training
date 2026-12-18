@@ -4136,6 +4136,59 @@ const NEUN_BALL_SITUATION_3: LayoutSpec = {
     'Drei Durchgänge. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * 9-Ball-Situation 4 (SFA-Teil 3, Uebung 7b). Gemessen am Bild der Uebung
+ * (32 Pixel je Diamant laengs, 30,5 quer): der Weisse 50,0 / 25,0 ·
+ * 1 87,3 / 1,0 · 2 75,0 / 25,0 · 3 74,8 / 37,8 · 4 25,0 / 25,0 ·
+ * 5 98,6 / 25,0 · 6 37,5 / 3,4 · 7 25,0 / 3,5 · 8 25,0 / 37,8 ·
+ * 9 1,4 / 25,0. Alles liegt auf Diamanten oder Punkten, 1, 5 und 9 fest an
+ * der Bande; die 6 und die 7 nach dem Text "genau eine (Billard-)
+ * Kugelbreite von der Bande entfernt".
+ */
+const NEUN_BALL_SITUATION_4: LayoutSpec = {
+  slug: 'neun-ball-situation-4',
+  level: 'B',
+  since: 90,
+  name: '9-Ball-Situation 4',
+  description:
+    'Eine festgelegte 9-Ball-Lage mit allen neun Kugeln, drei davon fest an der Bande, die 6 ' +
+    'und die 7 eine Kugelbreite davor. Nach den 9-Ball-Regeln abräumen: immer zuerst die ' +
+    'niedrigste Kugel treffen, Kombinationen und Glück zählen. Der Weiße liegt zu Beginn in ' +
+    'der Tischmitte.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.length / 2, y: TABLE.width / 2 },
+    { id: 'o1', kind: 'object', number: 1, x: 7 * DIA, y: R },
+    { id: 'o2', kind: 'object', number: 2, x: TABLE.footSpot.x, y: TABLE.footSpot.y },
+    { id: 'o3', kind: 'object', number: 3, x: 6 * DIA, y: 3 * DIA },
+    { id: 'o4', kind: 'object', number: 4, x: TABLE.headSpot.x, y: TABLE.headSpot.y },
+    { id: 'o5', kind: 'object', number: 5, x: TABLE.length - R, y: TABLE.width / 2 },
+    { id: 'o6', kind: 'object', number: 6, x: 3 * DIA, y: R + TABLE.ballDiameter },
+    { id: 'o7', kind: 'object', number: 7, x: 2 * DIA, y: R + TABLE.ballDiameter },
+    { id: 'o8', kind: 'object', number: 8, x: 2 * DIA, y: 3 * DIA },
+    { id: 'o9', kind: 'object', number: 9, x: R, y: TABLE.width / 2 },
+  ],
+  paths: [],
+  fields: [],
+  countMax: 9,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Kein Tempo vorgegeben; die Kugeln liegen ueber den ganzen Tisch.
+  speed: 2.5,
+  coachNotes:
+    'Kugeln und Weißer werden so genau wie möglich wie gezeichnet aufgesetzt; die 6 und die 7 ' +
+    'genau eine Kugelbreite von der Bande entfernt. Linkshänder dürfen die Lage seitenverkehrt ' +
+    'aufbauen. Weiße Kreidestifte oder Schneiderkreide helfen, die Stellen zu markieren. Es ' +
+    'geht vom Weißen aus los, ohne Ball in Hand; danach weiter von dort, wo er liegen bleibt. ' +
+    'Es gelten die 9-Ball-Regeln der WPA: immer zuerst die niedrigste Kugel auf dem Tisch ' +
+    'treffen. Glück, Kombinationen und das Berühren anderer Kugeln mit dem Weißen sind ' +
+    'erlaubt. Mit einem Foul versenkte Kugeln zählen nicht. ' +
+    'Wer komplett abräumt oder die 9 regelgerecht versenkt – auch per Kombination –, bekommt ' +
+    '9 Punkte; sonst zählt jede korrekt versenkte Kugel einen Punkt. Ein Fehler oder Foul ' +
+    'beendet die Aufnahme. Jeder Durchgang beginnt wieder mit der ganzen Lage. ' +
+    'Drei Durchgänge. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5744,6 +5797,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   LANGE_BAELLE_1,
   LANGE_BAELLE_2,
   NEUN_BALL_SITUATION_3,
+  NEUN_BALL_SITUATION_4,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

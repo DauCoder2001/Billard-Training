@@ -97,6 +97,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-lange-baelle-1',
       'builtin-lange-baelle-2',
       'builtin-neun-ball-situation-3',
+      'builtin-neun-ball-situation-4',
     ])
   })
 
@@ -1328,6 +1329,39 @@ describe('9-Ball-Situation 3', () => {
     expect(Math.hypot(o1.x - a.x, o1.y - a.y)).toBeCloseTo(Math.hypot(o1.x - b.x, o1.y - b.y), 9)
     expect(o1.x).toBeCloseTo((a.x + b.x) / 2, 9)
     expect(o1.y).toBeCloseTo((a.y + b.y) / 2, 9)
+  })
+})
+
+describe('9-Ball-Situation 4', () => {
+  const s = layouts.find((x) => x.id === 'builtin-neun-ball-situation-4')!
+  const kugel = (id: string) => s.balls.find((b) => b.id === id)!
+
+  it('legt alle neun Kugeln und den Weissen wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [50.0, 25.0],
+      o1: [87.3, 1.0],
+      o2: [75.0, 25.0],
+      o3: [74.8, 37.8],
+      o4: [25.0, 25.0],
+      o5: [98.6, 25.0],
+      o6: [37.5, 3.4],
+      o7: [25.0, 3.5],
+      o8: [25.0, 37.8],
+      o9: [1.4, 25.0],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.5)
+    }
+    expect(s.scoring.countMax).toBe(9)
+    expect(s.paths).toEqual([])
+  })
+
+  it('laesst die 6 und die 7 genau eine Kugelbreite vor der Bande', () => {
+    for (const id of ['o6', 'o7']) {
+      expect(kugel(id).y - TABLE.ballRadius, id).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
   })
 })
 

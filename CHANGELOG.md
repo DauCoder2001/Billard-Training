@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.103.0 – 18.12.2026
+
+- Neue Übung „9-Ball-Situation 4“ als Teil b von Übung 7 in SFA-Teil 3: eine feste 9-Ball-Lage, die 6 und die 7 genau eine Kugelbreite vor der Bande. Übung 7 wertet jetzt beide Situationen zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 7, höchstens 129 %.
+
 ## 0.102.0 – 18.12.2026
 
 - Neue Übung „9-Ball-Situation 3“ als Übung 7 von SFA-Teil 3 (Teil a): eine feste 9-Ball-Lage mit allen neun Kugeln, die 1 mitten in der Mündung der Ecktasche unten rechts. Abgeräumt wird nach den 9-Ball-Regeln; Zielwert 7 von 9 Punkten, höchstens 129 %.

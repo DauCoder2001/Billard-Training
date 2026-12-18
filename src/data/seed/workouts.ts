@@ -444,10 +444,14 @@ const SPECS: WorkoutSpec[] = [
         {
           nr: 7,
           name: 'Spielsituationen',
-          // Im Buch "7a. 9-Ball Situation 3": 7,00 von 9 mit dem Faktor
-          // 14,29, hoechstens 129 %.
+          // Im Buch "7a. 9-Ball Situation 3" und "7b. 9-Ball Situation 4",
+          // zusammen gewertet: 7,00 von 9 mit dem Faktor 14,29, hoechstens
+          // 129 % - die Summe der sechs Durchgaenge durch 6.
           target: 7,
-          parts: [{ drill: 'neun-ball-situation-3', attempts: 3 }],
+          parts: [
+            { drill: 'neun-ball-situation-3', attempts: 3 },
+            { drill: 'neun-ball-situation-4', attempts: 3 },
+          ],
         },
       ],
     },
