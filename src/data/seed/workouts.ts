@@ -441,6 +441,14 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'lange-baelle-2', attempts: 3 },
           ],
         },
+        {
+          nr: 7,
+          name: 'Spielsituationen',
+          // Im Buch "7a. 9-Ball Situation 3": 7,00 von 9 mit dem Faktor
+          // 14,29, hoechstens 129 %.
+          target: 7,
+          parts: [{ drill: 'neun-ball-situation-3', attempts: 3 }],
+        },
       ],
     },
   },

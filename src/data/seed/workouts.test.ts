@@ -266,6 +266,14 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(250)
   })
 
+  it('fuehren in Teil 3 als Uebung 7 die 9-Ball-Situation 3, Zielwert 7', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[6]
+    expect(e).toMatchObject({ nr: 7, name: 'Spielsituationen', target: 7 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-neun-ball-situation-3', attempts: 3 }])
+    // Im Buch 9 mal 14,29: 129 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(129)
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

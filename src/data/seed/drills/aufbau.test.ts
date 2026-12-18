@@ -96,6 +96,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-winkel-kreuz',
       'builtin-lange-baelle-1',
       'builtin-lange-baelle-2',
+      'builtin-neun-ball-situation-3',
     ])
   })
 
@@ -1293,6 +1294,40 @@ describe('Lange Bälle 2', () => {
     const wege = s.paths.filter((p) => p.role === 'cue').map((p) => p.id)
     expect(wege).toEqual(['weg5-tl', 'weg6-bl', 'weg7-tl', 'weg8-bl', 'weg9-tl', 'weg9-bl'])
     expect(s.paths.filter((p) => p.role === 'cue').every((p) => p.ballId === 'w')).toBe(true)
+  })
+})
+
+describe('9-Ball-Situation 3', () => {
+  const s = layouts.find((x) => x.id === 'builtin-neun-ball-situation-3')!
+
+  it('legt alle neun Kugeln und den Weissen wie im Buchbild, jede weniger als 0,6 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [49.9, 12.5],
+      o2: [12.5, 25.0],
+      o3: [98.7, 25.0],
+      o4: [49.8, 25.0],
+      o5: [1.3, 25.0],
+      o6: [25.0, 0.6],
+      o7: [18.8, 49.1],
+      o8: [37.6, 49.1],
+      o9: [24.9, 25.0],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual([...Object.keys(gemessen), 'o1'].sort())
+    for (const b of s.balls) {
+      if (b.id === 'o1') continue
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.6)
+    }
+    expect(s.scoring.countMax).toBe(9)
+    expect(s.paths).toEqual([])
+  })
+
+  it('legt die 1 genau mittig zwischen die Backen der Ecktasche unten rechts', () => {
+    const o1 = s.balls.find((b) => b.id === 'o1')!
+    const [a, b] = POCKET_BY_ID.br.jaws
+    expect(Math.hypot(o1.x - a.x, o1.y - a.y)).toBeCloseTo(Math.hypot(o1.x - b.x, o1.y - b.y), 9)
+    expect(o1.x).toBeCloseTo((a.x + b.x) / 2, 9)
+    expect(o1.y).toBeCloseTo((a.y + b.y) / 2, 9)
   })
 })
 
