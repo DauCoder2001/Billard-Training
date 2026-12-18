@@ -12,22 +12,6 @@ export function plural(n: number, einer: string, mehrere: string): string {
 }
 
 /**
- * Wie viel gespielt wird oder wurde: "20 Versuche", "3 Durchgänge" oder
- * beides, mit " · " verbunden.
- *
- * Bei einer zaehlenden Uebung ist ein Versuch ein ganzer Durchgang; die
- * beiden Zahlen werden deshalb getrennt gefuehrt und nur genannt, wenn es
- * sie gibt. Sind beide null, steht "0 Versuche" da.
- */
-export function umfang(versuche: number, durchgaenge: number): string {
-  const teile = [
-    versuche > 0 || durchgaenge === 0 ? plural(versuche, 'Versuch', 'Versuche') : '',
-    durchgaenge > 0 ? plural(durchgaenge, 'Durchgang', 'Durchgänge') : '',
-  ]
-  return teile.filter(Boolean).join(' · ')
-}
-
-/**
  * Eine Zahl mit fester Zahl Nachkommastellen und deutschem Komma: "2,0".
  *
  * Feste Stellen, damit untereinander stehende Zahlen gleich lang sind -

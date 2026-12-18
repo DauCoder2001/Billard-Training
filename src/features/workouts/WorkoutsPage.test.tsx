@@ -62,7 +62,7 @@ describe('Die Seite Workouts', () => {
     expect(within(eigene).getByRole('button', { name: 'Neues Workout' })).toBeTruthy()
   })
 
-  it('zaehlt bei zaehlenden Uebungen Durchgaenge statt Versuche', async () => {
+  it('nennt auf den Karten nur die Zahl der Uebungen, ohne Versuche und Durchgaenge', async () => {
     await db.shots.bulkAdd(
       seedShots().filter((s) => ['builtin-winkel-staffel', 'builtin-taschen-ansage'].includes(s.id)),
     )
@@ -70,11 +70,12 @@ describe('Die Seite Workouts', () => {
     await screen.findByText('Aufwärmen')
 
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
-    // Technik-Level 0: beide Uebungen zaehlen Punkte je Durchgang.
-    expect(await within(weitere).findByText('2 Übungen · 6 Durchgänge')).toBeTruthy()
-    // Das eigene Workout: seine Uebung fehlt, gezaehlt wird wie bisher in Versuchen.
+    // Technik-Level 0: zwei Uebungen mit je drei Durchgaengen.
+    expect(await within(weitere).findByText('2 Übungen')).toBeTruthy()
+    // Das eigene Workout: eine Uebung mit fuenf Versuchen.
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })
-    expect(within(eigene).getByText('1 Übung · 5 Versuche')).toBeTruthy()
+    expect(within(eigene).getByText('1 Übung')).toBeTruthy()
+    expect(screen.queryByText(/Durchgang|Durchgänge|Versuch/)).toBeNull()
   })
 
   it('startet mit einem Klick auf eine Uebung nur diese', async () => {
@@ -150,7 +151,7 @@ describe('Die Seite Workouts', () => {
       expect(within(abschnitt).queryByRole('button', { name: 'Bearbeiten' })).toBeNull()
       expect(within(abschnitt).queryByRole('button', { name: 'Löschen' })).toBeNull()
     }
-    // Alle vier SFA-Teile haben Uebungen, Teil 3 bisher eine.
+    // Alle vier SFA-Teile haben Uebungen.
     const gesperrt = (abschnitt: HTMLElement) =>
       within(abschnitt)
         .getAllByRole('button', { name: 'Starten' })
@@ -171,7 +172,8 @@ describe('Die Seite Workouts', () => {
     expect(within(sfa).getAllByText('Übung 05 · Rücklauf-Wirkung').length).toBeGreaterThan(0)
     expect(within(sfa).getAllByText('Übung 06 · Kleiner Positionsbereich').length).toBeGreaterThan(0)
     expect(within(sfa).queryByText('…')).toBeNull()
-    expect(within(sfa).getByText('10 von 10 Übungen · 41 Durchgänge')).toBeTruthy()
+    // Alle vier Teile sind vollstaendig, jede Karte nennt nur die Uebungen.
+    expect(within(sfa).getAllByText('10 von 10 Übungen')).toHaveLength(4)
   })
 
   it('hebt je Abschnitt hoechstens einen Knopf in Bernstein hervor, nie einen gesperrten', async () => {

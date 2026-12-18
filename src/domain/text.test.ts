@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { plural, transliterate, umfang, zielStellen, zielwert } from './text'
+import { plural, transliterate, zielStellen, zielwert } from './text'
 import { seedShots } from '@/data/seed/drills'
 
 /** Namen der mitgelieferten Stoesse, wie sie vor der Umstellung gespeichert
@@ -59,15 +59,6 @@ describe('zielwert', () => {
     expect(zielwert(2.5)).toBe('2,5')
     expect(zielwert(10 / 3)).toBe('3,33')
     expect([zielStellen(3), zielStellen(10 / 3)]).toEqual([1, 2])
-  })
-})
-
-describe('umfang', () => {
-  it('nennt Versuche und Durchgaenge nur, wenn es sie gibt', () => {
-    expect(umfang(20, 0)).toBe('20 Versuche')
-    expect(umfang(0, 3)).toBe('3 Durchgänge')
-    expect(umfang(1, 1)).toBe('1 Versuch · 1 Durchgang')
-    expect(umfang(0, 0)).toBe('0 Versuche')
   })
 })
 
