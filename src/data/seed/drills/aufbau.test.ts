@@ -100,6 +100,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-neun-ball-situation-3',
       'builtin-neun-ball-situation-4',
       'builtin-bandenbaelle',
+      'builtin-press-bande-5',
     ])
   })
 
@@ -1394,6 +1395,38 @@ describe('Bandenbälle', () => {
     expect(p.y).toBeCloseTo(TABLE.width - TABLE.ballRadius, 9)
     // Einfallswinkel gleich Ausfallswinkel: das Verhaeltnis von Quer- zu Laengsweg bleibt gleich.
     expect((p.x - k.x) / (p.y - k.y)).toBeCloseTo((ziel.x - p.x) / (p.y - ziel.y), 9)
+  })
+})
+
+describe('Bälle Press Bande 5', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-5')!
+
+  it('legt alle fuenfzehn Kugeln fest an die Bande, wie im Buchbild auf 0,45 Zoll', () => {
+    const objekte = s.balls.filter((b) => b.kind === 'object')
+    const r = TABLE.ballRadius
+    const anBande = (b: { x: number; y: number }) =>
+      Math.min(b.x - r, TABLE.length - r - b.x, b.y - r, TABLE.width - r - b.y)
+    for (const b of objekte) expect(anBande(b), b.id).toBeCloseTo(0, 9)
+    // Gemessen entlang der Bande: unten und oben x, rechts und links y.
+    const gemessen = {
+      unten: [87.1, 74.8, 62.5, 37.7, 25.0, 12.5],
+      rechts: [12.7, 25.0, 37.7],
+      oben: [87.3, 62.7, 37.7, 12.7],
+      links: [37.7, 12.7],
+    }
+    const lage = [
+      ...gemessen.unten.map((x) => ({ x, y: r })),
+      ...gemessen.rechts.map((y) => ({ x: TABLE.length - r, y })),
+      ...gemessen.oben.map((x) => ({ x, y: TABLE.width - r })),
+      ...gemessen.links.map((y) => ({ x: r, y })),
+    ]
+    expect(objekte).toHaveLength(15)
+    objekte.forEach((b, i) => {
+      expect(Math.hypot(b.x - lage[i]!.x, b.y - lage[i]!.y), b.id).toBeLessThan(0.45)
+    })
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect([w.x, w.y]).toEqual([TABLE.length / 2, TABLE.width / 2])
+    expect(s.scoring.countMax).toBe(15)
   })
 })
 

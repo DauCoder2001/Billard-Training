@@ -254,8 +254,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 91: "Bandenbaelle" kommt dazu (0.104.0), Uebung 8 von SFA-Teil 3.
  * 92: Die fuenf Standardpositionsbaelle nennen keinen festen Zielwert mehr
  *    (0.105.0): Sie sind jetzt auch Uebung 9 von SFA-Teil 3, mit Zielwert 3.
+ * 93: "Baelle Press Bande 5" kommt dazu (0.106.0), Uebung 10a von SFA-Teil 3.
  */
-export const SEED_VERSION = 92
+export const SEED_VERSION = 93
 
 let running: Promise<void> | null = null
 

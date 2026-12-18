@@ -471,6 +471,14 @@ const SPECS: WorkoutSpec[] = [
           target: 3,
           parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardpositionsball-${n}`, attempts: 1 })),
         },
+        {
+          nr: 10,
+          name: 'Press-Bande',
+          // Im Buch "10a. Frozen Rail 5": 10,00 im Schnitt mit dem Faktor
+          // 10,0, hoechstens 15 - also 150 %.
+          target: 10,
+          parts: [{ drill: 'press-bande-5', attempts: 3 }],
+        },
       ],
     },
   },

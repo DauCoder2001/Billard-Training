@@ -4267,6 +4267,74 @@ const BANDENBAELLE: LayoutSpec = {
     'Drei Durchgänge. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Baelle Press Bande 5, im Buch "Frozen Rail 5" (SFA-Teil 3, Uebung 10a).
+ * Gemessen am Bild der Uebung (32 Pixel je Diamant laengs, 30,5 quer):
+ * fuenfzehn Kugeln fest an der Bande, alle auf Diamanten - oben auf 1, 3,
+ * 5, 7 (12,7 / 37,7 / 62,7 / 87,3), unten auf 1, 2, 3, 5, 6, 7 (12,5 /
+ * 25,0 / 37,7 / 62,5 / 74,8 / 87,1), rechts auf 1, 2, 3 der kurzen Bande
+ * (12,7 / 25,0 / 37,7), links auf 1 und 3 (12,7 / 37,7). Der Weisse auf dem
+ * Mittelpunkt. Das Bild zeigt als Beispiel die Kugel unten auf Diamant 7
+ * an der Bande entlang in die Ecke unten rechts; sie ist hier die 1, die
+ * uebrigen folgen gegen den Uhrzeigersinn.
+ */
+const PRESS_FUENF: readonly Point[] = [
+  ...[7, 6, 5, 3, 2, 1].map((d) => ({ x: d * DIA, y: R })),
+  ...[1, 2, 3].map((d) => ({ x: TABLE.length - R, y: d * DIA })),
+  ...[7, 5, 3, 1].map((d) => ({ x: d * DIA, y: TABLE.width - R })),
+  ...[3, 1].map((d) => ({ x: R, y: d * DIA })),
+]
+
+/** Treffpunkt des Weissen an Kugel 1: an der Bande entlang, Kugel und Bande zugleich. */
+const PRESS_FUENF_TREFFPUNKT: Point = { x: 7 * DIA - TABLE.ballDiameter, y: R }
+
+const PRESS_BANDE_5: LayoutSpec = {
+  slug: 'press-bande-5',
+  level: 'B',
+  since: 93,
+  name: 'Bälle Press Bande 5',
+  description:
+    'Fünfzehn Kugeln liegen fest an der Bande, alle auf Diamanten: vier oben, sechs unten, ' +
+    'drei an der rechten und zwei an der linken kurzen Bande. Der Weiße startet auf dem ' +
+    'Mittelpunkt. Alle fünfzehn in beliebiger Reihenfolge direkt in die vier Ecktaschen ' +
+    'versenken.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.length / 2, y: TABLE.width / 2 },
+    ...PRESS_FUENF.map((k, i) => ({ id: `o${i + 1}`, kind: 'object' as const, number: i + 1, ...k })),
+  ],
+  // Das Beispiel aus dem Bild: Kugel 1 an der unteren Bande entlang in die
+  // Ecke unten rechts. Reihenfolge und Ecke waehlt sonst der Spieler.
+  paths: [
+    { id: 'weiss', ballId: 'w', role: 'cue', segments: [{ to: PRESS_FUENF_TREFFPUNKT }] },
+    {
+      id: 'tasche1',
+      ballId: 'o1',
+      role: 'object',
+      segments: [{ to: { x: pocketAimPoint(POCKET_BY_ID.br).x, y: R } }],
+    },
+  ],
+  fields: [],
+  countMax: 15,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  // Kein Tempo vorgegeben. Die Kugeln liegen rund um den ganzen Tisch.
+  speed: 2.5,
+  coachNotes:
+    'Kein Ball in Hand: der Weiße startet auf dem Mittelpunkt, danach wird jeder Stoß von dort ' +
+    'gespielt, wo er liegen bleibt. Die Reihenfolge ist beliebig; jede Kugel muss direkt in ' +
+    'eine der Ecktaschen an ihrer Bande fallen. ' +
+    'Keine Bandenbälle, keine Kombinationen, und der Weiße darf keine unbeteiligte Kugel ' +
+    'berühren – sonst ist die Aufnahme zu Ende, und eine dabei versenkte Kugel zählt nicht ' +
+    'mehr. Erlaubt sind Vorbande und Sprungstoß. Fällt der Weiße, ist die Aufnahme ebenfalls ' +
+    'zu Ende, und die dabei versenkte Kugel zählt nicht. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünfzehn je Durchgang. Jeder ' +
+    'Durchgang beginnt wieder mit allen Kugeln und dem Weißen auf dem Mittelpunkt. ' +
+    'Eine Kugel fest an der Bande fällt nur, wenn der Weiße Kugel und Bande etwa zugleich ' +
+    'trifft. ' +
+    'Drei Durchgänge á bis zu 15 Kugeln. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5877,6 +5945,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   NEUN_BALL_SITUATION_3,
   NEUN_BALL_SITUATION_4,
   BANDENBAELLE,
+  PRESS_BANDE_5,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
