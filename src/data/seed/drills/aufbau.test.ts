@@ -95,6 +95,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-winkel-reihe-1',
       'builtin-winkel-kreuz',
       'builtin-lange-baelle-1',
+      'builtin-lange-baelle-2',
     ])
   })
 
@@ -1262,6 +1263,36 @@ describe('Lange Bälle 1', () => {
       const v = { x: t.x - k.x, y: t.y - k.y }
       expect(Math.abs(u.x * v.y - u.y * v.x) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y), `${nr}`).toBeLessThan(0.01)
     }
+  })
+})
+
+describe('Lange Bälle 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-lange-baelle-2')!
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenf Kugeln auf Diamant 2, wie im Buchbild auf 0,1 Zoll', () => {
+    const gemessen: Record<number, number> = { 5: 46.6, 6: 3.4, 7: 35.8, 8: 14.2, 9: 25 }
+    for (const [nr, y] of Object.entries(gemessen)) {
+      const k = kugel(Number(nr))
+      expect(k.x).toBe(TABLE.headSpot.x)
+      expect(Math.abs(k.y - y), `o${nr}`).toBeLessThan(0.1)
+    }
+    expect(s.scoring.countMax).toBe(5)
+  })
+
+  it('laesst 5 und 6 eine Kugelbreite vor der Bande und legt den Weissen fest an die rechte', () => {
+    expect(TABLE.width - kugel(5).y - TABLE.ballRadius).toBeCloseTo(D, 9)
+    expect(kugel(6).y - TABLE.ballRadius).toBeCloseTo(D, 9)
+    const w = s.balls.find((b) => b.id === 'w')!
+    expect([w.x, w.y]).toEqual([TABLE.length - TABLE.ballRadius, TABLE.width / 2])
+    expect(s.attributes.elevation).toBeGreaterThan(0)
+  })
+
+  it('fuehrt den Weissen zu jeder Kugel, zur 9 in beide Ecken', () => {
+    const wege = s.paths.filter((p) => p.role === 'cue').map((p) => p.id)
+    expect(wege).toEqual(['weg5-tl', 'weg6-bl', 'weg7-tl', 'weg8-bl', 'weg9-tl', 'weg9-bl'])
+    expect(s.paths.filter((p) => p.role === 'cue').every((p) => p.ballId === 'w')).toBe(true)
   })
 })
 

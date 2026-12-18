@@ -255,10 +255,15 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(183)
   })
 
-  it('fuehren in Teil 3 als Uebung 6 die langen Baelle 1, Zielwert 4', () => {
+  it('fuehren in Teil 3 als Uebung 6 die langen Baelle 1 und 2, Zielwert 4', () => {
     const e = sfaOf('builtin-workout-sfa-3')!.exercises[5]
     expect(e).toMatchObject({ nr: 6, name: 'Lange Bälle', target: 4 })
-    expect(e.parts).toEqual([{ shotId: 'builtin-lange-baelle-1', attempts: 3 }])
+    expect(e.parts).toEqual([
+      { shotId: 'builtin-lange-baelle-1', attempts: 3 },
+      { shotId: 'builtin-lange-baelle-2', attempts: 3 },
+    ])
+    // Im Buch 10 im Schnitt (15 und 5) mal 25: 250 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(250)
   })
 
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {

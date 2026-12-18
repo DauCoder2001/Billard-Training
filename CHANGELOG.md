@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.101.0 – 18.12.2026
+
+- Neue Übung „Lange Bälle 2“ als Teil b von Übung 6 in SFA-Teil 3: fünf Kugeln auf Diamant 2, der Weiße immer fest an der rechten Bande auf der Mitte, der Reihe nach lang in die Ecken links. Übung 6 wertet jetzt beide Teile zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 4, höchstens 250 %.
+
 ## 0.100.0 – 18.12.2026
 
 - Neue Übung „Lange Bälle 1“ als Übung 6 von SFA-Teil 3 (Teil a): fünfzehn Kugeln quer auf Diamant 6, jede gerade über den langen Weg in eine Ecke links, der Weiße jedes Mal fest an der rechten Bande dahinter. Gezählt wird bis zum ersten Fehler, höchstens 15. Zielwert 4; bis Teil b dazukommt, zählt Teil a allein.

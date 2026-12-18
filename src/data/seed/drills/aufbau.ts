@@ -3995,6 +3995,93 @@ const LANGE_BAELLE_1: LayoutSpec = {
     'Drei Durchgänge á bis zu 15 Stöße. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Lange Baelle 2, im Buch "Long Shot Drill 2" (SFA-Teil 3, Uebung 6b).
+ * Gemessen am Bild der Uebung (31,9 Pixel je Diamant laengs, 30,5 quer):
+ * fuenf Kugeln auf Diamant 2 (25,0) - 5 bei 46,6 und 6 bei 3,4, je eine
+ * Kugelbreite Luft zur Bande, wie der Text sagt; 7 bei 35,8 und 8 bei 14,2
+ * mittig dazwischen; 9 auf dem Punkt. Der Weisse immer an derselben Stelle,
+ * fest an der rechten Bande auf der Mitte (98,1). 5 und 7 gehen in die Ecke
+ * oben links, 6 und 8 unten links, die 9 wahlweise in eine der beiden.
+ */
+const LANG_ZWEI_RAND = R + TABLE.ballDiameter
+
+function langZweiKugel(nr: number): Ball {
+  const y =
+    nr === 5
+      ? TABLE.width - LANG_ZWEI_RAND
+      : nr === 6
+        ? LANG_ZWEI_RAND
+        : nr === 7
+          ? (TABLE.width - LANG_ZWEI_RAND + TABLE.width / 2) / 2
+          : nr === 8
+            ? (LANG_ZWEI_RAND + TABLE.width / 2) / 2
+            : TABLE.width / 2
+  return standardKugel(nr, TABLE.headSpot.x, y)
+}
+
+const LANG_ZWEI_WEGE: [number, PocketId][] = [
+  [5, 'tl'],
+  [6, 'bl'],
+  [7, 'tl'],
+  [8, 'bl'],
+  [9, 'tl'],
+  [9, 'bl'],
+]
+
+const LANGE_BAELLE_2: LayoutSpec = {
+  slug: 'lange-baelle-2',
+  level: 'B',
+  since: 88,
+  name: 'Lange Bälle 2',
+  description:
+    'Fünf Kugeln auf Diamant 2: die 9 auf dem Punkt, 5 und 6 eine Kugelbreite vor den langen ' +
+    'Banden, 7 und 8 mittig dazwischen. Der Weiße liegt immer fest an der rechten Bande auf ' +
+    'der Mitte. Der Reihe nach, 5 bis 9, jede lang in eine Ecke links – die 9 wahlweise in die ' +
+    'obere oder untere.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.length - R, y: TABLE.width / 2 },
+    ...[5, 6, 7, 8, 9].map(langZweiKugel),
+  ],
+  // Wie im Buchbild fuehrt von der einen Stelle des Weissen ein Weg zu
+  // jeder Kugel, zur 9 zwei - einer je Tasche.
+  paths: LANG_ZWEI_WEGE.flatMap(([nr, tasche]): BallPath[] => [
+    {
+      id: `weg${nr}-${tasche}`,
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(langZweiKugel(nr), pocketAimPoint(POCKET_BY_ID[tasche])) }],
+    },
+    {
+      id: `tasche${nr}-${tasche}`,
+      ballId: `o${nr}`,
+      role: 'object',
+      segments: [{ to: grossZiel(tasche) }],
+    },
+  ]),
+  fields: [],
+  countMax: 5,
+  skills: ['cut'],
+  shotType: 'cut',
+  difficulty: 6,
+  speed: 3,
+  // Der Weisse liegt fest an der Bande: wie bei Teil a leicht erhoeht.
+  elevation: 10,
+  coachNotes:
+    'Der Weiße kommt vor jedem Stoß zurück an seine Stelle, fest an der rechten Bande auf der ' +
+    'Mitte; das Queue dafür leicht erhöhen. Gespielt wird der Reihe nach, mit Kugel 5 ' +
+    'beginnend: 5 und 7 in die Ecke oben links, 6 und 8 in die Ecke unten links, die 9 ' +
+    'wahlweise in eine der beiden. ' +
+    'Nach jedem Treffer geht es mit der nächsten Kugel weiter, bis eine nicht fällt – dann ' +
+    'ist der Durchgang zu Ende. Jeder Treffer zählt einen Punkt, höchstens fünf je Durchgang. ' +
+    'Der nächste Durchgang beginnt mit der verschossenen Kugel. Alle Kugeln werden wieder ' +
+    'aufgebaut, gespielt wird aber höchstens fünfmal: wer ab der 7 beginnt und 7, 8 und 9 ' +
+    'trifft, spielt mit 5 und 6 weiter, die 6 ist dann die letzte. Ist vorher abgeräumt ' +
+    'worden, beginnt der nächste Durchgang wieder mit der 5. ' +
+    'Berührt der Weiße eine andere Kugel, ist das erlaubt; sie kommt zurück auf ihren Platz. ' +
+    'Drei Durchgänge á bis zu 5 Stöße. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5601,6 +5688,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   WINKEL_REIHE_1,
   WINKEL_KREUZ_SPEC,
   LANGE_BAELLE_1,
+  LANGE_BAELLE_2,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
