@@ -94,6 +94,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-6',
       'builtin-winkel-reihe-1',
       'builtin-winkel-kreuz',
+      'builtin-lange-baelle-1',
     ])
   })
 
@@ -1229,6 +1230,38 @@ describe('Winkel-Kreuz', () => {
       return Math.acos((u.x * v.x + u.y * v.y) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y))
     }
     for (const i of [2, 3, 4]) expect(schnitt(i), `${i}`).toBeCloseTo(schnitt(1), 9)
+  })
+})
+
+describe('Lange Bälle 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-lange-baelle-1')!
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenfzehn Kugeln quer auf Diamant 6, wie im Buchbild auf 0,35 Zoll', () => {
+    for (let nr = 1; nr <= 15; nr++) {
+      const k = kugel(nr)
+      const y = 47.95 - 3.28 * (nr - 1)
+      expect(Math.hypot(k.x - 75.2, k.y - y), `o${nr}`).toBeLessThan(0.35)
+    }
+    expect(kugel(8).y).toBe(TABLE.width / 2)
+    expect(s.scoring.countMax).toBe(15)
+    expect(s.attributes.elevation).toBeGreaterThan(0)
+  })
+
+  it('setzt den Weissen fuer jede Kugel fest an die rechte Bande, gerade hinter Kugel und Tasche', () => {
+    for (let nr = 1; nr <= 15; nr++) {
+      const weg = s.paths.find((p) => p.id === `weg${nr}`)!
+      const start = weg.from ?? s.balls.find((b) => b.id === weg.ballId)!
+      const k = kugel(nr)
+      const t = s.paths.find((p) => p.id === `tasche${nr}`)!.segments[0]!.to
+      expect(start.x).toBeCloseTo(TABLE.length - TABLE.ballRadius, 9)
+      expect(start.y).toBeGreaterThanOrEqual(TABLE.ballRadius)
+      expect(start.y).toBeLessThanOrEqual(TABLE.width - TABLE.ballRadius)
+      // Weisser, Kugel und Tasche auf einer Geraden: der Stoss ist voll.
+      const u = { x: k.x - start.x, y: k.y - start.y }
+      const v = { x: t.x - k.x, y: t.y - k.y }
+      expect(Math.abs(u.x * v.y - u.y * v.x) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y), `${nr}`).toBeLessThan(0.01)
+    }
   })
 })
 

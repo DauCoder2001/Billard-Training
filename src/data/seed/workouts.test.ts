@@ -255,6 +255,12 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(183)
   })
 
+  it('fuehren in Teil 3 als Uebung 6 die langen Baelle 1, Zielwert 4', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[5]
+    expect(e).toMatchObject({ nr: 6, name: 'Lange Bälle', target: 4 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-lange-baelle-1', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

@@ -247,8 +247,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    SFA-Teil 3.
  * 85: "Winkel-Reihe 1" kommt dazu (0.98.0), Uebung 5a von SFA-Teil 3.
  * 86: "Winkel-Kreuz" kommt dazu (0.99.0), Uebung 5b von SFA-Teil 3.
+ * 87: "Lange Baelle 1" kommt dazu (0.100.0), Uebung 6a von SFA-Teil 3.
  */
-export const SEED_VERSION = 86
+export const SEED_VERSION = 87
 
 let running: Promise<void> | null = null
 

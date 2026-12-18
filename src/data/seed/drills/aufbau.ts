@@ -3914,6 +3914,87 @@ const WINKEL_KREUZ_SPEC: LayoutSpec = {
     'Drei Durchgänge á bis zu 4 Stöße. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Lange Baelle 1, im Buch "Long Shot Drill 1" (SFA-Teil 3, Uebung 6a).
+ * Gemessen am Bild der Uebung (31,9 Pixel je Diamant laengs, 30,5 quer):
+ * fuenfzehn Kugeln quer auf Diamant 6 (75,2), von 47,95 bis 2,05, je 3,28
+ * auseinander; Kugel 8 in der Mitte. Hier wie gezeichnet eine halbe
+ * Kugelbreite von den Banden, je 3,25. Der Text empfiehlt eine ganze
+ * Kugelbreite Luft; gewaehlt ist die Zeichnung. 1 bis 8 gehen in die Ecke
+ * oben links, 9 bis 15 unten links. Der Weisse liegt fest an der rechten
+ * Bande auf der Geraden aus Tasche und Kugel. Die Stellen fuer 5 und 9, 6
+ * und 10, 7 und 11, 8 und 12 ueberdecken sich - im Bild ebenso -, darum
+ * liegen nur die Weissen fuer 1 und 15 als Kugeln da, die Anfaenge der
+ * Aufnahmen; fuer alle fuenfzehn steht die Ziellinie von ihrer Stelle.
+ */
+const LANGE_SCHRITT = (TABLE.width - 2 * TABLE.ballDiameter) / 14
+
+function langeKugel(nr: number): Ball {
+  return standardKugel(nr, TABLE.footSpot.x, TABLE.width - TABLE.ballDiameter - LANGE_SCHRITT * (nr - 1))
+}
+
+function langeTasche(nr: number): PocketId {
+  return nr <= 8 ? 'tl' : 'bl'
+}
+
+/** Die Stelle des Weissen zur Kugel `nr`: fest an der rechten Bande, gerade hinter der Kugel. */
+function langeWeissOrt(nr: number): Point {
+  const k = langeKugel(nr)
+  const z = pocketAimPoint(POCKET_BY_ID[langeTasche(nr)])
+  const x = TABLE.length - R
+  return { x, y: k.y + ((k.y - z.y) * (x - k.x)) / (k.x - z.x) }
+}
+
+const LANGE_NR = Array.from({ length: 15 }, (_, i) => i + 1)
+
+const LANGE_BAELLE_1: LayoutSpec = {
+  slug: 'lange-baelle-1',
+  level: 'B',
+  since: 87,
+  name: 'Lange Bälle 1',
+  description:
+    'Fünfzehn Kugeln quer über den Tisch auf Diamant 6, Kugel 8 in der Mitte. Jede wird gerade ' +
+    'über den langen Weg versenkt, der Weiße liegt dafür jedes Mal fest an der rechten Bande, ' +
+    'genau hinter der Kugel: 1 bis 8 in die Ecke oben links, 9 bis 15 in die Ecke unten ' +
+    'links. Alle fünfzehn der Reihe nach, bis zum ersten Fehler.',
+  balls: [
+    { id: 'w1', kind: 'cue', mark: 1, ...langeWeissOrt(1) },
+    { id: 'w15', kind: 'cue', mark: 2, ...langeWeissOrt(15) },
+    ...LANGE_NR.map(langeKugel),
+  ],
+  paths: LANGE_NR.flatMap((nr): BallPath[] => {
+    const tasche = langeTasche(nr)
+    const ziel = ghostBall(langeKugel(nr), pocketAimPoint(POCKET_BY_ID[tasche]))
+    const aussen = nr === 1 || nr === 15
+    return [
+      aussen
+        ? { id: `weg${nr}`, ballId: `w${nr}`, role: 'cue', segments: [{ to: ziel }] }
+        : { id: `weg${nr}`, ballId: null, from: langeWeissOrt(nr), role: 'cue', segments: [{ to: ziel }] },
+      { id: `tasche${nr}`, ballId: `o${nr}`, role: 'object', segments: [{ to: grossZiel(tasche) }] },
+    ]
+  }),
+  fields: [],
+  countMax: 15,
+  skills: ['cut'],
+  shotType: 'cut',
+  difficulty: 6,
+  speed: 3,
+  // Der Weisse liegt fest an der Bande, der Stoss fuehrt von ihr weg: wie
+  // bei den Winkel-Uebungen leicht erhoeht.
+  elevation: 10,
+  coachNotes:
+    'Für jede Kugel wird der Weiße fest an die rechte Bande gelegt, genau auf die Gerade von ' +
+    'der Tasche durch die Kugel. Das Queue dafür leicht erhöhen. Kugel 1 bis 7 gehen in die ' +
+    'Ecke oben links, 9 bis 15 in die Ecke unten links, die 8 wahlweise in eine der beiden. ' +
+    'Die Aufnahmen beginnen im Wechsel oben und unten: einmal mit Kugel 1, einmal mit 15. ' +
+    'Gespielt wird der Reihe nach, bis eine Kugel nicht fällt – dann ist die Aufnahme zu ' +
+    'Ende. Jeder Treffer zählt einen Punkt, höchstens fünfzehn je Durchgang. ' +
+    'Das Bild zeigt den Weißen nur für die erste Kugel von oben und von unten; seine Stelle ' +
+    'für jede andere Kugel zeigt deren Ziellinie. ' +
+    'Schwierige lange Kugeln sicher zu versenken gehört zum Wichtigsten im Pool-Billard. ' +
+    'Drei Durchgänge á bis zu 15 Stöße. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5519,6 +5600,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GROSSER_POSITIONSBEREICH_6,
   WINKEL_REIHE_1,
   WINKEL_KREUZ_SPEC,
+  LANGE_BAELLE_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

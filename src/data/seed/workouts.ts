@@ -428,6 +428,16 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'winkel-kreuz', attempts: 3 },
           ],
         },
+        {
+          nr: 6,
+          name: 'Lange Bälle',
+          // Im Buch "6a. Long Shot Drill 1" und "6b. Long Shot Drill 2",
+          // zusammen gewertet: 4,00 mit dem Faktor 25,00, hoechstens 10 im
+          // Schnitt (15 in Teil a, 5 in Teil b), also 250 %. Bis Teil b da
+          // ist, zaehlt Teil a allein, mit hoechstens 15 bis 375 %.
+          target: 4,
+          parts: [{ drill: 'lange-baelle-1', attempts: 3 }],
+        },
       ],
     },
   },
