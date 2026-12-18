@@ -89,6 +89,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-stoss-geradlinigkeit-speed-4',
       'builtin-ruecklaeufer',
       'builtin-kleiner-positionsbereich-5',
+      'builtin-kleiner-positionsbereich-6',
     ])
   })
 
@@ -1062,6 +1063,27 @@ describe('Kleiner Positionsbereich 5', () => {
     // Eine halbe Kugelbreite Luft an beiden Banden.
     expect(kugel(1).x - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
     expect(TABLE.width - kugel(15).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(s.scoring.countMax).toBe(15)
+  })
+})
+
+describe('Kleiner Positionsbereich 6', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-6')!
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenfzehn Kugeln quer auf Diamant 3, wie im Buchbild auf 0,4 Zoll', () => {
+    const gemessen = [47.8, 44.6, 41.4, 38.1, 34.9, 31.6, 28.3, 25.0, 21.9, 18.6, 15.5, 12.3, 8.9, 5.8, 2.45]
+    gemessen.forEach((y, i) => {
+      const k = kugel(i + 1)
+      expect(Math.hypot(k.x - 37.3, k.y - y), `o${i + 1}`).toBeLessThan(0.4)
+    })
+  })
+
+  it('legt Kugel 8 in die Mitte und laesst an beiden Banden eine halbe Kugelbreite Luft', () => {
+    expect(kugel(8).y).toBe(TABLE.width / 2)
+    expect(TABLE.width - kugel(1).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(kugel(15).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
     expect(s.scoring.countMax).toBe(15)
   })
 })

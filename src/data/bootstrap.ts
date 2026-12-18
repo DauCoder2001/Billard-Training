@@ -239,8 +239,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 80: "Ruecklaeufer" kommt dazu (0.93.0), Uebung 2 von SFA-Teil 3.
  * 81: "Kleiner Positionsbereich 5" kommt dazu (0.94.0), Uebung 3a von
  *    SFA-Teil 3.
+ * 82: "Kleiner Positionsbereich 6" kommt dazu (0.95.0), Uebung 3b von
+ *    SFA-Teil 3.
  */
-export const SEED_VERSION = 81
+export const SEED_VERSION = 82
 
 let running: Promise<void> | null = null
 

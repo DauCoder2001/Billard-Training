@@ -3557,6 +3557,74 @@ const KLEINER_POSITIONSBEREICH_5: LayoutSpec = {
     'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Kleiner Positionsbereich 6, im Buch "Small Position Drill 6" (SFA-Teil 3,
+ * Uebung 3b). Gemessen am Bild der Uebung (29,0 Pixel je Diamant laengs,
+ * 28,0 quer): fuenfzehn Kugeln in einer Spalte quer ueber den Tisch auf
+ * Diamant 3 (37,3), von 47,8 bis 2,45, je 3,24 auseinander; Kugel 8 in der
+ * Mitte, wie der Text empfiehlt. Hier je 3,25 und an beiden Banden eine
+ * halbe Kugelbreite Luft. Der Weisse liegt da, wo ihn das Buch zeichnet
+ * (30,0 / 45,3): ein Beispiel, die Uebung beginnt mit Ball in Hand. Das Bild
+ * zeigt Kugel 1 in die Ecke oben rechts; eine Ecke links oder rechts ist
+ * frei waehlbar.
+ */
+function positionSechsKugel(nr: number): Ball {
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: 3 * DIA,
+    y: TABLE.width / 2 + POSITION_FUENF_SCHRITT * (8 - nr),
+  }
+}
+
+const POSITION_SECHS_TASCHE = pocketAimPoint(POCKET_BY_ID.tr)
+
+const KLEINER_POSITIONSBEREICH_6: LayoutSpec = {
+  slug: 'kleiner-positionsbereich-6',
+  level: 'B',
+  since: 82,
+  name: 'Kleiner Positionsbereich 6',
+  description:
+    'Fünfzehn Kugeln in einer Spalte quer über den Tisch auf Diamant 3, von der oberen bis ' +
+    'zur unteren Bande, Kugel 8 in der Mitte. Alle fünfzehn der Reihe nach in eine Ecke links ' +
+    'oder rechts, frei wählbar. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der ' +
+    'erste Stoß kommt aus der Hand.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 30, y: 45.3 },
+    ...Array.from({ length: 15 }, (_, i) => positionSechsKugel(i + 1)),
+  ],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(positionSechsKugel(1), POSITION_SECHS_TASCHE) }],
+    },
+    { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: POSITION_SECHS_TASCHE }] },
+  ],
+  fields: [],
+  countMax: 15,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  // Wie beim kleinen Positionsbereich 5.
+  speed: 2,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 15, direkt ' +
+    'in eine Ecktasche – ob links oder rechts, ist bei jeder Kugel frei wählbar. Banker sind ' +
+    'nicht erlaubt. ' +
+    'Der Weiße darf beliebig viele Banden berühren, aber keine andere Kugel als die, die ' +
+    'gerade gespielt wird. Berührt er eine andere oder fällt er, ist der Durchgang zu Ende, ' +
+    'und eine dabei versenkte Kugel zählt nicht mehr. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünfzehn je Durchgang. Jeder ' +
+    'Durchgang beginnt wieder von vorn mit allen fünfzehn Kugeln. ' +
+    'Die 8 in die Mitte, die Vollen auf die eine, die Halben auf die andere Seite: so lässt ' +
+    'sich leicht zählen und gleichmäßig aufbauen. ' +
+    'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5157,6 +5225,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GERADLINIGKEIT_SPEED_4,
   RUECKLAEUFER,
   KLEINER_POSITIONSBEREICH_5,
+  KLEINER_POSITIONSBEREICH_6,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
