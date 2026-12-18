@@ -226,8 +226,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 2: zwei Fuenfergruppen, der Weisse an der Bande.
  * 74: "Alternative 9-Ball-Uebung" kommt dazu (0.87.0), Uebung 3.0 von
  *    Technik-Level 2: eine feste 9-Ball-Lage.
+ * 75: "Endlos Press Bande" kommt dazu (0.88.0), Uebung 4.0 von
+ *    Technik-Level 2: vier Kugeln fest an der Bande, endlos.
  */
-export const SEED_VERSION = 74
+export const SEED_VERSION = 75
 
 let running: Promise<void> | null = null
 

@@ -2831,6 +2831,52 @@ const ALTERNATIVE_NEUN_BALL: LayoutSpec = {
     'Mittelteil sind vor allem Tempokontrolle, der Schluss ist sperriger.',
 }
 
+/**
+ * Endlos Press Bande (Technik-Level 2, im Buch "Endless Frozen Rail Drill
+ * 4x centre diamond"). Gemessen in der Zeichnung (3,50 Pixel je Zoll
+ * laengs, 3,38 quer, an den Diamanten geeicht): 6 bei 25,0 / 49,3, 7 bei
+ * 75,3 / 1,9, 8 und 9 auf denselben Diamanten an der anderen Bande; der
+ * Kugelrand beruehrt jeweils die Bandenlinie. Alle vier liegen also fest an
+ * den langen Banden auf Diamant 2 und 6, gespielt ueber Kreuz: 6 oben links,
+ * 7 unten rechts, 8 oben rechts, 9 unten links. Der Weisse 53,1 / 44,3,
+ * gesetzt auf das Viertel-Diamant-Raster.
+ */
+const ENDLOS_PRESS_BANDE: LayoutSpec = {
+  slug: 'endlos-press-bande',
+  level: 'B',
+  since: 75,
+  name: 'Endlos Press Bande',
+  description:
+    'Vier Kugeln liegen fest an den langen Banden, auf Diamant 2 und 6 oben und unten. Der ' +
+    'Reihe nach – 6, 7, 8, 9 – versenken; nach der 9 werden alle vier wieder aufgesetzt, und ' +
+    'es geht von dort weiter, wo der Weiße liegen blieb. Bis zu 12 Kugeln je Durchgang.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 4.25 * DIA, y: 3.5 * DIA },
+    { id: 'o6', kind: 'object', number: 6, x: 2 * DIA, y: OBEN },
+    { id: 'o7', kind: 'object', number: 7, x: 6 * DIA, y: UNTEN },
+    { id: 'o8', kind: 'object', number: 8, x: 6 * DIA, y: OBEN },
+    { id: 'o9', kind: 'object', number: 9, x: 2 * DIA, y: UNTEN },
+  ],
+  paths: [],
+  fields: [],
+  countMax: 12,
+  skills: ['position', 'rail'],
+  shotType: 'position',
+  difficulty: 6,
+  speed: 3,
+  coachNotes:
+    'Die vier Kugeln fest an die Bande legen, wie gezeichnet. Es geht vom Weißen aus los; ' +
+    'danach wird jeder Stoß von dort gespielt, wo der Weiße liegen bleibt. Die Kugeln fallen ' +
+    'der Reihe nach, 6, 7, 8, 9. Nach der 9 werden alle vier wieder aufgesetzt, und die ' +
+    'Aufnahme geht weiter – auf die 9 also schon Position für die 6 spielen. Theoretisch ' +
+    'endlos; ein Fehler beendet die Aufnahme. ' +
+    'Jede versenkte Kugel zählt einen Punkt, höchstens 12 je Durchgang – drei volle Runden. ' +
+    'Ein festes Ziel gibt es nicht – es wird nach Anspruch gesetzt, etwa dreimal in Folge über ' +
+    '7,0 in fünf Durchgängen. ' +
+    'Worum es geht: Stellungsspiel auf Kugeln an der Bande, über den ganzen Tisch und ohne ' +
+    'Ende. Der wichtigste Stoß ist die 9, denn mit ihr beginnt die nächste Runde.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4424,6 +4470,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GERADLINIGKEIT_FOKUSSIERUNG_1,
   WINKEL_FOKUSSIERUNG_1,
   ALTERNATIVE_NEUN_BALL,
+  ENDLOS_PRESS_BANDE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

@@ -82,6 +82,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-geradlinigkeit-fokussierung-1',
       'builtin-winkel-fokussierung-1',
       'builtin-alternative-neun-ball-situation',
+      'builtin-endlos-press-bande',
     ])
   })
 
@@ -1489,6 +1490,29 @@ describe('Alternative 9-Ball-Übung', () => {
       const z = pocketAimPoint(POCKET_BY_ID[tasche])
       expect((k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x), id).toBeCloseTo(0, 9)
     }
+  })
+})
+
+describe('Endlos Press Bande', () => {
+  const s = layouts.find((x) => x.id === 'builtin-endlos-press-bande')!
+
+  it('legt vier Kugeln fest an die langen Banden auf Diamant 2 und 6, ueber Kreuz nummeriert', () => {
+    const R = TABLE.ballRadius
+    const ort = (id: string) => {
+      const b = s.balls.find((x) => x.id === id)!
+      return [b.x, b.y]
+    }
+    expect(ort('o6')).toEqual([25, TABLE.width - R])
+    expect(ort('o7')).toEqual([75, R])
+    expect(ort('o8')).toEqual([75, TABLE.width - R])
+    expect(ort('o9')).toEqual([25, R])
+  })
+
+  it('legt den Weissen wie im Buchbild, weniger als einen Zoll daneben, und zaehlt bis 12', () => {
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect(Math.hypot(w.x - 53.1, w.y - 44.3)).toBeLessThan(1)
+    expect(s.scoring.countMax).toBe(12)
+    expect(s.paths).toEqual([])
   })
 })
 

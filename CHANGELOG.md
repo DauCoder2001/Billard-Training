@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.88.0 – 18.12.2026
+
+- Neue Übung „Endlos Press Bande“ als Übung 4.0 von Technik-Level 2, fünf Durchgänge. Vier Kugeln fest an den langen Banden auf Diamant 2 und 6, der Reihe nach 6, 7, 8, 9; nach der 9 wird neu aufgesetzt und weitergespielt. Höchstens 12 Kugeln je Durchgang; ein festes Ziel gibt es nicht.
+
 ## 0.87.0 – 18.12.2026
 
 - Neue Übung „Alternative 9-Ball-Übung“ als Übung 3.0 von Technik-Level 2, fünf Durchgänge. Eine feste 9-Ball-Lage, die 1 und die 2 in Linie vom Weißen zu den Ecken rechts, drei Kugeln fest an der Bande. Nach den WPA-Regeln vom Weißen aus abräumen, höchstens 9 Punkte je Durchgang; ein festes Ziel gibt es nicht.
