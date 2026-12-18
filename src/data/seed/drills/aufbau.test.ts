@@ -92,6 +92,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-6',
       'builtin-grosser-positionsbereich-5',
       'builtin-grosser-positionsbereich-6',
+      'builtin-winkel-reihe-1',
     ])
   })
 
@@ -1164,6 +1165,38 @@ describe('Großer Positionsbereich 6', () => {
       const dy = t.y - k.y
       const abstand = Math.abs(dx * (n.y - k.y) - dy * (n.x - k.x)) / Math.hypot(dx, dy)
       expect(abstand, `${nr}`).toBeGreaterThan(D)
+    }
+  })
+})
+
+describe('Winkel-Reihe 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-winkel-reihe-1')!
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die sieben Kugeln auf die halben Diamanten, wie im Buchbild auf 0,45 Zoll', () => {
+    const gemessen: Record<number, number> = { 3: 49.8, 4: 43.5, 5: 37.1, 6: 31.0, 7: 24.9, 8: 18.6, 9: 12.2 }
+    for (const [nr, x] of Object.entries(gemessen)) {
+      const k = kugel(Number(nr))
+      expect(k.y).toBe(TABLE.width / 2)
+      expect(Math.abs(k.x - x), `o${nr}`).toBeLessThan(0.45)
+    }
+    const w = s.balls.find((b) => b.id === 'w')!
+    expect([w.x, w.y]).toEqual([TABLE.footSpot.x, TABLE.footSpot.y])
+    expect(s.scoring.countMax).toBe(7)
+  })
+
+  it('schickt die ungeraden nach oben links, die geraden nach unten links, mit wachsendem Schnitt', () => {
+    const w = s.balls.find((b) => b.id === 'w')!
+    let vorher = 0
+    for (const nr of [3, 4, 5, 6, 7, 8, 9]) {
+      const k = kugel(nr)
+      const t = s.paths.find((p) => p.id === `tasche${nr}`)!.segments[0]!.to
+      expect(t.y > TABLE.width / 2, `${nr}`).toBe(nr % 2 === 1)
+      const u = { x: k.x - w.x, y: k.y - w.y }
+      const v = { x: t.x - k.x, y: t.y - k.y }
+      const winkel = Math.acos((u.x * v.x + u.y * v.y) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y))
+      expect(winkel, `${nr}`).toBeGreaterThan(vorher)
+      vorher = winkel
     }
   })
 })

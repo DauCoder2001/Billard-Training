@@ -3790,6 +3790,69 @@ const GROSSER_POSITIONSBEREICH_6: LayoutSpec = {
     'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Winkel-Reihe 1, im Buch "Angle Drill 1" (SFA-Teil 3, Uebung 5a). Gemessen
+ * am Bild der Uebung (127,5 Pixel je Diamant im vierfach vergroesserten
+ * Bild): sieben Kugeln auf der Laengsmitte, 3 bei 49,8, 4 bei 43,5, 5 bei
+ * 37,1, 6 bei 31,0, 7 bei 24,9, 8 bei 18,6, 9 bei 12,2 - jeder halbe Diamant
+ * von der Tischmitte bis Diamant 1. Der Weisse auf dem Punkt rechts (74,8).
+ * Die ungeraden gehen in die Ecke oben links, die geraden unten links; vom
+ * Weissen aus wird der Schnitt von 26 Grad (Kugel 3) bis 65 Grad (Kugel 9)
+ * immer duenner.
+ */
+function winkelReiheKugel(nr: number): Ball {
+  return { id: `o${nr}`, kind: 'object', number: nr, x: (4 - (nr - 3) / 2) * DIA, y: TABLE.width / 2 }
+}
+
+function winkelReiheTasche(nr: number): Point {
+  return pocketAimPoint(POCKET_BY_ID[nr % 2 === 1 ? 'tl' : 'bl'])
+}
+
+const WINKEL_REIHE_NR = [3, 4, 5, 6, 7, 8, 9]
+
+const WINKEL_REIHE_1: LayoutSpec = {
+  slug: 'winkel-reihe-1',
+  level: 'B',
+  since: 85,
+  name: 'Winkel-Reihe 1',
+  description:
+    'Sieben Kugeln, 3 bis 9, liegen auf der Längsmitte, jeden halben Diamanten eine – von der ' +
+    'Tischmitte bis Diamant 1. Der Weiße steht vor jedem Stoß auf dem Punkt rechts. Die ' +
+    'ungeraden gehen in die Ecke oben links, die geraden in die Ecke unten links; von Kugel 3 ' +
+    'bis 9 wird der Schnitt immer dünner.',
+  balls: [
+    { id: 'w', kind: 'cue', x: TABLE.footSpot.x, y: TABLE.footSpot.y },
+    ...WINKEL_REIHE_NR.map(winkelReiheKugel),
+  ],
+  paths: WINKEL_REIHE_NR.map(
+    (nr): BallPath => ({
+      id: `tasche${nr}`,
+      ballId: `o${nr}`,
+      role: 'object',
+      segments: [{ to: winkelReiheTasche(nr) }],
+    }),
+  ),
+  fields: [],
+  countMax: 7,
+  skills: ['cut', 'thinCut'],
+  shotType: 'cut',
+  difficulty: 5,
+  speed: 2,
+  coachNotes:
+    'Der Weiße kommt vor jedem Stoß zurück auf den Punkt rechts. Gespielt wird der Reihe ' +
+    'nach, mit Kugel 3 beginnend: die ungeraden in die Ecke oben links, die geraden in die ' +
+    'Ecke unten links. Nach jedem Treffer geht es mit der nächsten Kugel weiter, bis eine ' +
+    'nicht fällt – dann ist der Durchgang zu Ende. Jeder Treffer zählt einen Punkt, höchstens ' +
+    'sieben je Durchgang. ' +
+    'Der nächste Durchgang beginnt mit der verschossenen Kugel, nicht wieder mit der 3: sie ' +
+    'wird neu aufgesetzt, die schon gefallenen davor nicht. Ist vorher abgeräumt worden, ' +
+    'werden von vorn so viele Kugeln ab der 3 neu aufgesetzt, dass wieder sieben Treffer ' +
+    'möglich sind – wurde etwa ab der 6 abgeräumt, kommen 3, 4 und 5 dazu. ' +
+    'Der Weiße soll keine andere Kugel berühren und nicht fallen. Beides ist je einmal ' +
+    'ungestraft; beim zweiten Mal ist der Durchgang zu Ende. ' +
+    'Drei Durchgänge á bis zu 7 Stöße. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5393,6 +5456,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   KLEINER_POSITIONSBEREICH_6,
   GROSSER_POSITIONSBEREICH_5,
   GROSSER_POSITIONSBEREICH_6,
+  WINKEL_REIHE_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

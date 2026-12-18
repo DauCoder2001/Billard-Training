@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.98.0 – 18.12.2026
+
+- Neue Übung „Winkel-Reihe 1“ als Übung 5 von SFA-Teil 3 (Teil a): sieben Kugeln auf der Längsmitte, der Weiße immer vom Punkt rechts, die ungeraden in die Ecke oben links, die geraden unten links. Gezählt wird bis zum ersten Fehler, höchstens 7. Zielwert 3; bis Teil b dazukommt, zählt Teil a allein.
+
 ## 0.97.0 – 18.12.2026
 
 - Neue Übung „Großer Positionsbereich 6“ als Teil b von Übung 4 in SFA-Teil 3: fünfzehn Kugeln auf der Längsmitte, die ungeraden links in eine der beiden linken Ecken, die geraden rechts in eine der beiden rechten. Übung 4 wertet jetzt beide Teile zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 10, höchstens 150 %.

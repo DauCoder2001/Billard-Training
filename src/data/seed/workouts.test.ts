@@ -244,6 +244,12 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(150)
   })
 
+  it('fuehren in Teil 3 als Uebung 5 die Winkel-Reihe 1, Zielwert 3', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[4]
+    expect(e).toMatchObject({ nr: 5, name: 'Winkel-Bälle', target: 3 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-winkel-reihe-1', attempts: 3 }])
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.
