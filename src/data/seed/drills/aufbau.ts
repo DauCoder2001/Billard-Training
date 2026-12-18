@@ -3625,6 +3625,94 @@ const KLEINER_POSITIONSBEREICH_6: LayoutSpec = {
     'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Grosser Positionsbereich 5, im Buch "Big Position Drill 5" (SFA-Teil 3,
+ * Uebung 4a). Gemessen am Bild der Uebung (31,8 Pixel je Diamant laengs,
+ * 31,3 quer): links auf Diamant 2 (25,1) Kugel 1 bei 29,3, Kugel 3 auf dem
+ * Punkt, 5 bis 15 darunter bei 21,5 / 17,8 / 13,9 / 10,3 / 6,5 / 2,7; rechts
+ * auf Diamant 6 (75,4) Kugel 2 auf dem Punkt, 4 bis 14 darueber bei 29,0 /
+ * 32,7 / 36,4 / 40,1 / 43,8 / 47,4. Hier je eine Stufe von (25 - 2,25) / 6:
+ * vom Punkt bis eine halbe Kugelbreite vor die Bande, wie der Text es fuer
+ * 14 und 15 sagt. Kugel 1 liegt eine Stufe ueber der 3; ihr Weg in die Ecke
+ * unten links geht 0,24 an der 3 vorbei. Die ungeraden gehen unten links,
+ * die geraden oben rechts. Der Weisse liegt da, wo ihn das Buch zeichnet
+ * (27,3 / 37,8): ein Beispiel, die Uebung beginnt mit Ball in Hand. Sein Weg
+ * endet wie die Pfeilspitze bei etwa 70 / 13,5.
+ */
+const GROSS_FUENF_STUFE = (TABLE.width / 2 - 2 * R) / 6
+
+function grossFuenfKugel(nr: number): Ball {
+  if (nr === 1) {
+    return { id: 'o1', kind: 'object', number: 1, x: TABLE.headSpot.x, y: TABLE.width / 2 + GROSS_FUENF_STUFE }
+  }
+  const links = nr % 2 === 1
+  // 3 und 2 auf den Punkten, je zwei Nummern eine Stufe weiter.
+  const weit = GROSS_FUENF_STUFE * Math.floor((nr - 2) / 2)
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: links ? TABLE.headSpot.x : TABLE.footSpot.x,
+    y: links ? TABLE.width / 2 - weit : TABLE.width / 2 + weit,
+  }
+}
+
+function grossFuenfTasche(nr: number): Point {
+  return pocketAimPoint(POCKET_BY_ID[nr % 2 === 1 ? 'bl' : 'tr'])
+}
+
+const GROSSER_POSITIONSBEREICH_5: LayoutSpec = {
+  slug: 'grosser-positionsbereich-5',
+  level: 'B',
+  since: 83,
+  name: 'Großer Positionsbereich 5',
+  description:
+    'Fünfzehn Kugeln in zwei Spalten: links auf Diamant 2 die ungeraden – 3 auf dem Punkt, 1 ' +
+    'darüber, 5 bis 15 darunter bis kurz vor die untere Bande –, rechts auf Diamant 6 die ' +
+    'geraden – 2 auf dem Punkt, 4 bis 14 darüber bis kurz vor die obere Bande. Alle fünfzehn ' +
+    'der Reihe nach direkt versenken, die ungeraden in die Ecke unten links, die geraden in ' +
+    'die Ecke oben rechts. Gestoßen wird von dort, wo der Weiße liegen bleibt; nur der erste ' +
+    'Stoß kommt aus der Hand.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 27.3, y: 37.8 },
+    ...Array.from({ length: 15 }, (_, i) => grossFuenfKugel(i + 1)),
+  ],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(grossFuenfKugel(1), grossFuenfTasche(1)) }, { to: { x: 70, y: 13.5 } }],
+    },
+    ...[1, 2].map((nr) => ({
+      id: `tasche${nr}`,
+      ballId: `o${nr}`,
+      role: 'object' as const,
+      segments: [{ to: grossFuenfTasche(nr) }],
+    })),
+  ],
+  fields: [],
+  countMax: 15,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  // Das Buch nennt fuer den grossen Positionsbereich im Schnitt etwa Speed 3.
+  speed: 3,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 15, und ' +
+    'nur in die bezeichneten Ecken: die ungeraden unten links, die geraden oben rechts. ' +
+    'Eine Kugel über die Bande zu versenken ist nicht erlaubt, eine Vorbande des Weißen ' +
+    'schon. Kombinationen sind nicht erlaubt, Sprungstöße schon. ' +
+    'Berührt der Weiße eine andere Kugel oder fällt er, ist der Durchgang zu Ende, und eine ' +
+    'dabei versenkte Kugel zählt nicht mehr. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünfzehn je Durchgang. Jeder ' +
+    'Durchgang beginnt wieder von vorn mit allen fünfzehn Kugeln. ' +
+    'Kennzeichen des großen Positionsbereichs: lange Wege des Weißen, mehr Tempo, längere ' +
+    'Stöße. Eigene Lösungen sind ausdrücklich erwünscht. ' +
+    'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5226,6 +5314,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   RUECKLAEUFER,
   KLEINER_POSITIONSBEREICH_5,
   KLEINER_POSITIONSBEREICH_6,
+  GROSSER_POSITIONSBEREICH_5,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

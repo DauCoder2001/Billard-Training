@@ -403,6 +403,14 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'kleiner-positionsbereich-6', attempts: 3 },
           ],
         },
+        {
+          nr: 4,
+          name: 'Großer Positionsbereich',
+          // Im Buch "4a. Big Position Drill 5": 10,00 von 15 mit dem Faktor
+          // 10,00, hoechstens 150 %. Teil b folgt.
+          target: 10,
+          parts: [{ drill: 'grosser-positionsbereich-5', attempts: 3 }],
+        },
       ],
     },
   },

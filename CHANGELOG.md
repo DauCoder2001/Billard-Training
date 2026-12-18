@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.96.0 – 18.12.2026
+
+- Neue Übung „Großer Positionsbereich 5“ als Übung 4 von SFA-Teil 3 (Teil a): fünfzehn Kugeln in zwei Spalten auf Diamant 2 und 6, der Reihe nach – die ungeraden in die Ecke unten links, die geraden in die oben rechts. Keine Banker und keine Kombinationen; berührt der Weiße eine andere Kugel, endet der Durchgang. Drei Durchgänge, Zielwert 10 von 15, höchstens 150 %.
+
 ## 0.95.0 – 18.12.2026
 
 - Neue Übung „Kleiner Positionsbereich 6“ als Teil b von Übung 3 in SFA-Teil 3: fünfzehn Kugeln in einer Spalte quer über den Tisch auf Diamant 3, der Reihe nach in eine Ecke links oder rechts, frei wählbar. Übung 3 wertet jetzt beide Teile zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 10, höchstens 150 %.

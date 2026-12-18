@@ -90,6 +90,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-ruecklaeufer',
       'builtin-kleiner-positionsbereich-5',
       'builtin-kleiner-positionsbereich-6',
+      'builtin-grosser-positionsbereich-5',
     ])
   })
 
@@ -1085,6 +1086,43 @@ describe('Kleiner Positionsbereich 6', () => {
     expect(TABLE.width - kugel(1).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
     expect(kugel(15).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
     expect(s.scoring.countMax).toBe(15)
+  })
+})
+
+describe('Großer Positionsbereich 5', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-5')!
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenfzehn Kugeln wie im Buchbild, jede hoechstens 0,55 Zoll daneben', () => {
+    const gemessen: Record<number, [number, number]> = {
+      1: [25.1, 29.3], 3: [25.1, 25.1], 5: [25.1, 21.5], 7: [25.1, 17.8], 9: [25.1, 13.9],
+      11: [25.1, 10.3], 13: [25.1, 6.5], 15: [25.1, 2.7],
+      2: [75.4, 25.1], 4: [75.4, 29.0], 6: [75.4, 32.7], 8: [75.4, 36.4], 10: [75.4, 40.1],
+      12: [75.4, 43.8], 14: [75.4, 47.4],
+    }
+    for (const [nr, [x, y]] of Object.entries(gemessen)) {
+      const k = kugel(Number(nr))
+      expect(Math.hypot(k.x - x, k.y - y), `o${nr}`).toBeLessThan(0.55)
+    }
+  })
+
+  it('legt 3 und 2 auf die Punkte und 14 und 15 eine halbe Kugelbreite vor die Bande', () => {
+    expect([kugel(3).x, kugel(3).y]).toEqual([TABLE.headSpot.x, TABLE.headSpot.y])
+    expect([kugel(2).x, kugel(2).y]).toEqual([TABLE.footSpot.x, TABLE.footSpot.y])
+    expect(kugel(15).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(TABLE.width - kugel(14).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(s.scoring.countMax).toBe(15)
+  })
+
+  it('laesst Kugel 1 an der 3 vorbei in die Ecke unten links laufen', () => {
+    const k1 = kugel(1)
+    const k3 = kugel(3)
+    const t = s.paths.find((p) => p.id === 'tasche1')!.segments[0]!.to
+    const dx = t.x - k1.x
+    const dy = t.y - k1.y
+    const abstand = Math.abs(dx * (k3.y - k1.y) - dy * (k3.x - k1.x)) / Math.hypot(dx, dy)
+    expect(abstand).toBeGreaterThan(D)
   })
 })
 
