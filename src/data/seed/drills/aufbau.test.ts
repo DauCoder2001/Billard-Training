@@ -85,6 +85,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-endlos-press-bande',
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standardposition-fortgeschritten-${n}`),
       'builtin-spielball-richtung-1',
+      'builtin-spielball-richtung-2',
     ])
   })
 
@@ -1601,6 +1602,43 @@ describe('Spielball-Richtungsübung 1', () => {
       const ende = weg.segments.at(-1)!.to
       // Der Weisse endet dort, wo er die Zielkugel beruehrt: eine Kugelbreite vor ihrer Mitte.
       expect(Math.hypot(ende.x - ziel.x, ende.y - ziel.y), `Ziel ${i}`).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
+  })
+})
+
+describe('Spielball-Richtungsübung 2', () => {
+  const s = layouts.find((x) => x.id === 'builtin-spielball-richtung-2')!
+
+  it('legt Kugel A, die fuenf Ziele und den Weissen wie im Buchbild, jede weniger als 0,85 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [76.4, 26.9],
+      oA: [12.4, 37.75],
+      z1: [98.8, 38.3],
+      z2: [98.5, 48.85],
+      z3: [87.5, 49.3],
+      z4: [74.9, 49.3],
+      z5: [62.5, 49.3],
+    }
+    for (const [id, [x, y]] of Object.entries(gemessen)) {
+      const b = s.balls.find((k) => k.id === id)!
+      expect(Math.hypot(b.x - x, b.y - y), id).toBeLessThan(0.85)
+    }
+    expect(s.scoring.countMax).toBe(5)
+  })
+
+  it('fuehrt den Weissen ueber die linke und die untere Bande an jedes Ziel, mit gleichen Winkeln', () => {
+    const R = TABLE.ballRadius
+    for (let i = 1; i <= 5; i++) {
+      const weg = s.paths.find((p) => p.id === `ziel${i}`)!
+      const [links, unten, ende] = weg.segments.map((g) => g.to)
+      const ziel = s.balls.find((b) => b.id === `z${i}`)!
+      expect(links!.x).toBe(R)
+      expect(unten!.y).toBe(R)
+      // Einfallswinkel gleich Ausfallswinkel an beiden Banden.
+      const a = weg.from!
+      expect((a.y - links!.y) / (a.x - links!.x), `links ${i}`).toBeCloseTo((links!.y - unten!.y) / (unten!.x - links!.x), 9)
+      expect((links!.y - unten!.y) / (unten!.x - links!.x), `unten ${i}`).toBeCloseTo((ziel.y - unten!.y) / (ziel.x - unten!.x), 9)
+      expect(Math.hypot(ende!.x - ziel.x, ende!.y - ziel.y)).toBeCloseTo(TABLE.ballDiameter, 9)
     }
   })
 })

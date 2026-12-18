@@ -3224,6 +3224,98 @@ const SPIELBALL_RICHTUNG_1: LayoutSpec = {
     'mit Tempo, Stoßpunkt und der Wahl der Lage im Feld.',
 }
 
+/**
+ * Spielball-Richtungsuebung 2 (Technik-Level 2, im Buch "4. Standard
+ * Richtungsuebung"). Gemessen in der Zeichnung (3,50 Pixel je Zoll laengs,
+ * 3,38 quer): Kugel A 12,4 / 37,75 wie in Uebung 1; Ziel 1 fest an der
+ * rechten Bande bei 38,3, Ziel 2 bei 98,5 / 48,85 in der Muendung der Ecke
+ * oben rechts, 3 bis 5 fest an der oberen Bande bei 87,5 / 74,9 / 62,5. Der
+ * Weisse 76,4 / 26,9, frei rechts der Linie durch Diamant 6.
+ *
+ * Der Weisse laeuft nach dem Treffer an die linke und die untere Bande und
+ * dann zum Ziel. Gezeichnet ist der Grundweg ohne Effet, gerechnet als
+ * Spiegelung an beiden Banden: links bei 21,5 bis 27,6, unten bei 19,5 bis
+ * 42,3. Das Buch streut die Bandenpunkte weiter (links 12,4 bis 28, unten
+ * 7,6 bis 38,5) - dort spielen Stosspunkt und Tempo mit.
+ */
+const RICHTUNG_ZWEI_FELD: TargetField = {
+  id: 'hand',
+  x: 6 * DIA,
+  y: 0,
+  w: 2 * DIA,
+  h: TABLE.width,
+  label: 'Ball in Hand',
+  labelAtRail: true,
+}
+const RICHTUNG_ZWEI_ZIELE: Point[] = [
+  { x: TABLE.length - R, y: 3 * DIA },
+  { x: 98.4, y: OBEN },
+  { x: 7 * DIA, y: OBEN },
+  { x: 6 * DIA, y: OBEN },
+  { x: 5 * DIA, y: OBEN },
+]
+
+/** Ueber die linke und die untere Bande an das Ziel - bis dorthin, wo der Weisse es beruehrt. */
+function richtungZweiWeg(ziel: Point, i: number): BallPath {
+  const g = RICHTUNG_TREFFPUNKT
+  // Das Ziel an der unteren Bande gespiegelt, und das Spiegelbild noch an der linken.
+  const unten = { x: ziel.x, y: 2 * R - ziel.y }
+  const beide = { x: 2 * R - ziel.x, y: unten.y }
+  const links = { x: R, y: g.y + ((beide.y - g.y) * (g.x - R)) / (g.x - beide.x) }
+  const bande = { x: R + ((unten.x - R) * (links.y - R)) / (links.y - unten.y), y: R }
+  const dx = ziel.x - bande.x
+  const dy = ziel.y - bande.y
+  const l = Math.hypot(dx, dy)
+  const d = TABLE.ballDiameter
+  return {
+    id: `ziel${i + 1}`,
+    ballId: null,
+    from: g,
+    role: 'cue',
+    segments: [{ to: links }, { to: bande }, { to: { x: ziel.x - (dx / l) * d, y: ziel.y - (dy / l) * d } }],
+  }
+}
+
+const SPIELBALL_RICHTUNG_2: LayoutSpec = {
+  slug: 'spielball-richtung-2',
+  level: 'B',
+  since: 78,
+  name: 'Spielball-Richtungsübung 2',
+  description:
+    'Kugel A – hier die 8 – liegt wie in Übung 1 einen Diamanten vor der linken Bande auf der ' +
+    'Diamantlinie oben und geht jedes Mal in die Ecke oben links. Danach soll der Weiße über ' +
+    'die linke und die untere Bande der Reihe nach eine der fünf Kugeln oben rechts treffen. ' +
+    'Der Weiße wird rechts der Linie durch Diamant 6 frei aufgesetzt.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 76.5, y: 27 },
+    { id: 'oA', kind: 'object', number: 8, ...RICHTUNG_A },
+    ...RICHTUNG_ZWEI_ZIELE.map((z, i): Ball => ({ id: `z${i + 1}`, kind: 'obstacle', number: i + 1, ...z })),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: RICHTUNG_TREFFPUNKT }] },
+    { id: 'tasche', ballId: 'oA', role: 'object', segments: [{ to: grossZiel('tl') }] },
+    ...RICHTUNG_ZWEI_ZIELE.map(richtungZweiWeg),
+  ],
+  fields: [RICHTUNG_ZWEI_FELD],
+  countMax: 5,
+  skills: ['carom', 'rail', 'position'],
+  shotType: 'carom',
+  difficulty: 7,
+  speed: 3.5,
+  coachNotes:
+    'Den Weißen rechts der Linie durch Diamant 6 frei aufsetzen. Kugel A muss immer korrekt in ' +
+    'die Ecke oben links fallen; dann soll der Weiße über zwei Banden – erst links, dann unten ' +
+    '– die Zielkugel treffen, der Reihe nach, mit Kugel 1 beginnend. Für jeden Stoß A neu ' +
+    'aufsetzen. Die gezeichneten Wege sind der Grundweg ohne Effet; Stoßpunkt und Tempo ' +
+    'verschieben die Bandenpunkte. ' +
+    'Im Training jede Zielkugel so lange spielen, bis die Karambolage gelingt, gern auch zwei- ' +
+    'oder dreimal in Folge. ' +
+    'Im Test ist ein Durchgang ein Stoß je Zielkugel, von 1 bis 5. Jede Karambolage mit ' +
+    'versenkter A zählt einen Punkt, höchstens 5 je Durchgang. Ein festes Ziel gibt es nicht – ' +
+    'es wird nach Anspruch gesetzt, etwa dreimal in Folge im Schnitt über 3,5 in fünf ' +
+    'Durchgängen.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4820,6 +4912,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ENDLOS_PRESS_BANDE,
   ...FORTGESCHRITTENE_POSITIONEN.map(fortgeschrittenSpec),
   SPIELBALL_RICHTUNG_1,
+  SPIELBALL_RICHTUNG_2,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

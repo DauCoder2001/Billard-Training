@@ -232,8 +232,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    (0.89.0), Uebung 5.0 von Technik-Level 2.
  * 77: "Spielball-Richtungsuebung 1" kommt dazu (0.90.0), Uebung 6.0 von
  *    Technik-Level 2: Kugel A und sieben Karambolage-Ziele.
+ * 78: "Spielball-Richtungsuebung 2" kommt dazu (0.91.0), Uebung 7.0 von
+ *    Technik-Level 2: Karambolage ueber zwei Banden.
  */
-export const SEED_VERSION = 77
+export const SEED_VERSION = 78
 
 let running: Promise<void> | null = null
 

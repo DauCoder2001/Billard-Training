@@ -36,7 +36,7 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 2 die Uebungen 1.0 bis 6.0', () => {
+  it('fuehren in Technik-Level 2 die Uebungen 1.0 bis 7.0', () => {
     const w = builtinWorkout('builtin-workout-technik-level-2')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-geradlinigkeit-fokussierung-1', 5],
@@ -45,6 +45,7 @@ describe('Die mitgelieferten Workouts', () => {
       ['builtin-endlos-press-bande', 5],
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`builtin-standardposition-fortgeschritten-${n}`, 1]),
       ['builtin-spielball-richtung-1', 5],
+      ['builtin-spielball-richtung-2', 5],
     ])
   })
 

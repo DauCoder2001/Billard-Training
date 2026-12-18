@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.91.0 – 18.12.2026
+
+- Neue Übung „Spielball-Richtungsübung 2“ als Übung 7.0 von Technik-Level 2, fünf Durchgänge. Kugel A geht wie in Übung 6.0 in die Ecke oben links, danach soll der Weiße über die linke und die untere Bande der Reihe nach eine von fünf Kugeln oben rechts treffen. Höchstens 5 Punkte je Durchgang; ein festes Ziel gibt es nicht.
+
 ## 0.90.0 – 18.12.2026
 
 - Neue Übung „Spielball-Richtungsübung 1“ als Übung 6.0 von Technik-Level 2, fünf Durchgänge. Kugel A geht jedes Mal in die Ecke oben links, danach soll der Weiße der Reihe nach eine von sieben Kugeln an der unteren und der rechten Bande treffen. Jede Karambolage mit versenkter A zählt einen Punkt, höchstens 7 je Durchgang; ein festes Ziel gibt es nicht.

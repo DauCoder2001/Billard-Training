@@ -431,7 +431,8 @@ const SPECS: WorkoutSpec[] = [
     // Uebung 4.0: Endlos Press Bande, fuenf Durchgaenge zu hoechstens 12.
     // Uebung 5.0: Standardpositionen fuer Fortgeschrittene, acht Drills mit
     // je einem Durchgang zu 10 Stoessen. Uebung 6.0: Spielball-Richtungs-
-    // uebung 1, fuenf Durchgaenge zu sieben Stoessen.
+    // uebung 1, fuenf Durchgaenge zu sieben Stoessen. Uebung 7.0: Spielball-
+    // Richtungsuebung 2, fuenf Durchgaenge zu fuenf Stoessen.
     drills: [
       { drill: 'geradlinigkeit-fokussierung-1', attempts: 5 },
       { drill: 'winkel-fokussierung-1', attempts: 5 },
@@ -439,6 +440,7 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'endlos-press-bande', attempts: 5 },
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ drill: `standardposition-fortgeschritten-${n}`, attempts: 1 })),
       { drill: 'spielball-richtung-1', attempts: 5 },
+      { drill: 'spielball-richtung-2', attempts: 5 },
     ],
   },
   {
