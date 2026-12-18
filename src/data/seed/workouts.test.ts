@@ -233,10 +233,13 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(150)
   })
 
-  it('fuehren in Teil 3 als Uebung 4 den grossen Positionsbereich 5, Zielwert 10', () => {
+  it('fuehren in Teil 3 als Uebung 4 den grossen Positionsbereich 5 und 6, Zielwert 10', () => {
     const e = sfaOf('builtin-workout-sfa-3')!.exercises[3]
     expect(e).toMatchObject({ nr: 4, name: 'Großer Positionsbereich', target: 10 })
-    expect(e.parts).toEqual([{ shotId: 'builtin-grosser-positionsbereich-5', attempts: 3 }])
+    expect(e.parts).toEqual([
+      { shotId: 'builtin-grosser-positionsbereich-5', attempts: 3 },
+      { shotId: 'builtin-grosser-positionsbereich-6', attempts: 3 },
+    ])
     // Faktor 10: 15 Punkte je Durchgang sind 150 %.
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(150)
   })

@@ -91,6 +91,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-kleiner-positionsbereich-5',
       'builtin-kleiner-positionsbereich-6',
       'builtin-grosser-positionsbereich-5',
+      'builtin-grosser-positionsbereich-6',
     ])
   })
 
@@ -1073,7 +1074,7 @@ describe('Kleiner Positionsbereich 6', () => {
   const D = TABLE.ballDiameter
   const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
 
-  it('legt die fuenfzehn Kugeln quer auf Diamant 3, wie im Buchbild auf 0,4 Zoll', () => {
+  it('legt die fuenfzehn Kugeln quer auf Diamant 3, wie im Buchbild auf 0,45 Zoll', () => {
     const gemessen = [47.8, 44.6, 41.4, 38.1, 34.9, 31.6, 28.3, 25.0, 21.9, 18.6, 15.5, 12.3, 8.9, 5.8, 2.45]
     gemessen.forEach((y, i) => {
       const k = kugel(i + 1)
@@ -1123,6 +1124,47 @@ describe('Großer Positionsbereich 5', () => {
     const dy = t.y - k1.y
     const abstand = Math.abs(dx * (k3.y - k1.y) - dy * (k3.x - k1.x)) / Math.hypot(dx, dy)
     expect(abstand).toBeGreaterThan(D)
+  })
+})
+
+describe('Großer Positionsbereich 6', () => {
+  const s = layouts.find((x) => x.id === 'builtin-grosser-positionsbereich-6')!
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenfzehn Kugeln auf die Laengsmitte, wie im Buchbild auf 0,45 Zoll', () => {
+    const gemessen: Record<number, number> = {
+      1: 28.95, 3: 25.0, 5: 21.1, 7: 17.0, 9: 13.7, 11: 9.75, 13: 5.95, 15: 2.3,
+      2: 75.0, 4: 78.7, 6: 82.4, 8: 86.2, 10: 90.1, 12: 93.7, 14: 97.6,
+    }
+    for (const [nr, x] of Object.entries(gemessen)) {
+      const k = kugel(Number(nr))
+      expect(k.y).toBe(TABLE.width / 2)
+      expect(Math.abs(k.x - x), `o${nr}`).toBeLessThan(0.45)
+    }
+  })
+
+  it('legt 3 und 2 auf die Punkte und 14 und 15 eine halbe Kugelbreite vor die Bande', () => {
+    expect(kugel(3).x).toBe(TABLE.headSpot.x)
+    expect(kugel(2).x).toBe(TABLE.footSpot.x)
+    expect(kugel(15).x - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(TABLE.length - kugel(14).x - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(s.scoring.countMax).toBe(15)
+  })
+
+  it('laesst Kugel 1 an der 3 und Kugel 2 an der 4 vorbei in ihre Ecke laufen', () => {
+    for (const [nr, nachbar] of [
+      [1, 3],
+      [2, 4],
+    ] as const) {
+      const k = kugel(nr)
+      const n = kugel(nachbar)
+      const t = s.paths.find((p) => p.id === `tasche${nr}`)!.segments[0]!.to
+      const dx = t.x - k.x
+      const dy = t.y - k.y
+      const abstand = Math.abs(dx * (n.y - k.y) - dy * (n.x - k.x)) / Math.hypot(dx, dy)
+      expect(abstand, `${nr}`).toBeGreaterThan(D)
+    }
   })
 })
 
