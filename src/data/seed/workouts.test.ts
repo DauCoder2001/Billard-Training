@@ -285,6 +285,16 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(200)
   })
 
+  it('fuehren in Teil 3 als Uebung 9 die fuenf Standardpositionsbaelle, Zielwert 3', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[8]
+    expect(e).toMatchObject({ nr: 9, name: 'Standardpositionsbälle', target: 3 })
+    expect(e.parts).toEqual(
+      [1, 2, 3, 4, 5].map((n) => ({ shotId: `builtin-standardpositionsball-${n}`, attempts: 1 })),
+    )
+    // Im Buch 3,0 mal 33,33: 100 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(100)
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.
@@ -301,6 +311,27 @@ describe('Die SFA-Teile', () => {
           }
         }
       }
+    }
+  })
+
+  it('nennen keinen festen Zielwert bei Uebungen, die in mehreren Teilen stehen', () => {
+    // Die Standardpositionsbaelle stehen in Teil 2 (Zielwert 2) und Teil 3
+    // (Zielwert 3). Bis 0.104.0 nannten ihre Hinweise "2 von 3 Punkten sind
+    // 100 %"; der Test darueber sah das nicht, weil er nur Uebungen aus einem
+    // einzigen Teil und nur "je Durchgang" prueft.
+    const teileJeUebung = new Map<string, Set<string>>()
+    for (const w of teile) {
+      for (const e of w.sfa?.exercises ?? []) {
+        for (const p of e.parts) {
+          teileJeUebung.set(p.shotId, (teileJeUebung.get(p.shotId) ?? new Set()).add(w.id))
+        }
+      }
+    }
+    const mehrfach = [...teileJeUebung].filter(([, ids]) => ids.size > 1).map(([id]) => id)
+    expect(mehrfach).toContain('builtin-standardpositionsball-1')
+    for (const id of mehrfach) {
+      const text = sammlung.get(id)?.coachNotes ?? ''
+      expect(text, id).not.toMatch(/[\d,]+ von \d+ Punkten[^.]*sind 100/)
     }
   })
 

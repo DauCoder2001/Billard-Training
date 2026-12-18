@@ -2268,8 +2268,10 @@ const STANDARDPOSITION_NOTIZ =
   'nur, wenn die Kugel fällt und der Weiße die verlangte Position erreicht – beides muss ' +
   'gelingen, sonst ist es ein Fehlstoß. Höchstens drei Punkte; der Weiße darf in keine ' +
   'Tasche fallen. ' +
-  'Die fünf Standardpositionsbälle sind zusammen Übung 09: gewertet wird das Mittel aus allen ' +
-  'fünf, 2 von 3 Punkten sind 100\u00a0%. ' +
+  // Bis 0.104.0 stand hier "2 von 3 Punkten sind 100 %" - das gilt nur in
+  // SFA-Teil 2. Teil 3 verlangt mit denselben fuenf Aufbauten alle drei.
+  'Die fünf Standardpositionsbälle sind in den SFA-Teilen zusammen eine Übung: gewertet wird ' +
+  'das Mittel aus allen fünf. Den Zielwert setzt der SFA-Teil. ' +
   'Zum Trainieren: immer wieder dieselben Lagen spielen, bis sich ein gleichmäßiger ' +
   'Bewegungsablauf einstellt, und auf das Ziel hinarbeiten, alle fünf gleich beim ersten ' +
   'Versuch zu treffen. ' +

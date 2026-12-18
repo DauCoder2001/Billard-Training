@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.105.0 – 18.12.2026
+- SFA-Teil 3 bekommt Übung 9 „Standardpositionsbälle“: dieselben fünf Aufbauten wie in Teil 2, je drei Stöße, hier mit Zielwert 3, höchstens 100 %.
+- Die Hinweise der fünf Standardpositionsbälle nennen keinen festen Zielwert mehr; den setzt jetzt der SFA-Teil.
+
 ## 0.104.0 – 18.12.2026
 
 - Neue Übung „Bandenbälle“ als Übung 8 von SFA-Teil 3: acht Kugeln zwischen den Diamanten, je eine Kugelbreite vor den langen Banden, mit Ball in Hand nur über angesagte Bandenbälle abräumen. Zielwert 4 von 8, höchstens 200 %.

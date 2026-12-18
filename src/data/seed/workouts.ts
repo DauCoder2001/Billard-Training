@@ -462,6 +462,15 @@ const SPECS: WorkoutSpec[] = [
           target: 4,
           parts: [{ drill: 'bandenbaelle', attempts: 3 }],
         },
+        {
+          nr: 9,
+          name: 'Standardpositionsbälle',
+          // Dieselben fuenf Aufbauten wie in Teil 2, je ein Durchgang zu drei
+          // Stoessen. Hier verlangt das Buch alle drei: 3,0 mit dem Faktor
+          // 33,33, hoechstens 100 %.
+          target: 3,
+          parts: [1, 2, 3, 4, 5].map((n) => ({ drill: `standardpositionsball-${n}`, attempts: 1 })),
+        },
       ],
     },
   },

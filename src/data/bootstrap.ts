@@ -252,8 +252,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 89: "9-Ball-Situation 3" kommt dazu (0.102.0), Uebung 7a von SFA-Teil 3.
  * 90: "9-Ball-Situation 4" kommt dazu (0.103.0), Uebung 7b von SFA-Teil 3.
  * 91: "Bandenbaelle" kommt dazu (0.104.0), Uebung 8 von SFA-Teil 3.
+ * 92: Die fuenf Standardpositionsbaelle nennen keinen festen Zielwert mehr
+ *    (0.105.0): Sie sind jetzt auch Uebung 9 von SFA-Teil 3, mit Zielwert 3.
  */
-export const SEED_VERSION = 91
+export const SEED_VERSION = 92
 
 let running: Promise<void> | null = null
 
