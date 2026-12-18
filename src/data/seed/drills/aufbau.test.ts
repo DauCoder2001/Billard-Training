@@ -93,6 +93,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-grosser-positionsbereich-5',
       'builtin-grosser-positionsbereich-6',
       'builtin-winkel-reihe-1',
+      'builtin-winkel-kreuz',
     ])
   })
 
@@ -1198,6 +1199,36 @@ describe('Winkel-Reihe 1', () => {
       expect(winkel, `${nr}`).toBeGreaterThan(vorher)
       vorher = winkel
     }
+  })
+})
+
+describe('Winkel-Kreuz', () => {
+  const s = layouts.find((x) => x.id === 'builtin-winkel-kreuz')!
+  const ball = (id: string) => s.balls.find((b) => b.id === id)!
+
+  it('legt Kugeln und Weisse wie im Buchbild, jede weniger als 0,6 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      o1: [37.5, 37.65], o2: [62.4, 37.6], o3: [37.5, 12.3], o4: [62.4, 12.5],
+      w1: [62.5, 1.4], w2: [37.3, 1.4], w3: [62.5, 49.4], w4: [37.3, 49.4],
+    }
+    for (const [id, [x, y]] of Object.entries(gemessen)) {
+      const b = ball(id)
+      expect(Math.hypot(b.x - x, b.y - y), id).toBeLessThan(0.6)
+    }
+    expect(s.scoring.countMax).toBe(4)
+    expect(s.attributes.elevation).toBeGreaterThan(0)
+  })
+
+  it('gibt allen vier Stoessen denselben Schnitt', () => {
+    const schnitt = (i: number) => {
+      const w = ball(`w${i}`)
+      const k = ball(`o${i}`)
+      const t = s.paths.find((p) => p.id === `tasche${i}`)!.segments[0]!.to
+      const u = { x: k.x - w.x, y: k.y - w.y }
+      const v = { x: t.x - k.x, y: t.y - k.y }
+      return Math.acos((u.x * v.x + u.y * v.y) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y))
+    }
+    for (const i of [2, 3, 4]) expect(schnitt(i), `${i}`).toBeCloseTo(schnitt(1), 9)
   })
 })
 

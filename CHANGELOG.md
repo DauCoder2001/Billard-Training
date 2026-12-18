@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.99.0 – 18.12.2026
+
+- Neue Übung „Winkel-Kreuz“ als Teil b von Übung 5 in SFA-Teil 3: vier Kugeln im Quadrat um die Tischmitte, jede von einem Weißen fest an der langen Bande schräg gegenüber in die nächste Ecke, alle mit demselben Schnitt. Übung 5 wertet jetzt beide Teile zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 3, höchstens 183 %.
+
 ## 0.98.0 – 18.12.2026
 
 - Neue Übung „Winkel-Reihe 1“ als Übung 5 von SFA-Teil 3 (Teil a): sieben Kugeln auf der Längsmitte, der Weiße immer vom Punkt rechts, die ungeraden in die Ecke oben links, die geraden unten links. Gezählt wird bis zum ersten Fehler, höchstens 7. Zielwert 3; bis Teil b dazukommt, zählt Teil a allein.

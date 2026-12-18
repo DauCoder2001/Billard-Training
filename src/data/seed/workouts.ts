@@ -420,10 +420,13 @@ const SPECS: WorkoutSpec[] = [
           name: 'Winkel-Bälle',
           // Im Buch "5a. Angle Drill 1" und "5b. Angle Drill 2", zusammen
           // gewertet: 3,00 mit dem Faktor 33,33, hoechstens 5,5 im Schnitt
-          // (7 in Teil a, 4 in Teil b), also 183 %. Bis Teil b da ist,
-          // zaehlt Teil a allein, mit hoechstens 7 bis 233 %.
+          // (7 in Teil a, 4 in Teil b), also 183 %: die Summe der sechs
+          // Durchgaenge durch 6.
           target: 3,
-          parts: [{ drill: 'winkel-reihe-1', attempts: 3 }],
+          parts: [
+            { drill: 'winkel-reihe-1', attempts: 3 },
+            { drill: 'winkel-kreuz', attempts: 3 },
+          ],
         },
       ],
     },

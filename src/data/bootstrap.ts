@@ -246,8 +246,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 84: "Grosser Positionsbereich 6" kommt dazu (0.97.0), Uebung 4b von
  *    SFA-Teil 3.
  * 85: "Winkel-Reihe 1" kommt dazu (0.98.0), Uebung 5a von SFA-Teil 3.
+ * 86: "Winkel-Kreuz" kommt dazu (0.99.0), Uebung 5b von SFA-Teil 3.
  */
-export const SEED_VERSION = 85
+export const SEED_VERSION = 86
 
 let running: Promise<void> | null = null
 

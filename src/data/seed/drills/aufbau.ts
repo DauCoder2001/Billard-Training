@@ -3853,6 +3853,67 @@ const WINKEL_REIHE_1: LayoutSpec = {
     'Drei Durchgänge á bis zu 7 Stöße. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Winkel-Kreuz, im Buch "Angle Drill 2" (SFA-Teil 3, Uebung 5b). Gemessen
+ * am Bild der Uebung (127,5 Pixel je Diamant laengs, 122,5 quer, im
+ * vierfach vergroesserten Bild): Kugel 1 bei 37,5 / 37,65, 2 bei 62,4 /
+ * 37,6, 3 bei 37,5 / 12,3, 4 bei 62,4 / 12,5 - auf den Diamantkreuzungen um
+ * die Tischmitte. Die vier Weissen bei 37,3 und 62,5 an den langen Banden,
+ * gemessen bei 49,4 und 1,4: fest an der Bande. Jede Kugel kommt von der
+ * Weissen schraeg gegenueber in die naechste Ecke, alle mit demselben
+ * Schnitt (38,6 Grad).
+ */
+const WINKEL_KREUZ = [
+  standardWeiss(1, 5 * DIA, R),
+  standardWeiss(2, 3 * DIA, R),
+  standardWeiss(3, 5 * DIA, OBEN),
+  standardWeiss(4, 3 * DIA, OBEN),
+  standardKugel(1, 3 * DIA, 3 * DIA),
+  standardKugel(2, 5 * DIA, 3 * DIA),
+  standardKugel(3, 3 * DIA, DIA),
+  standardKugel(4, 5 * DIA, DIA),
+]
+const WINKEL_KREUZ_TASCHEN: PocketId[] = ['tl', 'tr', 'bl', 'br']
+
+const WINKEL_KREUZ_SPEC: LayoutSpec = {
+  slug: 'winkel-kreuz',
+  level: 'B',
+  since: 86,
+  name: 'Winkel-Kreuz',
+  description:
+    'Vier Kugeln liegen im Quadrat um die Tischmitte, auf Diamant 3 und 5. Jede wird von einem ' +
+    'Weißen fest an der langen Bande schräg gegenüber in die nächste Ecke gespielt – alle mit ' +
+    'demselben Schnitt. Die Wege der Weißen bilden ein Kreuz.',
+  balls: WINKEL_KREUZ,
+  paths: standardWege(
+    WINKEL_KREUZ,
+    WINKEL_KREUZ_TASCHEN.map((tasche, i) => ({ weiss: `w${i + 1}`, kugel: `o${i + 1}`, tasche })),
+  ),
+  fields: [],
+  countMax: 4,
+  skills: ['cut'],
+  shotType: 'cut',
+  difficulty: 5,
+  speed: 2,
+  // Der Weisse liegt fest an der Bande, der Stoss fuehrt von ihr weg: wie
+  // bei "Geradlinigkeit und Fokussierung 1" leicht erhoeht.
+  elevation: 10,
+  coachNotes:
+    'Für jede Kugel liegt der Weiße an seiner Stelle fest an der langen Bande, schräg ' +
+    'gegenüber: für Kugel 1 unten rechts, für 2 unten links, für 3 oben rechts, für 4 oben ' +
+    'links. Gespielt wird der Reihe nach, mit Kugel 1 beginnend, jede in die Ecke an ihrer ' +
+    'Seite. Das Queue dafür leicht erhöhen. ' +
+    'Nach jedem Treffer geht es mit der nächsten Kugel weiter, bis eine nicht fällt – dann ' +
+    'ist der Durchgang zu Ende. Jeder Treffer zählt einen Punkt, höchstens vier je Durchgang. ' +
+    'Der nächste Durchgang beginnt mit der verschossenen Kugel, nicht wieder mit der 1. Ist ' +
+    'vorher abgeräumt worden, werden von vorn so viele Kugeln neu aufgesetzt, dass wieder ' +
+    'vier Treffer möglich sind – wurde etwa ab der 3 abgeräumt, kommen 1 und 2 dazu. ' +
+    'Der Weiße soll keine andere Kugel berühren und nicht fallen. Beides ist je einmal ' +
+    'ungestraft; beim zweiten Mal ist der Durchgang zu Ende. ' +
+    'Alle vier Stöße haben denselben Schnitt: eigentlich immer derselbe Ball. ' +
+    'Drei Durchgänge á bis zu 4 Stöße. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5457,6 +5518,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   GROSSER_POSITIONSBEREICH_5,
   GROSSER_POSITIONSBEREICH_6,
   WINKEL_REIHE_1,
+  WINKEL_KREUZ_SPEC,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

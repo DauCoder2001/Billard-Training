@@ -244,10 +244,15 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(150)
   })
 
-  it('fuehren in Teil 3 als Uebung 5 die Winkel-Reihe 1, Zielwert 3', () => {
+  it('fuehren in Teil 3 als Uebung 5 die Winkel-Reihe 1 und das Winkel-Kreuz, Zielwert 3', () => {
     const e = sfaOf('builtin-workout-sfa-3')!.exercises[4]
     expect(e).toMatchObject({ nr: 5, name: 'Winkel-Bälle', target: 3 })
-    expect(e.parts).toEqual([{ shotId: 'builtin-winkel-reihe-1', attempts: 3 }])
+    expect(e.parts).toEqual([
+      { shotId: 'builtin-winkel-reihe-1', attempts: 3 },
+      { shotId: 'builtin-winkel-kreuz', attempts: 3 },
+    ])
+    // Im Buch 5,5 im Schnitt (7 und 4) mal 33,33: 183 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(183)
   })
 
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
