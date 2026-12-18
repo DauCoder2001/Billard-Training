@@ -81,6 +81,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-neun-ball-situation-2',
       'builtin-geradlinigkeit-fokussierung-1',
       'builtin-winkel-fokussierung-1',
+      'builtin-alternative-neun-ball-situation',
     ])
   })
 
@@ -1452,6 +1453,42 @@ describe('Winkelball und Fokussierung 1', () => {
     ])
     expect(s.attributes.elevation).toBe(10)
     expect(s.scoring.countMax).toBe(10)
+  })
+})
+
+describe('Alternative 9-Ball-Übung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-alternative-neun-ball-situation')!
+
+  it('legt alle neun Kugeln und den Weissen wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [62.6, 25.0],
+      o1: [76.4, 16.2],
+      o2: [76.2, 34.1],
+      o3: [25.1, 25.0],
+      o4: [50.1, 25.0],
+      o5: [25.2, 37.7],
+      o6: [25.1, 12.6],
+      o7: [62.5, 49.1],
+      o8: [62.6, 1.4],
+      o9: [1.2, 25.0],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.5)
+    }
+    expect(s.scoring.countMax).toBe(9)
+    expect(s.paths).toEqual([])
+  })
+
+  it('legt die 1 und die 2 in Linie vom Weissen zu den Ecken rechts', () => {
+    const ort = (id: string) => s.balls.find((b) => b.id === id)!
+    const w = ort('w')
+    for (const [id, tasche] of [['o1', 'br'], ['o2', 'tr']] as const) {
+      const k = ort(id)
+      const z = pocketAimPoint(POCKET_BY_ID[tasche])
+      expect((k.x - w.x) * (z.y - w.y) - (k.y - w.y) * (z.x - w.x), id).toBeCloseTo(0, 9)
+    }
   })
 })
 

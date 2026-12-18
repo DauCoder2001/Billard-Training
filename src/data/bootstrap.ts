@@ -224,8 +224,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von Technik-Level 2: 15 gerade Baelle, der Weisse an der Bande.
  * 73: "Winkelball und Fokussierung 1" kommt dazu (0.86.0), Uebung 2.0 von
  *    Technik-Level 2: zwei Fuenfergruppen, der Weisse an der Bande.
+ * 74: "Alternative 9-Ball-Uebung" kommt dazu (0.87.0), Uebung 3.0 von
+ *    Technik-Level 2: eine feste 9-Ball-Lage.
  */
-export const SEED_VERSION = 73
+export const SEED_VERSION = 74
 
 let running: Promise<void> | null = null
 

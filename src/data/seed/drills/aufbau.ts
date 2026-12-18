@@ -2766,6 +2766,71 @@ const WINKEL_FOKUSSIERUNG_1: LayoutSpec = {
     'Kugel.',
 }
 
+/**
+ * Alternative 9-Ball-Uebung (Technik-Level 2, im Buch "Alternative 9-Ball
+ * Situation"). Gemessen in der Zeichnung (3,50 Pixel je Zoll laengs, 3,38
+ * quer, an den Diamanten geeicht): der Weisse 62,6 / 25,0 · 1 76,4 / 16,2 ·
+ * 2 76,2 / 34,1 · 3 25,1 / 25,0 · 4 50,1 / 25,0 · 5 25,2 / 37,7 ·
+ * 6 25,1 / 12,6 · 7 62,5 / 49,1 · 8 62,6 / 1,4 · 9 1,2 / 25,0. Die 1 und
+ * die 2 liegen laut Buch in Linie vom Weissen zu den Ecken rechts; ihr
+ * Rand beruehrt die Linie durch Diamant 6. 7, 8 und 9 liegen fest an der
+ * Bande, alles uebrige auf Diamanten und Punkten. Das Dreieck um die 3 im
+ * Buch zeigt nur die Rackposition.
+ */
+const ALT_NEUN_WEISS = { x: 5 * DIA, y: TABLE.width / 2 }
+
+/** Auf der Linie vom Weissen zur Ecke, mit dem Rand an der Linie durch Diamant 6. */
+function altNeunInLinie(tasche: PocketId): Point {
+  const z = pocketAimPoint(POCKET_BY_ID[tasche])
+  const x = TABLE.footSpot.x + R
+  return { x, y: ALT_NEUN_WEISS.y + ((z.y - ALT_NEUN_WEISS.y) * (x - ALT_NEUN_WEISS.x)) / (z.x - ALT_NEUN_WEISS.x) }
+}
+
+const ALTERNATIVE_NEUN_BALL: LayoutSpec = {
+  slug: 'alternative-neun-ball-situation',
+  level: 'B',
+  since: 74,
+  name: 'Alternative 9-Ball-Übung',
+  description:
+    'Eine festgelegte 9-Ball-Lage mit allen neun Kugeln: die 1 und die 2 in Linie vom Weißen ' +
+    'zu den Ecken rechts, drei Kugeln fest an der Bande. Nach den 9-Ball-Regeln abräumen: ' +
+    'immer zuerst die niedrigste Kugel treffen, Kombinationen und Glück zählen. Der Weiße ' +
+    'liegt zu Beginn, wo er gezeichnet ist.',
+  balls: [
+    { id: 'w', kind: 'cue', ...ALT_NEUN_WEISS },
+    { id: 'o1', kind: 'object', number: 1, ...altNeunInLinie('br') },
+    { id: 'o2', kind: 'object', number: 2, ...altNeunInLinie('tr') },
+    { id: 'o3', kind: 'object', number: 3, x: TABLE.headSpot.x, y: TABLE.headSpot.y },
+    { id: 'o4', kind: 'object', number: 4, x: TABLE.length / 2, y: TABLE.width / 2 },
+    { id: 'o5', kind: 'object', number: 5, x: 2 * DIA, y: 3 * DIA },
+    { id: 'o6', kind: 'object', number: 6, x: 2 * DIA, y: DIA },
+    { id: 'o7', kind: 'object', number: 7, x: 5 * DIA, y: TABLE.width - R },
+    { id: 'o8', kind: 'object', number: 8, x: 5 * DIA, y: R },
+    { id: 'o9', kind: 'object', number: 9, x: R, y: TABLE.width / 2 },
+  ],
+  paths: [],
+  fields: [],
+  countMax: 9,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  // Kein Tempo vorgegeben; die Kugeln liegen ueber den ganzen Tisch.
+  speed: 2.5,
+  coachNotes:
+    'Kugeln und Weißer werden so genau wie möglich wie gezeichnet aufgesetzt; die 1 und die 2 ' +
+    'liegen jeweils in Linie mit dem Weißen zu den Ecken rechts. Es geht vom Weißen aus los, ' +
+    'ohne Ball in Hand; danach weiter von dort, wo er liegen bleibt. ' +
+    'Es gelten die 9-Ball-Regeln der WPA: immer zuerst die niedrigste Kugel auf dem Tisch ' +
+    'treffen. Glück, Kombinationen und das Berühren anderer Kugeln sind erlaubt. ' +
+    'Wer komplett abräumt oder die 9 regelgerecht versenkt, bekommt 9 Punkte; sonst zählt ' +
+    'jede korrekt versenkte Kugel einen Punkt. Ein Fehler oder Foul beendet die Aufnahme. ' +
+    'Jeder Durchgang beginnt wieder mit der ganzen Lage. Ein festes Ziel gibt es nicht – es ' +
+    'wird nach Anspruch gesetzt, etwa dreimal in Folge über 6,0 in fünf Durchgängen. ' +
+    'Worum es geht: Gelingt die Lage nicht auf Anhieb, ist das die eigentliche Übung – wo ' +
+    'liegen die Probleme? Wer sich damit auseinandersetzt, kommt weiter. Einstieg und ' +
+    'Mittelteil sind vor allem Tempokontrolle, der Schluss ist sperriger.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4358,6 +4423,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   NEUN_BALL_SITUATION_2,
   GERADLINIGKEIT_FOKUSSIERUNG_1,
   WINKEL_FOKUSSIERUNG_1,
+  ALTERNATIVE_NEUN_BALL,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

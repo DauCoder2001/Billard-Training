@@ -36,11 +36,12 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 2 Geradlinigkeit und Winkelball mit Fokussierung, je fuenf Durchgaenge', () => {
+  it('fuehren in Technik-Level 2 Geradlinigkeit, Winkelball und die alternative 9-Ball-Uebung, je fuenf Durchgaenge', () => {
     const w = builtinWorkout('builtin-workout-technik-level-2')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-geradlinigkeit-fokussierung-1', 5],
       ['builtin-winkel-fokussierung-1', 5],
+      ['builtin-alternative-neun-ball-situation', 5],
     ])
   })
 

@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.87.0 – 18.12.2026
+
+- Neue Übung „Alternative 9-Ball-Übung“ als Übung 3.0 von Technik-Level 2, fünf Durchgänge. Eine feste 9-Ball-Lage, die 1 und die 2 in Linie vom Weißen zu den Ecken rechts, drei Kugeln fest an der Bande. Nach den WPA-Regeln vom Weißen aus abräumen, höchstens 9 Punkte je Durchgang; ein festes Ziel gibt es nicht.
+
 ## 0.86.0 – 18.12.2026
 
 - Neue Übung „Winkelball und Fokussierung 1“ als Übung 2.0 von Technik-Level 2, fünf Durchgänge. Je fünf Kugeln an beiden Enden, jede mit eigenem Winkel in die Ecke auf ihrer Seite; der Weiße liegt fest an der langen Bande auf Diamant 2 bzw. 6 und wird mit erhöhtem Queue gespielt. Gezählt wird bis zum ersten Fehler, höchstens 10 Kugeln je Durchgang; ein festes Ziel gibt es nicht.
