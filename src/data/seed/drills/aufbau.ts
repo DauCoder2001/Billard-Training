@@ -3135,6 +3135,95 @@ function fortgeschrittenSpec(p: FortgeschrittenePosition, i: number): LayoutSpec
   }
 }
 
+/**
+ * Spielball-Richtungsuebung 1 (Technik-Level 2, im Buch "3. Standard
+ * Richtungsuebung"). Gemessen in der Zeichnung (3,50 Pixel je Zoll laengs,
+ * 3,40 quer, an den Diamanten geeicht): Kugel A 12,5 / 37,5; die Ziele 1
+ * bis 4 fest an der unteren Bande bei 49,8 / 62,4 / 74,9 / 87,2, Ziel 5
+ * bei 98,4 / 1,8 in der Muendung der Ecke unten rechts, 6 und 7 fest an
+ * der rechten Bande bei 12,6 und 24,9. Das Feld fuer den Weissen reicht
+ * von 12,4 bis 24,8 auf 0 bis 12,4: ein Diamant im Quadrat unter A.
+ *
+ * Kugel A traegt in der App die 8: Die Ziele behalten ihre Nummern 1 bis 7
+ * aus dem Buch, und eine Kugel ohne Nummer saehe aus wie der Weisse.
+ */
+const RICHTUNG_FELD: TargetField = {
+  id: 'hand',
+  x: DIA,
+  y: 0,
+  w: DIA,
+  h: DIA,
+  label: 'Ball in Hand',
+  labelAtRail: true,
+}
+const RICHTUNG_A: Point = { x: DIA, y: 3 * DIA }
+const RICHTUNG_ZIELE: Point[] = [
+  { x: 4 * DIA, y: UNTEN },
+  { x: 5 * DIA, y: UNTEN },
+  { x: 6 * DIA, y: UNTEN },
+  { x: 7 * DIA, y: UNTEN },
+  { x: 98.4, y: 1.8 },
+  { x: TABLE.length - R, y: DIA },
+  { x: TABLE.length - R, y: TABLE.width / 2 },
+]
+const RICHTUNG_TREFFPUNKT = ghostBall(RICHTUNG_A, pocketAimPoint(POCKET_BY_ID.tl))
+
+/** Der Weg des Weissen vom Treffpunkt an A bis an die Zielkugel - dorthin, wo er sie beruehrt. */
+function richtungWeg(ziel: Point, i: number): BallPath {
+  const dx = ziel.x - RICHTUNG_TREFFPUNKT.x
+  const dy = ziel.y - RICHTUNG_TREFFPUNKT.y
+  const l = Math.hypot(dx, dy)
+  const d = TABLE.ballDiameter
+  return {
+    id: `ziel${i + 1}`,
+    ballId: null,
+    from: RICHTUNG_TREFFPUNKT,
+    role: 'cue',
+    segments: [{ to: { x: ziel.x - (dx / l) * d, y: ziel.y - (dy / l) * d } }],
+  }
+}
+
+const SPIELBALL_RICHTUNG_1: LayoutSpec = {
+  slug: 'spielball-richtung-1',
+  level: 'B',
+  since: 77,
+  name: 'Spielball-Richtungsübung 1',
+  description:
+    'Kugel A – hier die 8 – liegt einen Diamanten vor der linken Bande auf der Diamantlinie ' +
+    'oben und geht ' +
+    'jedes Mal in die Ecke oben links. Danach soll der Weiße der Reihe nach eine der sieben ' +
+    'Kugeln an der unteren und der rechten Bande treffen – von der Mitteltasche bis zur ' +
+    'Mitte der rechten Bande. Der Weiße wird im Feld unter A frei aufgesetzt.',
+  balls: [
+    { id: 'w', kind: 'cue', x: RICHTUNG_FELD.x + RICHTUNG_FELD.w / 2, y: RICHTUNG_FELD.h / 2 },
+    { id: 'oA', kind: 'object', number: 8, ...RICHTUNG_A },
+    ...RICHTUNG_ZIELE.map((z, i): Ball => ({ id: `z${i + 1}`, kind: 'obstacle', number: i + 1, ...z })),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: RICHTUNG_TREFFPUNKT }] },
+    { id: 'tasche', ballId: 'oA', role: 'object', segments: [{ to: grossZiel('tl') }] },
+    ...RICHTUNG_ZIELE.map(richtungWeg),
+  ],
+  fields: [RICHTUNG_FELD],
+  countMax: 7,
+  skills: ['carom', 'position'],
+  shotType: 'carom',
+  difficulty: 6,
+  speed: 3,
+  coachNotes:
+    'Den Weißen im Feld unter A frei aufsetzen. Kugel A muss immer korrekt in die Ecke oben ' +
+    'links fallen; dann soll der Weiße die Zielkugel treffen – der Reihe nach, mit Kugel 1 ' +
+    'beginnend. Für jeden Stoß A neu aufsetzen. ' +
+    'Im Training jede Zielkugel so lange spielen, bis die Karambolage gelingt, gern auch zwei- ' +
+    'oder dreimal in Folge. Auch einmal versuchen, die Übung ganz ohne Effet zu spielen. ' +
+    'Im Test ist ein Durchgang ein Stoß je Zielkugel, von 1 bis 7. Jede Karambolage mit ' +
+    'versenkter A zählt einen Punkt, höchstens 7 je Durchgang. Ein festes Ziel gibt es nicht – ' +
+    'es wird nach Anspruch gesetzt, etwa dreimal in Folge im Schnitt über 4,5 in fünf ' +
+    'Durchgängen. ' +
+    'Worum es geht: Den Weg des Weißen nach dem Treffer gezielt in eine Richtung lenken – ' +
+    'mit Tempo, Stoßpunkt und der Wahl der Lage im Feld.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4730,6 +4819,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ALTERNATIVE_NEUN_BALL,
   ENDLOS_PRESS_BANDE,
   ...FORTGESCHRITTENE_POSITIONEN.map(fortgeschrittenSpec),
+  SPIELBALL_RICHTUNG_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

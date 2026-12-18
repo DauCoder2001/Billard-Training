@@ -230,8 +230,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 2: vier Kugeln fest an der Bande, endlos.
  * 76: die acht "Standardpositionen fuer Fortgeschrittene" kommen dazu
  *    (0.89.0), Uebung 5.0 von Technik-Level 2.
+ * 77: "Spielball-Richtungsuebung 1" kommt dazu (0.90.0), Uebung 6.0 von
+ *    Technik-Level 2: Kugel A und sieben Karambolage-Ziele.
  */
-export const SEED_VERSION = 76
+export const SEED_VERSION = 77
 
 let running: Promise<void> | null = null
 

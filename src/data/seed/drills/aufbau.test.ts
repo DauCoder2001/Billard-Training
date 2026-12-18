@@ -84,6 +84,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-alternative-neun-ball-situation',
       'builtin-endlos-press-bande',
       ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `builtin-standardposition-fortgeschritten-${n}`),
+      'builtin-spielball-richtung-1',
     ])
   })
 
@@ -1562,6 +1563,45 @@ describe('Standardpositionen für Fortgeschrittene', () => {
     for (const s of drills.slice(1, 3)) expect(s.fields![0]).toMatchObject({ x: 87.5, y: 0, w: 12.5, h: 12 })
     // Dort zeigt eine zweite Kugel an der rechten Bande, wofuer die Position gut ist.
     expect(drills.map((s) => s.balls.some((b) => b.id === 'o2'))).toEqual([true, true, true, false, false, false, false, false])
+  })
+})
+
+describe('Spielball-Richtungsübung 1', () => {
+  const s = layouts.find((x) => x.id === 'builtin-spielball-richtung-1')!
+
+  it('legt Kugel A und die sieben Ziele wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      oA: [12.5, 37.5],
+      z1: [49.8, 1.4],
+      z2: [62.4, 1.25],
+      z3: [74.9, 1.25],
+      z4: [87.2, 1.25],
+      z5: [98.4, 1.8],
+      z6: [98.6, 12.6],
+      z7: [98.6, 24.9],
+    }
+    for (const [id, [x, y]] of Object.entries(gemessen)) {
+      const b = s.balls.find((k) => k.id === id)!
+      expect(Math.hypot(b.x - x, b.y - y), id).toBeLessThan(0.5)
+    }
+    expect(s.balls.filter((b) => b.kind === 'obstacle').map((b) => b.number)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(s.scoring.countMax).toBe(7)
+  })
+
+  it('setzt den Weissen ins Feld unter A und fuehrt ihn vom Treffpunkt an jedes Ziel heran', () => {
+    const feld = s.fields![0]!
+    const w = s.balls.find((b) => b.kind === 'cue')!
+    expect(feld).toMatchObject({ x: 12.5, y: 0, w: 12.5, h: 12.5 })
+    expect(w.x).toBeGreaterThan(feld.x)
+    expect(w.x).toBeLessThan(feld.x + feld.w)
+    expect(w.y).toBeLessThan(feld.h)
+    for (let i = 1; i <= 7; i++) {
+      const weg = s.paths.find((p) => p.id === `ziel${i}`)!
+      const ziel = s.balls.find((b) => b.id === `z${i}`)!
+      const ende = weg.segments.at(-1)!.to
+      // Der Weisse endet dort, wo er die Zielkugel beruehrt: eine Kugelbreite vor ihrer Mitte.
+      expect(Math.hypot(ende.x - ziel.x, ende.y - ziel.y), `Ziel ${i}`).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
   })
 })
 
