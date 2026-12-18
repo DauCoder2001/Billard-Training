@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.93.0 – 18.12.2026
+
+- Neue Übung „Rückläufer“ als Übung 2 von SFA-Teil 3: je drei Kugeln an der Linie der Mitteltaschen gehen mit Zugball in die Ecken links, der Weiße läuft von Diamant 7 zurück in die Positionszone, ohne die rechte Bande zu berühren. Drei Durchgänge, Zielwert 10 von 12 Punkten, höchstens 120 %.
+
 ## 0.92.0 – 18.12.2026
 
 - SFA-Teil 3 bekommt seine erste Übung: „Stoß-Geradlinigkeit Speed 4“. Aufbau wie bei Speed 2 und 3, der Weiße läuft viermal durch seine Gasse und bleibt im Zielfeld rechts von Diamant 6 liegen. Vier Durchgänge, Zielwert 1,5 von 3 Punkten, höchstens 200 %.

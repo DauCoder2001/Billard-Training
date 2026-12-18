@@ -214,6 +214,14 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(200)
   })
 
+  it('fuehren in Teil 3 als Uebung 2 den Ruecklaeufer, Zielwert 10', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[1]
+    expect(e).toMatchObject({ nr: 2, name: 'Rückläufer', target: 10 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-ruecklaeufer', attempts: 3 }])
+    // Faktor 10: 12 Punkte je Durchgang sind 120 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(120)
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

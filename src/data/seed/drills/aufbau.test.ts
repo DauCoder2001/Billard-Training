@@ -87,6 +87,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-spielball-richtung-1',
       'builtin-spielball-richtung-2',
       'builtin-stoss-geradlinigkeit-speed-4',
+      'builtin-ruecklaeufer',
     ])
   })
 
@@ -988,6 +989,52 @@ describe('Stoß-Geradlinigkeit Speed 4', () => {
       for (const z of ziele) expect(Math.abs(z.y - w.y)).toBeLessThan(D)
     }
     expect(s.scoring.countMax).toBe(3)
+  })
+})
+
+describe('Rückläufer', () => {
+  const s = layouts.find((x) => x.id === 'builtin-ruecklaeufer')!
+  const DIA = TABLE.length / 8
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+  const weiss = (nr: number) => s.balls.find((b) => b.id === `w${nr}`)!
+
+  it('legt die Kugeln auf die Linie der Mitteltaschen, wie im Buchbild auf 1,25 Zoll', () => {
+    const gemessen = [47.2, 43.5, 39.8, 1.9, 5.5, 9.0]
+    gemessen.forEach((y, i) => {
+      const k = kugel(i + 1)
+      expect(k.x).toBe(4 * DIA)
+      expect(Math.abs(k.y - y), `o${i + 1}`).toBeLessThan(1.25)
+    })
+  })
+
+  it('laesst eine halbe Kugelbreite Luft zur Bande und zwischen den Kugeln', () => {
+    expect(TABLE.width - kugel(1).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(kugel(4).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(kugel(1).y - kugel(2).y).toBeCloseTo(1.5 * D, 9)
+    expect(kugel(6).y - kugel(5).y).toBeCloseTo(1.5 * D, 9)
+  })
+
+  it('stellt jeden Weissen auf Diamant 7 genau hinter Kugel und Tasche', () => {
+    for (let nr = 1; nr <= 6; nr++) {
+      const w = weiss(nr)
+      const k = kugel(nr)
+      const t = s.paths.find((p) => p.id === `tasche${nr}`)!.segments[0]!.to
+      expect(w.x).toBe(7 * DIA)
+      // Kreuzprodukt null: Weisser, Kugel und Tasche auf einer Geraden.
+      expect((k.x - w.x) * (t.y - w.y) - (k.y - w.y) * (t.x - w.x)).toBeCloseTo(0, 9)
+    }
+  })
+
+  it('fuehrt den Weissen zurueck in die Zone, aber nicht an die rechte Bande', () => {
+    const zone = s.fields![0]!
+    expect(zone.x).toBe(6.5 * DIA)
+    for (let nr = 1; nr <= 6; nr++) {
+      const ende = s.paths.find((p) => p.id === `ruecklauf${nr}`)!.segments[0]!.to
+      expect(ende.x).toBeGreaterThan(zone.x)
+      expect(ende.x).toBeLessThan(TABLE.length - TABLE.ballRadius)
+    }
+    expect(s.scoring.countMax).toBe(12)
   })
 })
 

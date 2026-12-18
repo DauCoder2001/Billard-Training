@@ -3382,6 +3382,106 @@ const GERADLINIGKEIT_SPEED_4: LayoutSpec = {
     'Vier Durchgänge; 1,5 von 3 Punkten je Durchgang sind 100\u00a0%, das Beste ist 3-3-3-3.',
 }
 
+/**
+ * Ruecklaeufer, im Buch "Draw-Drill" (SFA-Teil 3). Gemessen am Bild der Uebung
+ * (29,0 Pixel je Diamant laengs, 27,75 quer): je drei Kugeln auf der Linie
+ * der Mitteltaschen, oben bei 47,2 / 43,5 / 39,8, unten bei 9,0 / 5,5 / 1,9;
+ * die Weissen auf Diamant 7. Hier liegen die Kugeln wie im Text eine halbe
+ * Kugelbreite von der Bande und voneinander, die Weissen genau auf der
+ * Geraden aus Tasche und Kugel. Die Positionszone ist der weisse Bereich ab
+ * 81,5 - Diamant 6 1/2 wie beim Ruecklauf in die Zone. Die Pfeile enden bei
+ * rund 97; hier endet der Rueckweg bei Diamant 7 1/2, vor der Bande, die der
+ * Weisse nicht beruehren darf.
+ */
+const RUECKLAEUFER_ENDE = 7.5 * DIA
+
+function ruecklaeuferKugel(nr: number): Ball {
+  const k = ((nr - 1) % 3) + 1
+  const abstand = R + 0.5 * TABLE.ballDiameter + (k - 1) * 1.5 * TABLE.ballDiameter
+  return {
+    id: `o${nr}`,
+    kind: 'object',
+    number: nr,
+    x: 4 * DIA,
+    y: nr <= 3 ? TABLE.width - abstand : abstand,
+  }
+}
+
+/** Ein Punkt auf der Geraden aus Taschen-Zielpunkt und Kugel `nr`, bei `x`. */
+function ruecklaeuferGerade(nr: number, x: number): Point {
+  const k = ruecklaeuferKugel(nr)
+  const ziel = pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])
+  const t = (x - ziel.x) / (k.x - ziel.x)
+  return { x, y: ziel.y + (k.y - ziel.y) * t }
+}
+
+const RUECKLAEUFER: LayoutSpec = {
+  slug: 'ruecklaeufer',
+  level: 'B',
+  since: 80,
+  name: 'Rückläufer',
+  description:
+    'Je drei Kugeln liegen oben und unten auf der Linie der Mitteltaschen, eine halbe ' +
+    'Kugelbreite von der langen Bande und voneinander. Der Weiße steht auf Diamant 7 gerade ' +
+    'dahinter. Mit Zugball fällt die Kugel in die Ecke links, und der Weiße läuft zurück in ' +
+    'die Positionszone, ohne die rechte Bande zu berühren.',
+  balls: [
+    ...[1, 2, 3, 4, 5, 6].map(
+      (nr): Ball => ({ id: `w${nr}`, kind: 'cue', mark: nr, ...ruecklaeuferGerade(nr, 7 * DIA) }),
+    ),
+    ...[1, 2, 3, 4, 5, 6].map(ruecklaeuferKugel),
+  ],
+  paths: [
+    ...[1, 2, 3, 4, 5, 6].map(
+      (nr): BallPath => ({
+        id: `ruecklauf${nr}`,
+        ballId: null,
+        from: ghostBall(ruecklaeuferKugel(nr), pocketAimPoint(POCKET_BY_ID[eckTasche(nr)])),
+        role: 'cue',
+        segments: [{ to: ruecklaeuferGerade(nr, RUECKLAEUFER_ENDE) }],
+      }),
+    ),
+    ...[1, 2, 3, 4, 5, 6].map(
+      (nr): BallPath => ({
+        id: `tasche${nr}`,
+        ballId: `o${nr}`,
+        role: 'object',
+        segments: [{ to: pocketAimPoint(POCKET_BY_ID[eckTasche(nr)]) }],
+      }),
+    ),
+  ],
+  fields: [
+    {
+      id: 'zone',
+      x: RUECKLAUF_ZONE_X,
+      y: 0,
+      w: TABLE.length - RUECKLAUF_ZONE_X,
+      h: TABLE.width,
+      label: 'Positionszone',
+      // Wie im Bild: zwischen den beiden Gruppen.
+      labels: [{ text: 'Positionszone', at: { x: 7.25 * DIA, y: TABLE.width / 2 } }],
+    },
+  ],
+  countMax: 12,
+  skills: ['draw'],
+  shotType: 'position',
+  difficulty: 6,
+  // Der Weisse laeuft nach dem Treffer gut vierzig Zoll zurueck.
+  speed: 3,
+  coachNotes:
+    'Ein Durchgang sind die sechs Kugeln in freier Reihenfolge, jede mit Zugball in ihre ' +
+    'Ecke links. Der Weiße darf vor jedem Stoß auf der Linie von Diamant 7 verlegt werden, ' +
+    'muss aber genau auf der Geraden von Weißem, Kugel und Tasche stehen. ' +
+    'Je Kugel gibt es bis zu zwei Punkte: einen für den Treffer, wenn die Kugel fällt, und ' +
+    'einen für die Position, wenn die Mitte des Weißen danach in der Positionszone liegt. ' +
+    'Einen Positionspunkt gibt es nur zusammen mit dem Treffer. ' +
+    'Keinen Positionspunkt gibt es, wenn der Weiße die rechte Bande berührt, beim Rücklauf ' +
+    'eine benachbarte Kugel trifft oder in eine der rechten Ecken fällt. Eine lange Bande ' +
+    'darf er nur bei den beiden bandennahen Kugeln, 1 und 4, berühren. ' +
+    'Der Rücklauf muss deutlich zu sehen sein, sonst zählt auch der Trefferpunkt nicht. ' +
+    'Drei Durchgänge á 6 Kugeln; 10 von 12 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4980,6 +5080,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SPIELBALL_RICHTUNG_1,
   SPIELBALL_RICHTUNG_2,
   GERADLINIGKEIT_SPEED_4,
+  RUECKLAEUFER,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

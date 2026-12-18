@@ -383,6 +383,14 @@ const SPECS: WorkoutSpec[] = [
           target: 1.5,
           parts: [{ drill: 'stoss-geradlinigkeit-speed-4', attempts: 4 }],
         },
+        {
+          nr: 2,
+          // Im Buch "Draw-Drill"; 10,00 mit dem Faktor 10,00, hoechstens 12
+          // Punkte, also bis 120 %.
+          name: 'Rückläufer',
+          target: 10,
+          parts: [{ drill: 'ruecklaeufer', attempts: 3 }],
+        },
       ],
     },
   },
