@@ -295,10 +295,13 @@ describe('Die SFA-Teile', () => {
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(100)
   })
 
-  it('fuehren in Teil 3 als Uebung 10 die Baelle Press Bande 5, Zielwert 10', () => {
+  it('fuehren in Teil 3 als Uebung 10 die Baelle Press Bande 5 und 6, Zielwert 10', () => {
     const e = sfaOf('builtin-workout-sfa-3')!.exercises[9]
     expect(e).toMatchObject({ nr: 10, name: 'Press-Bande', target: 10 })
-    expect(e.parts).toEqual([{ shotId: 'builtin-press-bande-5', attempts: 3 }])
+    expect(e.parts).toEqual([
+      { shotId: 'builtin-press-bande-5', attempts: 3 },
+      { shotId: 'builtin-press-bande-6', attempts: 3 },
+    ])
     // Im Buch 15 mal 10: 150 %.
     expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(150)
   })

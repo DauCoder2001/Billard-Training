@@ -474,10 +474,14 @@ const SPECS: WorkoutSpec[] = [
         {
           nr: 10,
           name: 'Press-Bande',
-          // Im Buch "10a. Frozen Rail 5": 10,00 im Schnitt mit dem Faktor
-          // 10,0, hoechstens 15 - also 150 %.
+          // Im Buch "10a. Frozen Rail 5" und "10b. Frozen Rail 6", zusammen
+          // gewertet: 10,00 im Schnitt mit dem Faktor 10,0, hoechstens 15 -
+          // also 150 %. Die Summe der sechs Durchgaenge durch 6.
           target: 10,
-          parts: [{ drill: 'press-bande-5', attempts: 3 }],
+          parts: [
+            { drill: 'press-bande-5', attempts: 3 },
+            { drill: 'press-bande-6', attempts: 3 },
+          ],
         },
       ],
     },

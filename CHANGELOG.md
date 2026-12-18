@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.107.0 – 18.12.2026
+
+- Neue Übung „Bälle Press Bande 6“ als Teil b von Übung 10 in SFA-Teil 3: zwölf Kugeln fest an der Bande, drei auf der Längsmitte, mit Ball in Hand der Reihe nach von 1 bis 15. Übung 10 wertet jetzt beide Teile zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 10, höchstens 150 %. Damit ist SFA-Teil 3 vollständig.
+
 ## 0.106.0 – 18.12.2026
 
 - Neue Übung „Bälle Press Bande 5“ als Übung 10 von SFA-Teil 3 (Teil a): fünfzehn Kugeln fest an der Bande, der Weiße startet auf dem Mittelpunkt, alle direkt in die Ecktaschen. Zielwert 10, höchstens 150 %.

@@ -101,6 +101,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-neun-ball-situation-4',
       'builtin-bandenbaelle',
       'builtin-press-bande-5',
+      'builtin-press-bande-6',
     ])
   })
 
@@ -1427,6 +1428,50 @@ describe('Bälle Press Bande 5', () => {
     const w = s.balls.find((b) => b.kind === 'cue')!
     expect([w.x, w.y]).toEqual([TABLE.length / 2, TABLE.width / 2])
     expect(s.scoring.countMax).toBe(15)
+  })
+})
+
+describe('Bälle Press Bande 6', () => {
+  const s = layouts.find((x) => x.id === 'builtin-press-bande-6')!
+
+  it('legt alle fuenfzehn Kugeln und den Weissen wie im Buchbild, jede weniger als 0,75 Zoll daneben', () => {
+    const r = TABLE.ballRadius
+    const oben = TABLE.width - r
+    const rechts = TABLE.length - r
+    // Laengs- und Querlage aus dem Bild; an der Bande gilt "fest".
+    const gemessen: Record<string, [number, number]> = {
+      w: [27.7, 45.1],
+      o1: [12.7, oben],
+      o2: [87.3, oben],
+      o3: [87.7, r],
+      o4: [13.1, r],
+      o5: [62.5, oben],
+      o6: [37.7, oben],
+      o7: [62.7, r],
+      o8: [37.7, r],
+      o9: [r, 12.4],
+      o10: [r, 37.4],
+      o11: [rechts, 38.2],
+      o12: [rechts, 13.0],
+      o13: [62.7, 25.2],
+      o14: [37.7, 25.2],
+      o15: [50.2, 25.2],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.75)
+    }
+    expect(s.scoring.countMax).toBe(15)
+  })
+
+  it('legt die zwoelf Bandenkugeln fest an die Bande', () => {
+    const r = TABLE.ballRadius
+    for (let nr = 1; nr <= 12; nr++) {
+      const b = s.balls.find((x) => x.id === `o${nr}`)!
+      const abstand = Math.min(b.x - r, TABLE.length - r - b.x, b.y - r, TABLE.width - r - b.y)
+      expect(abstand, b.id).toBeCloseTo(0, 9)
+    }
   })
 })
 
