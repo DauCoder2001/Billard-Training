@@ -427,9 +427,15 @@ export function feasibilityHints(shot: Shot): FeasibilityHint[] {
 
   // Der Weg des Objektballs, Stueck fuer Stueck. Das letzte ist das in die
   // Tasche, und das bekommt seine eigene Meldung.
+  // Der Objektball selbst ist nie sein Hindernis: Laeuft er ueber eine
+  // nahe Bande fast denselben Weg zurueck, ist seine Ausgangsstelle laengst
+  // frei. Ohne diese Regel meldete jeder Bandenball einer Kugel, die eine
+  // Kugelbreite vor der Bande liegt, "Kugel 1 verdeckt die Tasche"
+  // (aufgefallen an den "Bandenbaellen", 0.104.0).
   const route = objectRoute(shot)
+  const unbeteiligt = [cue?.id, objekt?.id].filter((id): id is string => id !== undefined)
   for (let i = 0; i + 1 < route.length; i++) {
-    const stoerer = blockingBall(balls, route[i], route[i + 1], cue ? [cue.id] : [])
+    const stoerer = blockingBall(balls, route[i], route[i + 1], unbeteiligt)
     if (!stoerer) continue
     const letztes = i + 2 === route.length
     hints.push({

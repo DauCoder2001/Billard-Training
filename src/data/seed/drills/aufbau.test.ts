@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 import { SEED_VERSION } from '@/data/bootstrap'
 import { feasibilityHints } from '@/domain/feasibility'
 import { POCKET_BY_ID, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
+import type { Point } from '@/domain/types'
 import { atRailGap, clampField, numberCueBalls } from '@/features/builder/store'
 import { AUFBAUTEN } from './aufbau'
 import { LAYOUT_IDS, seedShots } from './index'
@@ -98,6 +99,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-lange-baelle-2',
       'builtin-neun-ball-situation-3',
       'builtin-neun-ball-situation-4',
+      'builtin-bandenbaelle',
     ])
   })
 
@@ -1362,6 +1364,36 @@ describe('9-Ball-Situation 4', () => {
     for (const id of ['o6', 'o7']) {
       expect(kugel(id).y - TABLE.ballRadius, id).toBeCloseTo(TABLE.ballDiameter, 9)
     }
+  })
+})
+
+describe('Bandenbälle', () => {
+  const s = layouts.find((x) => x.id === 'builtin-bandenbaelle')!
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt je vier Kugeln zwischen die Diamanten, wie im Buchbild auf 0,3 Zoll', () => {
+    const xs = [43.9, 31.3, 18.7, 6.3]
+    for (let i = 0; i < 4; i++) {
+      expect(Math.hypot(kugel(i + 1).x - xs[i]!, kugel(i + 1).y - 46.4), `o${i + 1}`).toBeLessThan(0.3)
+      expect(Math.hypot(kugel(i + 5).x - xs[i]!, kugel(i + 5).y - 3.4), `o${i + 5}`).toBeLessThan(0.3)
+    }
+    expect(s.scoring.countMax).toBe(8)
+  })
+
+  it('laesst jede Kugel genau eine Kugelbreite vor der Bande', () => {
+    for (let nr = 1; nr <= 8; nr++) {
+      const k = kugel(nr)
+      expect(Math.min(k.y, TABLE.width - k.y) - TABLE.ballRadius, `o${nr}`).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
+  })
+
+  it('spiegelt das Beispiel an der oberen Bande in die Mitteltasche unten', () => {
+    const weg = s.paths.find((p) => p.id === 'bande1')!
+    const [p, ziel] = weg.segments.map((seg) => seg.to) as [Point, Point]
+    const k = kugel(1)
+    expect(p.y).toBeCloseTo(TABLE.width - TABLE.ballRadius, 9)
+    // Einfallswinkel gleich Ausfallswinkel: das Verhaeltnis von Quer- zu Laengsweg bleibt gleich.
+    expect((p.x - k.x) / (p.y - k.y)).toBeCloseTo((ziel.x - p.x) / (p.y - ziel.y), 9)
   })
 })
 

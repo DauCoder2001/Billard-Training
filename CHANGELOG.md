@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.104.0 – 18.12.2026
+
+- Neue Übung „Bandenbälle“ als Übung 8 von SFA-Teil 3: acht Kugeln zwischen den Diamanten, je eine Kugelbreite vor den langen Banden, mit Ball in Hand nur über angesagte Bandenbälle abräumen. Zielwert 4 von 8, höchstens 200 %.
+- Die Machbarkeitsprüfung im Baukasten hält eine Kugel beim Bandenball nicht mehr für ihr eigenes Hindernis: Läuft sie über eine nahe Bande fast denselben Weg zurück, meldete sie bisher „Kugel 1 verdeckt die Tasche“.
+
 ## 0.103.0 – 18.12.2026
 
 - Neue Übung „9-Ball-Situation 4“ als Teil b von Übung 7 in SFA-Teil 3: eine feste 9-Ball-Lage, die 6 und die 7 genau eine Kugelbreite vor der Bande. Übung 7 wertet jetzt beide Situationen zusammen, die Summe der sechs Durchgänge geteilt durch 6; Zielwert 7, höchstens 129 %.

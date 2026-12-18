@@ -224,6 +224,30 @@ describe('Weg des Objektballs und Tasche', () => {
     expect(checks(shot)).not.toContain('pocketBlocked')
   })
 
+  it('haelt den Objektball beim Bandenball nicht fuer sein eigenes Hindernis', () => {
+    // Eine Kugelbreite vor der Bande, quer in die Ecke gegenueber: Er laeuft
+    // fast denselben Weg zurueck, keine halbe Kugelbreite neben seiner
+    // Ausgangsstelle - die ist dann aber laengst frei.
+    const ball = { x: 6.25, y: TABLE.width - R - TABLE.ballDiameter }
+    const tasche = pocketAimPoint(POCKET_BY_ID.bl)
+    const linie = TABLE.width - R
+    const t = (linie - ball.y) / (2 * linie - tasche.y - ball.y)
+    const bande = { x: ball.x + (tasche.x - ball.x) * t, y: linie }
+    const shot = aufbau([weisser(25, 25), objekt(ball.x, ball.y)], {
+      target: { pocketId: 'bl', cheat: 0 },
+      paths: [
+        {
+          id: 'p',
+          ballId: 'obj-1',
+          role: 'object',
+          segments: [{ to: bande, rail: true }, { to: tasche }],
+        },
+      ],
+    })
+    expect(checks(shot)).not.toContain('objectPath')
+    expect(checks(shot)).not.toContain('pocketBlocked')
+  })
+
   it('meldet einen Ball auf dem ersten Stueck getrennt von der Tasche', () => {
     const shot = aufbau([weisser(25, 10), objekt(40, 25), stoerer(55, 25)], {
       paths: [

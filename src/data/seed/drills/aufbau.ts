@@ -4189,6 +4189,82 @@ const NEUN_BALL_SITUATION_4: LayoutSpec = {
     'Drei Durchgänge. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Bandenbaelle, im Buch "8. Bank Shot Drill" (SFA-Teil 3, Uebung 8).
+ * Gemessen am Bild der Uebung (32 Pixel je Diamant laengs): je vier Kugeln
+ * oben und unten bei 6,3 / 18,7 / 31,3 / 43,9 - genau zwischen den
+ * Diamanten - und bei 46,4 bzw. 3,4, nach dem Text eine Kugelbreite von der
+ * Bande. Die Ringe zwischen Kugel und Bande im Bild zeigen nur die Stelle,
+ * an der sie fest anlaege. Das Bild zeigt als Beispiel die Kugel oben
+ * links quer ueber die obere Bande in die Ecke unten links, den Weissen vom
+ * Kopfpunkt aus Ball in Hand. Dorthin verdeckt aber die Kugel unten links
+ * den Weg (sie liegt 0,2 Zoll neben der Linie), und in die Mitteltasche
+ * unten waere dieselbe Kugel vom Kopfpunkt aus mit 87 Grad zu duenn. Das
+ * Beispiel hier ist deshalb die Kugel oben bei 43,75, vom Kopfpunkt aus
+ * quer ueber die obere Bande in die Mitteltasche unten - frei und mit gut
+ * 30 Grad Schnitt. Die Reihenfolge ist frei; gezaehlt wird von der
+ * Tischmitte nach aussen, damit die Beispielkugel die 1 ist.
+ */
+const BANDEN_X = [3.5, 2.5, 1.5, 0.5].map((n) => n * DIA)
+const BANDEN_ABSTAND = R + TABLE.ballDiameter
+
+const BANDENBAELLE_KUGELN: Ball[] = [
+  ...BANDEN_X.map((x, i) => standardKugel(i + 1, x, TABLE.width - BANDEN_ABSTAND)),
+  ...BANDEN_X.map((x, i) => standardKugel(i + 5, x, BANDEN_ABSTAND)),
+]
+
+/** Wo die Kugel 1 die obere Bande trifft, um zurueck in die Mitteltasche unten zu laufen. */
+function bandenPunkt(): Point {
+  const k = BANDENBAELLE_KUGELN[0]!
+  const ziel = grossZiel('bm')
+  const bande = TABLE.width - R
+  const spiegel = { x: ziel.x, y: 2 * bande - ziel.y }
+  const t = (bande - k.y) / (spiegel.y - k.y)
+  return { x: k.x + (spiegel.x - k.x) * t, y: bande }
+}
+
+const BANDENBAELLE: LayoutSpec = {
+  slug: 'bandenbaelle',
+  level: 'B',
+  since: 91,
+  name: 'Bandenbälle',
+  description:
+    'Acht Kugeln auf der linken Tischhälfte, je vier vor den langen Banden, genau zwischen ' +
+    'den Diamanten und eine Kugelbreite von der Bande. Mit Ball in Hand alle acht über die ' +
+    'Bande versenken, jede angesagt, in beliebiger Reihenfolge und in jede Tasche. Das Bild ' +
+    'zeigt ein Beispiel: die Kugel 1 quer über die obere Bande in die Mitteltasche unten.',
+  balls: [{ id: 'w', kind: 'cue', x: TABLE.headSpot.x, y: TABLE.headSpot.y }, ...BANDENBAELLE_KUGELN],
+  paths: [
+    {
+      id: 'weg1',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(BANDENBAELLE_KUGELN[0]!, bandenPunkt()) }],
+    },
+    {
+      id: 'bande1',
+      ballId: 'o1',
+      role: 'object',
+      segments: [{ to: bandenPunkt(), rail: true }, { to: grossZiel('bm') }],
+    },
+  ],
+  fields: [],
+  countMax: 8,
+  skills: ['bank'],
+  shotType: 'bank',
+  difficulty: 6,
+  speed: 3,
+  coachNotes:
+    'Die Kugeln liegen zwischen den Diamanten, jede eine Kugelbreite von der Bande. Start mit ' +
+    'Ball in Hand, dann wird abgeräumt – nur mit Bandenbällen, jeder vorher angesagt. Alle ' +
+    'Taschen sind spielbar, die Reihenfolge ist beliebig. Der Weiße darf keine andere ' +
+    'Objektkugel berühren. ' +
+    'Jeder angesagte Bandenball, der fällt, zählt einen Punkt, höchstens acht je Durchgang. ' +
+    'Nach einem Fehler ist der Durchgang zu Ende, der nächste beginnt wieder mit allen acht. ' +
+    'Eine der schnellsten Übungen überhaupt. ' +
+    'Drei Durchgänge. Den Zielwert setzt der SFA-Teil.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5798,6 +5874,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   LANGE_BAELLE_2,
   NEUN_BALL_SITUATION_3,
   NEUN_BALL_SITUATION_4,
+  BANDENBAELLE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

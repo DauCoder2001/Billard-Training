@@ -453,6 +453,15 @@ const SPECS: WorkoutSpec[] = [
             { drill: 'neun-ball-situation-4', attempts: 3 },
           ],
         },
+        {
+          nr: 8,
+          name: 'Bandenbälle',
+          // Im Buch "8. Bank Shot Drill": 4,00 von 8 mit dem Faktor 25,00,
+          // hoechstens 200 %. Die Zahl der Aufnahmen nennt das Buch hier
+          // nicht; drei wie bei allen anderen Uebungen des Teils.
+          target: 4,
+          parts: [{ drill: 'bandenbaelle', attempts: 3 }],
+        },
       ],
     },
   },
