@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.94.0 – 18.12.2026
+
+- Neue Übung „Kleiner Positionsbereich 5“ als Übung 3 von SFA-Teil 3 (Teil a): fünfzehn Kugeln – acht auf der Längsmitte, sieben in einer Spalte eine Kugelbreite neben dem Punkt – der Reihe nach in die Ecke oben links. Berührt der Weiße eine andere Kugel, endet der Durchgang. Drei Durchgänge, Zielwert 10 von 15, höchstens 150 %.
+
 ## 0.93.0 – 18.12.2026
 
 - Neue Übung „Rückläufer“ als Übung 2 von SFA-Teil 3: je drei Kugeln an der Linie der Mitteltaschen gehen mit Zugball in die Ecken links, der Weiße läuft von Diamant 7 zurück in die Positionszone, ohne die rechte Bande zu berühren. Drei Durchgänge, Zielwert 10 von 12 Punkten, höchstens 120 %.

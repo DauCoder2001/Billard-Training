@@ -237,8 +237,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 79: "Stoss-Geradlinigkeit Speed 4" kommt dazu (0.92.0), Uebung 1 von
  *    SFA-Teil 3.
  * 80: "Ruecklaeufer" kommt dazu (0.93.0), Uebung 2 von SFA-Teil 3.
+ * 81: "Kleiner Positionsbereich 5" kommt dazu (0.94.0), Uebung 3a von
+ *    SFA-Teil 3.
  */
-export const SEED_VERSION = 80
+export const SEED_VERSION = 81
 
 let running: Promise<void> | null = null
 

@@ -3482,6 +3482,81 @@ const RUECKLAEUFER: LayoutSpec = {
     'Drei Durchgänge á 6 Kugeln; 10 von 12 Punkten je Durchgang sind 100\u00a0%.',
 }
 
+/**
+ * Kleiner Positionsbereich 5, im Buch "Small Position Drill 5" (SFA-Teil 3,
+ * Uebung 3a). Gemessen am Bild der Uebung (29,1 Pixel je Diamant laengs,
+ * 28,1 quer): Kugel 1 bis 8 auf der Laengsmitte bei 2,5 / 5,7 / 8,8 / 12,0 /
+ * 15,2 / 18,4 / 21,7 / 25,0, Kugel 9 bis 15 in einer Spalte bei 27,3 auf
+ * 28,6 / 31,8 / 34,9 / 38,2 / 41,4 / 44,7 / 48,0. Hier liegt Kugel 1 eine
+ * halbe Kugelbreite von der Bande, Kugel 8 auf dem Punkt bei Diamant 2, und
+ * die Spalte wie im Text eine Kugelbreite daneben: ihre innere Kante fluchtet
+ * mit der aeusseren von Kugel 8. Alle Abstaende 3,25. Alle 15 gehen in die
+ * Ecke oben links. Der Weisse liegt da, wo ihn das Buch zeichnet (4,1 /
+ * 18,0): ein Beispiel, denn die Uebung beginnt mit Ball in Hand. Sein Weg
+ * endet wie im Bild bei 16,3 / 16,4.
+ */
+const POSITION_FUENF_SCHRITT = (2 * DIA - TABLE.ballDiameter) / 7
+
+function positionFuenfKugel(nr: number): Ball {
+  return nr <= 8
+    ? { id: `o${nr}`, kind: 'object', number: nr, x: TABLE.ballDiameter + POSITION_FUENF_SCHRITT * (nr - 1), y: TABLE.width / 2 }
+    : {
+        id: `o${nr}`,
+        kind: 'object',
+        number: nr,
+        x: 2 * DIA + TABLE.ballDiameter,
+        y: TABLE.width / 2 + POSITION_FUENF_SCHRITT * (nr - 8),
+      }
+}
+
+const KLEINER_POSITIONSBEREICH_5: LayoutSpec = {
+  slug: 'kleiner-positionsbereich-5',
+  level: 'B',
+  since: 81,
+  name: 'Kleiner Positionsbereich 5',
+  description:
+    'Fünfzehn Kugeln vor der Ecke oben links: 1 bis 8 auf der Längsmitte, von der linken Bande ' +
+    'bis zum Punkt bei Diamant 2, 9 bis 15 in einer Spalte eine Kugelbreite daneben hinauf ' +
+    'zur langen Bande. Alle fünfzehn der Reihe nach in die Ecke oben links. Gestoßen wird von ' +
+    'dort, wo der Weiße liegen bleibt; nur der erste Stoß kommt aus der Hand.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 4.1, y: 18 },
+    ...Array.from({ length: 15 }, (_, i) => positionFuenfKugel(i + 1)),
+  ],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [
+        { to: ghostBall(positionFuenfKugel(1), POSITION_DREI_TASCHE) },
+        { to: { x: 16.3, y: 16.4 } },
+      ],
+    },
+    { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: POSITION_DREI_TASCHE }] },
+  ],
+  fields: [],
+  countMax: 15,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  // Wie beim kleinen Positionsbereich 3: im Schnitt etwa Speed 2.
+  speed: 2,
+  coachNotes:
+    'Start mit Ball in Hand auf dem ganzen Tisch, auf Kugel 1. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo der Weiße liegen bleibt. Die Kugeln fallen der Reihe nach, 1 bis 15, alle ' +
+    'direkt in die Ecke oben links; Banker sind nicht erlaubt. ' +
+    'Der Weiße darf beliebig viele Banden berühren, aber keine andere Kugel als die, die ' +
+    'gerade gespielt wird. Berührt er eine andere oder fällt er, ist der Durchgang zu Ende, ' +
+    'und eine dabei versenkte Kugel zählt nicht mehr. ' +
+    'Jede korrekt versenkte Kugel zählt einen Punkt, höchstens fünfzehn je Durchgang. Jeder ' +
+    'Durchgang beginnt wieder von vorn mit allen fünfzehn Kugeln. ' +
+    'Auf die genaue Lage achten: Die Spalte liegt eine Kugelbreite neben Kugel 8, nicht auf ' +
+    'ihrer Linie. ' +
+    'Kurze Wege des Weißen und wenig Tempo sind der einfachste Weg, aber nicht Pflicht. ' +
+    'Drei Durchgänge á 15 Kugeln; 10 von 15 Punkten je Durchgang sind 100\u00a0%.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -5081,6 +5156,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SPIELBALL_RICHTUNG_2,
   GERADLINIGKEIT_SPEED_4,
   RUECKLAEUFER,
+  KLEINER_POSITIONSBEREICH_5,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

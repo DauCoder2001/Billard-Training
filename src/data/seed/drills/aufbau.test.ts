@@ -88,6 +88,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-spielball-richtung-2',
       'builtin-stoss-geradlinigkeit-speed-4',
       'builtin-ruecklaeufer',
+      'builtin-kleiner-positionsbereich-5',
     ])
   })
 
@@ -1035,6 +1036,33 @@ describe('Rückläufer', () => {
       expect(ende.x).toBeLessThan(TABLE.length - TABLE.ballRadius)
     }
     expect(s.scoring.countMax).toBe(12)
+  })
+})
+
+describe('Kleiner Positionsbereich 5', () => {
+  const s = layouts.find((x) => x.id === 'builtin-kleiner-positionsbereich-5')!
+  const D = TABLE.ballDiameter
+  const kugel = (nr: number) => s.balls.find((b) => b.id === `o${nr}`)!
+
+  it('legt die fuenfzehn Kugeln wie im Buchbild, jede weniger als 0,4 Zoll daneben', () => {
+    const gemessen: [number, number][] = [
+      [2.5, 25], [5.7, 25], [8.8, 25], [12.0, 25], [15.2, 25], [18.4, 25], [21.7, 25], [25.0, 25],
+      [27.3, 28.6], [27.3, 31.8], [27.3, 34.9], [27.3, 38.2], [27.3, 41.4], [27.3, 44.7], [27.3, 48.0],
+    ]
+    gemessen.forEach(([x, y], i) => {
+      const k = kugel(i + 1)
+      expect(Math.hypot(k.x - x, k.y - y), `o${i + 1}`).toBeLessThan(0.4)
+    })
+  })
+
+  it('setzt die Spalte eine Kugelbreite neben Kugel 8 auf den Punkt', () => {
+    expect(kugel(8).x).toBe(TABLE.length / 4)
+    // Innere Kante der Spalte fluchtet mit der aeusseren von Kugel 8.
+    for (let nr = 9; nr <= 15; nr++) expect(kugel(nr).x - kugel(8).x).toBeCloseTo(D, 9)
+    // Eine halbe Kugelbreite Luft an beiden Banden.
+    expect(kugel(1).x - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(TABLE.width - kugel(15).y - TABLE.ballRadius).toBeCloseTo(D / 2, 9)
+    expect(s.scoring.countMax).toBe(15)
   })
 })
 
