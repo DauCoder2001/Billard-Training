@@ -234,8 +234,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 2: Kugel A und sieben Karambolage-Ziele.
  * 78: "Spielball-Richtungsuebung 2" kommt dazu (0.91.0), Uebung 7.0 von
  *    Technik-Level 2: Karambolage ueber zwei Banden.
+ * 79: "Stoss-Geradlinigkeit Speed 4" kommt dazu (0.92.0), Uebung 1 von
+ *    SFA-Teil 3.
  */
-export const SEED_VERSION = 78
+export const SEED_VERSION = 79
 
 let running: Promise<void> | null = null
 

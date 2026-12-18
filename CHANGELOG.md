@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.92.0 – 18.12.2026
+
+- SFA-Teil 3 bekommt seine erste Übung: „Stoß-Geradlinigkeit Speed 4“. Aufbau wie bei Speed 2 und 3, der Weiße läuft viermal durch seine Gasse und bleibt im Zielfeld rechts von Diamant 6 liegen. Vier Durchgänge, Zielwert 1,5 von 3 Punkten, höchstens 200 %.
+
 ## 0.91.0 – 18.12.2026
 
 - Neue Übung „Spielball-Richtungsübung 2“ als Übung 7.0 von Technik-Level 2, fünf Durchgänge. Kugel A geht wie in Übung 6.0 in die Ecke oben links, danach soll der Weiße über die linke und die untere Bande der Reihe nach eine von fünf Kugeln oben rechts treffen. Höchstens 5 Punkte je Durchgang; ein festes Ziel gibt es nicht.

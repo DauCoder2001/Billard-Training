@@ -372,7 +372,19 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: 'sfa',
     drills: [],
-    sfa: { level: 3, exercises: [] },
+    sfa: {
+      level: 3,
+      exercises: [
+        {
+          nr: 1,
+          name: 'Stoß-Geradlinigkeit Speed 4',
+          // Im Buch 1,50 mit dem Faktor 66,67; vier Durchgaenge, hoechstens
+          // 3-3-3-3, also bis 200 %.
+          target: 1.5,
+          parts: [{ drill: 'stoss-geradlinigkeit-speed-4', attempts: 4 }],
+        },
+      ],
+    },
   },
   { slug: 'referenz-linien', name: 'Referenz-Linien', description: '', group: null, drills: [] },
   { slug: 'banden-systeme', name: 'Banden-Systeme', description: '', group: null, drills: [] },

@@ -2,9 +2,9 @@
  * Die SFA-Wertung in der Oberflaeche: eine Uebung am Tisch zaehlen, und die
  * Ergebnisseite mit Gesamtwertung, Abzeichen und Fieberkurve.
  *
- * Die mitgelieferten SFA-Teile sind noch leer. Fuer die Pruefung bekommt
- * SFA-Teil 0 hier zwei Uebungen untergeschoben - eine mit einem Teil, eine
- * mit zwei.
+ * Fuer die Pruefung bekommt SFA-Teil 0 hier zwei Uebungen untergeschoben -
+ * eine mit einem Teil, eine mit zwei. SFA-Teil 3 wird hier geleert, damit
+ * die Meldung fuer einen noch leeren Teil geprueft bleibt.
  */
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -44,10 +44,14 @@ vi.mock('@/data/seed/workouts', async (importOriginal) => {
     sfa,
     entries: sfa.exercises.flatMap((e) => e.parts),
   }
+  const leer: SfaLevel = { level: 3, exercises: [] }
+  const teil3 = { ...echt.builtinWorkout('builtin-workout-sfa-3')!, sfa: leer, entries: [] }
   return {
     ...echt,
-    builtinWorkout: (id: string) => (id === teil0.id ? teil0 : echt.builtinWorkout(id)),
-    sfaOf: (id: string | undefined) => (id === teil0.id ? sfa : echt.sfaOf(id)),
+    builtinWorkout: (id: string) =>
+      id === teil0.id ? teil0 : id === teil3.id ? teil3 : echt.builtinWorkout(id),
+    sfaOf: (id: string | undefined) =>
+      id === teil0.id ? sfa : id === teil3.id ? leer : echt.sfaOf(id),
   }
 })
 

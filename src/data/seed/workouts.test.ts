@@ -206,6 +206,14 @@ describe('Die SFA-Teile', () => {
     expect(sfaOf('builtin-workout-sfa-2')!.exercises).toHaveLength(10)
   })
 
+  it('fuehren in Teil 3 als Uebung 1 die Stoss-Geradlinigkeit Speed 4, Zielwert 1,5', () => {
+    const e = sfaOf('builtin-workout-sfa-3')!.exercises[0]
+    expect(e).toMatchObject({ nr: 1, name: 'Stoß-Geradlinigkeit Speed 4', target: 1.5 })
+    expect(e.parts).toEqual([{ shotId: 'builtin-stoss-geradlinigkeit-speed-4', attempts: 4 }])
+    // Faktor 66,67: 3,0 je Durchgang sind 200 %.
+    expect(exerciseMaxPoints(e, (id) => countMax(sammlung.get(id)!.scoring))).toBe(200)
+  })
+
   it('nennen in den Hinweisen keinen Zielwert, der dem des Teils widerspricht', () => {
     // Die Hinweise gehoeren zur Uebung, der Zielwert zum SFA-Teil. Steht
     // dieselbe Uebung in zwei Teilen, darf der Text keinen festen Wert nennen.

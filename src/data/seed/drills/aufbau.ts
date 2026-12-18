@@ -3316,6 +3316,72 @@ const SPIELBALL_RICHTUNG_2: LayoutSpec = {
     'Durchgängen.',
 }
 
+/**
+ * Stoss-Geradlinigkeit mit Speed 4 (SFA-Teil 3). Gemessen am Bild der Uebung
+ * (29,0 Pixel je Diamant laengs, 28,2 quer): die Gassen auf Diamant 2 auf den
+ * Linien 37,5 / 25 / 12,5, halbe Gassenweite 3,37, die Weissen auf Diamant 6
+ * - derselbe Aufbau wie bei Speed 2 und 3. Das Zielfeld ist der weisse
+ * Bereich von Diamant 6 bis an die rechte Bande; die Pfeile enden bei rund
+ * 97, hier wie bei Speed 2 in der Mitte des Feldes. Das Buch nennt das Feld
+ * "Kopffeld". Das Dreieck im Bild gehoert nicht zur Uebung.
+ */
+function geradeWegSpeed4(nr: number): BallPath {
+  const y = GERADE_Y[nr - 1]!
+  // Vier Wege knapp nebeneinander, alle noch innerhalb der Gasse.
+  return {
+    id: `weg${nr}`,
+    ballId: `w${nr}`,
+    role: 'route',
+    segments: [
+      { to: { x: KOPFBANDE, y: y - 0.5 } },
+      { to: { x: FUSSBANDE, y: y - 1 } },
+      { to: { x: KOPFBANDE, y: y - 1.5 } },
+      { to: { x: 7 * DIA, y: y - 2 } },
+    ],
+  }
+}
+
+const GERADLINIGKEIT_SPEED_4: LayoutSpec = {
+  slug: 'stoss-geradlinigkeit-speed-4',
+  level: 'B',
+  since: 79,
+  name: 'Stoß-Geradlinigkeit Speed 4',
+  description:
+    'Drei Weiße liegen auf Diamant 6, je einer auf einer Längs-Diamant-Linie; auf Diamant 2 ' +
+    'steht vor jedem eine Gasse aus zwei Kugeln. Der Weiße läuft mit Speed 4 durch die Gasse ' +
+    'an die linke Bande, zurück an die rechte, noch einmal an die linke und ein viertes Mal ' +
+    'hindurch, bis er im Zielfeld rechts von Diamant 6 liegen bleibt.',
+  balls: [...[1, 2, 3].map(geradeWeisser), ...[1, 2, 3].flatMap(geradeGasse)],
+  paths: [1, 2, 3].map(geradeWegSpeed4),
+  fields: [
+    {
+      id: 'ziel',
+      x: 6 * DIA,
+      y: 0,
+      w: 2 * DIA,
+      h: TABLE.width,
+      label: 'Speed 4',
+      // Wie bei Speed 2: zwischen dem ersten und dem zweiten Weg.
+      labels: [{ text: 'Speed 4', at: { x: 7 * DIA, y: 2.5 * DIA } }],
+    },
+  ],
+  countMax: 3,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 6,
+  speed: 4,
+  coachNotes:
+    'Ein Durchgang sind die drei Weißen, einer nach dem anderen, effetfrei mit Speed 4. ' +
+    'Ein Punkt für jeden Stoß, bei dem der Weiße viermal durch seine Gasse läuft – an die ' +
+    'linke Bande, an die rechte, wieder an die linke – und im Zielfeld rechts von Diamant 6 ' +
+    'liegen bleibt; die Kugelmitte entscheidet. ' +
+    'Foul ohne Punkt: eine Gassenkugel berührt, auf einem der vier Wege, der Weiße gefallen ' +
+    'oder außerhalb des Zielfelds liegen geblieben. Verschobene Gassenkugeln vor dem nächsten ' +
+    'Stoß zurücklegen. ' +
+    'Lässt der Tisch keine drei Gassen nebeneinander zu, in einer Gasse dreimal stoßen. ' +
+    'Vier Durchgänge; 1,5 von 3 Punkten je Durchgang sind 100\u00a0%, das Beste ist 3-3-3-3.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -4913,6 +4979,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...FORTGESCHRITTENE_POSITIONEN.map(fortgeschrittenSpec),
   SPIELBALL_RICHTUNG_1,
   SPIELBALL_RICHTUNG_2,
+  GERADLINIGKEIT_SPEED_4,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
