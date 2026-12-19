@@ -108,6 +108,8 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-positionsuebung-luecken',
       'builtin-nach-rueck-laeufer-a',
       'builtin-nach-rueck-laeufer-b',
+      'builtin-positionsuebung-winkel-a',
+      'builtin-positionsuebung-winkel-b',
     ])
   })
 
@@ -1679,6 +1681,56 @@ describe('Positionsübung Nach- und Rückläufer', () => {
         const ende = weg.segments.at(-1)!.to
         // Der Weg endet dort, wo der Weisse die Kugel beruehrt.
         expect(Math.hypot(ende.x - k.x, ende.y - k.y), `${s.id} ${nr}`).toBeCloseTo(TABLE.ballDiameter, 9)
+      }
+    }
+  })
+})
+
+describe('Positionsübung Winkel', () => {
+  const teile = (['a', 'b'] as const).map((t) => layouts.find((x) => x.id === `builtin-positionsuebung-winkel-${t}`)!)
+  const r = TABLE.ballRadius
+
+  it('legt die 11 eine Kugelbreite vor die untere Bande und den Weissen fest daran', () => {
+    for (const s of teile) {
+      const elf = s.balls.find((b) => b.id === 'o11')!
+      expect(Math.hypot(elf.x - 24.9, elf.y - (r + TABLE.ballDiameter))).toBeLessThan(0.2)
+      expect(elf.railGap).toBe(1)
+      const w = s.balls.find((b) => b.kind === 'cue')!
+      expect(Math.abs(w.x - 42.45)).toBeLessThan(0.1)
+      expect(w.y).toBeCloseTo(r, 9)
+      expect(s.scoring.countMax).toBe(5)
+    }
+  })
+
+  it('legt die Zielkugeln wie im Bild, jede weniger als 0,35 Zoll daneben', () => {
+    const oben = TABLE.width - r
+    const gemessen: Record<string, [number, number]>[] = [
+      { o1: [25.2, 25.2], o2: [18.9, 25.2], o3: [12.7, 25.2], o4: [31.4, 25.1], o5: [37.3, 25.0] },
+      // An der Bande zeichnet das Bild "fest"; laengs gemessen 24,9 / 12,6 / 37,4.
+      { o6: [24.9, oben], o7: [12.6, oben], o9: [37.4, oben] },
+    ]
+    teile.forEach((s, i) => {
+      for (const [id, [x, y]] of Object.entries(gemessen[i]!)) {
+        const b = s.balls.find((k) => k.id === id)!
+        expect(Math.hypot(b.x - x, b.y - y), `${s.id} ${id}`).toBeLessThan(0.35)
+      }
+    })
+    // Die 8 und die 10 liegen in den Muendungen der Ecke oben links und der Mitteltasche oben.
+    const b = teile[1]!
+    expect(b.balls.find((k) => k.id === 'o8')).toMatchObject(POCKET_BY_ID.tl.center)
+    expect(b.balls.find((k) => k.id === 'o10')!.x).toBe(TABLE.length / 2)
+  })
+
+  it('zeigt die 11 in die Ecke unten links und je einen Weg an jede Zielkugel', () => {
+    for (const s of teile) {
+      const elf = s.paths.find((p) => p.ballId === 'o11')!
+      expect(elf.segments.at(-1)!.to).toEqual(pocketAimPoint(POCKET_BY_ID.bl))
+      const ziele = s.balls.filter((b) => b.kind === 'object' && b.number !== 11)
+      expect(ziele).toHaveLength(5)
+      for (const k of ziele) {
+        const weg = s.paths.find((p) => p.id === `ziel${k.number}`)!
+        const ende = weg.segments.at(-1)!.to
+        expect(Math.hypot(ende.x - k.x, ende.y - k.y), `${s.id} ${k.id}`).toBeCloseTo(TABLE.ballDiameter, 9)
       }
     }
   })

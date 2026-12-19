@@ -263,8 +263,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 98: "Positionsuebung" kommt dazu (0.113.0), Uebung 3.0 von Technik-Level 0.
  * 99: "Positionsuebung Nach- und Ruecklaeufer" a und b kommen dazu (0.114.0),
  *    Uebung 4.0 von Technik-Level 0.
+ * 100: "Positionsuebung Winkel" a und b kommen dazu (0.115.0), Uebung 5.0 von
+ *    Technik-Level 0.
  */
-export const SEED_VERSION = 99
+export const SEED_VERSION = 100
 
 let running: Promise<void> | null = null
 

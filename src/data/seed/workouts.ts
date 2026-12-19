@@ -513,13 +513,16 @@ const SPECS: WorkoutSpec[] = [
     // 3.0: Positionsuebung, die 9 versenken und den Weissen durch acht Luecken
     // laufen lassen, drei Durchgaenge zu acht Stoessen. Uebung 4.0:
     // Positionsuebung Nach- und Ruecklaeufer, Teil a und b, je drei
-    // Durchgaenge zu sieben Stoessen.
+    // Durchgaenge zu sieben Stoessen. Uebung 5.0: Positionsuebung Winkel,
+    // Teil a und b, je drei Durchgaenge zu fuenf Stoessen.
     drills: [
       { drill: 'winkel-staffel', attempts: 3 },
       { drill: 'taschen-ansage', attempts: 3 },
       { drill: 'positionsuebung-luecken', attempts: 3 },
       { drill: 'nach-rueck-laeufer-a', attempts: 3 },
       { drill: 'nach-rueck-laeufer-b', attempts: 3 },
+      { drill: 'positionsuebung-winkel-a', attempts: 3 },
+      { drill: 'positionsuebung-winkel-b', attempts: 3 },
     ],
   },
   {

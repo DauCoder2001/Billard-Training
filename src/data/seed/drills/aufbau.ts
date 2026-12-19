@@ -4870,6 +4870,94 @@ function nachRueckSpec(teil: 'a' | 'b'): LayoutSpec {
 
 const NACH_RUECK_LAEUFER: LayoutSpec[] = [nachRueckSpec('a'), nachRueckSpec('b')]
 
+/**
+ * Positionsuebung Winkel a und b (Technik-Level 0). Gemessen am Bild (8,48
+ * Pixel je Zoll, an den Diamanten geeicht): Die 11 auf Diamant 2 unten, eine
+ * Kugelbreite vor der Bande - die gestrichelte Kugel darunter liegt fest an
+ * der Bande (gemessen y 3,0, so zeichnet das Bild "fest"). Der Weisse fest an
+ * der unteren Bande bei 42,45. Die 11 geht in die Ecke unten links, der
+ * Weisse danach an eine Zielkugel. Teil a: 3, 2, 1, 4, 5 auf der Laengsmitte
+ * bei 12,7 / 18,9 / 25,2 / 31,4 / 37,3 - hier im Abstand eines halben
+ * Diamanten. Teil b an der oberen Bande: 7, 6, 9 auf Diamant 1 bis 3 (12,6 /
+ * 24,9 / 37,4, gemessen y 47,6 bis 47,8: fest), die 8 in der Muendung der
+ * Ecke oben links (3,1 / 47,2), die 10 in der Muendung der Mitteltasche
+ * (49,4 / 47,3). Die 11 bekommt order 1: Sie ist die angespielte Kugel.
+ */
+const WINKEL_ELF = standardKugel(11, 2 * DIA, R + TABLE.ballDiameter, 1)
+const WINKEL_TREFFPUNKT = ghostBall(WINKEL_ELF, pocketAimPoint(POCKET_BY_ID.bl))
+
+function positionWinkelSpec(teil: 'a' | 'b'): LayoutSpec {
+  const ziele: Ball[] =
+    teil === 'a'
+      ? [
+          standardKugel(1, 2 * DIA, TABLE.width / 2),
+          standardKugel(2, 1.5 * DIA, TABLE.width / 2),
+          standardKugel(3, DIA, TABLE.width / 2),
+          standardKugel(4, 2.5 * DIA, TABLE.width / 2),
+          standardKugel(5, 3 * DIA, TABLE.width / 2),
+        ]
+      : [
+          standardKugel(6, 2 * DIA, OBEN),
+          standardKugel(7, DIA, OBEN),
+          { id: 'o8', kind: 'object', number: 8, ...POCKET_BY_ID.tl.center },
+          standardKugel(9, 3 * DIA, OBEN),
+          standardKugel(10, TABLE.length / 2, OBEN),
+        ]
+  const anlauf = (k: Point): Point => {
+    const d = Math.hypot(WINKEL_TREFFPUNKT.x - k.x, WINKEL_TREFFPUNKT.y - k.y)
+    return {
+      x: k.x + ((WINKEL_TREFFPUNKT.x - k.x) * TABLE.ballDiameter) / d,
+      y: k.y + ((WINKEL_TREFFPUNKT.y - k.y) * TABLE.ballDiameter) / d,
+    }
+  }
+  const erste = teil === 'a' ? 1 : 6
+  return {
+    slug: `positionsuebung-winkel-${teil}`,
+    level: 'B',
+    since: 100,
+    name: `Positionsübung Winkel ${teil}`,
+    description:
+      'Die 11 liegt auf Diamant 2 eine Kugelbreite vor der unteren Bande und geht in die Ecke ' +
+      'unten links; der Weiße liegt fest an derselben Bande, gut einen Diamanten weiter rechts. ' +
+      (teil === 'a'
+        ? 'Fünf Kugeln, 1 bis 5, liegen auf der Längsmitte zwischen Diamant 1 und 3. '
+        : 'Fünf Kugeln, 6 bis 10, liegen an der oberen Bande, von der Ecke oben links bis zur ' +
+          'Mitteltasche. ') +
+      'Nach jedem Treffer soll der Weiße die nächste von ihnen berühren.',
+    balls: [
+      { id: 'w', kind: 'cue', x: 42.5, y: R },
+      { ...WINKEL_ELF, order: 1 },
+      ...ziele,
+    ],
+    paths: [
+      { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: WINKEL_TREFFPUNKT }] },
+      { id: 'tasche11', ballId: 'o11', role: 'object', segments: [{ to: pocketAimPoint(POCKET_BY_ID.bl) }] },
+      ...ziele.map((k) => ({
+        id: `ziel${k.number}`,
+        ballId: null,
+        from: WINKEL_TREFFPUNKT,
+        role: 'cue' as const,
+        segments: [{ to: anlauf(k) }],
+      })),
+    ],
+    fields: [],
+    countMax: 5,
+    skills: ['position', 'sidespin'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 2.5,
+    coachNotes:
+      'Die 11 und den Weißen vor jedem Stoß wie gezeichnet aufsetzen; der Weiße liegt immer ' +
+      'an derselben Stelle, die Richtung danach kommt nur aus Effet und Tempo. ' +
+      `Ein Durchgang sind fünf Stöße, der Reihe nach je einer auf die ${erste} bis ${erste + 4}. ` +
+      'Jeder Stoß zählt einen Punkt, wenn die 11 in die Ecke unten links fällt und der Weiße ' +
+      'danach die richtige Zielkugel berührt. Höchstens 5 Punkte je Durchgang. ' +
+      'Drei Durchgänge á 5 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  }
+}
+
+const POSITIONSUEBUNG_WINKEL: LayoutSpec[] = [positionWinkelSpec('a'), positionWinkelSpec('b')]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6487,6 +6575,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...SPOT_ON_THE_WALL,
   POSITIONSUEBUNG_LUECKEN,
   ...NACH_RUECK_LAEUFER,
+  ...POSITIONSUEBUNG_WINKEL,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

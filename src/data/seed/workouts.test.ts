@@ -49,7 +49,7 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 0 die Uebungen 1.0 bis 4.0', () => {
+  it('fuehren in Technik-Level 0 die Uebungen 1.0 bis 5.0', () => {
     const w = builtinWorkout('builtin-workout-technik-level-0')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-winkel-staffel', 3],
@@ -57,6 +57,8 @@ describe('Die mitgelieferten Workouts', () => {
       ['builtin-positionsuebung-luecken', 3],
       ['builtin-nach-rueck-laeufer-a', 3],
       ['builtin-nach-rueck-laeufer-b', 3],
+      ['builtin-positionsuebung-winkel-a', 3],
+      ['builtin-positionsuebung-winkel-b', 3],
     ])
   })
 
