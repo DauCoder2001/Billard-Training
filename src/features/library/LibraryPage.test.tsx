@@ -89,8 +89,8 @@ describe('Die Seite Stoesse', () => {
 
   it('zeigt eine Familie als eine Karte mit Knoepfen fuer die Stufen', async () => {
     await db.shots.bulkAdd([
-      stoss({ id: 'builtin-rueckzieher-30', name: 'Rückzieher 30 cm', level: 'A' }, { difficulty: 2 }),
-      stoss({ id: 'builtin-rueckzieher-55', name: 'Rückzieher 55 cm', level: 'A' }, { difficulty: 3 }),
+      stoss({ id: 'builtin-rueckzieher-30', name: 'Rückzieher 1 Diamant', level: 'A' }, { difficulty: 2 }),
+      stoss({ id: 'builtin-rueckzieher-55', name: 'Rückzieher 2 Diamanten', level: 'A' }, { difficulty: 3 }),
     ])
     zeige(<LibraryPage />, ORT)
 
@@ -100,7 +100,7 @@ describe('Die Seite Stoesse', () => {
     const karte = screen.getByRole('link', { name: /Rückzieher/ })
     expect(karte.getAttribute('href')).toContain('builtin-rueckzieher-30')
 
-    const knopf = screen.getByRole('button', { name: '55 cm' })
+    const knopf = screen.getByRole('button', { name: '2 Diamanten' })
     expect(knopf.getAttribute('aria-pressed')).toBe('false')
     await userEvent.click(knopf)
 

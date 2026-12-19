@@ -495,17 +495,17 @@ describe('mitgelieferte Uebungen', () => {
     // statt "Ball" (SEED_VERSION 19). Am Aufbau aendert sich nichts.
     const erwartet: Record<string, string | undefined> = {
       'builtin-stop-kurz': 'f23a81dd',
-      'builtin-nachlauf-mittel': 'b86d58ab',
+      'builtin-nachlauf-mittel': '4a9652c1',
       'builtin-schnitt-15': '22b635a2',
       'builtin-schnitt-30': '36991d98',
       'builtin-gerade-nah': '1e9129df',
       'builtin-gerade-mittel': 'b426eb55',
       'builtin-stop-nah': '3e72682e',
       'builtin-stop-mittel': '9d1ccec2',
-      'builtin-nachlauf-20': '6fd14eff',
-      'builtin-nachlauf-50': '883d45c9',
-      'builtin-rueckzieher-30': '930898b8',
-      'builtin-rueckzieher-55': '5b7e9e94',
+      'builtin-nachlauf-20': 'd5c202c8',
+      'builtin-nachlauf-50': '66add021',
+      'builtin-rueckzieher-30': 'dd1da795',
+      'builtin-rueckzieher-55': 'e83107ec',
       'builtin-schnitt-10-rechts': '34fece7f',
       'builtin-schnitt-20-rechts': 'e9b21de1',
       'builtin-bande-gerade': '41ee0ce5',
@@ -1094,5 +1094,42 @@ describe('Faehigkeiten Tempo, Gerader Stoss und Abraeumen (0.130.0)', () => {
       (s) => Math.abs(s.attributes.spin.x) >= 0.2 && !s.attributes.skills.includes('sidespin'),
     )
     expect(ohne.map((s) => s.id)).toEqual([])
+  })
+})
+
+describe('Nachlauf und Rueckzieher in Diamanten (0.132.0)', () => {
+  // Am Tisch liest man Abstaende an den Diamanten ab, nicht in Zentimetern.
+  // Ein Diamant ist ein Achtel der Spielflaeche, 12,5 Zoll.
+  it('legen die Zielzone ganze oder halbe Diamanten hinter den Geisterball', () => {
+    const shots = seedShots()
+    const strecke = (id: string) => {
+      const s = shots.find((x) => x.id === `builtin-${id}`)!
+      // Geisterball: zwei Kugelradien hinter der Objektkugel, gegen ihren Laufweg.
+      const obj = s.balls.find((b) => b.kind === 'object')!
+      const ende = s.paths.find((p) => p.role === 'object')!.segments[0]!.to
+      const l = Math.hypot(ende.x - obj.x, ende.y - obj.y)
+      const geist = { x: obj.x - ((ende.x - obj.x) / l) * 2.25, y: obj.y - ((ende.y - obj.y) / l) * 2.25 }
+      const zone = s.scoring.targetZone!
+      return Math.round((Math.hypot(zone.x - geist.x, zone.y - geist.y) / 12.5) * 100) / 100
+    }
+    expect(
+      ['nachlauf-20', 'nachlauf-50', 'nachlauf-mittel', 'rueckzieher-30', 'rueckzieher-55'].map(strecke),
+    ).toEqual([0.5, 1.5, 2.5, 1, 2])
+  })
+
+  it('nennen die Strecke in Diamanten statt in Zentimetern', () => {
+    const namen = seedShots()
+      .filter((s) => /^builtin-(nachlauf|rueckzieher)-(20|50|mittel|30|55)$/.test(s.id))
+      .map((s) => s.name)
+    expect(namen.sort()).toEqual(
+      [
+        'Nachlauf ½ Diamant',
+        'Nachlauf 1½ Diamanten',
+        'Nachlauf 2½ Diamanten',
+        'Rückzieher 1 Diamant',
+        'Rückzieher 2 Diamanten',
+      ].sort(),
+    )
+    expect(namen.join(' ')).not.toMatch(/cm/)
   })
 })

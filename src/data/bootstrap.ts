@@ -292,8 +292,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    von Referenz-Linien.
  * 115: Neue Faehigkeiten Tempo, Gerader Stoss und Abraeumen (0.130.0) an 23
  *    Uebungen, dazu Seiteneffet bei "Auseinander, Weiss an die lange Bande".
+ * 116: Nachlauf und Rueckzieher in Diamanten statt Zentimetern (0.132.0):
+ *    Zielstrecken 1/2, 1 1/2, 2 1/2 und 1, 2 Diamanten, neue Namen.
  */
-export const SEED_VERSION = 115
+export const SEED_VERSION = 116
 
 let running: Promise<void> | null = null
 

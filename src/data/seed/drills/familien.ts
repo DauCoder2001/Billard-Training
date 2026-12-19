@@ -43,17 +43,17 @@ export const DRILL_FAMILIES: readonly DrillFamily[] = [
     id: 'nachlauf',
     name: 'Nachlauf',
     members: [
-      { id: 'builtin-nachlauf-20', label: '20 cm' },
-      { id: 'builtin-nachlauf-50', label: '50 cm' },
-      { id: 'builtin-nachlauf-mittel', label: 'mittel' },
+      { id: 'builtin-nachlauf-20', label: '½ Diamant' },
+      { id: 'builtin-nachlauf-50', label: '1½ Diamanten' },
+      { id: 'builtin-nachlauf-mittel', label: '2½ Diamanten' },
     ],
   },
   {
     id: 'rueckzieher',
     name: 'Rückzieher',
     members: [
-      { id: 'builtin-rueckzieher-30', label: '30 cm' },
-      { id: 'builtin-rueckzieher-55', label: '55 cm' },
+      { id: 'builtin-rueckzieher-30', label: '1 Diamant' },
+      { id: 'builtin-rueckzieher-55', label: '2 Diamanten' },
     ],
   },
   {

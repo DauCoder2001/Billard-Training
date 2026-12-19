@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.132.0 – 19.12.2026
+
+- Nachlauf und Rückzieher geben ihre Strecke jetzt in Diamanten an statt in Zentimetern, denn am Tisch sind die Diamanten das Maß. Ein Diamant ist ein Achtel der Spielfläche (31,75 cm). Nachlauf: ½, 1½ und 2½ Diamanten (vorher 20 cm, 50 cm und „mittel“ mit 73 cm). Rückzieher: 1 und 2 Diamanten (vorher 30 cm und 55 cm). Die Zielzonen sind entsprechend gerückt, Tempo und Effet bleiben: Mit pooltool nachgerechnet, kommt die Weiße bei allen fünf mit dem bisherigen Stoß in der neuen Zone zur Ruhe.
+- Eigene Einheiten zu diesen Übungen bleiben erhalten. Wer eine eigene Fassung im Baukasten gespeichert hat, sieht den Hinweis, dass die Vorlage überarbeitet wurde.
+
 ## 0.131.0 – 19.12.2026
 
 - Die Familie „Mitteltasche“ ist entfernt: Mitteltasche gerade, Mitteltasche aus der Entfernung und Mitteltasche im Schnitt. Auf jedem Gerät werden die drei Übungen beim nächsten Start mitsamt ihren Einheiten gelöscht. Stufe A hat in den Grundübungen jetzt 17 statt 20.

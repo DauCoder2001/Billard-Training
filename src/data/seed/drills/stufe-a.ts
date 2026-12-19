@@ -46,13 +46,16 @@ export const STUFE_A: DrillSpec[] = [
   {
     slug: 'nachlauf-mittel',
     level: 'A',
-    name: 'Nachlauf mittel',
-    description: 'Gerader Ball, die Weiße läuft anschließend weiter nach vorn.',
+    name: 'Nachlauf 2½ Diamanten',
+    description: 'Einlochen und die Weiße zweieinhalb Diamanten weiterlaufen lassen.',
     object: { x: 62, y: 38 },
     pocket: 'tr',
     cut: 0,
     dist: 22,
-    zone: { x: 88, y: 44, r: 6 },
+    // Seit 0.132.0 in Diamanten: 2,5 x 12,5 = 31,25 Zoll hinter dem
+    // Geisterball statt der frei gesetzten Zone (88/44), die 28,9 Zoll
+    // (73 cm) entfernt lag. Am Tisch zaehlt man Diamanten, nicht Zentimeter.
+    cueAfter: { along: 'follow', dist: 31.25, r: 6 },
     spin: { x: 0, y: 0.6 },
     skills: ['follow', 'position'],
     shotType: 'position',
@@ -236,14 +239,15 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'nachlauf-20',
     level: 'A',
     since: 3,
-    name: 'Nachlauf 20 cm',
-    description: 'Einlochen und die Weiße nur eine Handbreit weiterlaufen lassen.',
+    name: 'Nachlauf ½ Diamant',
+    description: 'Einlochen und die Weiße nur einen halben Diamanten weiterlaufen lassen.',
     object: { x: 72, y: 22 },
     pocket: 'br',
     cut: 0,
     dist: 16,
     // 20 cm = 7,87 Zoll auf der Stosslinie nach vorn.
-    cueAfter: { along: 'follow', dist: 7.87, r: 4 },
+    // Seit 0.132.0 ein halber Diamant (6,25 Zoll), vorher 20 cm (7,87).
+    cueAfter: { along: 'follow', dist: 6.25, r: 4 },
     spin: { x: 0, y: 0.5 },
     skills: ['follow', 'position'],
     shotType: 'position',
@@ -256,14 +260,15 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'nachlauf-50',
     level: 'A',
     since: 3,
-    name: 'Nachlauf 50 cm',
-    description: 'Einlochen und die Weiße einen halben Meter weiterschicken.',
+    name: 'Nachlauf 1½ Diamanten',
+    description: 'Einlochen und die Weiße anderthalb Diamanten weiterschicken.',
     object: { x: 62, y: 20 },
     pocket: 'br',
     cut: 0,
     dist: 20,
     // 50 cm = 19,69 Zoll.
-    cueAfter: { along: 'follow', dist: 19.69, r: 5 },
+    // Seit 0.132.0 anderthalb Diamanten (18,75 Zoll), vorher 50 cm (19,69).
+    cueAfter: { along: 'follow', dist: 18.75, r: 5 },
     spin: { x: 0, y: 0.6 },
     skills: ['follow', 'position'],
     shotType: 'position',
@@ -276,14 +281,15 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'rueckzieher-30',
     level: 'A',
     since: 3,
-    name: 'Rückzieher 30 cm',
-    description: 'Der erste Rückzieher: die Weiße kommt eine Handbreit zurück.',
+    name: 'Rückzieher 1 Diamant',
+    description: 'Der erste Rückzieher: die Weiße kommt einen Diamanten zurück.',
     object: { x: 74, y: 25 },
     pocket: 'br',
     cut: 0,
     dist: 14,
     // 30 cm = 11,81 Zoll zurueck auf der Anspiellinie.
-    cueAfter: { along: 'draw', dist: 11.81, r: 4.5 },
+    // Seit 0.132.0 ein Diamant (12,5 Zoll), vorher 30 cm (11,81).
+    cueAfter: { along: 'draw', dist: 12.5, r: 4.5 },
     // Bis 0.19.1 stand hier -0,6. Damit springt der Rueckweg zwischen zwei
     // Tempostufen von 3 auf 25 Zoll - die verlangten 30 cm (11,8 Zoll)
     // liegen genau in der Luecke und sind mit keiner Stufe zu treffen. Mit
@@ -301,14 +307,15 @@ export const STUFE_A: DrillSpec[] = [
     slug: 'rueckzieher-55',
     level: 'A',
     since: 3,
-    name: 'Rückzieher 55 cm',
-    description: 'Derselbe Rückzieher, die Weiße kommt gut einen halben Meter zurück.',
+    name: 'Rückzieher 2 Diamanten',
+    description: 'Derselbe Rückzieher, die Weiße kommt zwei Diamanten zurück.',
     object: { x: 72, y: 20 },
     pocket: 'br',
     cut: 0,
     dist: 18,
     // 55 cm = 21,65 Zoll.
-    cueAfter: { along: 'draw', dist: 21.65, r: 6 },
+    // Seit 0.132.0 zwei Diamanten (25 Zoll), vorher 55 cm (21,65).
+    cueAfter: { along: 'draw', dist: 25, r: 6 },
     spin: { x: 0, y: -0.7 },
     skills: ['draw', 'position'],
     shotType: 'position',
