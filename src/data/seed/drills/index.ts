@@ -96,6 +96,10 @@ export const RETIRED_IDS: Readonly<Record<string, string>> = {
   // 0.128.0: Auf Wunsch des Nutzers aus Sammlung und Workout Referenz-Linien
   // genommen; Linie 1 bleibt an der langen Bande.
   'builtin-referenzlinie-1-kurze-bande': 'Referenzlinie 1 an die kurze Bande (0.128.0)',
+  // 0.131.0: Auf Wunsch des Nutzers die ganze Familie Mitteltasche entfernt.
+  'builtin-mitteltasche-gerade': 'Mitteltasche gerade (0.131.0)',
+  'builtin-mitteltasche-weit': 'Mitteltasche aus der Entfernung (0.131.0)',
+  'builtin-mitteltasche-schnitt': 'Mitteltasche im Schnitt (0.131.0)',
 }
 
 /**

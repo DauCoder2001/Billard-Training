@@ -266,9 +266,12 @@ describe('mitgelieferte Uebungen', () => {
     //
     // 0.44.0 nimmt "Rueckzieher kurz" aus Stufe A: ein Doppel von
     // "Rueckzieher 55 cm".
+    //
+    // 0.131.0 nimmt die Familie Mitteltasche (gerade, aus der Entfernung,
+    // im Schnitt) aus Stufe A.
     const zahl = (l: Level) => shots.filter((s) => s.level === l).length
-    expect(LEVELS.map(zahl)).toEqual([20, 5, 14, 0])
-    expect(shots).toHaveLength(39)
+    expect(LEVELS.map(zahl)).toEqual([17, 5, 14, 0])
+    expect(shots).toHaveLength(36)
   })
 
   it('haelt die Schwierigkeit der Stufe A im vorgesehenen Band', () => {
@@ -495,7 +498,6 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-nachlauf-mittel': 'b86d58ab',
       'builtin-schnitt-15': '22b635a2',
       'builtin-schnitt-30': '36991d98',
-      'builtin-mitteltasche-gerade': '96c79fb6',
       'builtin-gerade-nah': '1e9129df',
       'builtin-gerade-mittel': 'b426eb55',
       'builtin-stop-nah': '3e72682e',
@@ -506,13 +508,11 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-rueckzieher-55': '5b7e9e94',
       'builtin-schnitt-10-rechts': '34fece7f',
       'builtin-schnitt-20-rechts': 'e9b21de1',
-      'builtin-mitteltasche-weit': '54dbea84',
       'builtin-bande-gerade': '41ee0ce5',
       'builtin-luecke-breit': '7f7783a4',
       'builtin-wachsende-linie': 'ecb152dc',
       'builtin-stop-lang': 'c44be980',
       'builtin-schnitt-45': 'fe64bf37',
-      'builtin-mitteltasche-schnitt': '8f513b69',
       'builtin-bande-lang': 'e08f0adf',
       'builtin-kombination-zwei': '67cd7008',
       'builtin-bandenball-fest': 'a9137fb2',
@@ -908,7 +908,8 @@ describe('mitgelieferte Uebungen', () => {
     // Drills der Standard-Position (54).
     const neuMitDrei = seedIdsSince(2)
     // 0.128.0: Referenzlinie 1 an die kurze Bande entfernt (RETIRED_IDS).
-    expect(neuMitDrei.size).toBe(154)
+    // 0.131.0: Mitteltasche aus der Entfernung entfernt (seit 3 dabei).
+    expect(neuMitDrei.size).toBe(153)
     expect([...neuMitDrei].every((id) => alle.some((s) => s.id === id))).toBe(true)
   })
 

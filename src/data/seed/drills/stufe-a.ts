@@ -135,27 +135,6 @@ export const STUFE_A: DrillSpec[] = [
       'Bei Stun läuft die Weiße exakt 90 Grad zur Laufrichtung der Objektkugel. Das ist die wichtigste Linie im Positionsspiel. ' +
       ANDERE_SEITE,
   },
-  {
-    slug: 'mitteltasche-gerade',
-    level: 'A',
-    name: 'Mitteltasche gerade',
-    description: 'Gerader Ball in die Mitteltasche.',
-    object: { x: 50, y: 20 },
-    pocket: 'bm',
-    cut: 0,
-    dist: 24,
-    zone: { x: 50, y: 24, r: 5 },
-    // Die Zone liegt 1,8 Zoll hinter dem Geisterball: Der Weisse soll
-    // stehenbleiben. Ueber 24 Zoll Anlauf geht das nur mit etwas
-    // Rueckwaertsdrall - ohne ihn 8,3 Zoll daneben, mit -0,35 noch 0,5.
-    spin: { x: 0, y: -0.35 },
-    skills: ['stun', 'position'],
-    shotType: 'cut',
-    difficulty: 3,
-    speed: 2.25,
-    coachNotes:
-      'Die Mitteltasche verzeiht seitlich weniger als die Ecke. Zielpunkt exakt in die Mündungsmitte.',
-  },
 
   // ------------------------------------------------------- ab 0.18.0 neu ---
   //
@@ -379,106 +358,6 @@ export const STUFE_A: DrillSpec[] = [
     coachNotes:
       'Je dünner der Anschnitt, desto weiter wandert die Geisterkugel zur Seite. Vom Ziel aus denken, nicht von der Kugel aus. ' +
       ANDERE_SEITE,
-  },
-  {
-    slug: 'mitteltasche-weit',
-    level: 'A',
-    since: 3,
-    name: 'Mitteltasche aus der Entfernung',
-    description: 'Gerader Ball in die Mitteltasche, die Weiße steht weit weg.',
-    object: { x: 50, y: 14 },
-    pocket: 'bm',
-    cut: 0,
-    dist: 30,
-    // Die Zone liegt dort, wo der Weisse wirklich liegen bleibt: 4,5 Zoll
-    // hinter dem Geisterball, gemessen (50,0 / 11,7), Streuung 1,4 Zoll
-    // ueber 1500 Versuche. Mit Radius 4 wird sie in 100 % der gelochten
-    // Versuche getroffen - wie schon vorher, die Zone war nie das Problem.
-    cueAfter: { along: 'follow', dist: 4.5, r: 4 },
-    skills: ['stun', 'position'],
-    shotType: 'cut',
-    // Von 4 auf 2 (0.20.0). Mit dem berichtigten Tempo hat diese Uebung das
-    // zweitbreiteste Trefferfenster der ganzen Sammlung: 1,48 Grad, hinter
-    // "Gerader Ball nah" (1,68 Grad, Schwierigkeit 1) und vor "Mitteltasche
-    // gerade" (1,28 Grad, Schwierigkeit 3). Die Guete liegt bei 99 % wie
-    // beim geraden Ball nah. Eine 4 stand ueber dem ganzen Feld, das zwei
-    // Stufen leichter bewertet ist (56 %).
-    difficulty: 2,
-    // 0,5 Tischlaengen waren zu wenig: Der Objektball kam an der Tasche an
-    // und blieb in den Backen haengen. Gemessen am 30.11.2026 ueber ±2 Grad
-    // Zielabweichung lochte bei 0,5 Laengen *keine einzige* Richtung ein -
-    // die 32 % im Bericht waren Zufallstreffer der Tempostreuung, und die
-    // Fehlversuche blieben im Median 4,4 Zoll vor der Tasche liegen.
-    //
-    // Je 250 Versuche: 0,5 Laengen 30 % Treffer, 0,75 Laengen 95 %, 1,0
-    // Laengen 95 %, 1,25 Laengen 95 % - aber dort faellt der Weisse in
-    // 41 % selbst, weil er dem Ball in die Mitteltasche folgt. Bei 0,75
-    // kommt er 11,7 Zoll vor der Tasche zur Ruhe, bei 1,0 nur noch 4,9.
-    speed: 0.75,
-    coachNotes:
-      'Die Mündung der Mitteltasche ist nur zwei Kugeln breit und steht quer zum Stoß. Über diese Entfernung verzeiht sie seitlich fast nichts.',
-  },
-  {
-    slug: 'mitteltasche-schnitt',
-    level: 'A',
-    name: 'Mitteltasche im Schnitt',
-    description: 'Anschnitt in die Mitteltasche. Die Backen sind gnadenlos.',
-    object: { x: 55, y: 16 },
-    pocket: 'bm',
-    cut: 35,
-    dist: 26,
-    // Keine Zielzone - die Frage ist mit dem neuen Tempo aber offen.
-    // Gemessen ueber sechs Treffpunkte und fuenfzehn Tempostufen, je 100
-    // Versuche (27.11.2026): Der Ball faellt in 83 % der Versuche, bei
-    // jedem Treffpunkt und jedem Tempo. Bei den damaligen 2,75 Laengen
-    // streute die Ruhelage des Weissen um 16 Zoll, und die beste
-    // Zonenquote auf dem ganzen Faecher waren 27 %. Mit den 2,25 Laengen
-    // von heute sind es 6,9 Zoll, Ruhelage (64,8 / 42,1) - eine Zone
-    // waere damit wieder stellbar, welche, ist noch nicht gemessen.
-    //
-    // Bis 0.19.1 stand hier dazu "mit Rueckwaertsdrall bremst er auf der
-    // Tangente und bleibt in ihr". Das war falsch: Mit -0,5 sind es 11 %
-    // Zonenquote, mit mittigem Treffpunkt 27 %.
-    zone: null,
-    // Nur noch 'cut' (0.20.2). Bis dahin stand hier auch 'position' - ein
-    // Rest aus der Zeit mit Zielzone, die 0.19.2 entfernt hat. Die
-    // Faehigkeiten einer Uebung heben das Rating (skills.ts) und steuern
-    // den Vorschlag des Coaches (coach.ts): Wer diese Uebung trifft, bekam
-    // damit eine Stellungsfaehigkeit gutgeschrieben, die kein einziger
-    // Versuch geprueft hat - ohne Zone fragt die Wertung nur, ob der Ball
-    // faellt. Kommt die Zone zurueck, kommt 'position' mit ihr.
-    skills: ['cut'],
-    shotType: 'cut',
-    // Aus Stufe B hierher gewechselt, von 4 auf 3 (0.20.1).
-    //
-    // Die Messung sagt 3: Guete 88 % (Bericht vom 30.11.2026) bis 90 %
-    // (derselbe Lauf nach dem Wechsel, anderer Zufallsstartwert),
-    // Trefferfenster 1,15 Grad - das breiteste aller Schnittbaelle. Der Objektball hat nur 17 Zoll bis zur
-    // Tasche; nicht der Schnittwinkel macht die Genauigkeit, sondern die
-    // Laenge. Damit steht sie neben "Mitteltasche gerade" (1,28 Grad,
-    // Guete 72 %, Schwierigkeit 3) - und die 3 gibt es im Band der Stufe B
-    // nicht (4 bis 6, Konzept 3.1).
-    //
-    // Das Thema spricht nicht dagegen. Stufe B ist die Kontrolle des
-    // Weissen: dort zaehlt, wo er danach liegen bleibt. Diese Uebung hat
-    // seit 0.19.2 keine Zielzone mehr und fragt genau das nicht. Die
-    // fehlende Zone allein traegt das Argument nicht - Bandenball und
-    // Kombination haben in B auch keine -, aber die beiden sind mit Bande
-    // und zweitem Ball ein eigenes Thema der Stufe B. Hier bleibt ein
-    // Anschnitt ohne Bande auf mittlerer Entfernung, mittig getroffen, und
-    // das ist das Thema der Stufe A (Konzept 3.2).
-    difficulty: 3,
-    // 2,75 Laengen waren ein Rest aus der Zeit mit Zielzone und schickten
-    // den Weissen selbst ins Loch: 66 von 250 Versuchen im Bericht, und in
-    // einer eigenen Messung vom 28.11.2026 zu 81 % in die Ecke unten
-    // rechts, in 28 von 58 Faellen ohne jede Bande - der Weisse folgt dem
-    // Objektball hinterher. Mit 2,25 Laengen sind es 1 von 250. Die
-    // Trefferquote bleibt bei 88 %, die Guete steigt von 65 auf 88 %, die
-    // Streuung der Ruhelage sinkt von 15,7 auf 6,9 Zoll. Geprueft wurden
-    // auch 1,75 und 1,25 Laengen - auch dort 88 % Treffer und kein
-    // Kratzer, nur noch weniger Streuung.
-    speed: 2.25,
-    coachNotes: 'Bei Schnittbällen in die Mitte wird die wirksame Taschenöffnung schnell schmal.',
   },
   {
     slug: 'bande-gerade',

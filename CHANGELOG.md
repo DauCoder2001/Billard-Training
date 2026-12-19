@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.131.0 – 19.12.2026
+
+- Die Familie „Mitteltasche“ ist entfernt: Mitteltasche gerade, Mitteltasche aus der Entfernung und Mitteltasche im Schnitt. Auf jedem Gerät werden die drei Übungen beim nächsten Start mitsamt ihren Einheiten gelöscht. Stufe A hat in den Grundübungen jetzt 17 statt 20.
+
 ## 0.130.0 – 19.12.2026
 
 - Drei neue Fähigkeiten: **Tempo** (die vier Geschwindigkeits-Übungen und die Zugball-Dosierung), **Gerader Stoß** (Stoß-Geradlinigkeit in drei Fassungen, Geradlinigkeit und Fokussierung 1, Referenzlinie 1) und **Abräumen** (37 Übungen, in denen ein ganzer Satz Kugeln abgeräumt wird: 4x4 Kugeln, die 2-Minuten-Challenge, die Endlos-Übungen, Bandenbälle, Über die Bande, die 8- und 9-Ball-Situationen, Großer und Kleiner Positionsbereich 1 bis 6, Bälle Press Bande 1 bis 6 und die 6-Kugeln-Positionsübung). Bei den Tempo-Übungen und beim geraden Stoß ersetzt die neue Fähigkeit die bisherige „Position“. Sie stehen im Filter der Übungsliste, im Baukasten und in der Statistik.

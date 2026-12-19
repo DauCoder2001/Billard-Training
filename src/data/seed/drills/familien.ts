@@ -57,15 +57,6 @@ export const DRILL_FAMILIES: readonly DrillFamily[] = [
     ],
   },
   {
-    id: 'mitteltasche',
-    name: 'Mitteltasche',
-    members: [
-      { id: 'builtin-mitteltasche-weit', label: 'aus der Entfernung' },
-      { id: 'builtin-mitteltasche-gerade', label: 'gerade' },
-      { id: 'builtin-mitteltasche-schnitt', label: 'im Schnitt' },
-    ],
-  },
-  {
     id: 'stop-shot',
     name: 'Stop-Shot',
     members: [
