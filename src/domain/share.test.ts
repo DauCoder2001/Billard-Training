@@ -396,6 +396,16 @@ describe('Zielfelder, mehrere Weisse und Laufwege beim Teilen', () => {
     expect('labels' in fremd.fields![0]).toBe(false)
   })
 
+  it('behaelt den duennen Rahmen eines Feldes, ohne ihn zu erfinden', () => {
+    const s = {
+      ...createShot(),
+      fields: [{ id: 'f', x: 0, y: 0, w: 25, h: 12.5, label: '', thinFrame: true }],
+    }
+    expect(decodeShot(encodeShot(s)).fields?.[0].thinFrame).toBe(true)
+    const fremd = decodeShot(payloadOf({ v: 1, shot: { fields: [{ x: 0, y: 0, w: 5, h: 5, thinFrame: 'ja' }] } }))
+    expect('thinFrame' in fremd.fields![0]).toBe(false)
+  })
+
   it('behaelt die Beschriftung an der Bande, ohne sie zu erfinden', () => {
     const s = {
       ...createShot(),

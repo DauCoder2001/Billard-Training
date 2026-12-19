@@ -180,6 +180,7 @@ function sanitizeFields(raw: unknown): TargetField[] | undefined {
       h,
       label: str(f.label, 40),
       ...(f.labelAtRail === true ? { labelAtRail: true } : {}),
+      ...(f.thinFrame === true ? { thinFrame: true } : {}),
       ...sanitizeFieldLabels(f.labels),
     }
   })

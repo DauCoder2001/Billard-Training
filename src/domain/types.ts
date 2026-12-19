@@ -64,6 +64,11 @@ export interface TargetField {
    */
   labelAtRail?: boolean
   /**
+   * Duenner gestrichelter Rahmen statt des ueblichen - fuer Felder, die nur
+   * eine Endlage andeuten, etwa bei den Sicherheitsuebungen (seit 0.121.1).
+   */
+  thinFrame?: boolean
+  /**
    * Mehrere Beschriftungen an festen Stellen statt der einen. Fuer ein Feld,
    * in dem mehrere Kugeln enden sollen: jede Aufschrift steht bei ihrem Weg.
    */

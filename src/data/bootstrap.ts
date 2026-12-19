@@ -279,8 +279,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Safe-Sicherheitsspiel.
  * 107: "Safe-Endlos: Bande gegen Bande" kommt dazu (0.121.0), Uebung 3.0 von
  *    Safe-Sicherheitsspiel.
+ * 108: Die Felder der drei Safe-Uebungen haben einen duennen Rahmen und
+ *    keine Beschriftung mehr (0.121.1).
  */
-export const SEED_VERSION = 107
+export const SEED_VERSION = 108
 
 let running: Promise<void> | null = null
 

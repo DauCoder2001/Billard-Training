@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.121.1 – 19.12.2026
+
+- Safe-Übungen: Die Felder für die Endlagen haben einen dünneren gestrichelten Rahmen und keine Aufschrift „8“ oder „Weiße“ mehr.
+
 ## 0.121.0 – 19.12.2026
 
 - Neue Übung „Safe-Endlos: Bande gegen Bande“ als Übung 3.0 von Safe-Sicherheitsspiel: Die 8 so anspielen, dass danach beide Kugeln an gegenüberliegenden Banden liegen, und von dort immer weiter. Ein Punkt je gelungenem Stoß, der erste Fehlstoß beendet den Durchgang. Drei Durchgänge.

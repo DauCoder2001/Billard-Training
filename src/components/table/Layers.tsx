@@ -210,8 +210,8 @@ export function FieldLayer({ fields, selectedId, onFieldPointerDown }: FieldLaye
               fill="#ffffff"
               fillOpacity={0.22}
               stroke={selected ? 'var(--accent)' : '#ffffff'}
-              strokeWidth={selected ? 0.4 : 0.3}
-              strokeDasharray={selected ? undefined : '1.2 0.7'}
+              strokeWidth={selected ? 0.4 : f.thinFrame ? 0.15 : 0.3}
+              strokeDasharray={selected ? undefined : f.thinFrame ? '0.8 0.5' : '1.2 0.7'}
               onPointerDown={onFieldPointerDown ? (e) => onFieldPointerDown(f, e) : undefined}
               style={{ cursor: onFieldPointerDown ? 'move' : undefined }}
               pointerEvents={onFieldPointerDown ? 'all' : 'none'}

@@ -21,6 +21,23 @@ describe('Zielfelder', () => {
     expect([...container.querySelectorAll('text')].map((t) => t.textContent)).toEqual(['Speed 0,5'])
   })
 
+  it('zeichnet ein Feld mit duennem Rahmen halb so breit und enger gestrichelt', () => {
+    const { container } = render(
+      <svg>
+        <FieldLayer
+          fields={[
+            { id: 'a', x: 50, y: 37.5, w: 25, h: 12.5, label: '' },
+            { id: 'b', x: 0, y: 0, w: 25, h: 12.5, label: '', thinFrame: true },
+          ]}
+        />
+      </svg>,
+    )
+    const [ueblich, duenn] = [...container.querySelectorAll('[data-ebene="zielfelder"] rect')]
+    expect(ueblich!.getAttribute('stroke-width')).toBe('0.3')
+    expect(duenn!.getAttribute('stroke-width')).toBe('0.15')
+    expect(duenn!.getAttribute('stroke-dasharray')).toBe('0.8 0.5')
+  })
+
   it('zeichnet nichts ohne Felder', () => {
     const { container } = render(
       <svg>

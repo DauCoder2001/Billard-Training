@@ -154,7 +154,9 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
     for (const s of layouts) {
       for (const f of s.fields ?? []) {
         expect(clampField(f), `${s.id} ${f.id}`).toEqual(f)
-        expect(f.label.trim().length).toBeGreaterThan(0)
+        // Ein Feld mit duennem Rahmen deutet nur eine Endlage an und bleibt
+        // ohne Aufschrift (Safe-Uebungen); jedes andere traegt eine.
+        if (!f.thinFrame) expect(f.label.trim().length, `${s.id} ${f.id}`).toBeGreaterThan(0)
       }
       for (const p of s.paths) {
         // Ein Weg haengt an einem Ball - oder er beginnt frei an einem
@@ -1864,6 +1866,20 @@ describe('2-Minuten-Challenge', () => {
     const eins = s.paths.find((p) => p.ballId === 'o1')!
     expect(eins.segments.at(-1)!.to).toEqual(pocketAimPoint(POCKET_BY_ID.tr))
     expect(s.coachNotes).toContain('eigenen Uhr')
+  })
+})
+
+describe('Felder der Safe-Uebungen', () => {
+  it('haben einen duennen Rahmen und keine Beschriftung', () => {
+    for (const slug of ['safe-hinter-die-9', 'safe-ueber-drei-banden', 'safe-endlos-bande-gegen-bande']) {
+      const s = layouts.find((x) => x.id === `builtin-${slug}`)
+      const felder = s?.fields ?? []
+      expect(felder, slug).toHaveLength(2)
+      for (const f of felder) {
+        expect(f.label, slug).toBe('')
+        expect(f.thinFrame, slug).toBe(true)
+      }
+    }
   })
 })
 

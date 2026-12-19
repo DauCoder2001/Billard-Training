@@ -5226,7 +5226,8 @@ const SAFE_HINTER_DIE_9: LayoutSpec = {
       y: SAFE_WEISS_ENDE.y - TABLE.ballDiameter,
       w: 2 * TABLE.ballDiameter,
       h: 2 * TABLE.ballDiameter,
-      label: 'Weiße',
+      label: '',
+      thinFrame: true,
     },
     {
       id: 'acht',
@@ -5234,7 +5235,8 @@ const SAFE_HINTER_DIE_9: LayoutSpec = {
       y: SAFE_ACHT_ENDE.y - TABLE.ballDiameter,
       w: 2 * TABLE.ballDiameter,
       h: 2 * TABLE.ballDiameter,
-      label: '8',
+      label: '',
+      thinFrame: true,
     },
   ],
   countMax: 10,
@@ -5318,7 +5320,8 @@ const SAFE_UEBER_DREI_BANDEN: LayoutSpec = {
       y: DREI_BANDEN_STOPP.y - TABLE.ballDiameter,
       w: 2 * TABLE.ballDiameter,
       h: 2 * TABLE.ballDiameter,
-      label: 'Weiße',
+      label: '',
+      thinFrame: true,
     },
     {
       id: 'acht',
@@ -5326,7 +5329,8 @@ const SAFE_UEBER_DREI_BANDEN: LayoutSpec = {
       y: DREI_BANDEN_ENDE.y - TABLE.ballDiameter,
       w: DIA,
       h: 2 * TABLE.ballDiameter,
-      label: '8',
+      label: '',
+      thinFrame: true,
     },
   ],
   countMax: 10,
@@ -5339,7 +5343,7 @@ const SAFE_UEBER_DREI_BANDEN: LayoutSpec = {
     'treffen, mit einem Stoppball – etwas unterhalb der Mitte, so viel Tempo, dass die 8 drei ' +
     'Banden schafft. Der Weiße bleibt am Treffpunkt stehen, direkt rechts neben der 9; die 8 ' +
     'läuft unten, rechts und oben an die Bande und kommt links unten zur Ruhe. Weil die 9 so ' +
-    'dicht am Weißen liegt, verdeckt sie fast die ganze linke untere Tischhälfte; das Feld 8 ' +
+    'dicht am Weißen liegt, verdeckt sie fast die ganze linke untere Tischhälfte; das Feld dort ' +
     'zeigt nur die gezeichnete Endlage. Die Bandenpunkte sind wie im Bild gezeichnet; mit genau ' +
     'gespiegelten Winkeln käme die 8 oben an der Mitteltasche an, darum am Tisch prüfen. ' +
     'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß bis zu 2 Punkte: 1 Punkt, wenn ' +
@@ -5438,7 +5442,8 @@ const SAFE_ENDLOS: LayoutSpec = {
       y: TABLE.width - AN_DER_BANDE,
       w: 2 * DIA,
       h: AN_DER_BANDE,
-      label: '8',
+      label: '',
+      thinFrame: true,
     },
     {
       id: 'weiss',
@@ -5446,7 +5451,8 @@ const SAFE_ENDLOS: LayoutSpec = {
       y: 0,
       w: 2 * DIA,
       h: AN_DER_BANDE,
-      label: 'Weiße',
+      label: '',
+      thinFrame: true,
     },
   ],
   countMax: 10,
