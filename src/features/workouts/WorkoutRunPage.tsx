@@ -70,25 +70,25 @@ export function WorkoutRunPage() {
     erfasst.current = n
   }, [])
 
-  // Solange ein Abschnitt laeuft, fragt jeder Weg hinaus nach. Auf der
-  // Schlussuebersicht steht nichts mehr offen - dort ist der Weg frei.
+  // Nachgefragt wird nur, wenn etwas verloren ginge: ein erfasster Versuch
+  // oder Durchgang der laufenden Uebung (0.133.0). Ohne ihn fuehrt Zurueck
+  // ohne Rueckfrage in die Uebersicht - beendete Uebungen sind ohnehin
+  // gespeichert. Auf der Schlussuebersicht steht nichts mehr offen.
   useLeaveGuard(
     useCallback(() => {
       if (entries.length === 0 || step >= entries.length) return null
       const n = erfasst.current
+      if (n === 0) return null
       // Bei einer zaehlenden Uebung ist jeder erfasste Eintrag ein Durchgang.
       const shot = shots?.find((s) => s.id === entries[step]?.shotId)
       const gezaehlt = shot !== undefined && shotMode(shot) === 'count'
       return {
         title: 'Workout abbrechen?',
-        message:
-          n > 0
-            ? `${
-                gezaehlt
-                  ? plural(n, 'erfasster Durchgang dieser Übung wird', 'erfasste Durchgänge dieser Übung werden')
-                  : plural(n, 'erfasster Versuch dieser Übung wird', 'erfasste Versuche dieser Übung werden')
-              } verworfen. Bereits beendete Übungen bleiben gespeichert.`
-            : 'Bereits beendete Übungen bleiben gespeichert.',
+        message: `${
+          gezaehlt
+            ? plural(n, 'erfasster Durchgang dieser Übung wird', 'erfasste Durchgänge dieser Übung werden')
+            : plural(n, 'erfasster Versuch dieser Übung wird', 'erfasste Versuche dieser Übung werden')
+        } verworfen. Bereits beendete Übungen bleiben gespeichert.`,
         confirmLabel: 'Abbrechen',
         cancelLabel: 'Fortsetzen',
         danger: true,

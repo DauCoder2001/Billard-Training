@@ -57,3 +57,26 @@ describe('Eine einzelne Uebung aus einem Workout', () => {
     expect(screen.getByText('Workout 1 von 2')).toBeTruthy()
   })
 })
+
+describe('Zurueck aus einem laufenden Workout (0.133.0)', () => {
+  it('fuehrt ohne erfassten Durchgang ohne Rueckfrage in die Uebersicht', async () => {
+    const seite = zeige(<WorkoutRunPage />, { pfad: '/workout/w-zwei/run?uebung=2', muster: '/workout/:id/run' })
+    await userEvent.click(await screen.findByRole('button', { name: '← Zurück' }))
+    expect(await screen.findByText('woanders')).toBeTruthy()
+    expect(seite.adresse()).toBe('/workouts')
+    expect(screen.queryByText('Workout abbrechen?')).toBeNull()
+  })
+
+  it('fragt nach, sobald ein Durchgang erfasst ist', async () => {
+    const seite = zeige(<WorkoutRunPage />, { pfad: '/workout/w-zwei/run?uebung=2', muster: '/workout/:id/run' })
+    await userEvent.click(await screen.findByRole('button', { name: '3 Punkte eintragen' }))
+    await userEvent.click(screen.getByRole('button', { name: '← Zurück' }))
+    expect(await screen.findByText('Workout abbrechen?')).toBeTruthy()
+    expect(screen.getByText(/1 erfasster Durchgang dieser Übung wird verworfen/)).toBeTruthy()
+    expect(seite.adresse()).toBe('/workout/w-zwei/run')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Abbrechen' }))
+    expect(await screen.findByText('woanders')).toBeTruthy()
+    expect(seite.adresse()).toBe('/workouts')
+  })
+})

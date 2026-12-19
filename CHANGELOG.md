@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.133.0 – 19.12.2026
+
+- Im laufenden Workout fragt „Zurück“ nur noch nach, wenn bei der aktuellen Übung schon ein Durchgang oder Versuch erfasst ist. Ohne Eintrag geht es ohne Rückfrage zurück in die Übersicht; bereits beendete Übungen sind ohnehin gespeichert.
+- Der Knopf oben links im Training heißt jetzt „← Zurück“ statt „← Abbrechen“. „Abbrechen“ steht nur noch in der Rückfrage selbst.
+
 ## 0.132.0 – 19.12.2026
 
 - Nachlauf und Rückzieher geben ihre Strecke jetzt in Diamanten an statt in Zentimetern, denn am Tisch sind die Diamanten das Maß. Ein Diamant ist ein Achtel der Spielfläche (31,75 cm). Nachlauf: ½, 1½ und 2½ Diamanten (vorher 20 cm, 50 cm und „mittel“ mit 73 cm). Rückzieher: 1 und 2 Diamanten (vorher 30 cm und 55 cm). Die Zielzonen sind entsprechend gerückt, Tempo und Effet bleiben: Mit pooltool nachgerechnet, kommt die Weiße bei allen fünf mit dem bisherigen Stoß in der neuen Zone zur Ruhe.

@@ -182,7 +182,7 @@ export function TrainerView({
     <div className="builder">
       <header className="builder__head">
         <button className="btn btn--ghost btn--sm" onClick={() => onQuit(results.length)}>
-          ← Abbrechen
+          ← Zurück
         </button>
         <strong>{shot.name}</strong>
         {subtitle && <span className="muted small">{subtitle}</span>}
