@@ -116,6 +116,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-mal-system-kurze-bande-mitteltasche',
       'builtin-zwei-minuten-challenge',
       'builtin-safe-hinter-die-9',
+      'builtin-safe-ueber-drei-banden',
     ])
   })
 
@@ -1914,6 +1915,54 @@ describe('Safe hinter die 9', () => {
     const dy = ende!.y - weiss.y
     const abstand = Math.abs((neun.x - weiss.x) * dy - (neun.y - weiss.y) * dx) / Math.hypot(dx, dy)
     expect(abstand).toBeLessThan(0.2)
+  })
+})
+
+describe('Safe über drei Banden', () => {
+  const s = layouts.find((x) => x.id === 'builtin-safe-ueber-drei-banden')!
+  const kugel = (id: string) => s.balls.find((b) => b.id === id)!
+  const r = TABLE.ballRadius
+
+  it('legt Weisse, 8 und 9 wie im Bild, jede weniger als 0,1 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = { w: [31.74, 25.46], o8: [67.44, 3.65], o9: [60.0, 4.42] }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.1)
+    }
+    expect(s.scoring.countMax).toBe(10)
+  })
+
+  it('laesst den Weissen als Stoppball am Treffpunkt stehen, voll auf die 8', () => {
+    const w = kugel('w')
+    const acht = kugel('o8')
+    const stopp = s.paths.find((p) => p.ballId === 'w')!.segments.at(-1)!.to
+    expect(Math.hypot(stopp.x - acht.x, stopp.y - acht.y)).toBeCloseTo(TABLE.ballDiameter, 9)
+    const kreuz = (stopp.x - w.x) * (acht.y - w.y) - (stopp.y - w.y) * (acht.x - w.x)
+    expect(kreuz).toBeCloseTo(0, 9)
+  })
+
+  it('schickt die 8 ueber unten, rechts und oben an die Bandenpunkte des Bildes', () => {
+    const weg = s.paths.find((p) => p.ballId === 'o8')!
+    expect(weg.segments.filter((g) => g.rail)).toHaveLength(3)
+    const [unten, rechts, oben, ende] = weg.segments.map((g) => g.to)
+    expect(unten!.y).toBeCloseTo(r, 9)
+    expect(Math.abs(unten!.x - 71.5)).toBeLessThan(0.5)
+    expect(rechts!.x).toBeCloseTo(TABLE.length - r, 9)
+    expect(Math.abs(rechts!.y - 18.9)).toBeLessThan(0.5)
+    expect(oben!.y).toBeCloseTo(TABLE.width - r, 9)
+    expect(Math.abs(oben!.x - 65)).toBeLessThan(1.5)
+    expect(Math.hypot(ende!.x - 16.45, ende!.y - 3.7)).toBeLessThan(0.1)
+  })
+
+  it('legt die 8 so, dass die 9 die Sicht vom stehenden Weissen verdeckt', () => {
+    const stopp = s.paths.find((p) => p.ballId === 'w')!.segments.at(-1)!.to
+    const ende = s.paths.find((p) => p.ballId === 'o8')!.segments.at(-1)!.to
+    const neun = kugel('o9')
+    const dx = ende.x - stopp.x
+    const dy = ende.y - stopp.y
+    const abstand = Math.abs((neun.x - stopp.x) * dy - (neun.y - stopp.y) * dx) / Math.hypot(dx, dy)
+    expect(abstand).toBeLessThan(0.5)
   })
 })
 

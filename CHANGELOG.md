@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.120.0 – 19.12.2026
+
+- Neue Übung „Safe über drei Banden“ als Übung 2.0 von Safe-Sicherheitsspiel: Mit einem Stoppball voll auf die 8 bleibt der Weiße neben der 9 stehen, die 8 läuft über drei Banden hinter die 9. Je Stoß bis zu 2 Punkte, fünf Stöße je Durchgang, drei Durchgänge.
+
 ## 0.119.0 – 19.12.2026
 
 - Erste Übung im Workout Safe-Sicherheitsspiel: „Safe hinter die 9“. Die 8 dünn anspielen, sodass sie über die obere Bande hinter die 9 läuft, und den Weißen dicht an der 9 liegen lassen. Je Stoß bis zu 2 Punkte, fünf Stöße je Durchgang, drei Durchgänge.

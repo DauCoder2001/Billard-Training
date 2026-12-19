@@ -506,8 +506,12 @@ const SPECS: WorkoutSpec[] = [
     name: 'Safe-Sicherheitsspiel',
     description: '',
     group: null,
-    // Uebung 1.0: Safe hinter die 9, drei Durchgaenge zu fuenf Stoessen.
-    drills: [{ drill: 'safe-hinter-die-9', attempts: 3 }],
+    // Uebung 1.0: Safe hinter die 9, Uebung 2.0: Safe ueber drei Banden, je
+    // drei Durchgaenge zu fuenf Stoessen.
+    drills: [
+      { drill: 'safe-hinter-die-9', attempts: 3 },
+      { drill: 'safe-ueber-drei-banden', attempts: 3 },
+    ],
   },
   {
     slug: 'technik-level-0',

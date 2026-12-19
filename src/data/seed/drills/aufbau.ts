@@ -5254,6 +5254,101 @@ const SAFE_HINTER_DIE_9: LayoutSpec = {
     'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Safe ueber drei Banden (Safe-Sicherheitsspiel, Uebung 2.0). Gemessen am
+ * Bild (9,75 Pixel je Zoll, an den Diamanten geeicht; die Linien als
+ * Geraden an die gelben Pixel angepasst): der Weisse bei 31,74 / 25,46, die 8
+ * bei 67,44 / 3,65, die 9 bei 60,0 / 4,42. Stoppball voll auf die 8: Der
+ * Weisse bleibt am Treffpunkt stehen, die 8 laeuft in Stossrichtung an die
+ * untere Bande. Die weiteren Bandenpunkte sind NICHT gespiegelt, sondern wie
+ * im Bild gezeichnet: rechts bei y 18,9 (gemessen 19,2 und 18,6), oben bei
+ * x 65 (63,7 und 66,4), dann bis 16,45 / 3,7. Gespiegelt kaeme die 8 oben bei
+ * 48 an, in der Mitteltasche, und liefe an die linke Bande bei y 20 - nicht
+ * hinter die 9. Ob sie am Tisch so laeuft wie gezeichnet, zeigt erst der
+ * Tisch.
+ */
+const DREI_BANDEN_WEISS: Point = { x: 31.74, y: 25.46 }
+const DREI_BANDEN_ACHT = standardKugel(8, 67.44, 3.65)
+const DREI_BANDEN_NEUN = standardKugel(9, 60.0, 4.42)
+const DREI_BANDEN_RICHTUNG = (() => {
+  const dx = DREI_BANDEN_ACHT.x - DREI_BANDEN_WEISS.x
+  const dy = DREI_BANDEN_ACHT.y - DREI_BANDEN_WEISS.y
+  const l = Math.hypot(dx, dy)
+  return { x: dx / l, y: dy / l }
+})()
+const DREI_BANDEN_STOPP: Point = {
+  x: DREI_BANDEN_ACHT.x - DREI_BANDEN_RICHTUNG.x * TABLE.ballDiameter,
+  y: DREI_BANDEN_ACHT.y - DREI_BANDEN_RICHTUNG.y * TABLE.ballDiameter,
+}
+const DREI_BANDEN_UNTEN: Point = {
+  x: DREI_BANDEN_ACHT.x + (DREI_BANDEN_RICHTUNG.x * (R - DREI_BANDEN_ACHT.y)) / DREI_BANDEN_RICHTUNG.y,
+  y: R,
+}
+const DREI_BANDEN_ENDE: Point = { x: 16.45, y: 3.7 }
+
+const SAFE_UEBER_DREI_BANDEN: LayoutSpec = {
+  slug: 'safe-ueber-drei-banden',
+  level: 'C',
+  since: 106,
+  name: 'Safe über drei Banden',
+  description:
+    'Die 8 und die 9 liegen dicht nebeneinander vor der unteren Bande. Mit einem Stoppball ' +
+    'voll auf die 8: Der Weiße bleibt neben der 9 stehen, die 8 läuft über die untere, die ' +
+    'rechte und die obere Bande nach links unten. Danach liegt sie hinter der 9 und ist vom ' +
+    'Weißen aus nicht mehr direkt anzuspielen.',
+  balls: [{ id: 'w', kind: 'cue', ...DREI_BANDEN_WEISS }, DREI_BANDEN_ACHT, DREI_BANDEN_NEUN],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DREI_BANDEN_STOPP }] },
+    {
+      id: 'acht',
+      ballId: 'o8',
+      role: 'object',
+      segments: [
+        { to: DREI_BANDEN_UNTEN, rail: true },
+        { to: { x: TABLE.length - R, y: 18.9 }, rail: true },
+        { to: { x: 65, y: TABLE.width - R }, rail: true },
+        { to: DREI_BANDEN_ENDE },
+      ],
+    },
+  ],
+  fields: [
+    {
+      id: 'weiss',
+      x: DREI_BANDEN_STOPP.x - TABLE.ballDiameter,
+      y: DREI_BANDEN_STOPP.y - TABLE.ballDiameter,
+      w: 2 * TABLE.ballDiameter,
+      h: 2 * TABLE.ballDiameter,
+      label: 'Weiße',
+    },
+    {
+      id: 'acht',
+      x: DREI_BANDEN_ENDE.x - DIA / 2,
+      y: DREI_BANDEN_ENDE.y - TABLE.ballDiameter,
+      w: DIA,
+      h: 2 * TABLE.ballDiameter,
+      label: '8',
+    },
+  ],
+  countMax: 10,
+  skills: ['safety', 'stun'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 3,
+  coachNotes:
+    'Kein Einlochen: Ziel ist, dass der Gegner die 8 nicht direkt anspielen kann. Die 8 voll ' +
+    'treffen, mit einem Stoppball – etwas unterhalb der Mitte, so viel Tempo, dass die 8 drei ' +
+    'Banden schafft. Der Weiße bleibt am Treffpunkt stehen, direkt rechts neben der 9; die 8 ' +
+    'läuft unten, rechts und oben an die Bande und kommt links unten zur Ruhe. Weil die 9 so ' +
+    'dicht am Weißen liegt, verdeckt sie fast die ganze linke untere Tischhälfte; das Feld 8 ' +
+    'zeigt nur die gezeichnete Endlage. Die Bandenpunkte sind wie im Bild gezeichnet; mit genau ' +
+    'gespiegelten Winkeln käme die 8 oben an der Mitteltasche an, darum am Tisch prüfen. ' +
+    'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß bis zu 2 Punkte: 1 Punkt, wenn ' +
+    'der Weiße höchstens eine Kugelbreite vom Treffpunkt entfernt stehen bleibt, und 1 Punkt, ' +
+    'wenn die 8 vom Weißen aus nicht direkt anzuspielen ist. Fällt eine Kugel, zählt der Stoß ' +
+    'nichts. Höchstens 10 Punkte je Durchgang. ' +
+    'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6876,6 +6971,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...MAL_SYSTEM,
   ZWEI_MINUTEN,
   SAFE_HINTER_DIE_9,
+  SAFE_UEBER_DREI_BANDEN,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
