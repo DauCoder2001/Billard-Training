@@ -267,8 +267,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 0.
  * 101: Bei "Positionsuebung Nach- und Ruecklaeufer" liegen die Zielkugeln
  *    fest an der Bande (0.115.1).
+ * 102: "Halbkreis Mitteltasche" a und b kommen dazu (0.116.0), Uebung 6.0 von
+ *    Technik-Level 0.
  */
-export const SEED_VERSION = 101
+export const SEED_VERSION = 102
 
 let running: Promise<void> | null = null
 

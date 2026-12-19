@@ -4961,6 +4961,83 @@ function positionWinkelSpec(teil: 'a' | 'b'): LayoutSpec {
 
 const POSITIONSUEBUNG_WINKEL: LayoutSpec[] = [positionWinkelSpec('a'), positionWinkelSpec('b')]
 
+/**
+ * Halbkreis Mitteltasche a und b (Technik-Level 0). Gemessen am Bild (10,29
+ * Pixel je Zoll, an den Diamanten geeicht): Teil a 1 bis 8 auf einem
+ * Halbkreis, der sich zur oberen Mitteltasche oeffnet, der Weisse bei
+ * 31,4 / 37,9. Teil b 9 bis 15 auf einem Bogen zur unteren Mitteltasche;
+ * das Bild zeigt nur den oberen Weissen, fuer b liegt er gespiegelt unten.
+ */
+const HALBKREIS: Record<'a' | 'b', [number, number, number][]> = {
+  a: [
+    [1, 38.9, 41.6],
+    [2, 40.5, 37.3],
+    [3, 43.2, 33.8],
+    [4, 47.2, 32.1],
+    [5, 52.0, 31.8],
+    [6, 55.8, 34.3],
+    [7, 58.0, 37.8],
+    [8, 59.3, 41.3],
+  ],
+  b: [
+    [9, 40.4, 7.9],
+    [10, 42.9, 11.7],
+    [11, 46.3, 14.4],
+    [12, 50.6, 16.1],
+    [13, 55.1, 14.5],
+    [14, 58.4, 11.5],
+    [15, 60.3, 7.8],
+  ],
+}
+
+function halbkreisSpec(teil: 'a' | 'b'): LayoutSpec {
+  const kugeln = HALBKREIS[teil].map(([nr, x, y]) => standardKugel(nr, x, y))
+  const tasche = teil === 'a' ? 'tm' : 'bm'
+  const erste = kugeln[0]!
+  const letzte = kugeln.at(-1)!
+  const oben = teil === 'a' ? 'oberen' : 'unteren'
+  return {
+    slug: `halbkreis-mitteltasche-${teil}`,
+    level: 'B',
+    since: 102,
+    name: `Halbkreis Mitteltasche ${teil}`,
+    description:
+      `${kugeln.length} Kugeln, ${erste.number} bis ${letzte.number}, liegen auf einem Bogen, der ` +
+      `sich zur ${oben} Mitteltasche öffnet. Alle der Reihe nach in diese Mitteltasche spielen; ` +
+      'gestoßen wird von dort, wo der Weiße liegen bleibt.',
+    balls: [{ id: 'w', kind: 'cue', x: 31.4, y: teil === 'a' ? 37.9 : 12.1 }, ...kugeln],
+    paths: [
+      { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: ghostBall(erste, grossZiel(tasche)) }] },
+      {
+        id: `tasche${erste.number}`,
+        ballId: erste.id,
+        role: 'object',
+        segments: [{ to: grossZiel(tasche) }],
+      },
+    ],
+    fields: [],
+    countMax: kugeln.length,
+    skills: ['position'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 2,
+    coachNotes:
+      'Der erste Stoß kommt von der gezeichneten Stelle, danach wird jeder Stoß von dort ' +
+      `gespielt, wo der Weiße liegen bleibt. Die Kugeln der Reihe nach spielen, ${erste.number} ` +
+      `bis ${letzte.number}, jede in die ${oben} Mitteltasche. ` +
+      `Jede so versenkte Kugel zählt einen Punkt, höchstens ${kugeln.length} je Durchgang. ` +
+      'Ein Fehlstoß beendet den Durchgang, schon erzielte Punkte bleiben stehen: die Kugel ' +
+      'fällt nicht oder in eine andere Tasche, der Weiße trifft zuerst eine andere Kugel, oder ' +
+      'er fällt. ' +
+      'Worum es geht: den Weißen mit kleinen Wegen so legen, dass die nächste Kugel einen ' +
+      'leichten Winkel zur Mitteltasche behält. ' +
+      `Drei Durchgänge á ${kugeln.length} Kugeln. Nach dem Durchgang eintragen, wie viele ` +
+      'Punkte er gebracht hat.',
+  }
+}
+
+const HALBKREIS_MITTELTASCHE: LayoutSpec[] = [halbkreisSpec('a'), halbkreisSpec('b')]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6579,6 +6656,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   POSITIONSUEBUNG_LUECKEN,
   ...NACH_RUECK_LAEUFER,
   ...POSITIONSUEBUNG_WINKEL,
+  ...HALBKREIS_MITTELTASCHE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

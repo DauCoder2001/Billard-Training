@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.116.0 – 19.12.2026
+
+- Neue Übung „Halbkreis Mitteltasche“ a und b als Übung 6.0 von Technik-Level 0: acht Kugeln (a) bzw. sieben (b) liegen auf einem Bogen vor der oberen bzw. unteren Mitteltasche und werden der Reihe nach dort versenkt. Je drei Durchgänge.
+
 ## 0.115.1 – 19.12.2026
 
 - „Positionsübung Nach- und Rückläufer“ a und b: Die Zielkugeln 2 bis 8 liegen jetzt fest an der Bande, wie im Bild gemeint, statt gut eine halbe Kugelbreite davor.

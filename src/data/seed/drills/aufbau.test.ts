@@ -110,6 +110,8 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-nach-rueck-laeufer-b',
       'builtin-positionsuebung-winkel-a',
       'builtin-positionsuebung-winkel-b',
+      'builtin-halbkreis-mitteltasche-a',
+      'builtin-halbkreis-mitteltasche-b',
     ])
   })
 
@@ -1734,6 +1736,57 @@ describe('Positionsübung Winkel', () => {
         expect(Math.hypot(ende.x - k.x, ende.y - k.y), `${s.id} ${k.id}`).toBeCloseTo(TABLE.ballDiameter, 9)
       }
     }
+  })
+})
+
+describe('Halbkreis Mitteltasche', () => {
+  const teile = (['a', 'b'] as const).map((t) => layouts.find((x) => x.id === `builtin-halbkreis-mitteltasche-${t}`)!)
+
+  it('legt die Kugeln wie im Bild, jede weniger als 0,1 Zoll daneben', () => {
+    // Gemessen in Zoll, auf zwei Stellen.
+    const gemessen: Record<string, [number, number]>[] = [
+      {
+        w: [31.41, 37.89],
+        o1: [38.89, 41.63],
+        o2: [40.5, 37.31],
+        o3: [43.22, 33.8],
+        o4: [47.21, 32.1],
+        o5: [51.97, 31.81],
+        o6: [55.76, 34.34],
+        o7: [58.0, 37.84],
+        o8: [59.31, 41.34],
+      },
+      {
+        // Der Weisse ist fuer b gespiegelt, das Bild zeigt ihn nur oben.
+        w: [31.41, TABLE.width - 37.89],
+        o9: [40.4, 7.93],
+        o10: [42.88, 11.72],
+        o11: [46.33, 14.4],
+        o12: [50.61, 16.1],
+        o13: [55.13, 14.54],
+        o14: [58.43, 11.48],
+        o15: [60.28, 7.83],
+      },
+    ]
+    teile.forEach((s, i) => {
+      const soll = gemessen[i]!
+      expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(soll).sort())
+      for (const b of s.balls) {
+        const [x, y] = soll[b.id]!
+        expect(Math.hypot(b.x - x, b.y - y), `${s.id} ${b.id}`).toBeLessThan(0.1)
+      }
+      expect(s.scoring.countMax).toBe(i === 0 ? 8 : 7)
+    })
+  })
+
+  it('zeigt die erste Kugel in die Mitteltasche oben bzw. unten', () => {
+    teile.forEach((s, i) => {
+      const erste = s.paths.find((p) => p.role === 'object')!
+      expect(erste.ballId).toBe(i === 0 ? 'o1' : 'o9')
+      const ende = erste.segments.at(-1)!.to
+      expect(ende.x).toBeCloseTo(TABLE.length / 2, 9)
+      expect(i === 0 ? ende.y > TABLE.width / 2 : ende.y < TABLE.width / 2).toBe(true)
+    })
   })
 })
 
