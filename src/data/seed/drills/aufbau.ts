@@ -5762,6 +5762,214 @@ const DR_DAVE_SAFES_1: LayoutSpec[] = [
   SAFE_GLEICHER_ABSTAND_BANDEN,
 ]
 
+// Nr. 6 und 7 - Equal-separation straddle hide / self-hide: derselbe Stoss,
+// einmal mit der 9 als Sperre (9-Ball), einmal mit der eigenen 10 (8-Ball).
+const DR6_WEISS = { x: 70.85, y: 33.13 }
+const DR6_KUGEL_BANDE: Point = { x: 64.29, y: DR_OBEN }
+const DR6_KUGEL_ENDE: Point = { x: 61.76, y: 46.75 }
+const DR6_WEISS_BANDE: Point = { x: 76.25, y: DR_OBEN }
+const DR6_WEISS_ENDE: Point = { x: 78.99, y: 46.61 }
+
+function graetschWege(kugel: Ball): LayoutSpec['paths'] {
+  const geist = drGeist(kugel, DR6_KUGEL_BANDE)
+  return [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: geist }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: geist,
+      role: 'cue',
+      segments: [{ to: DR6_WEISS_BANDE, rail: true }, { to: DR6_WEISS_ENDE }],
+    },
+    {
+      id: 'kugel',
+      ballId: kugel.id,
+      role: 'object',
+      segments: [{ to: DR6_KUGEL_BANDE, rail: true }, { to: DR6_KUGEL_ENDE }],
+    },
+  ]
+}
+
+const DR6_ACHT = standardKugel(8, 69.52, 40.94)
+const SAFE_GLEICHER_ABSTAND_NEUN_DAZWISCHEN: LayoutSpec = {
+  slug: 'safe-gleicher-abstand-neun-dazwischen',
+  level: 'C',
+  since: 110,
+  name: 'Gleicher Abstand, die 9 dazwischen',
+  description:
+    'Die 8 liegt vor der oberen Bande, die 9 dicht dahinter an der Bande, der Weiße darunter. ' +
+    'Die 8 etwas dünner als halbvoll treffen: Sie läuft über die obere Bande nach links, der ' +
+    'Weiße über die obere Bande nach rechts. Die 9 liegt danach genau zwischen beiden.',
+  balls: [{ id: 'w', kind: 'cue', ...DR6_WEISS }, DR6_ACHT, standardKugel(9, 69.89, 47.13)],
+  paths: graetschWege(DR6_ACHT),
+  fields: [endlageFeld('weiss', DR6_WEISS_ENDE), endlageFeld('kugel', DR6_KUGEL_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 2,
+  coachNotes:
+    'Kein Einlochen. Etwas dünner als halbvoll, oberhalb der Mitte und weich: Die 8 und der ' +
+    'Weiße laufen nach beiden Seiten an die obere Bande, gleich weit von der 9. Zu viel Tempo, ' +
+    'und eine der beiden Kugeln kommt hinter der 9 hervor. ' +
+    DR_WERTUNG,
+}
+
+const DR7_ZEHN: Ball = { ...standardKugel(10, 69.62, 40.8), order: 1 }
+const SAFE_GLEICHER_ABSTAND_SELBST: LayoutSpec = {
+  slug: 'safe-gleicher-abstand-selbst-versteckt',
+  level: 'C',
+  since: 110,
+  name: 'Gleicher Abstand, selbst versteckt',
+  description:
+    '8-Ball: Der Gegner muss die 8 spielen, die links an der oberen Bande liegt. Die eigene 10 ' +
+    'etwas dünner als halbvoll treffen: Sie läuft über die obere Bande nach links, der Weiße ' +
+    'nach rechts. Danach steht die 10 zwischen dem Weißen und der 8.',
+  balls: [{ id: 'w', kind: 'cue', ...DR6_WEISS }, DR7_ZEHN, standardKugel(8, 21.39, 47.51)],
+  paths: graetschWege(DR7_ZEHN),
+  fields: [endlageFeld('weiss', DR6_WEISS_ENDE), endlageFeld('kugel', DR6_KUGEL_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 2,
+  coachNotes:
+    'Kein Einlochen. Derselbe Stoß wie bei „Gleicher Abstand, die 9 dazwischen“, nur ist die ' +
+    'Sperre die eigene Kugel: Die 10 muss auf der Linie vom Weißen zur 8 liegen bleiben. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 8 - Short-bridge half-ball-hit hide (8-Ball). Im Bild laeuft die 10
+// waagrecht; fuer einen halbvollen Treffer (30 Grad) aus dieser Richtung
+// laeuft sie hier 12 Grad nach oben, das Ende liegt knapp 1 Zoll hoeher.
+const DR8_ZEHN: Ball = { ...standardKugel(10, 75.47, 46.61), order: 1 }
+const DR8_ZEHN_ENDE: Point = { x: 71.22, y: 47.52 }
+const DR8_GEIST = drGeist(DR8_ZEHN, DR8_ZEHN_ENDE)
+const DR8_WEISS_ENDE: Point = { x: 74.61, y: 46.61 }
+
+const SAFE_KURZE_BRUECKE_HALBVOLL: LayoutSpec = {
+  slug: 'safe-kurze-bruecke-halbvoll',
+  level: 'C',
+  since: 110,
+  name: 'Kurze Brücke, halbvoll versteckt',
+  description:
+    '8-Ball: Die eigene 10 liegt vor der oberen Bande, der Weiße gut 8 Zoll schräg darunter, ' +
+    'die 8 weit links an der Bande. Die 10 halbvoll treffen: Sie rollt ein paar Zoll nach ' +
+    'links, der Weiße kommt über die obere Bande dorthin, wo die 10 lag. Danach verdeckt die 10 ' +
+    'die 8.',
+  balls: [{ id: 'w', kind: 'cue', x: 82.2, y: 42.04 }, DR8_ZEHN, standardKugel(8, 23.88, 48.47)],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR8_GEIST }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: DR8_GEIST,
+      role: 'cue',
+      segments: [{ to: { x: 76, y: DR_OBEN }, rail: true }, { to: DR8_WEISS_ENDE }],
+    },
+    { id: 'zehn', ballId: 'o10', role: 'object', segments: [{ to: DR8_ZEHN_ENDE }] },
+  ],
+  fields: [endlageFeld('weiss', DR8_WEISS_ENDE), endlageFeld('zehn', DR8_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'stun'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 1,
+  coachNotes:
+    'Kein Einlochen. Kurze Brücke: Der Weiße liegt nah an der 10, also die Brückenhand nah ' +
+    'an den Weißen. Halbvoll, Mitte, ganz weich – beide Kugeln rollen nur ein paar Zoll. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 9 - Short-bridge full-ball-hit hide (8-Ball): voll, die 10 geht
+// gerade weiter an die obere Bande (Bandenpunkt gerechnet, 0,2 Zoll neben
+// dem gezeichneten), der Weisse laeuft bis an die Bande nach.
+const DR9_WEISS = { x: 81.31, y: 39.36 }
+const DR9_ZEHN: Ball = { ...standardKugel(10, 75.47, 46.61), order: 1 }
+const DR9_ZEHN_BANDE: Point = {
+  x: DR9_ZEHN.x + ((DR9_ZEHN.x - DR9_WEISS.x) * (DR_OBEN - DR9_ZEHN.y)) / (DR9_ZEHN.y - DR9_WEISS.y),
+  y: DR_OBEN,
+}
+const DR9_GEIST = drGeist(DR9_ZEHN, DR9_ZEHN_BANDE)
+const DR9_ZEHN_ENDE: Point = { x: 68.32, y: 43.04 }
+const DR9_WEISS_ENDE: Point = { x: 75.57, y: 48.47 }
+
+const SAFE_KURZE_BRUECKE_VOLL: LayoutSpec = {
+  slug: 'safe-kurze-bruecke-voll',
+  level: 'C',
+  since: 110,
+  name: 'Kurze Brücke, voll versteckt',
+  description:
+    '8-Ball: Die eigene 10 liegt vor der oberen Bande, der Weiße gut 9 Zoll schräg darunter, ' +
+    'die 8 links unten an der Bande. Die 10 voll treffen, mit etwas Nachlauf: Sie geht über ' +
+    'die obere Bande nach links unten, der Weiße läuft bis an die Bande nach. Danach verdeckt ' +
+    'die 10 die 8.',
+  balls: [{ id: 'w', kind: 'cue', ...DR9_WEISS }, DR9_ZEHN, standardKugel(8, 23.88, 1.6)],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR9_GEIST }] },
+    { id: 'weiss-danach', ballId: null, from: DR9_GEIST, role: 'cue', segments: [{ to: DR9_WEISS_ENDE }] },
+    {
+      id: 'zehn',
+      ballId: 'o10',
+      role: 'object',
+      segments: [{ to: DR9_ZEHN_BANDE, rail: true }, { to: DR9_ZEHN_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR9_WEISS_ENDE), endlageFeld('zehn', DR9_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 1.5,
+  coachNotes:
+    'Kein Einlochen. Kurze Brücke, voll und knapp über der Mitte: Der Weiße rollt der 10 ' +
+    'hinterher bis an die Bande, die 10 kommt von der Bande zurück und legt sich vor die 8. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 10 - Short-bridge thin-hit lock-up hide (8-Ball)
+const DR10_ZEHN: Ball = { ...standardKugel(10, 96.28, 24.85), order: 1 }
+const DR10_ZEHN_ENDE: Point = { x: 96.42, y: 22.75 }
+const DR10_GEIST = drGeist(DR10_ZEHN, DR10_ZEHN_ENDE)
+const DR10_WEISS_ENDE: Point = { x: 97.99, y: 24.81 }
+
+const SAFE_KURZE_BRUECKE_EINGEKLEMMT: LayoutSpec = {
+  slug: 'safe-kurze-bruecke-eingeklemmt',
+  level: 'C',
+  since: 110,
+  name: 'Kurze Brücke, dünn eingeklemmt',
+  description:
+    '8-Ball: Die eigene 10 liegt dicht vor der rechten Bande, der Weiße gut 6 Zoll schräg ' +
+    'darüber, die 8 rechts unten an derselben Bande. Die 10 dünn treffen: Sie rutscht 2 Zoll ' +
+    'nach unten, der Weiße bleibt zwischen ihr und der Bande eingeklemmt. Danach verdeckt die ' +
+    '10 die 8.',
+  balls: [{ id: 'w', kind: 'cue', x: 93.68, y: 30.55 }, DR10_ZEHN, standardKugel(8, 97.82, 7.96)],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR10_GEIST }] },
+    { id: 'weiss-danach', ballId: null, from: DR10_GEIST, role: 'cue', segments: [{ to: DR10_WEISS_ENDE }] },
+    { id: 'zehn', ballId: 'o10', role: 'object', segments: [{ to: DR10_ZEHN_ENDE }] },
+  ],
+  fields: [endlageFeld('weiss', DR10_WEISS_ENDE), endlageFeld('zehn', DR10_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'thinCut'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 1,
+  coachNotes:
+    'Kein Einlochen. Kurze Brücke, ganz wenig Tempo: Die 10 nur dünn anstreifen, sodass sie ' +
+    'kaum wegrollt und der Weiße zwischen ihr und der Bande stehen bleibt. Der Gegner kommt ' +
+    'weder an die 8 heran noch frei an den Weißen. ' +
+    DR_WERTUNG,
+}
+
+const DR_DAVE_SAFES_2: LayoutSpec[] = [
+  SAFE_GLEICHER_ABSTAND_NEUN_DAZWISCHEN,
+  SAFE_GLEICHER_ABSTAND_SELBST,
+  SAFE_KURZE_BRUECKE_HALBVOLL,
+  SAFE_KURZE_BRUECKE_VOLL,
+  SAFE_KURZE_BRUECKE_EINGEKLEMMT,
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -7387,6 +7595,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SAFE_UEBER_DREI_BANDEN,
   SAFE_ENDLOS,
   ...DR_DAVE_SAFES_1,
+  ...DR_DAVE_SAFES_2,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

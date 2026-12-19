@@ -123,6 +123,11 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-safe-anrollen-und-anschmiegen',
       'builtin-safe-gleicher-abstand-sperrkugeln',
       'builtin-safe-gleicher-abstand-banden',
+      'builtin-safe-gleicher-abstand-neun-dazwischen',
+      'builtin-safe-gleicher-abstand-selbst-versteckt',
+      'builtin-safe-kurze-bruecke-halbvoll',
+      'builtin-safe-kurze-bruecke-voll',
+      'builtin-safe-kurze-bruecke-eingeklemmt',
     ])
   })
 
@@ -1885,6 +1890,11 @@ describe('Felder der Safe-Uebungen', () => {
       'safe-anrollen-und-anschmiegen',
       'safe-gleicher-abstand-sperrkugeln',
       'safe-gleicher-abstand-banden',
+      'safe-gleicher-abstand-neun-dazwischen',
+      'safe-gleicher-abstand-selbst-versteckt',
+      'safe-kurze-bruecke-halbvoll',
+      'safe-kurze-bruecke-voll',
+      'safe-kurze-bruecke-eingeklemmt',
     ]) {
       const s = layouts.find((x) => x.id === `builtin-${slug}`)
       const felder = s?.fields ?? []
@@ -2120,6 +2130,68 @@ describe('Safe-Uebungen nach BU Exam VI, Nr. 1 bis 5', () => {
 
   it('lassen die 10 bei 8-Ball zuerst anspielen, nicht die 8', () => {
     expect(s('safe-gleicher-abstand-sperrkugeln').balls.find((b) => b.id === 'o10')!.order).toBe(1)
+  })
+})
+
+describe('Safe-Uebungen nach BU Exam VI, Nr. 6 bis 10', () => {
+  const s = (slug: string) => layouts.find((x) => x.id === `builtin-${slug}`)!
+  const gemessen: Record<string, Record<string, [number, number]>> = {
+    'safe-gleicher-abstand-neun-dazwischen': { w: [70.85, 33.13], o8: [69.52, 40.94], o9: [69.89, 47.13] },
+    'safe-gleicher-abstand-selbst-versteckt': { w: [70.85, 33.13], o10: [69.62, 40.8], o8: [21.39, 47.51] },
+    'safe-kurze-bruecke-halbvoll': { w: [82.2, 42.04], o10: [75.47, 46.61], o8: [23.88, 48.47] },
+    'safe-kurze-bruecke-voll': { w: [81.31, 39.36], o10: [75.47, 46.61], o8: [23.88, 1.6] },
+    'safe-kurze-bruecke-eingeklemmt': { w: [93.68, 30.55], o10: [96.28, 24.85], o8: [97.82, 7.96] },
+  }
+  const versteck: Record<string, { gegner: string; sperre: string; schnitt: number }> = {
+    'safe-gleicher-abstand-neun-dazwischen': { gegner: 'ende', sperre: 'o9', schnitt: 32.5 },
+    'safe-gleicher-abstand-selbst-versteckt': { gegner: 'o8', sperre: 'ende', schnitt: 33.5 },
+    'safe-kurze-bruecke-halbvoll': { gegner: 'o8', sperre: 'ende', schnitt: 30 },
+    'safe-kurze-bruecke-voll': { gegner: 'o8', sperre: 'ende', schnitt: 0 },
+    'safe-kurze-bruecke-eingeklemmt': { gegner: 'o8', sperre: 'ende', schnitt: 31.5 },
+  }
+  const ende = (u: ReturnType<typeof s>) => u.paths.find((p) => p.role === 'object')!.segments.at(-1)!.to
+
+  it('legen die Kugeln wie in den Bildern, die eigene 10 bei 8-Ball zuerst', () => {
+    for (const [slug, soll] of Object.entries(gemessen)) {
+      const u = s(slug)
+      expect(u.balls.map((b) => b.id).sort(), slug).toEqual(Object.keys(soll).sort())
+      for (const b of u.balls) {
+        const [x, y] = soll[b.id]!
+        expect(Math.hypot(b.x - x, b.y - y), `${slug} ${b.id}`).toBeLessThan(0.1)
+      }
+      const zehn = u.balls.find((b) => b.id === 'o10')
+      if (zehn) expect(zehn.order, slug).toBe(1)
+    }
+  })
+
+  it('treffen die Objektkugel am Geisterball unter dem angegebenen Schnittwinkel', () => {
+    for (const [slug, { schnitt }] of Object.entries(versteck)) {
+      const u = s(slug)
+      const objekt = u.paths.find((p) => p.role === 'object')!
+      const k = u.balls.find((b) => b.id === objekt.ballId)!
+      const w = u.balls.find((b) => b.id === 'w')!
+      const treff = u.paths.find((p) => p.ballId === 'w')!.segments[0]!.to
+      expect(Math.hypot(treff.x - k.x, treff.y - k.y), slug).toBeCloseTo(TABLE.ballDiameter, 9)
+      const ziel = objekt.segments[0]!.to
+      const a = Math.atan2(treff.y - w.y, treff.x - w.x)
+      const b = Math.atan2(ziel.y - k.y, ziel.x - k.x)
+      let grad = (Math.abs(a - b) * 180) / Math.PI
+      if (grad > 180) grad = 360 - grad
+      expect(Math.abs(grad - schnitt), slug).toBeLessThan(1)
+    }
+  })
+
+  it('verdecken danach die Kugel des Gegners', () => {
+    for (const [slug, { gegner, sperre }] of Object.entries(versteck)) {
+      const u = s(slug)
+      const weiss = u.paths.filter((p) => p.role === 'cue').at(-1)!.segments.at(-1)!.to
+      const ziel = gegner === 'ende' ? ende(u) : u.balls.find((b) => b.id === gegner)!
+      const k = sperre === 'ende' ? ende(u) : u.balls.find((b) => b.id === sperre)!
+      const dx = ziel.x - weiss.x
+      const dy = ziel.y - weiss.y
+      const abstand = Math.abs((k.x - weiss.x) * dy - (k.y - weiss.y) * dx) / Math.hypot(dx, dy)
+      expect(abstand, slug).toBeLessThan(TABLE.ballDiameter)
+    }
   })
 })
 

@@ -283,8 +283,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    keine Beschriftung mehr (0.121.1).
  * 109: Fuenf Safe-Uebungen nach dem PDF "BU Exam VI" kommen dazu (0.122.0),
  *    Uebung 4.0 bis 8.0 von Safe-Sicherheitsspiel.
+ * 110: Fuenf weitere nach BU Exam VI, Nr. 6 bis 10 (0.123.0), Uebung 9.0
+ *    bis 13.0 von Safe-Sicherheitsspiel.
  */
-export const SEED_VERSION = 109
+export const SEED_VERSION = 110
 
 let running: Promise<void> | null = null
 

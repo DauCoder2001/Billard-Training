@@ -520,6 +520,12 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'safe-anrollen-und-anschmiegen', attempts: 3 },
       { drill: 'safe-gleicher-abstand-sperrkugeln', attempts: 3 },
       { drill: 'safe-gleicher-abstand-banden', attempts: 3 },
+      // Uebung 9.0 bis 13.0: Nr. 6 bis 10 aus demselben PDF.
+      { drill: 'safe-gleicher-abstand-neun-dazwischen', attempts: 3 },
+      { drill: 'safe-gleicher-abstand-selbst-versteckt', attempts: 3 },
+      { drill: 'safe-kurze-bruecke-halbvoll', attempts: 3 },
+      { drill: 'safe-kurze-bruecke-voll', attempts: 3 },
+      { drill: 'safe-kurze-bruecke-eingeklemmt', attempts: 3 },
     ],
   },
   {
