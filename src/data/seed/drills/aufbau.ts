@@ -6541,44 +6541,11 @@ const REF_WERTUNG_LOCHEN =
   'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.'
 
 // Linie 1: Der Weisse liegt mit der Aussenkante am Kopfpunkt und geht gerade
-// an die Bande und zurueck. Wo er auf dieser Linie auch liegt, er kommt am
-// selben Diamanten an.
-const REF1_KURZ_START: Point = { x: TABLE.headSpot.x - R, y: TABLE.headSpot.y }
-const REF1_KURZ_ENDE: Point = { x: TABLE.ballDiameter, y: TABLE.headSpot.y }
+// an die lange Bande und zurueck. Wo er auf dieser Linie auch liegt, er kommt
+// am selben Diamanten an. Die Fassung an die kurze Bande ist seit 0.128.0 auf
+// Wunsch des Nutzers entfernt (RETIRED_IDS).
 const REF1_LANG_START: Point = { x: TABLE.headSpot.x, y: TABLE.headSpot.y - R }
 const REF1_LANG_ENDE: Point = { x: TABLE.headSpot.x, y: TABLE.width - TABLE.ballDiameter }
-
-const REFERENZ_1_KURZ: LayoutSpec = {
-  slug: 'referenzlinie-1-kurze-bande',
-  spinMark: { x: 50, y: 12.5 },
-  level: 'A',
-  since: 114,
-  name: 'Referenzlinie 1: gerade an die kurze Bande',
-  description:
-    'Der Weiße liegt mit der Außenkante am Kopfpunkt. Gerade an die rechte kurze Bande ' +
-    'spielen: Er kommt auf derselben Linie zurück, über den Kopfpunkt, bis vor den mittleren ' +
-    'Diamanten der linken kurzen Bande.',
-  balls: [{ id: 'w', kind: 'cue', ...REF1_KURZ_START }],
-  paths: [
-    {
-      id: 'weg',
-      ballId: 'w',
-      role: 'cue',
-      segments: [{ to: { x: DR_RECHTS, y: TABLE.headSpot.y }, rail: true }, { to: REF1_KURZ_ENDE }],
-    },
-  ],
-  fields: [endlageFeld('weiss', REF1_KURZ_ENDE)],
-  countMax: 5,
-  skills: ['position'],
-  shotType: 'position',
-  difficulty: 3,
-  speed: 1.75,
-  coachNotes:
-    'Mitte des Weißen, ohne Effet, gerade durchstoßen. Weicht er auf dem Rückweg nach oben ' +
-    'oder unten ab, war der Stoß nicht gerade oder hatte Seiteneffet. Die Linie gilt überall: ' +
-    'Liegt der Weiße weiter vorn oder hinten auf ihr, kommt er am selben Diamanten an. ' +
-    REF_WERTUNG_WEISS,
-}
 
 const REFERENZ_1_LANG: LayoutSpec = {
   slug: 'referenzlinie-1-lange-bande',
@@ -6721,7 +6688,7 @@ const REFERENZ_3: LayoutSpec = {
     REF_WERTUNG_LOCHEN,
 }
 
-const REFERENZLINIEN: LayoutSpec[] = [REFERENZ_1_KURZ, REFERENZ_1_LANG, REFERENZ_2, REFERENZ_3]
+const REFERENZLINIEN: LayoutSpec[] = [REFERENZ_1_LANG, REFERENZ_2, REFERENZ_3]
 
 export const AUFBAUTEN: LayoutSpec[] = [
   {

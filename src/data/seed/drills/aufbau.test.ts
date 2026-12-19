@@ -145,7 +145,6 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-safe-stopp-zwei-banden',
       'builtin-safe-erst-bande-dann-duenn',
       'builtin-safe-bande-kugel-bande',
-      'builtin-referenzlinie-1-kurze-bande',
       'builtin-referenzlinie-1-lange-bande',
       'builtin-referenzlinie-2-kopfpunkt-fusspunkt',
       'builtin-referenzlinie-3-45-grad',
@@ -3751,17 +3750,12 @@ describe('Referenzlinien nach Ralph Eckert', () => {
   const R = TABLE.ballRadius
   const weissDanach = (slug: string) => s(slug).paths.find((p) => p.id === 'weiss-danach')!.segments
   const slugs = [
-    'referenzlinie-1-kurze-bande',
     'referenzlinie-1-lange-bande',
     'referenzlinie-2-kopfpunkt-fusspunkt',
     'referenzlinie-3-45-grad',
   ]
 
   it('legen bei Linie 1 den Weissen mit der Aussenkante an den Kopfpunkt und spielen ihn gerade', () => {
-    const kurz = s('referenzlinie-1-kurze-bande')
-    const w1 = kurz.balls[0]!
-    expect(w1.x + R).toBeCloseTo(TABLE.headSpot.x, 9)
-    expect(kurz.paths[0]!.segments.every((g) => g.to.y === TABLE.headSpot.y)).toBe(true)
     const lang = s('referenzlinie-1-lange-bande')
     const w2 = lang.balls[0]!
     expect(w2.y + R).toBeCloseTo(TABLE.headSpot.y, 9)

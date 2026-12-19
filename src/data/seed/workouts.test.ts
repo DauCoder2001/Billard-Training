@@ -65,10 +65,9 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Referenz-Linien die Uebungen 1.0, 1.1, 2.0 und 3.0', () => {
+  it('fuehren in Referenz-Linien die Uebungen 1.0, 2.0 und 3.0 ohne Linie 1 an der kurzen Bande', () => {
     const w = builtinWorkout('builtin-workout-referenz-linien')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
-      ['builtin-referenzlinie-1-kurze-bande', 3],
       ['builtin-referenzlinie-1-lange-bande', 3],
       ['builtin-referenzlinie-2-kopfpunkt-fusspunkt', 3],
       ['builtin-referenzlinie-3-45-grad', 3],

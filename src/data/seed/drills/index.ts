@@ -93,6 +93,9 @@ export const RETIRED_IDS: Readonly<Record<string, string>> = {
   // gleiches Effet (-0,7), gleiches Tempo, Objektkugel 5 Zoll daneben, die
   // Weisse kommt 23 statt 21,65 Zoll zurueck. Zwei Namen fuer einen Stoss.
   'builtin-rueckzieher-kurz': 'Doppel von Rückzieher 55 cm (0.44.0)',
+  // 0.128.0: Auf Wunsch des Nutzers aus Sammlung und Workout Referenz-Linien
+  // genommen; Linie 1 bleibt an der langen Bande.
+  'builtin-referenzlinie-1-kurze-bande': 'Referenzlinie 1 an die kurze Bande (0.128.0)',
 }
 
 /**
