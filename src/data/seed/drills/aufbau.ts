@@ -6519,6 +6519,210 @@ const DR_DAVE_SAFES_4: LayoutSpec[] = [
   SAFE_BANDE_KUGEL_BANDE,
 ]
 
+// ---------------------------------------------------------------------------
+// Referenz-Linien nach Ralph Eckert. Die Laufwege der Weissen sind gerechnet:
+// Nach dem Treffer gleitet der Weisse zuerst auf der Tangente und biegt mit
+// dem Nachlauf nach vorn ab, bis er rollt (Gleitreibung 0,2, Rollreibung
+// 0,01 - mit dieser Rollreibung traegt Tempo 1 den Weissen eine Tischlaenge,
+// wie in domain/tempo.ts gemessen). Die Gleitstrecke ist genau eine Parabel,
+// also ein quadratisches Kurvenstueck: Kontrollpunkt ist der Schnitt der
+// Tangente mit der Richtung, in der der Weisse danach rollt. An der Bande
+// wird gespiegelt, ohne Effet aus der Bande.
+
+const REF_WERTUNG_WEISS =
+  'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß 1 Punkt, wenn der Weiße im ' +
+  'Feld liegen bleibt. Höchstens 5 Punkte je Durchgang. ' +
+  'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.'
+
+const REF_WERTUNG_LOCHEN =
+  'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß bis zu 2 Punkte: 1 Punkt, wenn ' +
+  'die 1 fällt, und 1 Punkt, wenn der Weiße im Feld liegen bleibt. Fällt der Weiße, zählt ' +
+  'der Stoß nichts. Höchstens 10 Punkte je Durchgang. ' +
+  'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.'
+
+// Linie 1: Der Weisse liegt mit der Aussenkante am Kopfpunkt und geht gerade
+// an die Bande und zurueck. Wo er auf dieser Linie auch liegt, er kommt am
+// selben Diamanten an.
+const REF1_KURZ_START: Point = { x: TABLE.headSpot.x - R, y: TABLE.headSpot.y }
+const REF1_KURZ_ENDE: Point = { x: TABLE.ballDiameter, y: TABLE.headSpot.y }
+const REF1_LANG_START: Point = { x: TABLE.headSpot.x, y: TABLE.headSpot.y - R }
+const REF1_LANG_ENDE: Point = { x: TABLE.headSpot.x, y: TABLE.width - TABLE.ballDiameter }
+
+const REFERENZ_1_KURZ: LayoutSpec = {
+  slug: 'referenzlinie-1-kurze-bande',
+  spinMark: { x: 50, y: 12.5 },
+  level: 'A',
+  since: 114,
+  name: 'Referenzlinie 1: gerade an die kurze Bande',
+  description:
+    'Der Weiße liegt mit der Außenkante am Kopfpunkt. Gerade an die rechte kurze Bande ' +
+    'spielen: Er kommt auf derselben Linie zurück, über den Kopfpunkt, bis vor den mittleren ' +
+    'Diamanten der linken kurzen Bande.',
+  balls: [{ id: 'w', kind: 'cue', ...REF1_KURZ_START }],
+  paths: [
+    {
+      id: 'weg',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: { x: DR_RECHTS, y: TABLE.headSpot.y }, rail: true }, { to: REF1_KURZ_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', REF1_KURZ_ENDE)],
+  countMax: 5,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 3,
+  speed: 1.75,
+  coachNotes:
+    'Mitte des Weißen, ohne Effet, gerade durchstoßen. Weicht er auf dem Rückweg nach oben ' +
+    'oder unten ab, war der Stoß nicht gerade oder hatte Seiteneffet. Die Linie gilt überall: ' +
+    'Liegt der Weiße weiter vorn oder hinten auf ihr, kommt er am selben Diamanten an. ' +
+    REF_WERTUNG_WEISS,
+}
+
+const REFERENZ_1_LANG: LayoutSpec = {
+  slug: 'referenzlinie-1-lange-bande',
+  spinMark: { x: 62.5, y: 25 },
+  level: 'A',
+  since: 114,
+  name: 'Referenzlinie 1: gerade an die lange Bande',
+  description:
+    'Der Weiße liegt mit der Außenkante am Kopfpunkt. Gerade an die untere lange Bande ' +
+    'spielen, auf Diamant 2: Er kommt auf derselben Linie zurück bis vor Diamant 2 der oberen ' +
+    'Bande.',
+  balls: [{ id: 'w', kind: 'cue', ...REF1_LANG_START }],
+  paths: [
+    {
+      id: 'weg',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: { x: TABLE.headSpot.x, y: DR_UNTEN }, rail: true }, { to: REF1_LANG_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', REF1_LANG_ENDE)],
+  countMax: 5,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 3,
+  speed: 0.75,
+  coachNotes:
+    'Mitte des Weißen, ohne Effet, gerade durchstoßen. Der Weg ist kurz, schon ein kleiner ' +
+    'Fehler zeigt sich an der oberen Bande: Kommt der Weiße neben Diamant 2 an, war der Stoß ' +
+    'schief oder hatte Seiteneffet. ' +
+    REF_WERTUNG_WEISS,
+}
+
+// Linie 2: Weisser auf dem Kopfpunkt, die 1 auf dem Fusspunkt, in die Ecke
+// rechts oben (Schnitt 46,9 Grad). Gerechnet mit 38,9 Zoll/s am Treffpunkt
+// (Tempo 2,45 ab Kopfpunkt): Bande rechts bei (98,88|8,29), unten bei
+// (86,47|1,13), Endlage auf der Kopflinie bei (25|36,62).
+const REF2_EINS = standardKugel(1, TABLE.footSpot.x, TABLE.footSpot.y)
+const REF2_ECKE = pocketAimPoint(POCKET_BY_ID.tr)
+const REF2_GEIST = drGeist(REF2_EINS, REF2_ECKE)
+const REF2_ENDE: Point = { x: 25, y: 36.62 }
+
+const REFERENZ_2: LayoutSpec = {
+  slug: 'referenzlinie-2-kopfpunkt-fusspunkt',
+  spin: { x: 0, y: 0.4 },
+  spinMark: { x: 50, y: 12.5 },
+  level: 'B',
+  since: 114,
+  name: 'Referenzlinie 2: Kopfpunkt, Fußpunkt, Ecke',
+  description:
+    'Der Weiße liegt auf dem Kopfpunkt, die 1 auf dem Fußpunkt. Die 1 in die Ecke rechts oben, ' +
+    'weich und mit Nachlauf: Der Weiße geht an die rechte kurze und die untere lange Bande und ' +
+    'läuft zurück bis auf die Kopflinie bei Diamant 2.',
+  balls: [{ id: 'w', kind: 'cue', x: TABLE.headSpot.x, y: TABLE.headSpot.y }, REF2_EINS],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: REF2_GEIST }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: REF2_GEIST,
+      role: 'cue',
+      segments: [
+        { to: { x: 75.65, y: 21.7 }, curve: { x: 74.4, y: 22.42 } },
+        { to: { x: DR_RECHTS, y: 8.29 }, rail: true },
+        { to: { x: 86.47, y: DR_UNTEN }, rail: true },
+        { to: REF2_ENDE },
+      ],
+    },
+    { id: 'eins', ballId: 'o1', role: 'object', segments: [{ to: REF2_ECKE }] },
+  ],
+  fields: [endlageFeld('weiss', REF2_ENDE)],
+  countMax: 10,
+  skills: ['follow', 'position', 'cut'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 2.5,
+  coachNotes:
+    'Die Grundlinie für Stellung über die ganze Tischlänge. Oberhalb der Mitte, ohne Effet ' +
+    'zur Seite, weich: Der Weiße trifft die rechte kurze Bande gut 8 Zoll über der Ecke, die ' +
+    'untere Bande kurz vor Diamant 7 und kommt auf der Kopflinie bei Diamant 2 an. Liegt er ' +
+    'davor oder dahinter, stimmte das Tempo nicht; kommt er weiter oben oder unten an, war ' +
+    'Effet im Spiel. ' +
+    REF_WERTUNG_LOCHEN,
+}
+
+// Linie 3: Genau 45 Grad - der Weisse liegt auf Diamant 3 der Mittellinie, die
+// 1 so, dass der Geisterball auf derselben Diagonale liegt, in die obere
+// Mitteltasche. Die Tangente laeuft waagerecht auf y = 37,5. Mit Nachlauf
+// rollt der Weisse 15,97 Grad weiter vorn; gerechnet mit 19,0 Zoll/s am
+// Treffpunkt bleibt er bei (75|44,56) liegen, 7 Zoll ueber der Tangente.
+// Ohne Bande laege er auf halber Tischlaenge 13,9 Zoll darueber - gut ein
+// Diamant.
+const REF3_EINS = standardKugel(1, 50, 37.5 + TABLE.ballDiameter)
+const REF3_TASCHE = pocketAimPoint(POCKET_BY_ID.tm)
+const REF3_GEIST = drGeist(REF3_EINS, REF3_TASCHE)
+const REF3_ENDE: Point = { x: 75, y: 44.56 }
+
+const REFERENZ_3: LayoutSpec = {
+  slug: 'referenzlinie-3-45-grad',
+  spin: { x: 0, y: 0.4 },
+  spinMark: { x: 75, y: 18.75 },
+  level: 'B',
+  since: 114,
+  name: 'Referenzlinie 3: die 45°-Linie',
+  description:
+    'Der Weiße liegt auf Diamant 3 der Mittellinie, die 1 genau 45° dazu vor der oberen ' +
+    'Mitteltasche. Die 1 in die Mitteltasche, mit natürlichem Lauf: Der Weiße weicht von der ' +
+    'Tangente (blau) nach vorn ab und bleibt bei Diamant 6 liegen, 7 Zoll über ihr.',
+  balls: [{ id: 'w', kind: 'cue', x: 37.5, y: 25 }, REF3_EINS],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: REF3_GEIST }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: REF3_GEIST,
+      role: 'cue',
+      segments: [{ to: { x: 50.67, y: 37.6 }, curve: { x: 50.33, y: 37.5 } }, { to: REF3_ENDE }],
+    },
+    { id: 'eins', ballId: 'o1', role: 'object', segments: [{ to: REF3_TASCHE }] },
+    {
+      id: 'tangente',
+      ballId: null,
+      from: REF3_GEIST,
+      role: 'secondary',
+      segments: [{ to: { x: DR_RECHTS, y: REF3_GEIST.y } }],
+    },
+  ],
+  fields: [endlageFeld('weiss', REF3_ENDE)],
+  countMax: 10,
+  skills: ['follow', 'position', 'cut'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 0.75,
+  coachNotes:
+    'Oberhalb der Mitte, ohne Effet zur Seite, weich. Die blaue Linie ist die 90°-Tangente: ' +
+    'Auf ihr käme der Weiße an der rechten kurzen Bande bei Diamant 3 an. Mit natürlichem Lauf ' +
+    'weicht er nach vorn ab, auf halber Tischlänge um etwa einen Diamanten – mit mehr Tempo ' +
+    'trifft er die obere Bande gut 9 Zoll vor der Ecke statt der kurzen Bande. Wer nur mit der ' +
+    'Tangente rechnet, schickt den Weißen so in die Ecktasche. ' +
+    REF_WERTUNG_LOCHEN,
+}
+
+const REFERENZLINIEN: LayoutSpec[] = [REFERENZ_1_KURZ, REFERENZ_1_LANG, REFERENZ_2, REFERENZ_3]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -8147,6 +8351,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...DR_DAVE_SAFES_2,
   ...DR_DAVE_SAFES_3,
   ...DR_DAVE_SAFES_4,
+  ...REFERENZLINIEN,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

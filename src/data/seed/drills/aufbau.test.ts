@@ -10,7 +10,14 @@
 import { describe, expect, it } from 'vitest'
 import { SEED_VERSION } from '@/data/bootstrap'
 import { feasibilityHints } from '@/domain/feasibility'
-import { POCKET_BY_ID, SPIN_MARK_SIZE, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
+import {
+  POCKET_BY_ID,
+  SPIN_MARK_SIZE,
+  TABLE,
+  cutAngle,
+  ghostBall,
+  pocketAimPoint,
+} from '@/domain/geometry'
 import type { Point } from '@/domain/types'
 import { atRailGap, clampField, numberCueBalls } from '@/features/builder/store'
 import { AUFBAUTEN } from './aufbau'
@@ -138,6 +145,10 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-safe-stopp-zwei-banden',
       'builtin-safe-erst-bande-dann-duenn',
       'builtin-safe-bande-kugel-bande',
+      'builtin-referenzlinie-1-kurze-bande',
+      'builtin-referenzlinie-1-lange-bande',
+      'builtin-referenzlinie-2-kopfpunkt-fusspunkt',
+      'builtin-referenzlinie-3-45-grad',
     ])
   })
 
@@ -3727,7 +3738,103 @@ describe('Stosspunkt-Symbole der Safe-Uebungen nach BU Exam VI', () => {
   })
 
   it('zeichnen bei den uebrigen Uebungen kein Symbol', () => {
-    const mit = new Set(erwartet.map(([slug]) => `builtin-${slug}`))
+    const mit = new Set([
+      ...erwartet.map(([slug]) => `builtin-${slug}`),
+      ...layouts.filter((x) => x.id.startsWith('builtin-referenzlinie-')).map((x) => x.id),
+    ])
     expect(seedShots().filter((x) => x.spinMark && !mit.has(x.id))).toEqual([])
+  })
+})
+
+describe('Referenzlinien nach Ralph Eckert', () => {
+  const s = (slug: string) => layouts.find((x) => x.id === `builtin-${slug}`)!
+  const R = TABLE.ballRadius
+  const weissDanach = (slug: string) => s(slug).paths.find((p) => p.id === 'weiss-danach')!.segments
+  const slugs = [
+    'referenzlinie-1-kurze-bande',
+    'referenzlinie-1-lange-bande',
+    'referenzlinie-2-kopfpunkt-fusspunkt',
+    'referenzlinie-3-45-grad',
+  ]
+
+  it('legen bei Linie 1 den Weissen mit der Aussenkante an den Kopfpunkt und spielen ihn gerade', () => {
+    const kurz = s('referenzlinie-1-kurze-bande')
+    const w1 = kurz.balls[0]!
+    expect(w1.x + R).toBeCloseTo(TABLE.headSpot.x, 9)
+    expect(kurz.paths[0]!.segments.every((g) => g.to.y === TABLE.headSpot.y)).toBe(true)
+    const lang = s('referenzlinie-1-lange-bande')
+    const w2 = lang.balls[0]!
+    expect(w2.y + R).toBeCloseTo(TABLE.headSpot.y, 9)
+    // Gerade auf Diamant 2 der unteren Bande und zurueck auf Diamant 2 oben.
+    expect(lang.paths[0]!.segments.every((g) => g.to.x === TABLE.length / 4)).toBe(true)
+  })
+
+  it('legen bei Linie 2 Weiss und 1 auf Kopf- und Fusspunkt und schicken den Weissen ueber zwei Banden auf die Kopflinie', () => {
+    const u = s('referenzlinie-2-kopfpunkt-fusspunkt')
+    expect(u.balls.map((b) => [b.x, b.y])).toEqual([
+      [TABLE.headSpot.x, TABLE.headSpot.y],
+      [TABLE.footSpot.x, TABLE.footSpot.y],
+    ])
+    const tr = pocketAimPoint(POCKET_BY_ID.tr)
+    expect(cutAngle(u.balls[0]!, u.balls[1]!, tr)).toBeCloseTo(46.88, 2)
+    const weg = weissDanach('referenzlinie-2-kopfpunkt-fusspunkt')
+    expect(weg.filter((g) => g.rail).map((g) => g.to)).toEqual([
+      { x: TABLE.length - R, y: 8.29 },
+      { x: 86.47, y: R },
+    ])
+    expect(weg.at(-1)!.to.x).toBe(TABLE.length / 4)
+    // Vom Treffpunkt erst auf der Tangente (45 Grad nach unten), dann 30 Grad.
+    const geist = ghostBall(u.balls[1]!, tr)
+    const k = weg[0]!.curve!
+    expect((Math.atan2(k.y - geist.y, k.x - geist.x) * 180) / Math.PI).toBeCloseTo(-45, 0)
+    const a = weg[0]!.to
+    const b = weg[1]!.to
+    expect((Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI).toBeCloseTo(-30, 0)
+  })
+
+  it('spielen bei Linie 3 genau 45 Grad und lassen den Weissen auf halber Tischlaenge um einen Diamanten vor der Tangente', () => {
+    const u = s('referenzlinie-3-45-grad')
+    const tm = pocketAimPoint(POCKET_BY_ID.tm)
+    expect(cutAngle(u.balls[0]!, u.balls[1]!, tm)).toBeCloseTo(45, 9)
+    const geist = ghostBall(u.balls[1]!, tm)
+    const tangente = u.paths.find((p) => p.id === 'tangente')!
+    expect(tangente.segments[0]!.to.y).toBeCloseTo(geist.y, 9)
+    const weg = weissDanach('referenzlinie-3-45-grad')
+    const a = weg[0]!.to
+    const ende = weg.at(-1)!.to
+    const steigung = (ende.y - a.y) / (ende.x - a.x)
+    expect((Math.atan(steigung) * 180) / Math.PI).toBeCloseTo(15.97, 0)
+    // 50 Zoll hinter dem Treffpunkt, ohne Bande gedacht.
+    const abweichung = a.y + steigung * (geist.x + 50 - a.x) - geist.y
+    const DIA = TABLE.length / 8
+    expect(abweichung).toBeGreaterThan(0.75 * DIA)
+    expect(abweichung).toBeLessThan(1.25 * DIA)
+  })
+
+  it('legen das Stosspunkt-Symbol auf keine Kugel, keinen Weg und kein Feld', () => {
+    const h = SPIN_MARK_SIZE / 2
+    for (const slug of slugs) {
+      const u = s(slug)
+      const m = u.spinMark!
+      for (const b of u.balls) {
+        const dx = Math.max(Math.abs(b.x - m.x) - h, 0)
+        const dy = Math.max(Math.abs(b.y - m.y) - h, 0)
+        expect(Math.hypot(dx, dy), `${slug} ${b.id}`).toBeGreaterThan(R)
+      }
+      for (const p of u.paths) {
+        let a: Point = p.from ?? u.balls.find((b) => b.id === p.ballId)!
+        for (const seg of p.segments) {
+          for (let i = 0; i <= 100; i++) {
+            const q = { x: a.x + ((seg.to.x - a.x) * i) / 100, y: a.y + ((seg.to.y - a.y) * i) / 100 }
+            expect(Math.abs(q.x - m.x) < h && Math.abs(q.y - m.y) < h, `${slug} ${p.id}`).toBe(false)
+          }
+          a = seg.to
+        }
+      }
+      for (const f of u.fields ?? []) {
+        const frei = f.x >= m.x + h || f.x + f.w <= m.x - h || f.y >= m.y + h || f.y + f.h <= m.y - h
+        expect(frei, `${slug} ${f.id}`).toBe(true)
+      }
+    }
   })
 })

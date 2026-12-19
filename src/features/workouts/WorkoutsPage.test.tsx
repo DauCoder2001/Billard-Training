@@ -158,9 +158,10 @@ describe('Die Seite Workouts', () => {
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
     expect(gesperrt(sfa)).toEqual([false, false, false, false])
-    // Banden-Systeme, Safe-Sicherheitsspiel und Technik-Level 0 bis 3 haben Uebungen,
-    // Referenz-Linien ist noch leer.
-    expect(gesperrt(weitere)).toEqual([true, false, false, false, false, false, false])
+    // Seit 0.127.0 haben auch die Referenz-Linien Uebungen: kein Workout ist
+    // mehr leer, keins gesperrt.
+    expect(gesperrt(weitere)).toEqual([false, false, false, false, false, false, false])
+    expect(within(weitere).queryAllByText('Übungen folgen.')).toHaveLength(0)
     expect(within(sfa).queryAllByText('Übungen folgen.')).toHaveLength(0)
     expect(within(sfa).getByText('Übung 01 · Stoß-Geradlinigkeit Speed 4')).toBeTruthy()
     expect(within(sfa).getAllByText('Übung 01 · Stoß-Geschwindigkeit 1–4')).toHaveLength(2)
@@ -190,11 +191,11 @@ describe('Die Seite Workouts', () => {
     const sfa = screen.getByRole('region', { name: 'SFA – Spieler-Fähigkeits-Aufbau' })
     const starten = within(sfa).getAllByRole('button', { name: 'Starten' })
     expect(starten.map((b) => b.classList.contains('btn--primary'))).toEqual([true, false, false, false])
-    // Weitere: nur Banden-Systeme, das erste, das sich starten laesst.
+    // Weitere: nur Referenz-Linien, das erste, das sich starten laesst.
     expect(hervorgehoben('Weitere Workouts')).toEqual(['Starten'])
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
     expect(weitere.querySelector('.btn--primary')?.closest('.card')?.querySelector('strong')?.textContent).toBe(
-      'Banden-Systeme',
+      'Referenz-Linien',
     )
     // Bei den eigenen ist Neues Workout die Hauptaktion, nicht Starten.
     expect(hervorgehoben('Eigene Workouts')).toEqual(['Neues Workout'])

@@ -6,6 +6,11 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.127.0 – 19.12.2026
+
+- Das Workout Referenz-Linien ist nicht mehr leer: die drei bekanntesten Referenzlinien nach Ralph Eckert als Übung 1.0 bis 3.0, je drei Durchgänge zu fünf Stößen. Übung 1.0 und 1.1 „Referenzlinie 1“: der Weiße mit der Außenkante am Kopfpunkt, gerade an die kurze bzw. die lange Bande und auf derselben Linie zurück. Übung 2.0 „Referenzlinie 2“: Weiß auf dem Kopfpunkt, die 1 auf dem Fußpunkt in die Ecke, der Weiße über zwei Banden zurück auf die Kopflinie bei Diamant 2. Übung 3.0 „Referenzlinie 3“: genau 45° in die Mitteltasche, der Weiße weicht mit Nachlauf von der eingezeichneten Tangente nach vorn ab.
+- Die Laufwege des Weißen sind gerechnet: erst auf der Tangente, dann mit dem Nachlauf nach vorn gebogen, mit Reibungswerten, die zur Tempo-Angabe der App passen.
+
 ## 0.126.0 – 19.12.2026
 
 - Die 20 Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Übung 4.0 bis 23.0 von Safe-Sicherheitsspiel) zeigen jetzt wie im PDF ein Stoßpunkt-Symbol auf dem Tisch: der Weiße von vorn mit Fadenkreuz, der schwarze Punkt zeigt, wo der Queue trifft. Treffpunkt und Ort sind aus den Bildern des PDF gemessen; der Treffpunkt steht auch in den Angaben der Übung.

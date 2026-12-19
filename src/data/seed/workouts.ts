@@ -486,7 +486,20 @@ const SPECS: WorkoutSpec[] = [
       ],
     },
   },
-  { slug: 'referenz-linien', name: 'Referenz-Linien', description: '', group: null, drills: [] },
+  {
+    slug: 'referenz-linien',
+    name: 'Referenz-Linien',
+    description: '',
+    group: null,
+    // Die drei Referenzlinien nach Ralph Eckert, Linie 1 an die kurze und an
+    // die lange Bande (Uebung 1.0 und 1.1), je drei Durchgaenge.
+    drills: [
+      { drill: 'referenzlinie-1-kurze-bande', attempts: 3 },
+      { drill: 'referenzlinie-1-lange-bande', attempts: 3 },
+      { drill: 'referenzlinie-2-kopfpunkt-fusspunkt', attempts: 3 },
+      { drill: 'referenzlinie-3-45-grad', attempts: 3 },
+    ],
+  },
   {
     slug: 'banden-systeme',
     name: 'Banden-Systeme',

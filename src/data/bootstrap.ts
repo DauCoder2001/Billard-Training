@@ -288,8 +288,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 111: Nr. 11 bis 15 nach BU Exam VI (0.124.0), Uebung 14.0 bis 18.0.
  * 112: Nr. 16 bis 20 nach BU Exam VI (0.125.0), Uebung 19.0 bis 23.0.
  * 113: Stosspunkt und Stosspunkt-Symbol fuer die 20 Safe-Uebungen nach BU Exam VI (0.126.0).
+ * 114: Die Referenzlinien 1 bis 3 nach Ralph Eckert (0.127.0), Uebung 1.0 bis 3.0
+ *    von Referenz-Linien.
  */
-export const SEED_VERSION = 113
+export const SEED_VERSION = 114
 
 let running: Promise<void> | null = null
 
