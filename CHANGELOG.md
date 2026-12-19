@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.118.0 – 19.12.2026
+
+- Neue Übung „2-Minuten-Challenge“ als Übung 7.0 von Technik-Level 0: sechs Kugeln, vier vor den Ecken und zwei vor den Mitteltaschen, in zwei Minuten der Reihe nach versenken. Die Zeit wird mit einer eigenen Uhr genommen. Drei Durchgänge.
+
 ## 0.117.0 – 19.12.2026
 
 - Neue Übung „Mal-System kurze Bande“ im Workout Banden-Systeme, einmal in die Ecke oben rechts, einmal in die Mitteltasche oben: Startwert mal Zielwert ergibt den Treffpunkt an der linken kurzen Bande. Vier Weiße je Durchgang, fünf Durchgänge.

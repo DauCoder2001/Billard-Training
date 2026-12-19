@@ -271,8 +271,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Technik-Level 0.
  * 103: "Mal-System kurze Bande" Ecke und Mitteltasche kommen dazu (0.117.0),
  *    Uebung 2.0 von Banden-Systeme.
+ * 104: "2-Minuten-Challenge" kommt dazu (0.118.0), Uebung 7.0 von
+ *    Technik-Level 0.
  */
-export const SEED_VERSION = 103
+export const SEED_VERSION = 104
 
 let running: Promise<void> | null = null
 

@@ -114,6 +114,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-halbkreis-mitteltasche-b',
       'builtin-mal-system-kurze-bande-ecke',
       'builtin-mal-system-kurze-bande-mitteltasche',
+      'builtin-zwei-minuten-challenge',
     ])
   })
 
@@ -1832,6 +1833,34 @@ describe('Mal-System kurze Bande', () => {
       expect(p.segments[1]!.to.x).toBeCloseTo(TABLE.length / 2, 9)
       expect(p.segments[1]!.to.y).toBeGreaterThan(TABLE.width - TABLE.ballDiameter)
     }
+  })
+})
+
+describe('2-Minuten-Challenge', () => {
+  const s = layouts.find((x) => x.id === 'builtin-zwei-minuten-challenge')!
+
+  it('legt die sechs Kugeln und den Weissen wie im Bild, jede weniger als 0,1 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [86.97, 14.03],
+      o1: [93.33, 43.95],
+      o2: [50.27, 5.59],
+      o3: [6.21, 44.08],
+      o4: [6.4, 5.65],
+      o5: [50.4, 45.21],
+      o6: [93.86, 5.98],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.1)
+    }
+    expect(s.scoring.countMax).toBe(6)
+  })
+
+  it('zeigt die 1 in die Ecke oben rechts und nennt die eigene Uhr', () => {
+    const eins = s.paths.find((p) => p.ballId === 'o1')!
+    expect(eins.segments.at(-1)!.to).toEqual(pocketAimPoint(POCKET_BY_ID.tr))
+    expect(s.coachNotes).toContain('eigenen Uhr')
   })
 })
 

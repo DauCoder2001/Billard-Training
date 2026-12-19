@@ -5101,6 +5101,62 @@ function malSystemSpec(ziel: 'ecke' | 'mitteltasche'): LayoutSpec {
 
 const MAL_SYSTEM: LayoutSpec[] = [malSystemSpec('ecke'), malSystemSpec('mitteltasche')]
 
+/**
+ * 2-Minuten-Challenge (Technik-Level 0). Gemessen am Bild (7,54 Pixel je
+ * Zoll, an den Diamanten geeicht): 1, 3, 4 und 6 je gut einen halben
+ * Diamanten vor beiden Banden in den vier Ecken, 2 und 5 vor den
+ * Mitteltaschen unten und oben, der Weisse bei 87,0 / 14,0. Die App misst
+ * keine Zeit; die zwei Minuten nimmt der Spieler mit einer eigenen Uhr.
+ */
+const ZWEI_MINUTEN_EINS = standardKugel(1, 93.3, 44.0)
+
+const ZWEI_MINUTEN: LayoutSpec = {
+  slug: 'zwei-minuten-challenge',
+  level: 'B',
+  since: 104,
+  name: '2-Minuten-Challenge',
+  description:
+    'Sechs Kugeln liegen verteilt auf dem Tisch: vier vor den Ecken, zwei vor den ' +
+    'Mitteltaschen. In zwei Minuten der Reihe nach von 1 bis 6 versenken, die Tasche ist frei. ' +
+    'Gestoßen wird von dort, wo der Weiße liegen bleibt.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 87.0, y: 14.0 },
+    ZWEI_MINUTEN_EINS,
+    standardKugel(2, 50.3, 5.6),
+    standardKugel(3, 6.2, 44.1),
+    standardKugel(4, 6.4, 5.7),
+    standardKugel(5, 50.4, 45.2),
+    standardKugel(6, 93.9, 6.0),
+  ],
+  paths: [
+    {
+      id: 'weg',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(ZWEI_MINUTEN_EINS, pocketAimPoint(POCKET_BY_ID.tr)) }],
+    },
+    { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: pocketAimPoint(POCKET_BY_ID.tr) }] },
+  ],
+  fields: [],
+  countMax: 6,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  speed: 2.5,
+  coachNotes:
+    'Die Zeit mit einer eigenen Uhr nehmen, zum Beispiel mit dem Handy: Sie läuft mit dem ' +
+    'ersten Stoß. Der erste Stoß kommt von der gezeichneten Stelle, danach wird jeder Stoß ' +
+    'von dort gespielt, wo der Weiße liegen bleibt. Die Kugeln der Reihe nach spielen, 1 bis ' +
+    '6, in eine beliebige Tasche. ' +
+    'Ein Fehlstoß kostet nur Zeit: Die Kugel bleibt liegen, wo sie hingerollt ist, und wird ' +
+    'weitergespielt. Fällt der Weiße, geht es mit Ball in Hand weiter. ' +
+    'Jede Kugel, die in den zwei Minuten der Reihe nach fällt, zählt einen Punkt, höchstens 6 ' +
+    'je Durchgang. ' +
+    'Worum es geht: zügig spielen, ohne die Stellung für die nächste Kugel aus dem Blick zu ' +
+    'verlieren. ' +
+    'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6721,6 +6777,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...POSITIONSUEBUNG_WINKEL,
   ...HALBKREIS_MITTELTASCHE,
   ...MAL_SYSTEM,
+  ZWEI_MINUTEN,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
