@@ -4413,6 +4413,79 @@ const PRESS_BANDE_6: LayoutSpec = {
     'Drei Durchgänge á bis zu 15 Kugeln. Den Zielwert setzt der SFA-Teil.',
 }
 
+/**
+ * Zugball-Dosierung (Technik-Level 3, "Draw Shot Dosage"). Gemessen am
+ * Buchbild (2,4 Pixel je Zoll, an den Diamanten geeicht): Kugel 1 bei
+ * 13,75 / 3,9, der Weisse gut einen Diamanten rechts dahinter bei 27,3 /
+ * 4,4. Die Kugel geht mit leichtem Schnitt in die Ecke unten links, der
+ * Weisse laeuft mit Zugball nach rechts zurueck in sechs Zonen. Jede Zone ist
+ * zwei Kugelbreiten breit, die Mitten auf Diamant 3 bis 7 und bei 96 dicht
+ * vor der rechten Bande. Unten beginnen sie eine Kugelbreite ueber der Bande,
+ * oben enden sie an der schraegen gestrichelten Linie des Bildes: gemessen
+ * 14,5 / 16,4 / 18,0 / 20,7 / 23,0 / 23,0. Je weiter der Rueckweg, desto
+ * groesser die Zone, weil der Weisse beim Schnitt nach oben abweicht.
+ * Der Pfeil mit Fragezeichen im Bild: Der Weisse darf auf der Senkrechten bis
+ * an die Schraege verlegt werden (gestrichelter Kreis bei 27,3 / 12,6).
+ */
+const ZUG_DOSIS_MITTEN = [3 * DIA, 4 * DIA, 5 * DIA, 6 * DIA, 7 * DIA, 96]
+const ZUG_DOSIS_OBEN = [14.5, 16.5, 18, 20.75, 23, 23]
+const ZUG_DOSIS_KUGEL: Point = { x: 13.75, y: 3.9 }
+const ZUG_DOSIS_WEISS: Point = { x: 27.3, y: 4.4 }
+
+const ZUGBALL_DOSIERUNG: LayoutSpec = {
+  slug: 'zugball-dosierung',
+  level: 'B',
+  since: 95,
+  name: 'Zugball-Dosierung',
+  description:
+    'Kugel 1 liegt knapp vier Zoll vor der unteren Bande, kurz rechts von Diamant 1, und geht ' +
+    'in die Ecke unten links. Der Weiße liegt gut einen Diamanten weiter rechts dahinter. Mit ' +
+    'Zugball läuft er nach rechts zurück – sechsmal, jedes Mal in die nächste Zone. Die Zonen ' +
+    'liegen auf Diamant 3 bis 7 und dicht vor der rechten Bande und werden nach rechts höher.',
+  balls: [
+    { id: 'w', kind: 'cue', ...ZUG_DOSIS_WEISS },
+    { id: 'o1', kind: 'object', number: 1, ...ZUG_DOSIS_KUGEL },
+  ],
+  paths: [
+    {
+      id: 'weiss',
+      ballId: 'w',
+      role: 'cue',
+      segments: [
+        { to: ghostBall(ZUG_DOSIS_KUGEL, pocketAimPoint(POCKET_BY_ID.bl)) },
+        // Zurueck bis in Zone 6, wie im Bild knapp ueber der Stosslinie.
+        { to: { x: ZUG_DOSIS_MITTEN[5]!, y: 6 } },
+      ],
+    },
+    { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: pocketAimPoint(POCKET_BY_ID.bl) }] },
+  ],
+  fields: ZUG_DOSIS_MITTEN.map((mitte, i) => ({
+    id: `zone${i + 1}`,
+    x: mitte - TABLE.ballDiameter,
+    y: TABLE.ballDiameter,
+    w: 2 * TABLE.ballDiameter,
+    h: ZUG_DOSIS_OBEN[i]! - TABLE.ballDiameter,
+    label: String(i + 1),
+  })),
+  countMax: 6,
+  skills: ['draw'],
+  shotType: 'position',
+  difficulty: 6,
+  // Kein Tempo vorgegeben. Bis Zone 6 laeuft der Weisse rund 80 Zoll zurueck.
+  speed: 3,
+  coachNotes:
+    'Kugel 1 und den Weißen wie gezeichnet aufsetzen; vor jedem Stoß liegen beide wieder an ' +
+    'ihrem Platz. Der Weiße darf auf der Senkrechten nach oben verlegt werden, bis gut acht ' +
+    'Zoll über seinen Punkt – je höher, desto stärker der Schnitt. ' +
+    'Ein Durchgang sind sechs Stöße mit Zugball: der erste in Zone 1, der zweite in Zone 2 und ' +
+    'so weiter bis Zone 6. Jeder Stoß zählt einen Punkt, wenn die Kugel in die Ecke unten ' +
+    'links fällt und die Mitte des Weißen danach in der richtigen Zone liegt – wie im Billard ' +
+    'üblich entscheidet die Mitte über drinnen und draußen. Höchstens 6 Punkte je Durchgang. ' +
+    'Die Frage dahinter: Wie viele Zugbälle lassen sich genau dosieren? Deutlich unterhalb ' +
+    'der Mitte treffen, ohne Effet zur Seite; die Weite kommt aus dem Tempo. ' +
+    'Fünf Durchgänge á 6 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6025,6 +6098,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   BANDENBAELLE,
   PRESS_BANDE_5,
   PRESS_BANDE_6,
+  ZUGBALL_DOSIERUNG,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

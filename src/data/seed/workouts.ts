@@ -560,7 +560,9 @@ const SPECS: WorkoutSpec[] = [
     name: 'Technik-Level 3',
     description: '',
     group: 'technik',
-    drills: [],
+    // Uebung 1.0: Zugball-Dosierung, fuenf Durchgaenge zu sechs Stoessen wie
+    // die Uebungen von Level 2 - das Buch nennt keine Zahl.
+    drills: [{ drill: 'zugball-dosierung', attempts: 5 }],
   },
 ]
 

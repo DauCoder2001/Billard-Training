@@ -256,8 +256,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    (0.105.0): Sie sind jetzt auch Uebung 9 von SFA-Teil 3, mit Zielwert 3.
  * 93: "Baelle Press Bande 5" kommt dazu (0.106.0), Uebung 10a von SFA-Teil 3.
  * 94: "Baelle Press Bande 6" kommt dazu (0.107.0), Uebung 10b von SFA-Teil 3.
+ * 95: "Zugball-Dosierung" kommt dazu (0.109.0), Uebung 1.0 von Technik-Level 3.
  */
-export const SEED_VERSION = 94
+export const SEED_VERSION = 95
 
 let running: Promise<void> | null = null
 

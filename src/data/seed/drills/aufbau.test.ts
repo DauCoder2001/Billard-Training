@@ -102,6 +102,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-bandenbaelle',
       'builtin-press-bande-5',
       'builtin-press-bande-6',
+      'builtin-zugball-dosierung',
     ])
   })
 
@@ -1472,6 +1473,48 @@ describe('Bälle Press Bande 6', () => {
       const abstand = Math.min(b.x - r, TABLE.length - r - b.x, b.y - r, TABLE.width - r - b.y)
       expect(abstand, b.id).toBeCloseTo(0, 9)
     }
+  })
+})
+
+describe('Zugball-Dosierung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-zugball-dosierung')!
+
+  it('legt Kugel 1 und den Weissen wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = { w: [27.3, 4.4], o1: [13.75, 3.9] }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(['o1', 'w'])
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.5)
+    }
+    expect(s.scoring.countMax).toBe(6)
+  })
+
+  it('hat sechs Zonen, zwei Kugelbreiten breit, die nach rechts hoeher werden', () => {
+    const DIA = TABLE.length / 8
+    const d = TABLE.ballDiameter
+    const felder = s.fields ?? []
+    expect(felder.map((f) => f.label)).toEqual(['1', '2', '3', '4', '5', '6'])
+    expect(felder.map((f) => f.x + f.w / 2)).toEqual([3, 4, 5, 6, 7].map((n) => n * DIA).concat(96))
+    // Oberkante aus dem Bild: 14,5 / 16,4 / 18,0 / 20,7 / 23,0 / 23,0.
+    const oben = [14.5, 16.4, 18, 20.7, 23, 23]
+    felder.forEach((f, i) => {
+      expect(f.w).toBeCloseTo(2 * d, 9)
+      expect(f.y).toBeCloseTo(d, 9)
+      expect(Math.abs(f.y + f.h - oben[i]!), f.id).toBeLessThan(0.5)
+      if (i > 0) expect(f.y + f.h).toBeGreaterThanOrEqual(felder[i - 1]!.y + felder[i - 1]!.h)
+    })
+    expect(felder.at(-1)!.x + felder.at(-1)!.w).toBeLessThan(TABLE.length)
+  })
+
+  it('zeigt den Rueckweg des Weissen bis in Zone 6', () => {
+    const felder = s.fields ?? []
+    const weg = s.paths.find((p) => p.id === 'weiss')!
+    const ende = weg.segments.at(-1)!.to
+    const z6 = felder.find((f) => f.id === 'zone6')!
+    expect(ende.x).toBeGreaterThan(z6.x)
+    expect(ende.x).toBeLessThan(z6.x + z6.w)
+    expect(ende.y).toBeGreaterThan(z6.y)
+    expect(ende.y).toBeLessThan(z6.y + z6.h)
   })
 })
 

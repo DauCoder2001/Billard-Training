@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.109.0 – 19.12.2026
+
+- Neue Übung „Zugball-Dosierung“ als Übung 1.0 von Technik-Level 3: Kugel 1 geht in die Ecke unten links, der Weiße läuft mit Zugball sechsmal zurück, jedes Mal in die nächste von sechs Zonen. Fünf Durchgänge zu je sechs Stößen.
+
 ## 0.108.0 – 18.12.2026
 
 - Die Karten der Workouts nennen nur noch die Zahl der Übungen, etwa „10 von 10 Übungen“ oder „2 Übungen“. Die Summe der Versuche und Durchgänge dahinter ist weggefallen.
