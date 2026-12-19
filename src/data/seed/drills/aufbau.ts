@@ -4561,6 +4561,167 @@ const UEBER_DIE_BANDE: LayoutSpec = {
     'gebracht hat.',
 }
 
+/**
+ * Spot on the Wall ("Punkt an der Wand", Workout Banden-Systeme): je fuenf
+ * Weisse, die ueber dieselbe Folge von Banden in dieselbe Ecktasche laufen.
+ * Gerechnet ist mit einer Bande, die genau spiegelt: Dann gehen alle
+ * Ziellinien durch das Spiegelbild der Tasche hinter der ersten Bande - den
+ * Punkt an der Wand. Eine echte Bande spiegelt nicht genau; der Hinweis
+ * sagt deshalb, den eigenen Punkt mit einem Probestoss zu suchen.
+ */
+type SpotBande = 'oben' | 'unten' | 'links' | 'rechts'
+
+/** Spiegelt einen Punkt an der Linie, auf der die Kugelmitte an der Bande liegt. */
+function spotSpiegel(p: Point, bande: SpotBande): Point {
+  if (bande === 'oben') return { x: p.x, y: 2 * (TABLE.width - R) - p.y }
+  if (bande === 'unten') return { x: p.x, y: 2 * R - p.y }
+  if (bande === 'rechts') return { x: 2 * (TABLE.length - R) - p.x, y: p.y }
+  return { x: 2 * R - p.x, y: p.y }
+}
+
+/** Der Punkt an der Wand: die Tasche, an den Banden von hinten nach vorn gespiegelt. */
+function spotPunkt(ziel: Point, banden: SpotBande[]): Point {
+  return banden.reduceRight(spotSpiegel, ziel)
+}
+
+/** Die Bandenpunkte von `start` aus, der Reihe nach, und zuletzt die Tasche. */
+function spotBahn(start: Point, ziel: Point, banden: SpotBande[]): Point[] {
+  const punkte: Point[] = []
+  let p = start
+  let bild = spotPunkt(ziel, banden)
+  for (const bande of banden) {
+    const t =
+      bande === 'oben' || bande === 'unten'
+        ? ((bande === 'oben' ? TABLE.width - R : R) - p.y) / (bild.y - p.y)
+        : ((bande === 'rechts' ? TABLE.length - R : R) - p.x) / (bild.x - p.x)
+    p = { x: p.x + (bild.x - p.x) * t, y: p.y + (bild.y - p.y) * t }
+    punkte.push(p)
+    bild = spotSpiegel(bild, bande)
+  }
+  return [...punkte, ziel]
+}
+
+interface SpotKick {
+  banden: SpotBande[]
+  tasche: PocketId
+  starts: Point[]
+}
+
+const SPOT_KICKS: SpotKick[] = [
+  {
+    banden: ['oben'],
+    tasche: 'bl',
+    starts: [3, 4, 5, 6, 7].map((n) => ({ x: n * DIA, y: DIA / 2 })),
+  },
+  {
+    banden: ['oben', 'rechts'],
+    tasche: 'bl',
+    starts: [
+      { x: DIA, y: 2 * DIA },
+      { x: DIA, y: 3 * DIA },
+      { x: 2 * DIA, y: 2 * DIA },
+      { x: 2 * DIA, y: 3 * DIA },
+      { x: 3 * DIA, y: 3 * DIA },
+    ],
+  },
+  {
+    banden: ['oben', 'rechts', 'unten'],
+    tasche: 'tl',
+    starts: [
+      { x: DIA, y: DIA },
+      { x: DIA, y: 2 * DIA },
+      { x: 2 * DIA, y: DIA },
+      { x: 2 * DIA, y: 2 * DIA },
+      { x: 3 * DIA, y: DIA },
+    ],
+  },
+]
+
+const SPOT_TEXTE = [
+  {
+    description:
+      'Fünf Weiße liegen einen halben Diamanten vor der unteren Bande, auf Diamant 3 bis 7. ' +
+      'Jede läuft über die obere Bande in die Ecke unten links. Gezielt wird nicht auf die ' +
+      'Bande, sondern auf einen festen Punkt dahinter im Raum – den Punkt an der Wand.',
+    weg: 'über die obere Bande in die Ecke unten links',
+    abstand:
+      'Bei einer Bande liegt er etwa eine Tischbreite hinter der oberen Bande, über der Ecke ' +
+      'oben links; hier schneiden sich die Linien fast genau in einem Punkt.',
+    speed: 2,
+    difficulty: 6,
+  },
+  {
+    description:
+      'Fünf Weiße liegen in der linken Tischhälfte. Jede läuft erst an die obere Bande, dann ' +
+      'an die rechte kurze und von dort quer in die Ecke unten links. Gezielt wird auf einen ' +
+      'festen Punkt im Raum hinter der oberen Bande – den Punkt an der Wand.',
+    weg: 'über die obere und die rechte Bande in die Ecke unten links',
+    abstand:
+      'Bei zwei Banden liegt er weit draußen, etwa 1 bis 1,5 Tischlängen hinter der ersten ' +
+      'Bande, rechts oben über dem Tisch.',
+    speed: 3,
+    difficulty: 7,
+  },
+  {
+    description:
+      'Fünf Weiße liegen in der linken Tischhälfte. Jede läuft über drei Banden – oben, rechts, ' +
+      'unten – in die Ecke oben links. Gezielt wird auf einen festen Punkt im Raum hinter der ' +
+      'oberen Bande – den Punkt an der Wand.',
+    weg: 'über die obere, die rechte und die untere Bande in die Ecke oben links',
+    abstand:
+      'Bei drei Banden liegt er etwa 0,75 bis 1,5 Tischbreiten hinter der ersten Bande; das ' +
+      'ist eine Näherung, aber eine sehr zuverlässige.',
+    speed: 3.5,
+    difficulty: 8,
+  },
+]
+
+function spotSpec(k: SpotKick, i: number): LayoutSpec {
+  const n = k.banden.length
+  const ziel = pocketAimPoint(POCKET_BY_ID[k.tasche])
+  const text = SPOT_TEXTE[i]!
+  return {
+    slug: `spot-on-the-wall-${n}`,
+    level: 'C',
+    since: 97,
+    name: `Spot on the Wall – ${n} ${n === 1 ? 'Bande' : 'Banden'}`,
+    description: text.description,
+    balls: k.starts.map((p, j) => ({ id: `w${j + 1}`, kind: 'cue' as const, mark: j + 1, ...p })),
+    paths: k.starts.map((p, j) => {
+      const bahn = spotBahn(p, ziel, k.banden)
+      return {
+        id: `kick${j + 1}`,
+        ballId: `w${j + 1}`,
+        role: 'cue' as const,
+        segments: bahn.map((to, m) => (m < bahn.length - 1 ? { to, rail: true } : { to })),
+      }
+    }),
+    fields: [],
+    countMax: 5,
+    skills: ['kick'],
+    shotType: 'kick',
+    difficulty: text.difficulty,
+    speed: text.speed,
+    coachNotes:
+      'Die Idee: Die Ziellinien verschiedener Bandenwege in dieselbe Ecke laufen hinter der ' +
+      'ersten Bande eng zusammen. Wer diesen Punkt kennt – eine Marke an der Wand, ein Stuhl, ' +
+      'ein Lichtschalter –, zielt von fast überall auf ihn und braucht keine Diamanten zu ' +
+      'rechnen. ' +
+      `Den Punkt finden: Von einer der Stellen einen Probestoß ${text.weg} spielen, bis die ` +
+      'Weiße fällt, und die Linie vom Weißen über den Bandenpunkt hinaus in den Raum ' +
+      'verlängern. Wo sie einen festen Gegenstand trifft, ist der Punkt. ' +
+      `${text.abstand} ` +
+      'Dann von allen fünf Stellen auf diesen Punkt zielen, immer mit demselben Tempo und ' +
+      'leichtem Laufeffet – Tempo und Effet verändern den Abprallwinkel. Die Zeichnung rechnet ' +
+      'mit einer Bande, die genau spiegelt; der echte Punkt liegt etwas anders, darum zählt ' +
+      'der eigene Probestoß. ' +
+      'Ein Durchgang sind die fünf Stöße. Jede Weiße, die in die Ecke fällt, zählt einen ' +
+      'Punkt, höchstens 5 je Durchgang.',
+  }
+}
+
+const SPOT_ON_THE_WALL: LayoutSpec[] = SPOT_KICKS.map(spotSpec)
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6175,6 +6336,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   PRESS_BANDE_6,
   ZUGBALL_DOSIERUNG,
   UEBER_DIE_BANDE,
+  ...SPOT_ON_THE_WALL,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

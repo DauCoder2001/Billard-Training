@@ -487,7 +487,15 @@ const SPECS: WorkoutSpec[] = [
     },
   },
   { slug: 'referenz-linien', name: 'Referenz-Linien', description: '', group: null, drills: [] },
-  { slug: 'banden-systeme', name: 'Banden-Systeme', description: '', group: null, drills: [] },
+  {
+    slug: 'banden-systeme',
+    name: 'Banden-Systeme',
+    description: '',
+    group: null,
+    // Spot on the Wall mit 1, 2 und 3 Banden, von leicht nach schwer, je
+    // fuenf Durchgaenge zu fuenf Stoessen.
+    drills: [1, 2, 3].map((n) => ({ drill: `spot-on-the-wall-${n}`, attempts: 5 })),
+  },
   {
     slug: 'safe-sicherheitsspiel',
     name: 'Safe-Sicherheitsspiel',

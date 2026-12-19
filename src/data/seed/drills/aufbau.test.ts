@@ -104,6 +104,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-press-bande-6',
       'builtin-zugball-dosierung',
       'builtin-ueber-die-bande',
+      ...[1, 2, 3].map((n) => `builtin-spot-on-the-wall-${n}`),
     ])
   })
 
@@ -157,7 +158,8 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
           const inMuendung = Object.values(POCKET_BY_ID).some(
             (t) => Math.hypot(to.x - pocketAimPoint(t).x, to.y - pocketAimPoint(t).y) <= TABLE.ballDiameter,
           )
-          if (p.role === 'object' && inMuendung) continue
+          // Ebenso eine Weisse, die selbst in die Tasche laeuft (Spot on the Wall).
+          if ((p.role === 'object' || p.role === 'cue') && inMuendung) continue
           expect(to.x >= R && to.x <= TABLE.length - R, `${s.id} ${p.id}`).toBe(true)
           expect(to.y >= R && to.y <= TABLE.width - R, `${s.id} ${p.id}`).toBe(true)
         }
@@ -1559,6 +1561,51 @@ describe('Über die Bande', () => {
     expect(Math.abs(bande!.to.x - 44)).toBeLessThan(2.5)
     expect(Math.abs(tasche!.to.x - TABLE.length / 2)).toBeLessThan(0.01)
     expect(tasche!.to.y).toBeLessThan(TABLE.ballDiameter)
+  })
+})
+
+describe('Spot on the Wall', () => {
+  const kicks = [1, 2, 3].map((n) => layouts.find((x) => x.id === `builtin-spot-on-the-wall-${n}`)!)
+
+  it('legt je fuenf Weisse, jede mit einem Weg ueber 1, 2 und 3 Banden in eine Ecke', () => {
+    kicks.forEach((s, i) => {
+      expect(s.balls.map((b) => b.kind)).toEqual(Array(5).fill('cue'))
+      expect(s.paths).toHaveLength(5)
+      for (const p of s.paths) expect(p.segments.filter((g) => g.rail)).toHaveLength(i + 1)
+      expect(s.scoring.countMax).toBe(5)
+    })
+  })
+
+  it('schickt jeden Weg auf die vorgeschlagenen Bandenpunkte', () => {
+    const oben = TABLE.width - TABLE.ballRadius
+    // Bei einer Bande oben 20,5 bis 46,8 - auf den Zielpunkt der Ecke gerechnet,
+    // knapp einen halben Zoll rechts der Ecke selbst.
+    expect(kicks[0]!.paths.map((p) => +p.segments[0]!.to.x.toFixed(1))).toEqual([20.5, 27, 33.6, 40.2, 46.8])
+    for (const s of kicks) for (const p of s.paths) expect(p.segments[0]!.to.y).toBeCloseTo(oben, 9)
+    const rechts = TABLE.length - TABLE.ballRadius
+    for (const s of kicks.slice(1)) for (const p of s.paths) expect(p.segments[1]!.to.x).toBeCloseTo(rechts, 9)
+    for (const p of kicks[2]!.paths) expect(p.segments[2]!.to.y).toBeCloseTo(TABLE.ballRadius, 9)
+  })
+
+  it('laesst alle Ziellinien durch einen Punkt hinter der ersten Bande gehen', () => {
+    for (const s of kicks) {
+      // Die Gerade vom Weissen ueber den ersten Bandenpunkt, weit verlaengert:
+      // alle fuenf schneiden sich in demselben Punkt.
+      const linien = s.paths.map((p) => {
+        const w = s.balls.find((b) => b.id === p.ballId)!
+        const b = p.segments[0]!.to
+        return { w, d: { x: b.x - w.x, y: b.y - w.y } }
+      })
+      const [a, c] = linien
+      const det = a!.d.x * c!.d.y - a!.d.y * c!.d.x
+      const t = ((c!.w.x - a!.w.x) * c!.d.y - (c!.w.y - a!.w.y) * c!.d.x) / det
+      const punkt = { x: a!.w.x + a!.d.x * t, y: a!.w.y + a!.d.y * t }
+      expect(punkt.y, s.id).toBeGreaterThan(TABLE.width)
+      for (const { w, d } of linien) {
+        const abstand = Math.abs((punkt.x - w.x) * d.y - (punkt.y - w.y) * d.x) / Math.hypot(d.x, d.y)
+        expect(abstand, s.id).toBeLessThan(1e-6)
+      }
+    }
   })
 })
 

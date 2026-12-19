@@ -258,8 +258,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 94: "Baelle Press Bande 6" kommt dazu (0.107.0), Uebung 10b von SFA-Teil 3.
  * 95: "Zugball-Dosierung" kommt dazu (0.109.0), Uebung 1.0 von Technik-Level 3.
  * 96: "Ueber die Bande" kommt dazu (0.110.0), Uebung 2.0 von Technik-Level 3.
+ * 97: "Spot on the Wall" mit 1, 2 und 3 Banden kommt dazu (0.112.0), die
+ *    ersten Uebungen des Workouts Banden-Systeme.
  */
-export const SEED_VERSION = 96
+export const SEED_VERSION = 97
 
 let running: Promise<void> | null = null
 

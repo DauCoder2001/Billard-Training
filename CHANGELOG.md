@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.112.0 – 19.12.2026
+
+- Das Workout „Banden-Systeme“ hat seine ersten Übungen: „Spot on the Wall“ mit 1, 2 und 3 Banden. Je fünf Weiße laufen über dieselben Banden in dieselbe Ecke; gezielt wird auf einen festen Punkt im Raum hinter der ersten Bande. Im Workout je fünf Durchgänge.
+
 ## 0.111.0 – 19.12.2026
 
 - Technik-Level 3 hat als Übung 3.0 die acht Standardpositionen für Fortgeschrittene, je ein Durchgang zu zehn Stößen – im Buch die Kontrolle für etwa einmal im Monat.
