@@ -112,6 +112,8 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-positionsuebung-winkel-b',
       'builtin-halbkreis-mitteltasche-a',
       'builtin-halbkreis-mitteltasche-b',
+      'builtin-mal-system-kurze-bande-ecke',
+      'builtin-mal-system-kurze-bande-mitteltasche',
     ])
   })
 
@@ -1787,6 +1789,49 @@ describe('Halbkreis Mitteltasche', () => {
       expect(ende.x).toBeCloseTo(TABLE.length / 2, 9)
       expect(i === 0 ? ende.y > TABLE.width / 2 : ende.y < TABLE.width / 2).toBe(true)
     })
+  })
+})
+
+describe('Mal-System kurze Bande', () => {
+  const [ecke, mitte] = (['ecke', 'mitteltasche'] as const).map(
+    (z) => layouts.find((x) => x.id === `builtin-mal-system-kurze-bande-${z}`)!,
+  )
+
+  it('trifft die linke Bande auf Startwert mal Zielwert, 10 je Diamant von oben', () => {
+    const treffer = (s: typeof ecke) => s!.paths.map((p) => (TABLE.width - p.segments[0]!.to.y) / 1.25)
+    expect(treffer(ecke).map((v) => +v.toFixed(6))).toEqual([5, 10, 15, 20])
+    expect(treffer(mitte).map((v) => +v.toFixed(6))).toEqual([3, 6, 9, 12])
+    for (const s of [ecke!, mitte!]) {
+      for (const p of s.paths) {
+        expect(p.segments[0]!.rail).toBe(true)
+        expect(p.segments[0]!.to.x).toBeCloseTo(TABLE.ballRadius, 9)
+      }
+      expect(s.scoring.countMax).toBe(4)
+    }
+    // Gemessen am Bild: aus der Ecke (Start 4) bei y 35,2 und 24,4.
+    expect(Math.abs(mitte!.paths[3]!.segments[0]!.to.y - 35.18)).toBeLessThan(0.3)
+    expect(Math.abs(ecke!.paths[3]!.segments[0]!.to.y - 24.35)).toBeLessThan(0.7)
+  })
+
+  it('legt jede Weisse einen Diamanten vor die rechte Bande, auf die Linie vom Start- zum Treffpunkt', () => {
+    for (const s of [ecke!, mitte!]) {
+      s.balls.forEach((w, j) => {
+        expect(w.kind).toBe('cue')
+        expect(w.x).toBeCloseTo(TABLE.length - 12.5, 9)
+        const start = { x: TABLE.length, y: TABLE.width - (j + 1) * 12.5 }
+        const bande = s.paths[j]!.segments[0]!.to
+        const kreuz = (w.x - start.x) * (bande.y - start.y) - (w.y - start.y) * (bande.x - start.x)
+        expect(kreuz, `${s.id} w${j + 1}`).toBeCloseTo(0, 9)
+      })
+    }
+  })
+
+  it('endet in der Ecke oben rechts bzw. in der Mitteltasche oben', () => {
+    for (const p of ecke!.paths) expect(p.segments[1]!.to).toEqual(pocketAimPoint(POCKET_BY_ID.tr))
+    for (const p of mitte!.paths) {
+      expect(p.segments[1]!.to.x).toBeCloseTo(TABLE.length / 2, 9)
+      expect(p.segments[1]!.to.y).toBeGreaterThan(TABLE.width - TABLE.ballDiameter)
+    }
   })
 })
 

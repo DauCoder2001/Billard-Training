@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.117.0 – 19.12.2026
+
+- Neue Übung „Mal-System kurze Bande“ im Workout Banden-Systeme, einmal in die Ecke oben rechts, einmal in die Mitteltasche oben: Startwert mal Zielwert ergibt den Treffpunkt an der linken kurzen Bande. Vier Weiße je Durchgang, fünf Durchgänge.
+
 ## 0.116.0 – 19.12.2026
 
 - Neue Übung „Halbkreis Mitteltasche“ a und b als Übung 6.0 von Technik-Level 0: acht Kugeln (a) bzw. sieben (b) liegen auf einem Bogen vor der oberen bzw. unteren Mitteltasche und werden der Reihe nach dort versenkt. Je drei Durchgänge.

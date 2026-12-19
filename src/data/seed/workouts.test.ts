@@ -64,12 +64,14 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Banden-Systeme die drei Kicks von Spot on the Wall', () => {
+  it('fuehren in Banden-Systeme Spot on the Wall und das Mal-System', () => {
     const w = builtinWorkout('builtin-workout-banden-systeme')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-spot-on-the-wall-1', 5],
       ['builtin-spot-on-the-wall-2', 5],
       ['builtin-spot-on-the-wall-3', 5],
+      ['builtin-mal-system-kurze-bande-ecke', 5],
+      ['builtin-mal-system-kurze-bande-mitteltasche', 5],
     ])
   })
 

@@ -493,8 +493,13 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: null,
     // Spot on the Wall mit 1, 2 und 3 Banden, von leicht nach schwer, je
-    // fuenf Durchgaenge zu fuenf Stoessen.
-    drills: [1, 2, 3].map((n) => ({ drill: `spot-on-the-wall-${n}`, attempts: 5 })),
+    // fuenf Durchgaenge zu fuenf Stoessen. Uebung 2.0: Mal-System kurze
+    // Bande, erst in die Ecke, dann in die Mitteltasche, je fuenf Durchgaenge.
+    drills: [
+      ...[1, 2, 3].map((n) => ({ drill: `spot-on-the-wall-${n}`, attempts: 5 })),
+      { drill: 'mal-system-kurze-bande-ecke', attempts: 5 },
+      { drill: 'mal-system-kurze-bande-mitteltasche', attempts: 5 },
+    ],
   },
   {
     slug: 'safe-sicherheitsspiel',

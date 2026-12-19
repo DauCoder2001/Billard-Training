@@ -269,8 +269,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    fest an der Bande (0.115.1).
  * 102: "Halbkreis Mitteltasche" a und b kommen dazu (0.116.0), Uebung 6.0 von
  *    Technik-Level 0.
+ * 103: "Mal-System kurze Bande" Ecke und Mitteltasche kommen dazu (0.117.0),
+ *    Uebung 2.0 von Banden-Systeme.
  */
-export const SEED_VERSION = 102
+export const SEED_VERSION = 103
 
 let running: Promise<void> | null = null
 

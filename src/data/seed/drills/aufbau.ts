@@ -5038,6 +5038,69 @@ function halbkreisSpec(teil: 'a' | 'b'): LayoutSpec {
 
 const HALBKREIS_MITTELTASCHE: LayoutSpec[] = [halbkreisSpec('a'), halbkreisSpec('b')]
 
+/**
+ * Mal-System kurze Bande (Banden-Systeme). Startwert x Zielwert = Treffpunkt
+ * an der linken kurzen Bande. Startwert an der rechten kurzen Bande, 1 bis 4
+ * von oben nach unten (4 ist die Ecke unten rechts). Zielwert an der oberen
+ * Bande: Mitteltasche 3, Ecke oben rechts 5. Treffpunkt: 10 je Diamant von
+ * oben. Gemessen am Bild (10,76 Pixel je Zoll, an den Diamanten geeicht):
+ * die beiden Wege aus der Ecke treffen die linke Bande bei y 35,2 (System 12:
+ * 35,0) und 24,4 (System 20: 25,0). Fuer die Ecke stimmt das System genau mit
+ * der Spiegelung, fuer die Mitteltasche liegt es 0,4 bis 1,7 Zoll hoeher - die
+ * Zeichnung folgt dem System, wie das Bild. Je Startwert ein Weisser, einen
+ * Diamanten vor der rechten Bande auf der Linie vom Start- zum Treffpunkt.
+ */
+function malSystemSpec(ziel: 'ecke' | 'mitteltasche'): LayoutSpec {
+  const wert = ziel === 'ecke' ? 5 : 3
+  const tasche = ziel === 'ecke' ? pocketAimPoint(POCKET_BY_ID.tr) : grossZiel('tm')
+  const starts = [1, 2, 3, 4]
+  const linie = starts.map((v) => {
+    const start = { x: TABLE.length, y: TABLE.width - v * DIA }
+    const bande = { x: R, y: TABLE.width - (v * wert * DIA) / 10 }
+    const t = (TABLE.length - (TABLE.length - DIA)) / (start.x - bande.x)
+    return { weiss: { x: TABLE.length - DIA, y: start.y + (bande.y - start.y) * t }, bande }
+  })
+  const name = ziel === 'ecke' ? 'Ecke' : 'Mitteltasche'
+  const zielText = ziel === 'ecke' ? 'die Ecke oben rechts' : 'die Mitteltasche oben'
+  return {
+    slug: `mal-system-kurze-bande-${ziel}`,
+    level: 'C',
+    since: 103,
+    name: `Mal-System kurze Bande – ${name}`,
+    description:
+      'Vier Weiße liegen einen Diamanten vor der rechten kurzen Bande. Jede läuft über die ' +
+      `linke kurze Bande in ${zielText}. Den Treffpunkt an der Bande liefert eine ` +
+      'Multiplikation: Startwert mal Zielwert.',
+    balls: linie.map(({ weiss }, j) => ({ id: `w${j + 1}`, kind: 'cue' as const, mark: j + 1, ...weiss })),
+    paths: linie.map(({ bande }, j) => ({
+      id: `kick${j + 1}`,
+      ballId: `w${j + 1}`,
+      role: 'cue' as const,
+      segments: [{ to: bande, rail: true }, { to: tasche }],
+    })),
+    fields: [],
+    countMax: 4,
+    skills: ['kick'],
+    shotType: 'kick',
+    difficulty: ziel === 'ecke' ? 6 : 7,
+    speed: 2.5,
+    coachNotes:
+      'Die Regel: Startwert × Zielwert = Treffpunkt an der linken kurzen Bande. ' +
+      'Startwert an der rechten kurzen Bande, von oben 1, 2, 3 und 4 in der Ecke unten rechts. ' +
+      'Zielwert an der oberen Bande: 0 in der Ecke oben links, 1 und 2 auf Diamant 1 und 2, ' +
+      '2,5 auf Diamant 3, 3 in der Mitteltasche, 3,5 / 4 / 4,5 auf Diamant 5 bis 7, 5 in der ' +
+      'Ecke oben rechts. Treffpunkt an der linken Bande: 10 je Diamant von oben, 20 in der Mitte. ' +
+      'Beispiele: aus der Ecke (4) in die Mitteltasche (3) auf 12, in die Ecke oben rechts (5) ' +
+      'auf 20. ' +
+      `Hier: Weiße 1 bis 4 liegen auf der Linie von Startwert 1 bis 4 zum Treffpunkt ` +
+      `${starts.map((v) => v * wert).join(', ')}. Ruhiges Tempo, ohne Seiteneffet. ` +
+      'Ein Durchgang sind die vier Stöße. Jede Weiße, die in die Zieltasche fällt, zählt einen ' +
+      'Punkt, höchstens 4 je Durchgang.',
+  }
+}
+
+const MAL_SYSTEM: LayoutSpec[] = [malSystemSpec('ecke'), malSystemSpec('mitteltasche')]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6657,6 +6720,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...NACH_RUECK_LAEUFER,
   ...POSITIONSUEBUNG_WINKEL,
   ...HALBKREIS_MITTELTASCHE,
+  ...MAL_SYSTEM,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
