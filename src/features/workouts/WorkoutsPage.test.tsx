@@ -158,8 +158,9 @@ describe('Die Seite Workouts', () => {
         .getAllByRole('button', { name: 'Starten' })
         .map((b) => (b as HTMLButtonElement).disabled)
     expect(gesperrt(sfa)).toEqual([false, false, false, false])
-    // Banden-Systeme und Technik-Level 0 bis 3 haben Uebungen, die anderen sind noch leer.
-    expect(gesperrt(weitere)).toEqual([true, false, true, false, false, false, false])
+    // Banden-Systeme, Safe-Sicherheitsspiel und Technik-Level 0 bis 3 haben Uebungen,
+    // Referenz-Linien ist noch leer.
+    expect(gesperrt(weitere)).toEqual([true, false, false, false, false, false, false])
     expect(within(sfa).queryAllByText('Übungen folgen.')).toHaveLength(0)
     expect(within(sfa).getByText('Übung 01 · Stoß-Geradlinigkeit Speed 4')).toBeTruthy()
     expect(within(sfa).getAllByText('Übung 01 · Stoß-Geschwindigkeit 1–4')).toHaveLength(2)

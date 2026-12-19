@@ -65,6 +65,11 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
+  it('fuehren in Safe-Sicherheitsspiel den Safe hinter die 9', () => {
+    const w = builtinWorkout('builtin-workout-safe-sicherheitsspiel')!
+    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([['builtin-safe-hinter-die-9', 3]])
+  })
+
   it('fuehren in Banden-Systeme Spot on the Wall und das Mal-System', () => {
     const w = builtinWorkout('builtin-workout-banden-systeme')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([

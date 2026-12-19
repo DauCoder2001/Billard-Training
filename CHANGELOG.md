@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.119.0 – 19.12.2026
+
+- Erste Übung im Workout Safe-Sicherheitsspiel: „Safe hinter die 9“. Die 8 dünn anspielen, sodass sie über die obere Bande hinter die 9 läuft, und den Weißen dicht an der 9 liegen lassen. Je Stoß bis zu 2 Punkte, fünf Stöße je Durchgang, drei Durchgänge.
+
 ## 0.118.0 – 19.12.2026
 
 - Neue Übung „2-Minuten-Challenge“ als Übung 7.0 von Technik-Level 0: sechs Kugeln, vier vor den Ecken und zwei vor den Mitteltaschen, in zwei Minuten der Reihe nach versenken. Die Zeit wird mit einer eigenen Uhr genommen. Drei Durchgänge.

@@ -5157,6 +5157,103 @@ const ZWEI_MINUTEN: LayoutSpec = {
     'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Safe hinter die 9 (Safe-Sicherheitsspiel, Uebung 1.0). Gemessen am Bild
+ * (11,0 Pixel je Zoll, an den Diamanten geeicht): der Weisse bei 21,5 /
+ * 32,9, die 8 bei 17,5 / 35,95, die 9 bei 11,45 / 38,15. Der Weisse laeuft
+ * im Bild bis 13,4 / 37,1 und beruehrt dort die 9. Auf dieser Linie trifft
+ * er die 8 mit 0,87 Zoll Versatz (23 Grad Schnitt); die 8 laeuft daraus mit
+ * Steigung 1,19 nach links oben (Pfeil im Bild 1,10), spiegelt an der oberen
+ * Bande bei x 6,7 und bleibt bei y 43 nahe der linken Bande liegen. Vom
+ * ruhenden Weissen aus liegt die 9 dann 0,05 Zoll neben der Linie zur 8.
+ */
+const SAFE_WEISS: Point = { x: 21.5, y: 32.9 }
+const SAFE_ACHT = standardKugel(8, 17.5, 35.95)
+const SAFE_NEUN = standardKugel(9, 11.45, 38.15)
+const SAFE_WEISS_ENDE: Point = { x: 13.4, y: 37.1 }
+
+/** Wo der Weisse auf dem Weg zu seiner Endlage die 8 trifft. */
+function safeTreffpunkt(): Point {
+  const dx = SAFE_WEISS_ENDE.x - SAFE_WEISS.x
+  const dy = SAFE_WEISS_ENDE.y - SAFE_WEISS.y
+  const l = Math.hypot(dx, dy)
+  const ux = dx / l
+  const uy = dy / l
+  const vx = SAFE_ACHT.x - SAFE_WEISS.x
+  const vy = SAFE_ACHT.y - SAFE_WEISS.y
+  const versatz = vx * uy - vy * ux
+  const t = vx * ux + vy * uy - Math.sqrt(TABLE.ballDiameter ** 2 - versatz ** 2)
+  return { x: SAFE_WEISS.x + t * ux, y: SAFE_WEISS.y + t * uy }
+}
+
+const SAFE_TREFFPUNKT = safeTreffpunkt()
+const SAFE_BANDE: Point = (() => {
+  const dx = SAFE_ACHT.x - SAFE_TREFFPUNKT.x
+  const dy = SAFE_ACHT.y - SAFE_TREFFPUNKT.y
+  const oben = TABLE.width - R
+  return { x: SAFE_ACHT.x + (dx * (oben - SAFE_ACHT.y)) / dy, y: oben }
+})()
+const SAFE_ACHT_ENDE: Point = (() => {
+  const dx = SAFE_ACHT.x - SAFE_TREFFPUNKT.x
+  const dy = SAFE_ACHT.y - SAFE_TREFFPUNKT.y
+  const y = 43
+  return { x: SAFE_BANDE.x + (dx * (SAFE_BANDE.y - y)) / dy, y }
+})()
+
+const SAFE_HINTER_DIE_9: LayoutSpec = {
+  slug: 'safe-hinter-die-9',
+  level: 'C',
+  since: 105,
+  name: 'Safe hinter die 9',
+  description:
+    'Die 8 und die 9 liegen links oben, der Weiße schräg dahinter. Die 8 dünn anspielen: Sie ' +
+    'läuft über die obere Bande hinter die 9, der Weiße bleibt dicht an der 9 liegen. Danach ' +
+    'ist die 8 vom Weißen aus nicht mehr direkt anzuspielen.',
+  balls: [{ id: 'w', kind: 'cue', ...SAFE_WEISS }, SAFE_ACHT, SAFE_NEUN],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: SAFE_TREFFPUNKT }, { to: SAFE_WEISS_ENDE }] },
+    {
+      id: 'acht',
+      ballId: 'o8',
+      role: 'object',
+      segments: [{ to: SAFE_BANDE, rail: true }, { to: SAFE_ACHT_ENDE }],
+    },
+  ],
+  fields: [
+    {
+      id: 'weiss',
+      x: SAFE_WEISS_ENDE.x - TABLE.ballDiameter,
+      y: SAFE_WEISS_ENDE.y - TABLE.ballDiameter,
+      w: 2 * TABLE.ballDiameter,
+      h: 2 * TABLE.ballDiameter,
+      label: 'Weiße',
+    },
+    {
+      id: 'acht',
+      x: SAFE_ACHT_ENDE.x - R,
+      y: SAFE_ACHT_ENDE.y - TABLE.ballDiameter,
+      w: 2 * TABLE.ballDiameter,
+      h: 2 * TABLE.ballDiameter,
+      label: '8',
+    },
+  ],
+  countMax: 10,
+  skills: ['safety', 'position'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 1.5,
+  coachNotes:
+    'Kein Einlochen: Ziel ist, dass der Gegner die 8 nicht direkt anspielen kann. Die 8 dünn ' +
+    'links anspielen, mit wenig Tempo. Sie läuft an die obere Bande und von dort zurück hinter ' +
+    'die 9; ohne die Bande käme sie nicht dahinter. Der Weiße läuft nach dem Treffer weiter ' +
+    'und soll dicht an der 9 liegen bleiben. ' +
+    'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß bis zu 2 Punkte: 1 Punkt, wenn ' +
+    'der Weiße höchstens eine Kugelbreite von der 9 entfernt liegt, und 1 Punkt, wenn die 8 ' +
+    'vom Weißen aus nicht direkt anzuspielen ist, weil die 9 sie verdeckt. Fällt eine Kugel, ' +
+    'zählt der Stoß nichts. Höchstens 10 Punkte je Durchgang. ' +
+    'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6778,6 +6875,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...HALBKREIS_MITTELTASCHE,
   ...MAL_SYSTEM,
   ZWEI_MINUTEN,
+  SAFE_HINTER_DIE_9,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

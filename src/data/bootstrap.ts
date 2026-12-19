@@ -273,8 +273,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Uebung 2.0 von Banden-Systeme.
  * 104: "2-Minuten-Challenge" kommt dazu (0.118.0), Uebung 7.0 von
  *    Technik-Level 0.
+ * 105: "Safe hinter die 9" kommt dazu (0.119.0), Uebung 1.0 von
+ *    Safe-Sicherheitsspiel.
  */
-export const SEED_VERSION = 104
+export const SEED_VERSION = 105
 
 let running: Promise<void> | null = null
 
