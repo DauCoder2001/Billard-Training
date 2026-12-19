@@ -1654,11 +1654,12 @@ describe('Positionsübung', () => {
 describe('Positionsübung Nach- und Rückläufer', () => {
   const teile = (['a', 'b'] as const).map((t) => layouts.find((x) => x.id === `builtin-nach-rueck-laeufer-${t}`)!)
 
-  it('legt Kugel 1, den Weissen und die Zielkugeln wie in beiden Bildern, jede weniger als 0,4 Zoll daneben', () => {
+  it('legt Kugel 1, den Weissen und die Zielkugeln wie in beiden Bildern, die Zielkugeln fest an der Bande', () => {
     // Gemessen; 2 und 5 hat die Messung nicht gefunden, sie liegen auf Diamant 1 und 4.
     const zielX: Record<string, number> = { o2: 12.5, o3: 25.2, o4: 37.6, o5: 50, o6: 62.6, o7: 75.05, o8: 87.8 }
     teile.forEach((s, i) => {
-      const zielY = i === 0 ? 2.6 : 47.7
+      // Gemessen 2,4 bis 2,7 und 47,5 bis 47,9: So zeichnen diese Bilder "fest".
+      const zielY = i === 0 ? TABLE.ballRadius : TABLE.width - TABLE.ballRadius
       const gemessen: Record<string, [number, number]> = { w: [6.7, 12.6], o1: [3.4, 31.9] }
       for (const [id, x] of Object.entries(zielX)) gemessen[id] = [x, zielY]
       expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())

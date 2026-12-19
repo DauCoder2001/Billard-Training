@@ -265,8 +265,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Uebung 4.0 von Technik-Level 0.
  * 100: "Positionsuebung Winkel" a und b kommen dazu (0.115.0), Uebung 5.0 von
  *    Technik-Level 0.
+ * 101: Bei "Positionsuebung Nach- und Ruecklaeufer" liegen die Zielkugeln
+ *    fest an der Bande (0.115.1).
  */
-export const SEED_VERSION = 100
+export const SEED_VERSION = 101
 
 let running: Promise<void> | null = null
 

@@ -4799,8 +4799,10 @@ const POSITIONSUEBUNG_LUECKEN: LayoutSpec = {
  * Gemessen an beiden Bildern (9,44 Pixel je Zoll, an den Diamanten
  * geeicht): Kugel 1 bei 3,4 / 31,9, der Weisse bei 6,7 / 12,6. Die
  * Zielkugeln 2 bis 8 auf Diamant 1 bis 7 (gemessen 25,2 / 37,6 / 62,6 /
- * 75,05 / 87,8), bei a an der unteren Bande (y 2,4 bis 2,7), bei b an der
- * oberen (47,5 bis 47,9). Die 1 geht jedes Mal in die Ecke oben links; der
+ * 75,05 / 87,8), bei a an der unteren Bande (gemessen y 2,4 bis 2,7), bei b
+ * an der oberen (47,5 bis 47,9). So zeichnen diese Bilder eine Kugel, die
+ * fest an der Bande liegt (siehe Positionsuebung Winkel, gestrichelte
+ * Kugel bei 3,0) - seit 0.115.1 liegen sie deshalb fest daran. Die 1 geht jedes Mal in die Ecke oben links; der
  * Weisse laeuft bei a mit Ruecklaeufer, bei b mit Nachlaeufer der Reihe nach
  * an die 2 bis 8. Gezeichnet sind wie im Bild die Wege zur 2 und zur 3. Die
  * senkrechte Linie auf Diamant 2 begrenzt das Kopffeld: Links davon wird der
@@ -4809,7 +4811,7 @@ const POSITIONSUEBUNG_LUECKEN: LayoutSpec = {
 const NACH_RUECK_KUGEL: Point = { x: 3.4, y: 31.9 }
 
 function nachRueckSpec(teil: 'a' | 'b'): LayoutSpec {
-  const zielY = teil === 'a' ? 2.6 : 47.7
+  const zielY = teil === 'a' ? UNTEN : OBEN
   const ziele = [2, 3, 4, 5, 6, 7, 8].map((nr) => standardKugel(nr, (nr - 1) * DIA, zielY))
   const treffpunkt = ghostBall(NACH_RUECK_KUGEL, pocketAimPoint(POCKET_BY_ID.tl))
   const anlauf = (k: Point): Point => {
@@ -4828,7 +4830,8 @@ function nachRueckSpec(teil: 'a' | 'b'): LayoutSpec {
     name: `Positionsübung Nach- und Rückläufer ${teil}`,
     description:
       'Kugel 1 liegt gut eine Kugelbreite vor der linken Bande und geht jedes Mal in die Ecke ' +
-      `oben links. Sieben Kugeln, 2 bis 8, liegen an der ${bande} Bande auf Diamant 1 bis 7. ` +
+      `oben links. Sieben Kugeln, 2 bis 8, liegen fest an der ${bande} Bande auf Diamant 1 ` +
+      'bis 7. ' +
       `Mit ${art} soll der Weiße danach der Reihe nach die 2, die 3 und so weiter bis zur 8 ` +
       'treffen.',
     balls: [
