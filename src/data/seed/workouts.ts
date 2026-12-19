@@ -507,10 +507,12 @@ const SPECS: WorkoutSpec[] = [
     description: '',
     group: null,
     // Uebung 1.0: Safe hinter die 9, Uebung 2.0: Safe ueber drei Banden, je
-    // drei Durchgaenge zu fuenf Stoessen.
+    // drei Durchgaenge zu fuenf Stoessen. Uebung 3.0: Safe-Endlos, Bande gegen
+    // Bande, drei Durchgaenge bis zum ersten Fehlstoss.
     drills: [
       { drill: 'safe-hinter-die-9', attempts: 3 },
       { drill: 'safe-ueber-drei-banden', attempts: 3 },
+      { drill: 'safe-endlos-bande-gegen-bande', attempts: 3 },
     ],
   },
   {

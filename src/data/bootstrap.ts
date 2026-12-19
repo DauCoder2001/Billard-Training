@@ -277,8 +277,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Safe-Sicherheitsspiel.
  * 106: "Safe ueber drei Banden" kommt dazu (0.120.0), Uebung 2.0 von
  *    Safe-Sicherheitsspiel.
+ * 107: "Safe-Endlos: Bande gegen Bande" kommt dazu (0.121.0), Uebung 3.0 von
+ *    Safe-Sicherheitsspiel.
  */
-export const SEED_VERSION = 106
+export const SEED_VERSION = 107
 
 let running: Promise<void> | null = null
 

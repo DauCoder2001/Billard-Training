@@ -5349,6 +5349,126 @@ const SAFE_UEBER_DREI_BANDEN: LayoutSpec = {
     'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Safe-Endlos: Bande gegen Bande (Safe-Sicherheitsspiel, Uebung 3.0).
+ * Gemessen am Bild (10,89 Pixel je Zoll, an den Diamanten geeicht; Linien als
+ * Geraden an die Pixel angepasst): die 8 bei 2,72 / 19,63, 1,6 Zoll vor der
+ * linken Bande, der Weisse bei 51,56 / 18,58. Von rechts getroffen laeuft die
+ * 8 zuerst in die linke Bande und erst von dort nach rechts oben - der gelbe
+ * Pfeil im Bild laesst diesen kurzen Weg weg. Er verlaesst die Bande unter
+ * 57,6 Grad; dazu gehoert ein Schnitt von 57,6 Grad (die gezeichnete
+ * Stosslinie, 1,25 Zoll unter der 8, gaebe 34 Grad und oben x 43 statt 20).
+ * Damit trifft die 8 oben bei x 18,1 (Bild 20,2), der Weisse die linke Bande
+ * bei y 16,0 (Bild 16,2) und gespiegelt die untere bei x 24,5.
+ */
+const ENDLOS_SAFE_WEISS: Point = { x: 51.56, y: 18.58 }
+const ENDLOS_SAFE_ACHT = standardKugel(8, 2.72, 19.63)
+const ENDLOS_SAFE_SCHNITT = (57.6 * Math.PI) / 180
+/** Laufrichtung der 8 nach dem Treffer: nach links oben, in die linke Bande. */
+const ENDLOS_SAFE_RICHTUNG: Point = { x: -Math.cos(ENDLOS_SAFE_SCHNITT), y: Math.sin(ENDLOS_SAFE_SCHNITT) }
+const ENDLOS_SAFE_TREFFPUNKT: Point = {
+  x: ENDLOS_SAFE_ACHT.x - TABLE.ballDiameter * ENDLOS_SAFE_RICHTUNG.x,
+  y: ENDLOS_SAFE_ACHT.y - TABLE.ballDiameter * ENDLOS_SAFE_RICHTUNG.y,
+}
+const ENDLOS_SAFE_ACHT_LINKS: Point = {
+  x: R,
+  y: ENDLOS_SAFE_ACHT.y + ((ENDLOS_SAFE_ACHT.x - R) / -ENDLOS_SAFE_RICHTUNG.x) * ENDLOS_SAFE_RICHTUNG.y,
+}
+const ENDLOS_SAFE_ACHT_OBEN: Point = {
+  x: R + ((TABLE.width - R - ENDLOS_SAFE_ACHT_LINKS.y) / ENDLOS_SAFE_RICHTUNG.y) * -ENDLOS_SAFE_RICHTUNG.x,
+  y: TABLE.width - R,
+}
+/** Der Weisse laeuft nach dem Treffer quer zur 8 weiter, nach links unten. */
+const ENDLOS_SAFE_WEISS_RICHTUNG: Point = (() => {
+  const dx = ENDLOS_SAFE_TREFFPUNKT.x - ENDLOS_SAFE_WEISS.x
+  const dy = ENDLOS_SAFE_TREFFPUNKT.y - ENDLOS_SAFE_WEISS.y
+  const l = Math.hypot(dx, dy)
+  const n = ENDLOS_SAFE_RICHTUNG
+  const p = (dx / l) * n.x + (dy / l) * n.y
+  const tx = dx / l - p * n.x
+  const ty = dy / l - p * n.y
+  const lt = Math.hypot(tx, ty)
+  return { x: tx / lt, y: ty / lt }
+})()
+const ENDLOS_SAFE_WEISS_LINKS: Point = {
+  x: R,
+  y:
+    ENDLOS_SAFE_TREFFPUNKT.y +
+    ((ENDLOS_SAFE_TREFFPUNKT.x - R) / -ENDLOS_SAFE_WEISS_RICHTUNG.x) * ENDLOS_SAFE_WEISS_RICHTUNG.y,
+}
+const ENDLOS_SAFE_WEISS_UNTEN: Point = {
+  x: R + ((ENDLOS_SAFE_WEISS_LINKS.y - R) / -ENDLOS_SAFE_WEISS_RICHTUNG.y) * -ENDLOS_SAFE_WEISS_RICHTUNG.x,
+  y: R,
+}
+/** "An der Bande": hoechstens eine Kugelbreite Luft zwischen Kugel und Bande. */
+const AN_DER_BANDE = R + TABLE.ballDiameter
+
+const SAFE_ENDLOS: LayoutSpec = {
+  slug: 'safe-endlos-bande-gegen-bande',
+  level: 'C',
+  since: 107,
+  name: 'Safe-Endlos: Bande gegen Bande',
+  description:
+    'Die 8 liegt dicht vor der linken Bande, der Weiße in der Tischmitte. Die 8 so anspielen, ' +
+    'dass danach beide an einer Bande liegen, an einander gegenüberliegenden – hier die 8 oben, ' +
+    'der Weiße unten. Dann geht es von dort aus weiter, immer wieder Bande gegen Bande.',
+  balls: [{ id: 'w', kind: 'cue', ...ENDLOS_SAFE_WEISS }, ENDLOS_SAFE_ACHT],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: ENDLOS_SAFE_TREFFPUNKT }] },
+    // Der Lauf nach dem Treffer ist ein eigener Weg: Eine Bande im Weg des
+    // Weissen nimmt die Pruefung im Baukasten sonst als Anlauf vor dem Treffer.
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: ENDLOS_SAFE_TREFFPUNKT,
+      role: 'cue',
+      segments: [{ to: ENDLOS_SAFE_WEISS_LINKS, rail: true }, { to: ENDLOS_SAFE_WEISS_UNTEN }],
+    },
+    {
+      id: 'acht',
+      ballId: 'o8',
+      role: 'object',
+      segments: [{ to: ENDLOS_SAFE_ACHT_LINKS, rail: true }, { to: ENDLOS_SAFE_ACHT_OBEN }],
+    },
+  ],
+  fields: [
+    {
+      id: 'acht',
+      x: ENDLOS_SAFE_ACHT_OBEN.x - DIA,
+      y: TABLE.width - AN_DER_BANDE,
+      w: 2 * DIA,
+      h: AN_DER_BANDE,
+      label: '8',
+    },
+    {
+      id: 'weiss',
+      x: ENDLOS_SAFE_WEISS_UNTEN.x - DIA,
+      y: 0,
+      w: 2 * DIA,
+      h: AN_DER_BANDE,
+      label: 'Weiße',
+    },
+  ],
+  countMax: 10,
+  skills: ['safety', 'rail'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 2.5,
+  coachNotes:
+    'Kein Einlochen: Nach jedem Stoß sollen die 8 und der Weiße an einander gegenüberliegenden ' +
+    'Banden liegen – oben und unten oder links und rechts –, so weit auseinander wie möglich. ' +
+    'Der erste Stoß kommt aus der gezeichneten Lage: die 8 knapp unterhalb ihrer Mitte ' +
+    'anspielen, gut halb geschnitten. Sie läuft zuerst in die linke Bande und von dort an die ' +
+    'obere, der Weiße über die linke Bande an die untere. Danach wird jeder Stoß von dort ' +
+    'gespielt, wo die beiden liegen geblieben sind. Die Felder zeigen nur den ersten Stoß; ' +
+    'danach zählt jede gegenüberliegende Bande. ' +
+    'Ein Stoß gelingt, wenn der Weiße zuerst die 8 trifft, keine Kugel fällt und beide ' +
+    'höchstens eine Kugelbreite von ihrer Bande entfernt liegen. Jeder gelungene Stoß zählt ' +
+    'einen Punkt; der erste Fehlstoß beendet den Durchgang, schon erzielte Punkte bleiben ' +
+    'stehen. Höchstens 10 Punkte je Durchgang. ' +
+    'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6972,6 +7092,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ZWEI_MINUTEN,
   SAFE_HINTER_DIE_9,
   SAFE_UEBER_DREI_BANDEN,
+  SAFE_ENDLOS,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

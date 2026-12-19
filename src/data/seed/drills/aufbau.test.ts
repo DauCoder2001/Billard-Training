@@ -117,6 +117,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-zwei-minuten-challenge',
       'builtin-safe-hinter-die-9',
       'builtin-safe-ueber-drei-banden',
+      'builtin-safe-endlos-bande-gegen-bande',
     ])
   })
 
@@ -1963,6 +1964,57 @@ describe('Safe über drei Banden', () => {
     const dy = ende.y - stopp.y
     const abstand = Math.abs((neun.x - stopp.x) * dy - (neun.y - stopp.y) * dx) / Math.hypot(dx, dy)
     expect(abstand).toBeLessThan(0.5)
+  })
+})
+
+describe('Safe-Endlos: Bande gegen Bande', () => {
+  const s = layouts.find((x) => x.id === 'builtin-safe-endlos-bande-gegen-bande')!
+  const r = TABLE.ballRadius
+  const weg = (id: string) => s.paths.find((p) => p.ballId === id)!.segments
+
+  it('legt die 8 und den Weissen wie im Bild, jede weniger als 0,1 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = { w: [51.56, 18.58], o8: [2.72, 19.63] }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.1)
+    }
+    expect(s.scoring.countMax).toBe(10)
+  })
+
+  it('schickt die 8 ueber die linke Bande unter 57,6 Grad an die obere, nahe dem Pfeil des Bildes', () => {
+    const [links, oben] = weg('o8').map((g) => g.to)
+    expect(weg('o8')[0]!.rail).toBe(true)
+    expect(links!.x).toBeCloseTo(r, 9)
+    expect(oben!.y).toBeCloseTo(TABLE.width - r, 9)
+    const winkel = (Math.atan2(oben!.y - links!.y, oben!.x - links!.x) * 180) / Math.PI
+    expect(winkel).toBeCloseTo(57.6, 6)
+    expect(Math.abs(oben!.x - 20.21)).toBeLessThan(2.5)
+  })
+
+  it('laesst den Weissen ueber die linke Bande an die untere laufen, quer zur 8', () => {
+    const acht = s.balls.find((b) => b.id === 'o8')!
+    const treff = weg('w').at(-1)!.to
+    const danach = s.paths.find((p) => p.id === 'weiss-danach')!
+    expect(danach.from).toEqual(treff)
+    const [links, unten] = danach.segments.map((g) => g.to)
+    expect(Math.hypot(treff.x - acht.x, treff.y - acht.y)).toBeCloseTo(TABLE.ballDiameter, 9)
+    // Nach dem Treffer laeuft der Weisse senkrecht zur Laufrichtung der 8.
+    const achtRichtung = { x: acht.x - treff.x, y: acht.y - treff.y }
+    const weissRichtung = { x: links!.x - treff.x, y: links!.y - treff.y }
+    expect(achtRichtung.x * weissRichtung.x + achtRichtung.y * weissRichtung.y).toBeCloseTo(0, 9)
+    expect(links!.x).toBeCloseTo(r, 9)
+    expect(Math.abs(links!.y - 16.24)).toBeLessThan(0.5)
+    expect(unten!.y).toBeCloseTo(r, 9)
+  })
+
+  it('zeichnet die Felder an den gegenueberliegenden Banden, eine Kugelbreite tief', () => {
+    const felder = s.fields ?? []
+    const acht = felder.find((f) => f.id === 'acht')!
+    const weiss = felder.find((f) => f.id === 'weiss')!
+    expect(acht.y + acht.h).toBeCloseTo(TABLE.width, 9)
+    expect(weiss.y).toBe(0)
+    for (const f of [acht, weiss]) expect(f.h).toBeCloseTo(r + TABLE.ballDiameter, 9)
   })
 })
 
