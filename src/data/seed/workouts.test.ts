@@ -49,11 +49,12 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 3 die Uebungen 1.0 und 2.0', () => {
+  it('fuehren in Technik-Level 3 die Uebungen 1.0 bis 3.0', () => {
     const w = builtinWorkout('builtin-workout-technik-level-3')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-zugball-dosierung', 5],
       ['builtin-ueber-die-bande', 5],
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`builtin-standardposition-fortgeschritten-${n}`, 1]),
     ])
   })
 

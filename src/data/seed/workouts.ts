@@ -562,10 +562,14 @@ const SPECS: WorkoutSpec[] = [
     group: 'technik',
     // Uebung 1.0: Zugball-Dosierung, fuenf Durchgaenge zu sechs Stoessen wie
     // die Uebungen von Level 2 - das Buch nennt keine Zahl. Uebung 2.0: Ueber
-    // die Bande, fuenf Durchgaenge zu bis zu 20 Stoessen.
+    // die Bande, fuenf Durchgaenge zu bis zu 20 Stoessen. Uebung 3.0: die
+    // Standardpositionen fuer Fortgeschrittene aus Level 2 noch einmal, acht
+    // Drills mit je einem Durchgang zu 10 Stoessen - das Buch fuehrt sie hier
+    // als Kontrolle etwa einmal im Monat.
     drills: [
       { drill: 'zugball-dosierung', attempts: 5 },
       { drill: 'ueber-die-bande', attempts: 5 },
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ drill: `standardposition-fortgeschritten-${n}`, attempts: 1 })),
     ],
   },
 ]
