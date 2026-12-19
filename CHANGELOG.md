@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.125.0 – 19.12.2026
+
+- Die letzten fünf Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Nr. 16 bis 20) als Übung 19.0 bis 23.0 von Safe-Sicherheitsspiel: „Über die Bande anspielen und stehen bleiben“, „Mit Rückläufer verstecken“, „Stoppstoß, Weiß über zwei Banden“, „Erst Bande, dann dünn“ und „Bande, Kugel, Bande“. Damit sind alle 20 Übungen des PDF in der App.
+
 ## 0.124.0 – 19.12.2026
 
 - Fünf weitere Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Nr. 11 bis 15) als Übung 14.0 bis 18.0 von Safe-Sicherheitsspiel: „Auseinander, Weiß an die lange Bande“, „In die Reihe der Sperrkugeln“, „Dünn verstecken“, „Lang über den Tisch, natürlicher Winkel“ und „Lang über den Tisch, mit innerem Effet gehalten“.

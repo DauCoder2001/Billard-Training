@@ -6218,6 +6218,266 @@ const DR_DAVE_SAFES_3: LayoutSpec[] = [
   SAFE_LANG_INNERER_EFFET,
 ]
 
+// Nr. 16 bis 20. Wo der Weisse zuerst eine Bande trifft, liegt der
+// Bandenpunkt dort, wo der Weg ueber die gespiegelte Lage des Geisterballs
+// die Bande trifft (Nr. 16 und 20, 0,03 und 0,4 Zoll neben dem Bild).
+
+/** Punkt auf der Linie a-b bei gegebenem x bzw. y. */
+function beiX(a: Point, b: Point, x: number): Point {
+  return { x, y: a.y + ((x - a.x) * (b.y - a.y)) / (b.x - a.x) }
+}
+function beiY(a: Point, b: Point, y: number): Point {
+  return { x: a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y), y }
+}
+
+// Nr. 16 - Kick-and-stick hide (9-Ball): ueber die linke Bande, Stoppball.
+const DR16_WEISS = { x: 37.32, y: 12.42 }
+const DR16_SIEBEN = standardKugel(7, 6.26, 25.04)
+const DR16_SIEBEN_OBEN = beiY(DR16_SIEBEN, { x: 61.32, y: 49.89 }, DR_OBEN)
+const DR16_GEIST = drGeist(DR16_SIEBEN, DR16_SIEBEN_OBEN)
+const DR16_KICK = beiX(DR16_WEISS, { x: 2 * DR_LINKS - DR16_GEIST.x, y: DR16_GEIST.y }, DR_LINKS)
+const DR16_SIEBEN_ENDE: Point = { x: 89.76, y: 26.32 }
+
+const SAFE_KICK_UND_STEHEN: LayoutSpec = {
+  slug: 'safe-kick-und-stehen-bleiben',
+  level: 'C',
+  since: 112,
+  name: 'Über die Bande anspielen und stehen bleiben',
+  description:
+    'Die 7 liegt links nah an der Bande, die 8 und die 9 rechts daneben, der Weiße unten. ' +
+    'Den Weißen über die linke Bande an die 7 spielen, fast voll und als Stoppball: Er ' +
+    'bleibt dort stehen, wo er die 7 trifft, hinter der 8. Die 7 läuft über die obere und ' +
+    'die rechte Bande weit nach rechts.',
+  balls: [
+    { id: 'w', kind: 'cue', ...DR16_WEISS },
+    DR16_SIEBEN,
+    standardKugel(8, 11, 23.72),
+    standardKugel(9, 18.67, 26.28),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR16_KICK, rail: true }, { to: DR16_GEIST }] },
+    {
+      id: 'kugel',
+      ballId: 'o7',
+      role: 'object',
+      segments: [
+        { to: DR16_SIEBEN_OBEN, rail: true },
+        { to: { x: DR_RECHTS, y: 34.4 }, rail: true },
+        { to: DR16_SIEBEN_ENDE },
+      ],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR16_GEIST), endlageFeld('kugel', DR16_SIEBEN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'kick', 'stun'],
+  shotType: 'safety',
+  difficulty: 8,
+  speed: 3.5,
+  coachNotes:
+    'Kein Einlochen. Knapp über der Mitte, so dass der Weiße nach der Bande ohne Lauf ' +
+    'ankommt und an der 7 stehen bleibt. Den Bandenpunkt über die Spiegelung suchen: den ' +
+    'Treffpunkt hinter die Bande gespiegelt anvisieren. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 17 - Draw to hide (9-Ball)
+const DR17_SIEBEN = standardKugel(7, 3.1, 12.36)
+const DR17_SIEBEN_LINKS = beiX(DR17_SIEBEN, { x: 0.57, y: 12.16 }, DR_LINKS)
+const DR17_SIEBEN_ENDE: Point = { x: 80.22, y: 5.83 }
+const DR17_WEISS_ENDE: Point = { x: 8.71, y: 19.1 }
+
+const SAFE_RUECKLAEUFER_VERSTECKEN: LayoutSpec = {
+  slug: 'safe-ruecklaeufer-verstecken',
+  level: 'C',
+  since: 112,
+  name: 'Mit Rückläufer verstecken',
+  description:
+    'Die 7 liegt links unten nah an der Bande, der Weiße 15 Zoll rechts davon, die 8 schräg ' +
+    'darüber. Die 7 fast voll mit Rückläufer treffen: Sie geht an die linke Bande und läuft ' +
+    'den Tisch hinunter nach rechts unten. Der Weiße zieht zurück und bleibt neben der 8 ' +
+    'liegen.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 18.34, y: 12.53 },
+    DR17_SIEBEN,
+    standardKugel(8, 11.3, 19.03),
+    standardKugel(9, 37.42, 24.81),
+  ],
+  paths: safeWege(
+    DR17_SIEBEN,
+    [{ to: DR17_SIEBEN_LINKS, rail: true }, { to: DR17_SIEBEN_ENDE }],
+    [{ to: DR17_WEISS_ENDE }],
+  ),
+  fields: [endlageFeld('weiss', DR17_WEISS_ENDE), endlageFeld('kugel', DR17_SIEBEN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'draw'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 3.5,
+  coachNotes:
+    'Kein Einlochen. Unterhalb der Mitte, fast voll: Der Weiße zieht ein Stück zurück und ' +
+    'leicht nach oben hinter die 8. Die 7 braucht Tempo für die ganze Tischlänge. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 18 - Stun hide off two rails (9-Ball)
+const DR18_SIEBEN = standardKugel(7, 12.4, 18.07)
+const DR18_SIEBEN_LINKS = beiX(DR18_SIEBEN, { x: 1.05, y: 29.28 }, DR_LINKS)
+const DR18_SIEBEN_ENDE: Point = { x: 47.33, y: 28.73 }
+const DR18_WEISS_ENDE: Point = { x: 10.76, y: 4.32 }
+
+const SAFE_STOPP_ZWEI_BANDEN: LayoutSpec = {
+  slug: 'safe-stopp-zwei-banden',
+  level: 'C',
+  since: 112,
+  name: 'Stoppstoß, Weiß über zwei Banden',
+  description:
+    'Die 8, die 7 und die 9 liegen links untereinander, der Weiße rechts unter der 7. Die 7 ' +
+    'schräg treffen, als Stoppstoß: Sie geht über die linke und die obere Bande in die ' +
+    'Tischmitte, der Weiße über die linke und die untere Bande hinter die 9.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 24.98, y: 12.36 },
+    DR18_SIEBEN,
+    standardKugel(8, 12.4, 25.02),
+    standardKugel(9, 12.53, 6.45),
+  ],
+  paths: safeWege(
+    DR18_SIEBEN,
+    [{ to: DR18_SIEBEN_LINKS, rail: true }, { to: { x: 17.39, y: DR_OBEN }, rail: true }, { to: DR18_SIEBEN_ENDE }],
+    [
+      { to: { x: DR_LINKS, y: 7.62 }, rail: true },
+      { to: { x: 5.83, y: DR_UNTEN }, rail: true },
+      { to: DR18_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR18_WEISS_ENDE), endlageFeld('kugel', DR18_SIEBEN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'stun'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 2.5,
+  coachNotes:
+    'Kein Einlochen. Mitte, als Stoppstoß: Der Weiße geht im rechten Winkel zur 7 ab, über ' +
+    'zwei Banden in die Ecke hinter die 9. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 19 - Rail-first thin hide (9-Ball). Im Bild liegt die 6 an der
+// Bande (y = 1,15); dann laege der Geisterball fuer ihren Weg nach links
+// oben 1,4 Zoll ausserhalb des Tisches, und die Machbarkeitspruefung meldet
+// das. Hier liegt sie 1,32 Zoll hoeher, gerade so, dass der Geisterball an
+// der Bande liegt. Der Weisse kommt wie im Bild ueber die untere Bande
+// (an der 7 vorbei) und rollt an ihr entlang in die 6.
+const DR19_SECHS = standardKugel(6, 31.4, 2.47)
+const DR19_SECHS_ENDE: Point = { x: 1.46, y: 24.6 }
+const DR19_GEIST = drGeist(DR19_SECHS, DR19_SECHS_ENDE)
+const DR19_WEISS_ENDE: Point = { x: 30.65, y: 40.56 }
+
+const SAFE_ERST_BANDE_DANN_DUENN: LayoutSpec = {
+  slug: 'safe-erst-bande-dann-duenn',
+  level: 'C',
+  since: 112,
+  name: 'Erst Bande, dann dünn',
+  description:
+    'Die 6 liegt gut einen Zoll vor der unteren Bande, die 7 rechts davon, die 8 und die 9 ' +
+    'oben links. Der Weiße kommt von rechts an der 7 vorbei an die untere Bande und trifft ' +
+    'die 6 von dort aus: Sie geht nach links oben an die Bande, der Weiße über die linke ' +
+    'und die obere Bande hinter die 9.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 87.5, y: 12.43 },
+    DR19_SECHS,
+    standardKugel(7, 49.79, 5.97),
+    standardKugel(8, 31.2, 37.64),
+    standardKugel(9, 24.91, 37.67),
+  ],
+  paths: [
+    {
+      id: 'weg',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: { x: 43.23, y: DR_UNTEN }, rail: true }, { to: DR19_GEIST }],
+    },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: DR19_GEIST,
+      role: 'cue',
+      segments: [
+        { to: { x: DR_LINKS, y: 32.38 }, rail: true },
+        { to: { x: 18.55, y: DR_OBEN }, rail: true },
+        { to: DR19_WEISS_ENDE },
+      ],
+    },
+    { id: 'kugel', ballId: 'o6', role: 'object', segments: [{ to: DR19_SECHS_ENDE }] },
+  ],
+  fields: [endlageFeld('weiss', DR19_WEISS_ENDE), endlageFeld('kugel', DR19_SECHS_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'rail', 'thinCut'],
+  shotType: 'safety',
+  difficulty: 8,
+  speed: 4,
+  coachNotes:
+    'Kein Einlochen. Bande und 6 zugleich treffen, die Bande eher zuerst: So geht die 6 ' +
+    'steil von der Bande weg. Oberhalb der Mitte und kräftig, der Weiße braucht Tempo für zwei ' +
+    'Banden bis hinter die 9. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 20 - Tickie hide (9-Ball): erst die obere Bande, dann fast voll die 6.
+const DR20_WEISS = { x: 18.65, y: 24.57 }
+const DR20_SECHS = standardKugel(6, 62.48, 45.93)
+const DR20_SECHS_ENDE: Point = { x: 98.61, y: 18.62 }
+const DR20_GEIST = drGeist(DR20_SECHS, DR20_SECHS_ENDE)
+const DR20_BANDE = beiY(DR20_WEISS, { x: DR20_GEIST.x, y: 2 * DR_OBEN - DR20_GEIST.y }, DR_OBEN)
+const DR20_WEISS_ENDE: Point = { x: 74.2, y: 48.19 }
+
+const SAFE_BANDE_KUGEL_BANDE: LayoutSpec = {
+  slug: 'safe-bande-kugel-bande',
+  level: 'C',
+  since: 112,
+  name: 'Bande, Kugel, Bande',
+  description:
+    'Die 6, die 8 und die 7 liegen oben vor der Bande in einer Reihe, der Weiße links in der ' +
+    'Tischmitte. Der Weiße trifft zuerst die obere Bande und dann die 6 fast voll: Die 6 geht ' +
+    'nach rechts unten an die Bande, der Weiße läuft an der oberen Bande entlang hinter die 8.',
+  balls: [
+    { id: 'w', kind: 'cue', ...DR20_WEISS },
+    DR20_SECHS,
+    standardKugel(7, 87.36, 45.86),
+    standardKugel(8, 74.82, 45.86),
+    standardKugel(9, 24.63, 37.6),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR20_BANDE, rail: true }, { to: DR20_GEIST }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: DR20_GEIST,
+      role: 'cue',
+      segments: [{ to: { x: 68.53, y: DR_OBEN }, rail: true }, { to: DR20_WEISS_ENDE }],
+    },
+    { id: 'kugel', ballId: 'o6', role: 'object', segments: [{ to: DR20_SECHS_ENDE }] },
+  ],
+  fields: [endlageFeld('weiss', DR20_WEISS_ENDE), endlageFeld('kugel', DR20_SECHS_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'rail', 'follow'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 3,
+  coachNotes:
+    'Kein Einlochen. Die Bande knapp vor der 6 anspielen, oberhalb der Mitte: Der Weiße ' +
+    'trifft die 6 fast voll, prallt zur Bande zurück und rollt an ihr entlang bis hinter die ' +
+    '8. ' +
+    DR_WERTUNG,
+}
+
+const DR_DAVE_SAFES_4: LayoutSpec[] = [
+  SAFE_KICK_UND_STEHEN,
+  SAFE_RUECKLAEUFER_VERSTECKEN,
+  SAFE_STOPP_ZWEI_BANDEN,
+  SAFE_ERST_BANDE_DANN_DUENN,
+  SAFE_BANDE_KUGEL_BANDE,
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -7845,6 +8105,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ...DR_DAVE_SAFES_1,
   ...DR_DAVE_SAFES_2,
   ...DR_DAVE_SAFES_3,
+  ...DR_DAVE_SAFES_4,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

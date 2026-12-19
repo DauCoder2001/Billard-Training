@@ -133,6 +133,11 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-safe-duenn-verstecken',
       'builtin-safe-lang-natuerlicher-winkel',
       'builtin-safe-lang-innerer-effet',
+      'builtin-safe-kick-und-stehen-bleiben',
+      'builtin-safe-ruecklaeufer-verstecken',
+      'builtin-safe-stopp-zwei-banden',
+      'builtin-safe-erst-bande-dann-duenn',
+      'builtin-safe-bande-kugel-bande',
     ])
   })
 
@@ -1905,6 +1910,11 @@ describe('Felder der Safe-Uebungen', () => {
       'safe-duenn-verstecken',
       'safe-lang-natuerlicher-winkel',
       'safe-lang-innerer-effet',
+      'safe-kick-und-stehen-bleiben',
+      'safe-ruecklaeufer-verstecken',
+      'safe-stopp-zwei-banden',
+      'safe-erst-bande-dann-duenn',
+      'safe-bande-kugel-bande',
     ]) {
       const s = layouts.find((x) => x.id === `builtin-${slug}`)
       const felder = s?.fields ?? []
@@ -2297,6 +2307,106 @@ describe('Safe-Uebungen nach BU Exam VI, Nr. 11 bis 15', () => {
         const abstand = Math.abs((k.x - weiss.x) * dy - (k.y - weiss.y) * dx) / Math.hypot(dx, dy)
         expect(abstand, `${slug} ${id}`).toBeLessThan(TABLE.ballDiameter)
       }
+    }
+  })
+})
+
+describe('Safe-Uebungen nach BU Exam VI, Nr. 16 bis 20', () => {
+  const s = (slug: string) => layouts.find((x) => x.id === `builtin-${slug}`)!
+  const gemessen: Record<string, Record<string, [number, number]>> = {
+    'safe-kick-und-stehen-bleiben': { w: [37.32, 12.42], o7: [6.26, 25.04], o8: [11, 23.72], o9: [18.67, 26.28] },
+    'safe-ruecklaeufer-verstecken': { w: [18.34, 12.53], o7: [3.1, 12.36], o8: [11.3, 19.03], o9: [37.42, 24.81] },
+    'safe-stopp-zwei-banden': { w: [24.98, 12.36], o7: [12.4, 18.07], o8: [12.4, 25.02], o9: [12.53, 6.45] },
+    'safe-erst-bande-dann-duenn': {
+      w: [87.5, 12.43],
+      // Im Bild an der Bande (1,15); hier so hoch, dass der Geisterball
+      // gerade noch auf dem Tisch liegt.
+      o6: [31.4, 2.47],
+      o7: [49.79, 5.97],
+      o8: [31.2, 37.64],
+      o9: [24.91, 37.67],
+    },
+    'safe-bande-kugel-bande': {
+      w: [18.65, 24.57],
+      o6: [62.48, 45.93],
+      o7: [87.36, 45.86],
+      o8: [74.82, 45.86],
+      o9: [24.63, 37.6],
+    },
+  }
+  // Der Gegner muss die gestossene Kugel an ihrem Ende spielen.
+  const sperre: Record<string, string> = {
+    'safe-kick-und-stehen-bleiben': 'o8',
+    'safe-ruecklaeufer-verstecken': 'o8',
+    'safe-stopp-zwei-banden': 'o9',
+    'safe-erst-bande-dann-duenn': 'o9',
+    'safe-bande-kugel-bande': 'o8',
+  }
+  const objekt = (u: ReturnType<typeof s>) => u.paths.find((p) => p.role === 'object')!
+  const weg = (u: ReturnType<typeof s>) => u.paths.find((p) => p.ballId === 'w')!
+
+  it('legen die Kugeln wie in den Bildern', () => {
+    for (const [slug, soll] of Object.entries(gemessen)) {
+      const u = s(slug)
+      expect(u.balls.map((b) => b.id).sort(), slug).toEqual(Object.keys(soll).sort())
+      for (const b of u.balls) {
+        const [x, y] = soll[b.id]!
+        expect(Math.hypot(b.x - x, b.y - y), `${slug} ${b.id}`).toBeLessThan(0.1)
+      }
+    }
+  })
+
+  it('treffen die Objektkugel am Ende des ersten Weges des Weissen', () => {
+    for (const slug of Object.keys(gemessen)) {
+      const u = s(slug)
+      const k = u.balls.find((b) => b.id === objekt(u).ballId)!
+      const treff = weg(u).segments.at(-1)!.to
+      expect(Math.hypot(treff.x - k.x, treff.y - k.y), slug).toBeCloseTo(TABLE.ballDiameter, 9)
+    }
+  })
+
+  it('spiegeln den Bandenpunkt bei Bande vor der Kugel, nahe am Bild', () => {
+    // Nr. 16 ueber die linke Bande, Nr. 20 ueber die obere; gezeichnet bei
+    // y = 23,23 bzw. x = 58,48.
+    const kick = weg(s('safe-kick-und-stehen-bleiben')).segments
+    const tickie = weg(s('safe-bande-kugel-bande')).segments
+    expect(kick[0]!.to.x).toBeCloseTo(TABLE.ballRadius, 9)
+    expect(Math.abs(kick[0]!.to.y - 23.23)).toBeLessThan(0.1)
+    expect(tickie[0]!.to.y).toBeCloseTo(TABLE.width - TABLE.ballRadius, 9)
+    expect(Math.abs(tickie[0]!.to.x - 58.48)).toBeLessThan(0.5)
+    // Einfallswinkel = Ausfallwinkel an der Bande.
+    for (const [w, b, g, achse] of [
+      [s('safe-kick-und-stehen-bleiben').balls[0]!, kick[0]!.to, kick[1]!.to, 'x'],
+      [s('safe-bande-kugel-bande').balls[0]!, tickie[0]!.to, tickie[1]!.to, 'y'],
+    ] as const) {
+      const quer = achse === 'x' ? 'y' : 'x'
+      const vorher = (b[quer] - w[quer]) / Math.abs(b[achse] - w[achse])
+      const nachher = (g[quer] - b[quer]) / Math.abs(g[achse] - b[achse])
+      expect(nachher).toBeCloseTo(vorher, 9)
+    }
+  })
+
+  it('legen bei Nr. 19 den Geisterball genau an die untere Bande', () => {
+    const g = weg(s('safe-erst-bande-dann-duenn')).segments.at(-1)!.to
+    expect(g.y).toBeGreaterThanOrEqual(TABLE.ballRadius)
+    expect(g.y - TABLE.ballRadius).toBeLessThan(0.02)
+  })
+
+  it('bleiben bei Nr. 16 als Stoppball am Treffpunkt stehen', () => {
+    const u = s('safe-kick-und-stehen-bleiben')
+    expect(u.paths.filter((p) => p.role === 'cue')).toHaveLength(1)
+  })
+
+  it('verdecken danach die gestossene Kugel', () => {
+    for (const [slug, id] of Object.entries(sperre)) {
+      const u = s(slug)
+      const weiss = u.paths.filter((p) => p.role === 'cue').at(-1)!.segments.at(-1)!.to
+      const ziel = objekt(u).segments.at(-1)!.to
+      const k = u.balls.find((b) => b.id === id)!
+      const dx = ziel.x - weiss.x
+      const dy = ziel.y - weiss.y
+      const abstand = Math.abs((k.x - weiss.x) * dy - (k.y - weiss.y) * dx) / Math.hypot(dx, dy)
+      expect(abstand, slug).toBeLessThan(TABLE.ballRadius)
     }
   })
 })

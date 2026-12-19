@@ -532,6 +532,12 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'safe-duenn-verstecken', attempts: 3 },
       { drill: 'safe-lang-natuerlicher-winkel', attempts: 3 },
       { drill: 'safe-lang-innerer-effet', attempts: 3 },
+      // Uebung 19.0 bis 23.0: Nr. 16 bis 20 aus demselben PDF.
+      { drill: 'safe-kick-und-stehen-bleiben', attempts: 3 },
+      { drill: 'safe-ruecklaeufer-verstecken', attempts: 3 },
+      { drill: 'safe-stopp-zwei-banden', attempts: 3 },
+      { drill: 'safe-erst-bande-dann-duenn', attempts: 3 },
+      { drill: 'safe-bande-kugel-bande', attempts: 3 },
     ],
   },
   {

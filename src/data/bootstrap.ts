@@ -286,8 +286,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 110: Fuenf weitere nach BU Exam VI, Nr. 6 bis 10 (0.123.0), Uebung 9.0
  *    bis 13.0 von Safe-Sicherheitsspiel.
  * 111: Nr. 11 bis 15 nach BU Exam VI (0.124.0), Uebung 14.0 bis 18.0.
+ * 112: Nr. 16 bis 20 nach BU Exam VI (0.125.0), Uebung 19.0 bis 23.0.
  */
-export const SEED_VERSION = 111
+export const SEED_VERSION = 112
 
 let running: Promise<void> | null = null
 
