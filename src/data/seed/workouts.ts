@@ -513,6 +513,13 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'safe-hinter-die-9', attempts: 3 },
       { drill: 'safe-ueber-drei-banden', attempts: 3 },
       { drill: 'safe-endlos-bande-gegen-bande', attempts: 3 },
+      // Uebung 4.0 bis 8.0: nach dem PDF "BU Exam VI - Safety Challenge",
+      // Nr. 1 bis 5, je drei Durchgaenge zu fuenf Stoessen.
+      { drill: 'safe-stoppen-und-verstecken', attempts: 3 },
+      { drill: 'safe-drei-banden-zwei-wege', attempts: 3 },
+      { drill: 'safe-anrollen-und-anschmiegen', attempts: 3 },
+      { drill: 'safe-gleicher-abstand-sperrkugeln', attempts: 3 },
+      { drill: 'safe-gleicher-abstand-banden', attempts: 3 },
     ],
   },
   {

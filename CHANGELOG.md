@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.122.0 – 19.12.2026
+
+- Fünf neue Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Nr. 1 bis 5) als Übung 4.0 bis 8.0 von Safe-Sicherheitsspiel: „Stoppen und verstecken“, „Drei Banden in zwei Richtungen“, „Anrollen und anschmiegen“, „Gleicher Abstand, hinter Sperrkugeln versteckt“ und „Gleicher Abstand an gegenüberliegende Banden“. Je Stoß bis zu 2 Punkte, fünf Stöße je Durchgang, drei Durchgänge.
+
 ## 0.121.1 – 19.12.2026
 
 - Safe-Übungen: Die Felder für die Endlagen haben einen dünneren gestrichelten Rahmen und keine Aufschrift „8“ oder „Weiße“ mehr.

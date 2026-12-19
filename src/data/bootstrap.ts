@@ -281,8 +281,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  *    Safe-Sicherheitsspiel.
  * 108: Die Felder der drei Safe-Uebungen haben einen duennen Rahmen und
  *    keine Beschriftung mehr (0.121.1).
+ * 109: Fuenf Safe-Uebungen nach dem PDF "BU Exam VI" kommen dazu (0.122.0),
+ *    Uebung 4.0 bis 8.0 von Safe-Sicherheitsspiel.
  */
-export const SEED_VERSION = 108
+export const SEED_VERSION = 109
 
 let running: Promise<void> | null = null
 

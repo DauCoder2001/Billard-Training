@@ -118,6 +118,11 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-safe-hinter-die-9',
       'builtin-safe-ueber-drei-banden',
       'builtin-safe-endlos-bande-gegen-bande',
+      'builtin-safe-stoppen-und-verstecken',
+      'builtin-safe-drei-banden-zwei-wege',
+      'builtin-safe-anrollen-und-anschmiegen',
+      'builtin-safe-gleicher-abstand-sperrkugeln',
+      'builtin-safe-gleicher-abstand-banden',
     ])
   })
 
@@ -1871,7 +1876,16 @@ describe('2-Minuten-Challenge', () => {
 
 describe('Felder der Safe-Uebungen', () => {
   it('haben einen duennen Rahmen und keine Beschriftung', () => {
-    for (const slug of ['safe-hinter-die-9', 'safe-ueber-drei-banden', 'safe-endlos-bande-gegen-bande']) {
+    for (const slug of [
+      'safe-hinter-die-9',
+      'safe-ueber-drei-banden',
+      'safe-endlos-bande-gegen-bande',
+      'safe-stoppen-und-verstecken',
+      'safe-drei-banden-zwei-wege',
+      'safe-anrollen-und-anschmiegen',
+      'safe-gleicher-abstand-sperrkugeln',
+      'safe-gleicher-abstand-banden',
+    ]) {
       const s = layouts.find((x) => x.id === `builtin-${slug}`)
       const felder = s?.fields ?? []
       expect(felder, slug).toHaveLength(2)
@@ -2031,6 +2045,81 @@ describe('Safe-Endlos: Bande gegen Bande', () => {
     expect(acht.y + acht.h).toBeCloseTo(TABLE.width, 9)
     expect(weiss.y).toBe(0)
     for (const f of [acht, weiss]) expect(f.h).toBeCloseTo(r + TABLE.ballDiameter, 9)
+  })
+})
+
+describe('Safe-Uebungen nach BU Exam VI, Nr. 1 bis 5', () => {
+  const s = (slug: string) => layouts.find((x) => x.id === `builtin-${slug}`)!
+  // Gemessen an den Bildern des PDF, in Zoll.
+  const gemessen: Record<string, Record<string, [number, number]>> = {
+    'safe-stoppen-und-verstecken': { w: [79.5, 29.73], o7: [74.89, 37.47], o9: [73.42, 34.34] },
+    'safe-drei-banden-zwei-wege': { w: [36.16, 36.98], o7: [22.07, 47.4], o9: [27.37, 46.75], o8: [1.29, 7.79] },
+    'safe-anrollen-und-anschmiegen': { w: [51.88, 40.94], o7: [44.12, 42.66], o9: [36.87, 41.7] },
+    'safe-gleicher-abstand-sperrkugeln': {
+      w: [23.33, 32.06],
+      o10: [24.91, 39.84],
+      o11: [14.12, 28.13],
+      o12: [15.36, 24.58],
+      o13: [12.5, 21.94],
+      o8: [87.42, 25.04],
+    },
+    'safe-gleicher-abstand-banden': { w: [50, 25.09], o8: [95.67, 23.64], o9: [74.24, 22.27] },
+  }
+  // Welche Kugel der Gegner danach spielen muss, und welche sie verdeckt.
+  const versteck: Record<string, { gegner: 'ende' | string; sperre: string }> = {
+    'safe-stoppen-und-verstecken': { gegner: 'ende', sperre: 'o9' },
+    'safe-drei-banden-zwei-wege': { gegner: 'ende', sperre: 'o9' },
+    'safe-anrollen-und-anschmiegen': { gegner: 'ende', sperre: 'o9' },
+    'safe-gleicher-abstand-sperrkugeln': { gegner: 'o8', sperre: 'o12' },
+    'safe-gleicher-abstand-banden': { gegner: 'ende', sperre: 'o9' },
+  }
+
+  it('legen die Kugeln wie in den Bildern, jede weniger als 0,1 Zoll daneben', () => {
+    for (const [slug, soll] of Object.entries(gemessen)) {
+      const u = s(slug)
+      expect(u.balls.map((b) => b.id).sort(), slug).toEqual(Object.keys(soll).sort())
+      for (const b of u.balls) {
+        const [x, y] = soll[b.id]!
+        expect(Math.hypot(b.x - x, b.y - y), `${slug} ${b.id}`).toBeLessThan(0.1)
+      }
+      expect(u.scoring.countMax, slug).toBe(10)
+    }
+  })
+
+  it('treffen die Objektkugel am Geisterball ihres ersten Weges', () => {
+    for (const slug of Object.keys(gemessen)) {
+      const u = s(slug)
+      const objekt = u.paths.find((p) => p.role === 'object')!
+      const k = u.balls.find((b) => b.id === objekt.ballId)!
+      const treff = u.paths.find((p) => p.ballId === 'w')!.segments[0]!.to
+      expect(Math.hypot(treff.x - k.x, treff.y - k.y), slug).toBeCloseTo(TABLE.ballDiameter, 9)
+      // Geisterball, Kugel und erster Zielpunkt liegen auf einer Linie.
+      const ziel = objekt.segments[0]!.to
+      const kreuz = (k.x - treff.x) * (ziel.y - treff.y) - (k.y - treff.y) * (ziel.x - treff.x)
+      expect(kreuz, slug).toBeCloseTo(0, 9)
+    }
+  })
+
+  it('verdecken danach die Kugel des Gegners mit der Sperrkugel', () => {
+    for (const [slug, { gegner, sperre }] of Object.entries(versteck)) {
+      const u = s(slug)
+      const weisseWege = u.paths.filter((p) => p.role === 'cue')
+      const weiss = weisseWege.at(-1)!.segments.at(-1)!.to
+      const ziel =
+        gegner === 'ende'
+          ? u.paths.find((p) => p.role === 'object')!.segments.at(-1)!.to
+          : u.balls.find((b) => b.id === gegner)!
+      const k = u.balls.find((b) => b.id === sperre)!
+      const dx = ziel.x - weiss.x
+      const dy = ziel.y - weiss.y
+      const abstand = Math.abs((k.x - weiss.x) * dy - (k.y - weiss.y) * dx) / Math.hypot(dx, dy)
+      // Weniger als eine Kugelbreite: Der Weg des Weissen fuehrt in die Sperrkugel.
+      expect(abstand, slug).toBeLessThan(TABLE.ballDiameter)
+    }
+  })
+
+  it('lassen die 10 bei 8-Ball zuerst anspielen, nicht die 8', () => {
+    expect(s('safe-gleicher-abstand-sperrkugeln').balls.find((b) => b.id === 'o10')!.order).toBe(1)
   })
 })
 

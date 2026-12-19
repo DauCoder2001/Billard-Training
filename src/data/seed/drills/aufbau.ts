@@ -5475,6 +5475,293 @@ const SAFE_ENDLOS: LayoutSpec = {
     'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Safe-Uebungen nach dem PDF "BU Exam VI - Safety Challenge" (Nr. 1 bis 5),
+ * im Workout Safe-Sicherheitsspiel Uebung 4.0 bis 8.0. Gemessen an den
+ * Bildern aus dem PDF (1651 x 919 Pixel, 14,6 Pixel je Zoll; Nr. 4 1499 x 834,
+ * 13,3 Pixel je Zoll; an den Diamantlinien geeicht), Kugeln per Pixel, die
+ * Knickpunkte der Wege am Bild abgelesen (etwa 0,4 Zoll genau). Die
+ * Bandenpunkte sind wie gezeichnet, nicht gespiegelt. In jedem Bild liegt
+ * die Sperrkugel auf der Sichtlinie zwischen dem Weissen und der Kugel, die
+ * der Gegner anspielen muss.
+ */
+const DR_OBEN = TABLE.width - R
+const DR_RECHTS = TABLE.length - R
+
+/** Feld um eine Endlage: zwei Kugelbreiten, ganz auf dem Tisch, ohne Aufschrift. */
+function endlageFeld(id: string, p: Point): TargetField {
+  const d = TABLE.ballDiameter
+  return {
+    id,
+    x: Math.min(Math.max(p.x - d, 0), TABLE.length - 2 * d),
+    y: Math.min(Math.max(p.y - d, 0), TABLE.width - 2 * d),
+    w: 2 * d,
+    h: 2 * d,
+    label: '',
+    thinFrame: true,
+  }
+}
+
+/** Geisterball: wo der Weisse steht, wenn er die Kugel Richtung `ziel` schickt. */
+function drGeist(k: Point, ziel: Point): Point {
+  const dx = ziel.x - k.x
+  const dy = ziel.y - k.y
+  const l = Math.hypot(dx, dy)
+  return { x: k.x - (dx / l) * TABLE.ballDiameter, y: k.y - (dy / l) * TABLE.ballDiameter }
+}
+
+const DR_WERTUNG =
+  'Ein Durchgang sind fünf Stöße aus derselben Lage, je Stoß bis zu 2 Punkte: 1 Punkt, wenn ' +
+  'der Weiße im Feld seiner Endlage liegen bleibt, und 1 Punkt, wenn der Gegner die Kugel, ' +
+  'die er spielen müsste, nicht direkt anspielen kann. Fällt eine Kugel, zählt der Stoß ' +
+  'nichts. Höchstens 10 Punkte je Durchgang. ' +
+  'Drei Durchgänge. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.'
+
+// Nr. 1 - Stop and hide (9-Ball)
+const DR1_SIEBEN = standardKugel(7, 74.89, 37.47)
+const DR1_OBEN: Point = (() => {
+  const w = { x: 79.5, y: 29.73 }
+  const dx = DR1_SIEBEN.x - w.x
+  const dy = DR1_SIEBEN.y - w.y
+  return { x: DR1_SIEBEN.x + (dx * (DR_OBEN - DR1_SIEBEN.y)) / dy, y: DR_OBEN }
+})()
+const DR1_GEIST = drGeist(DR1_SIEBEN, DR1_OBEN)
+const DR1_ENDE: Point = { x: 13.83, y: 20.13 }
+
+const SAFE_STOPPEN_UND_VERSTECKEN: LayoutSpec = {
+  slug: 'safe-stoppen-und-verstecken',
+  level: 'C',
+  since: 109,
+  name: 'Stoppen und verstecken',
+  description:
+    'Die 7 und die 9 liegen rechts oben dicht beieinander, der Weiße schräg darunter. Mit einem ' +
+    'Stoppball voll auf die 7: Der Weiße bleibt neben der 9 stehen, die 7 läuft über die obere ' +
+    'und die untere Bande nach links. Danach verdeckt die 9 die 7.',
+  balls: [{ id: 'w', kind: 'cue', x: 79.5, y: 29.73 }, DR1_SIEBEN, standardKugel(9, 73.42, 34.34)],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR1_GEIST }] },
+    {
+      id: 'sieben',
+      ballId: 'o7',
+      role: 'object',
+      segments: [{ to: DR1_OBEN, rail: true }, { to: { x: 29.83, y: R }, rail: true }, { to: DR1_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR1_GEIST), endlageFeld('sieben', DR1_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'stun'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 3,
+  coachNotes:
+    'Kein Einlochen. Die 7 voll in der Mitte treffen, als Stoppball: Der Weiße bleibt dort ' +
+    'stehen, wo er die 7 trifft, direkt neben der 9. Genug Tempo, dass die 7 über zwei Banden ' +
+    'weit nach links läuft. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 2 - Two-way, three-rail bank and hide (9-Ball)
+const DR2_SIEBEN = standardKugel(7, 22.07, 47.4)
+const DR2_OBEN: Point = { x: 19.64, y: DR_OBEN }
+const DR2_GEIST = drGeist(DR2_SIEBEN, DR2_OBEN)
+const DR2_ENDE: Point = { x: 97.38, y: 47.23 }
+
+const SAFE_DREI_BANDEN_ZWEI_WEGE: LayoutSpec = {
+  slug: 'safe-drei-banden-zwei-wege',
+  level: 'C',
+  since: 109,
+  name: 'Drei Banden in zwei Richtungen',
+  description:
+    'Die 7 und die 9 liegen links oben an der Bande, der Weiße schräg davor. Die 7 fast voll ' +
+    'treffen: Sie läuft über die obere, die linke und die untere Bande bis vor die Ecke oben ' +
+    'rechts, der Weiße bleibt zwischen 7 und 9 stehen. Fällt die 7, ist das der beste Ausgang; ' +
+    'sonst verdeckt die 9 sie.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 36.16, y: 36.98 },
+    DR2_SIEBEN,
+    standardKugel(9, 27.37, 46.75),
+    standardKugel(8, 1.29, 7.79),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR2_GEIST }] },
+    {
+      id: 'sieben',
+      ballId: 'o7',
+      role: 'object',
+      segments: [
+        { to: DR2_OBEN, rail: true },
+        { to: { x: R, y: 36.16 }, rail: true },
+        { to: { x: 29.08, y: R }, rail: true },
+        { to: DR2_ENDE },
+      ],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR2_GEIST), endlageFeld('sieben', DR2_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'bank'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 3.5,
+  coachNotes:
+    'Zwei Wege in einem Stoß: Die 7 kann über drei Banden in die Ecke oben rechts fallen – ' +
+    'tut sie es nicht, liegt sie weit weg und hinter der 9. Die 7 fast voll treffen, mit ' +
+    'Mitte; der Weiße bleibt dicht an der 7 stehen. Fällt die 7 in die Ecke, zählt der Stoß ' +
+    'beide Punkte. ' +
+    DR_WERTUNG.replace('Fällt eine Kugel, zählt der Stoß nichts. ', 'Fällt eine andere Kugel, zählt der Stoß nichts. '),
+}
+
+// Nr. 3 - Roll up and snuggle (9-Ball)
+const DR3_SIEBEN = standardKugel(7, 44.12, 42.66)
+const DR3_NEUN = standardKugel(9, 36.87, 41.7)
+const DR3_ENDE: Point = { x: 24.23, y: 48.54 }
+const DR3_GEIST = drGeist(DR3_SIEBEN, DR3_ENDE)
+/** Der Weisse rollt bis an die 9: gemessen 2,40 Zoll von ihrer Mitte, hier beruehrend. */
+const DR3_WEISS_ENDE: Point = (() => {
+  const dx = 39.27 - DR3_NEUN.x
+  const dy = 41.59 - DR3_NEUN.y
+  const l = Math.hypot(dx, dy)
+  return { x: DR3_NEUN.x + (dx / l) * TABLE.ballDiameter, y: DR3_NEUN.y + (dy / l) * TABLE.ballDiameter }
+})()
+
+const SAFE_ANROLLEN_UND_ANSCHMIEGEN: LayoutSpec = {
+  slug: 'safe-anrollen-und-anschmiegen',
+  level: 'C',
+  since: 109,
+  name: 'Anrollen und anschmiegen',
+  description:
+    'Weiß, 7 und 9 liegen fast in einer Reihe vor der oberen Bande. Die 7 knapp neben der ' +
+    'Mitte treffen, mit Nachlauf und wenig Tempo: Sie läuft nach links oben, der Weiße rollt ' +
+    'hinterher und bleibt an der 9 liegen. Danach verdeckt die 9 die 7.',
+  balls: [{ id: 'w', kind: 'cue', x: 51.88, y: 40.94 }, DR3_SIEBEN, DR3_NEUN],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR3_GEIST }, { to: DR3_WEISS_ENDE }] },
+    { id: 'sieben', ballId: 'o7', role: 'object', segments: [{ to: DR3_ENDE }] },
+  ],
+  fields: [endlageFeld('weiss', DR3_WEISS_ENDE), endlageFeld('sieben', DR3_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 5,
+  speed: 1.5,
+  coachNotes:
+    'Kein Einlochen. Oberhalb der Mitte treffen, ganz weich: Der Weiße rollt der 7 nach und ' +
+    'kommt an der 9 zur Ruhe, die 7 läuft bis vor die obere Bande links. Zu viel Tempo, und ' +
+    'der Weiße stößt die 9 weg. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 4 - Equal-separation hide behind blockers (8-Ball)
+const DR4_ZEHN: Ball = { ...standardKugel(10, 24.91, 39.84), order: 1 }
+const DR4_ZEHN_OBEN: Point = { x: 30.25, y: DR_OBEN }
+const DR4_GEIST = drGeist(DR4_ZEHN, DR4_ZEHN_OBEN)
+const DR4_WEISS_ENDE: Point = { x: 11.22, y: 25.79 }
+const DR4_ZEHN_ENDE: Point = { x: 46.28, y: 27.76 }
+
+const SAFE_GLEICHER_ABSTAND_SPERRKUGELN: LayoutSpec = {
+  slug: 'safe-gleicher-abstand-sperrkugeln',
+  level: 'C',
+  since: 109,
+  name: 'Gleicher Abstand, hinter Sperrkugeln versteckt',
+  description:
+    '8-Ball: Der Gegner muss die 8 spielen, die rechts in der Tischmitte liegt. Die eigene ' +
+    'Kugel, die 10, etwas dünner als halbvoll treffen: Sie läuft über die obere Bande in die ' +
+    'Tischmitte, der Weiße über die obere und die linke Bande hinter die drei Sperrkugeln.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 23.33, y: 32.06 },
+    DR4_ZEHN,
+    standardKugel(11, 14.12, 28.13),
+    standardKugel(12, 15.36, 24.58),
+    standardKugel(13, 12.5, 21.94),
+    standardKugel(8, 87.42, 25.04),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR4_GEIST }] },
+    // Der Lauf nach dem Treffer ist ein eigener Weg - siehe Safe-Endlos.
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: DR4_GEIST,
+      role: 'cue',
+      segments: [
+        { to: { x: 15.51, y: DR_OBEN }, rail: true },
+        { to: { x: R, y: 36.29 }, rail: true },
+        { to: DR4_WEISS_ENDE },
+      ],
+    },
+    {
+      id: 'zehn',
+      ballId: 'o10',
+      role: 'object',
+      segments: [{ to: DR4_ZEHN_OBEN, rail: true }, { to: DR4_ZEHN_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR4_WEISS_ENDE), endlageFeld('zehn', DR4_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 3,
+  coachNotes:
+    'Kein Einlochen. Etwas dünner als halbvoll treffen, oberhalb der Mitte: Der Weiße läuft ' +
+    'über zwei Banden hinter die 11, 12 und 13, die 10 bleibt in der Tischmitte liegen – beide ' +
+    'etwa gleich weit von der 8. Der Gegner muss die 8 spielen und sieht sie nicht. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 5 - Equal-separation to opposite rails (9-Ball)
+const DR5_ACHT = standardKugel(8, 95.67, 23.64)
+const DR5_ACHT_RECHTS: Point = { x: DR_RECHTS, y: 21.03 }
+const DR5_GEIST = drGeist(DR5_ACHT, DR5_ACHT_RECHTS)
+const DR5_WEISS_ENDE: Point = { x: 74.07, y: 48.33 }
+const DR5_ACHT_ENDE: Point = { x: 73.93, y: 1.77 }
+
+const SAFE_GLEICHER_ABSTAND_BANDEN: LayoutSpec = {
+  slug: 'safe-gleicher-abstand-banden',
+  level: 'C',
+  since: 109,
+  name: 'Gleicher Abstand an gegenüberliegende Banden',
+  description:
+    'Die 8 liegt dicht vor der rechten Bande, die 9 davor in der Tischmitte. Die 8 etwas ' +
+    'dünner als halbvoll treffen: Beide laufen über die rechte Bande auseinander, die 8 an die ' +
+    'untere, der Weiße an die obere Bande. Die 9 liegt danach genau dazwischen.',
+  balls: [{ id: 'w', kind: 'cue', x: 50, y: 25.09 }, DR5_ACHT, standardKugel(9, 74.24, 22.27)],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: DR5_GEIST }] },
+    {
+      id: 'weiss-danach',
+      ballId: null,
+      from: DR5_GEIST,
+      role: 'cue',
+      segments: [{ to: { x: DR_RECHTS, y: 28.73 }, rail: true }, { to: DR5_WEISS_ENDE }],
+    },
+    {
+      id: 'acht',
+      ballId: 'o8',
+      role: 'object',
+      segments: [{ to: DR5_ACHT_RECHTS, rail: true }, { to: DR5_ACHT_ENDE }],
+    },
+  ],
+  fields: [endlageFeld('weiss', DR5_WEISS_ENDE), endlageFeld('acht', DR5_ACHT_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 3,
+  coachNotes:
+    'Kein Einlochen. Etwas dünner als halbvoll treffen, oberhalb der Mitte: Die 8 und der ' +
+    'Weiße laufen beide über die rechte Bande, die eine an die untere, der andere an die obere ' +
+    'Bande – gleich weit auseinander, mit der 9 dazwischen. ' +
+    DR_WERTUNG,
+}
+
+const DR_DAVE_SAFES_1: LayoutSpec[] = [
+  SAFE_STOPPEN_UND_VERSTECKEN,
+  SAFE_DREI_BANDEN_ZWEI_WEGE,
+  SAFE_ANROLLEN_UND_ANSCHMIEGEN,
+  SAFE_GLEICHER_ABSTAND_SPERRKUGELN,
+  SAFE_GLEICHER_ABSTAND_BANDEN,
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -7099,6 +7386,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SAFE_HINTER_DIE_9,
   SAFE_UEBER_DREI_BANDEN,
   SAFE_ENDLOS,
+  ...DR_DAVE_SAFES_1,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
