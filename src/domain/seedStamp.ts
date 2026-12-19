@@ -49,6 +49,8 @@ function templatePart(shot: Shot): Record<string, unknown> {
     // Nur, wo es Felder gibt: ein `fields: null` in jedem Abdruck haette
     // jede mitgelieferte Uebung als ueberarbeitet gemeldet.
     ...(shot.fields ? { fields: shot.fields } : {}),
+    // Ebenso das Stosspunkt-Symbol: nur, wo es eins gibt.
+    ...(shot.spinMark ? { spinMark: shot.spinMark } : {}),
   }
 }
 
@@ -131,8 +133,8 @@ export function templateDifferences(own: Shot, template: Shot): TemplateArea[] {
     switch (bereich) {
       case 'layout':
         return anders(
-          [own.balls, own.paths, own.target],
-          [template.balls, template.paths, template.target],
+          [own.balls, own.paths, own.target, own.spinMark ?? null],
+          [template.balls, template.paths, template.target, template.spinMark ?? null],
         )
       case 'name':
         return own.name !== template.name

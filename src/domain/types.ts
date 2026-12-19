@@ -354,6 +354,12 @@ export interface Shot {
    * Uebung (seedStamp.ts).
    */
   fields?: TargetField[]
+  /**
+   * Wo auf dem Tisch das Stosspunkt-Symbol steht (Mittelpunkt, Zoll). Es
+   * zeigt den Treffpunkt auf dem Weissen aus attributes.spin. Fehlt das Feld,
+   * wird kein Symbol gezeichnet - aus demselben Grund optional wie fields.
+   */
+  spinMark?: Point
   coachNotes: string
   tags: string[]
   favorite: boolean

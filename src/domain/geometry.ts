@@ -49,6 +49,9 @@ export const TABLE = {
 } as const
 
 /** Groesse des Diagramms: die Spielflaeche, rundherum Bande und Holzrahmen. */
+/** Kantenlaenge des Stosspunkt-Symbols auf dem Tisch in Zoll (Shot.spinMark). */
+export const SPIN_MARK_SIZE = 5
+
 export const DIAGRAM = {
   width: TABLE.length + 2 * (TABLE.cushion + TABLE.rail),
   height: TABLE.width + 2 * (TABLE.cushion + TABLE.rail),

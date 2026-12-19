@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.126.0 – 19.12.2026
+
+- Die 20 Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Übung 4.0 bis 23.0 von Safe-Sicherheitsspiel) zeigen jetzt wie im PDF ein Stoßpunkt-Symbol auf dem Tisch: der Weiße von vorn mit Fadenkreuz, der schwarze Punkt zeigt, wo der Queue trifft. Treffpunkt und Ort sind aus den Bildern des PDF gemessen; der Treffpunkt steht auch in den Angaben der Übung.
+- Das Symbol erscheint auf der Übungsseite, im Training und im Baukasten, wird beim Teilen mitgeschickt und beim Spiegeln mitgespiegelt. Übungen ohne Ortsangabe zeigen keins.
+- Hinweistexte an die gemessenen Stoßpunkte angeglichen: „Kurze Brücke, halbvoll versteckt“, „Kurze Brücke, voll versteckt“, „Kurze Brücke, dünn eingeklemmt“, „Auseinander, Weiß an die lange Bande“ und „Über die Bande anspielen und stehen bleiben“.
+
 ## 0.125.0 – 19.12.2026
 
 - Die letzten fünf Safe-Übungen nach dem PDF „BU Exam VI – Safety Challenge“ (Nr. 16 bis 20) als Übung 19.0 bis 23.0 von Safe-Sicherheitsspiel: „Über die Bande anspielen und stehen bleiben“, „Mit Rückläufer verstecken“, „Stoppstoß, Weiß über zwei Banden“, „Erst Bande, dann dünn“ und „Bande, Kugel, Bande“. Damit sind alle 20 Übungen des PDF in der App.

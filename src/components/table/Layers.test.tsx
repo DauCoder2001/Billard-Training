@@ -2,7 +2,33 @@
 
 import { describe, expect, it } from 'vitest'
 import { render } from '@testing-library/react'
-import { BallLayer, FieldLayer } from './Layers'
+import { BallLayer, FieldLayer, SpinMarkLayer } from './Layers'
+
+describe('Stosspunkt-Symbol', () => {
+  it('zeichnet nichts, wenn der Stoss keinen Ort dafuer hat', () => {
+    const { container } = render(
+      <svg>
+        <SpinMarkLayer spin={{ x: 0.5, y: 0.5 }} />
+      </svg>,
+    )
+    expect(container.querySelector('[data-ebene="stosspunkt"]')).toBeNull()
+  })
+
+  it('setzt den Punkt nach dem Effet: links oben ist im Bild links und hoeher', () => {
+    const { container } = render(
+      <svg>
+        <SpinMarkLayer at={{ x: 50, y: 12.5 }} spin={{ x: -0.5, y: 0.5 }} />
+      </svg>,
+    )
+    const ebene = container.querySelector('[data-ebene="stosspunkt"]')!
+    const rahmen = ebene.querySelector('rect')!
+    expect(rahmen.getAttribute('width')).toBe('5')
+    const punkt = [...ebene.querySelectorAll('circle')].at(-1)!
+    // Mitte im SVG: x 50, y 50 - 12,5 = 37,5; Radius des Weissen 2.
+    expect(Number(punkt.getAttribute('cx'))).toBeCloseTo(49)
+    expect(Number(punkt.getAttribute('cy'))).toBeCloseTo(36.5)
+  })
+})
 
 describe('Zielfelder', () => {
   it('zeichnet jedes Feld als Rechteck mit seiner Beschriftung', () => {

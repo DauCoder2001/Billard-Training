@@ -10,6 +10,7 @@ import {
   AvoidZoneLayer,
   BallLayer,
   FieldLayer,
+  SpinMarkLayer,
   PathLayer,
   TargetZoneLayer,
   pathStart,
@@ -367,6 +368,7 @@ export function BuilderCanvas({ orientation, showAim }: BuilderCanvasProps) {
         selectedId={selectedFieldId}
         onFieldPointerDown={mode === 'select' ? onFieldDown : undefined}
       />
+      <SpinMarkLayer at={shot.spinMark} spin={shot.attributes.spin} />
 
       <AvoidZoneLayer zone={sperre} />
       {sperre && selectedZone === 'avoid' && <ZoneSelection zone={sperre} />}

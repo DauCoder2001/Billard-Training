@@ -205,6 +205,7 @@ export function mirrorShot(shot: Shot, axis: Axis): Shot {
   return touchShot({
     ...shot,
     balls: shot.balls.map((b) => ({ ...b, ...clampBall(mirrorPoint(b, axis)) })),
+    ...(shot.spinMark ? { spinMark: mirrorPoint(shot.spinMark, axis) } : {}),
     // Ein Feld spiegelt sich an seiner Ecke: die untere linke wird zur
     // oberen linken (bzw. unteren rechten), deshalb die Breite mit abziehen.
     ...(shot.fields

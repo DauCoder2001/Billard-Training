@@ -1,7 +1,7 @@
 /** Zeichenebenen im Tischdiagramm: Baelle, Ballwege, Zielzone, Ziellinie. */
 
 import { useId, type PointerEvent as ReactPointerEvent } from 'react'
-import { TABLE, controlThrough, ghostBall } from '@/domain/geometry'
+import { SPIN_MARK_SIZE, TABLE, controlThrough, ghostBall } from '@/domain/geometry'
 import { cueApproachPoint, objectAimPoint, objectBalls } from '@/domain/shot'
 import type { Ball, BallPath, Point, Shot, TargetField, TargetZone } from '@/domain/types'
 import { CUE_FILL, GHOST_STROKE, ballStyle } from './balls'
@@ -255,6 +255,53 @@ export function FieldLayer({ fields, selectedId, onFieldPointerDown }: FieldLaye
           </g>
         )
       })}
+    </g>
+  )
+}
+
+// ---------------------------------------------------------- Stosspunkt
+
+/** Radius des Weissen im Symbol, in Zoll. */
+const SPIN_MARK_R = 2
+
+interface SpinMarkLayerProps {
+  /** Mittelpunkt des Symbols; fehlt er, zeichnet die Ebene nichts. */
+  at?: Point
+  /** Treffpunkt auf dem Weissen, -1..1, y positiv = oben. */
+  spin: Point
+}
+
+/**
+ * Das Stosspunkt-Symbol: der Weisse von vorn, mit Fadenkreuz, dem halben
+ * Radius gestrichelt und einem Punkt, wo der Queue trifft. Es bleibt im
+ * Hochformat aufrecht, sonst stuende "oben" auf dem Weissen quer.
+ */
+export function SpinMarkLayer({ at, spin }: SpinMarkLayerProps) {
+  const orientation = useTableOrientation()
+  if (!at) return null
+  const cx = at.x
+  const cy = flipY(at.y)
+  const s = SPIN_MARK_SIZE
+  const r = SPIN_MARK_R
+  return (
+    <g data-ebene="stosspunkt" pointerEvents="none" transform={uprightTransform(orientation, cx, cy)}>
+      <rect
+        x={cx - s / 2}
+        y={cy - s / 2}
+        width={s}
+        height={s}
+        fill="#ffffff"
+        fillOpacity={0.92}
+        stroke="#2b2b2b"
+        strokeWidth={0.1}
+      />
+      <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke="#2b2b2b" strokeWidth={0.22} />
+      <g stroke="#555555" strokeWidth={0.05}>
+        <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} />
+        <line x1={cx} y1={cy - r} x2={cx} y2={cy + r} />
+        <circle cx={cx} cy={cy} r={r / 2} fill="none" strokeDasharray="0.12 0.12" />
+      </g>
+      <circle cx={cx + spin.x * r} cy={cy - spin.y * r} r={0.38} fill="#1a1a1a" />
     </g>
   )
 }

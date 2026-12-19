@@ -46,6 +46,10 @@ export interface LayoutSpec {
   speed: number
   /** Queue-Erhoehung in Grad; fehlt sie, wird flach gespielt. */
   elevation?: number
+  /** Treffpunkt auf dem Weissen (-1..1, y positiv = oben); fehlt er, Mitte. */
+  spin?: Point
+  /** Wo das Stosspunkt-Symbol auf dem Tisch steht; fehlt es, gibt es keins. */
+  spinMark?: Point
   coachNotes: string
 }
 
@@ -5530,6 +5534,7 @@ const DR1_ENDE: Point = { x: 13.83, y: 20.13 }
 
 const SAFE_STOPPEN_UND_VERSTECKEN: LayoutSpec = {
   slug: 'safe-stoppen-und-verstecken',
+  spinMark: { x: 75, y: 18.75 },
   level: 'C',
   since: 109,
   name: 'Stoppen und verstecken',
@@ -5568,6 +5573,7 @@ const DR2_ENDE: Point = { x: 97.38, y: 47.23 }
 
 const SAFE_DREI_BANDEN_ZWEI_WEGE: LayoutSpec = {
   slug: 'safe-drei-banden-zwei-wege',
+  spinMark: { x: 50, y: 43.75 },
   level: 'C',
   since: 109,
   name: 'Drei Banden in zwei Richtungen',
@@ -5625,6 +5631,8 @@ const DR3_WEISS_ENDE: Point = (() => {
 
 const SAFE_ANROLLEN_UND_ANSCHMIEGEN: LayoutSpec = {
   slug: 'safe-anrollen-und-anschmiegen',
+  spin: { x: 0, y: 0.42 },
+  spinMark: { x: 50, y: 25 },
   level: 'C',
   since: 109,
   name: 'Anrollen und anschmiegen',
@@ -5659,6 +5667,8 @@ const DR4_ZEHN_ENDE: Point = { x: 46.28, y: 27.76 }
 
 const SAFE_GLEICHER_ABSTAND_SPERRKUGELN: LayoutSpec = {
   slug: 'safe-gleicher-abstand-sperrkugeln',
+  spin: { x: 0, y: 0.43 },
+  spinMark: { x: 37.5, y: 18.75 },
   level: 'C',
   since: 109,
   name: 'Gleicher Abstand, hinter Sperrkugeln versteckt',
@@ -5717,6 +5727,8 @@ const DR5_ACHT_ENDE: Point = { x: 73.93, y: 1.77 }
 
 const SAFE_GLEICHER_ABSTAND_BANDEN: LayoutSpec = {
   slug: 'safe-gleicher-abstand-banden',
+  spin: { x: 0, y: 0.43 },
+  spinMark: { x: 50, y: 37.5 },
   level: 'C',
   since: 109,
   name: 'Gleicher Abstand an gegenüberliegende Banden',
@@ -5793,6 +5805,8 @@ function graetschWege(kugel: Ball): LayoutSpec['paths'] {
 const DR6_ACHT = standardKugel(8, 69.52, 40.94)
 const SAFE_GLEICHER_ABSTAND_NEUN_DAZWISCHEN: LayoutSpec = {
   slug: 'safe-gleicher-abstand-neun-dazwischen',
+  spin: { x: 0, y: 0.44 },
+  spinMark: { x: 50, y: 25 },
   level: 'C',
   since: 110,
   name: 'Gleicher Abstand, die 9 dazwischen',
@@ -5818,6 +5832,8 @@ const SAFE_GLEICHER_ABSTAND_NEUN_DAZWISCHEN: LayoutSpec = {
 const DR7_ZEHN: Ball = { ...standardKugel(10, 69.62, 40.8), order: 1 }
 const SAFE_GLEICHER_ABSTAND_SELBST: LayoutSpec = {
   slug: 'safe-gleicher-abstand-selbst-versteckt',
+  spin: { x: 0, y: 0.42 },
+  spinMark: { x: 50, y: 25 },
   level: 'C',
   since: 110,
   name: 'Gleicher Abstand, selbst versteckt',
@@ -5849,6 +5865,8 @@ const DR8_WEISS_ENDE: Point = { x: 74.61, y: 46.61 }
 
 const SAFE_KURZE_BRUECKE_HALBVOLL: LayoutSpec = {
   slug: 'safe-kurze-bruecke-halbvoll',
+  spin: { x: 0, y: 0.43 },
+  spinMark: { x: 75, y: 31.25 },
   level: 'C',
   since: 110,
   name: 'Kurze Brücke, halbvoll versteckt',
@@ -5877,7 +5895,7 @@ const SAFE_KURZE_BRUECKE_HALBVOLL: LayoutSpec = {
   speed: 1,
   coachNotes:
     'Kein Einlochen. Kurze Brücke: Der Weiße liegt nah an der 10, also die Brückenhand nah ' +
-    'an den Weißen. Halbvoll, Mitte, ganz weich – beide Kugeln rollen nur ein paar Zoll. ' +
+    'an den Weißen. Halbvoll, oberhalb der Mitte, ganz weich – beide Kugeln rollen nur ein paar Zoll. ' +
     DR_WERTUNG,
 }
 
@@ -5896,6 +5914,8 @@ const DR9_WEISS_ENDE: Point = { x: 75.57, y: 48.47 }
 
 const SAFE_KURZE_BRUECKE_VOLL: LayoutSpec = {
   slug: 'safe-kurze-bruecke-voll',
+  spin: { x: 0, y: 0.41 },
+  spinMark: { x: 75, y: 31.25 },
   level: 'C',
   since: 110,
   name: 'Kurze Brücke, voll versteckt',
@@ -5922,7 +5942,7 @@ const SAFE_KURZE_BRUECKE_VOLL: LayoutSpec = {
   difficulty: 6,
   speed: 1.5,
   coachNotes:
-    'Kein Einlochen. Kurze Brücke, voll und knapp über der Mitte: Der Weiße rollt der 10 ' +
+    'Kein Einlochen. Kurze Brücke, voll und oberhalb der Mitte: Der Weiße rollt der 10 ' +
     'hinterher bis an die Bande, die 10 kommt von der Bande zurück und legt sich vor die 8. ' +
     DR_WERTUNG,
 }
@@ -5935,6 +5955,8 @@ const DR10_WEISS_ENDE: Point = { x: 97.99, y: 24.81 }
 
 const SAFE_KURZE_BRUECKE_EINGEKLEMMT: LayoutSpec = {
   slug: 'safe-kurze-bruecke-eingeklemmt',
+  spin: { x: 0, y: 0.44 },
+  spinMark: { x: 81.9, y: 25 },
   level: 'C',
   since: 110,
   name: 'Kurze Brücke, dünn eingeklemmt',
@@ -5956,7 +5978,7 @@ const SAFE_KURZE_BRUECKE_EINGEKLEMMT: LayoutSpec = {
   difficulty: 7,
   speed: 1,
   coachNotes:
-    'Kein Einlochen. Kurze Brücke, ganz wenig Tempo: Die 10 nur dünn anstreifen, sodass sie ' +
+    'Kein Einlochen. Kurze Brücke, oberhalb der Mitte, ganz wenig Tempo: Die 10 nur dünn anstreifen, sodass sie ' +
     'kaum wegrollt und der Weiße zwischen ihr und der Bande stehen bleibt. Der Gegner kommt ' +
     'weder an die 8 heran noch frei an den Weißen. ' +
     DR_WERTUNG,
@@ -5997,6 +6019,8 @@ const DR11_WEISS_ENDE: Point = { x: 88.08, y: 7.48 }
 
 const SAFE_AUSEINANDER_LANGE_BANDE: LayoutSpec = {
   slug: 'safe-auseinander-lange-bande',
+  spin: { x: 0.2, y: 0.39 },
+  spinMark: { x: 50, y: 18.75 },
   level: 'C',
   since: 111,
   name: 'Auseinander, Weiß an die lange Bande',
@@ -6028,8 +6052,8 @@ const SAFE_AUSEINANDER_LANGE_BANDE: LayoutSpec = {
   difficulty: 7,
   speed: 4,
   coachNotes:
-    'Kein Einlochen. Oberhalb der Mitte, kräftig: Der Weiße braucht Tempo für drei Banden und ' +
-    'den ganzen Tisch. Die 7 nur so treffen, dass sie über die Bande langsam nach unten läuft. ' +
+    'Kein Einlochen. Oberhalb der Mitte und etwas rechts, kräftig: Der Weiße braucht Tempo ' +
+    'für drei Banden und den ganzen Tisch. Die 7 nur so treffen, dass sie über die Bande langsam nach unten läuft. ' +
     DR_WERTUNG,
 }
 
@@ -6040,6 +6064,8 @@ const DR12_WEISS_ENDE: Point = { x: 30.51, y: 19.93 }
 
 const SAFE_IN_DIE_SPERRKUGELN: LayoutSpec = {
   slug: 'safe-in-die-sperrkugeln',
+  spin: { x: -0.22, y: 0.39 },
+  spinMark: { x: 50, y: 25 },
   level: 'C',
   since: 111,
   name: 'In die Reihe der Sperrkugeln',
@@ -6087,6 +6113,8 @@ const DR13_WEISS_ENDE: Point = { x: 88.93, y: 34.78 }
 
 const SAFE_DUENN_VERSTECKEN: LayoutSpec = {
   slug: 'safe-duenn-verstecken',
+  spin: { x: 0, y: 0.41 },
+  spinMark: { x: 37.5, y: 25 },
   level: 'C',
   since: 111,
   name: 'Dünn verstecken',
@@ -6133,6 +6161,8 @@ const DR14_WEISS_ENDE: Point = { x: 91.43, y: 16.9 }
 
 const SAFE_LANG_NATUERLICHER_WINKEL: LayoutSpec = {
   slug: 'safe-lang-natuerlicher-winkel',
+  spin: { x: 0, y: 0.4 },
+  spinMark: { x: 62.5, y: 37.5 },
   level: 'C',
   since: 111,
   name: 'Lang über den Tisch, natürlicher Winkel',
@@ -6174,6 +6204,8 @@ const DR15_WEISS_ENDE: Point = { x: 86.23, y: 4.18 }
 
 const SAFE_LANG_INNERER_EFFET: LayoutSpec = {
   slug: 'safe-lang-innerer-effet',
+  spin: { x: -0.47, y: 0.3 },
+  spinMark: { x: 50, y: 12.5 },
   level: 'C',
   since: 111,
   name: 'Lang über den Tisch, mit innerem Effet gehalten',
@@ -6240,6 +6272,8 @@ const DR16_SIEBEN_ENDE: Point = { x: 89.76, y: 26.32 }
 
 const SAFE_KICK_UND_STEHEN: LayoutSpec = {
   slug: 'safe-kick-und-stehen-bleiben',
+  spin: { x: 0, y: 0.46 },
+  spinMark: { x: 50, y: 25 },
   level: 'C',
   since: 112,
   name: 'Über die Bande anspielen und stehen bleiben',
@@ -6274,7 +6308,7 @@ const SAFE_KICK_UND_STEHEN: LayoutSpec = {
   difficulty: 8,
   speed: 3.5,
   coachNotes:
-    'Kein Einlochen. Knapp über der Mitte, so dass der Weiße nach der Bande ohne Lauf ' +
+    'Kein Einlochen. Oberhalb der Mitte, so dass der Weiße nach der Bande ohne Lauf ' +
     'ankommt und an der 7 stehen bleibt. Den Bandenpunkt über die Spiegelung suchen: den ' +
     'Treffpunkt hinter die Bande gespiegelt anvisieren. ' +
     DR_WERTUNG,
@@ -6288,6 +6322,8 @@ const DR17_WEISS_ENDE: Point = { x: 8.71, y: 19.1 }
 
 const SAFE_RUECKLAEUFER_VERSTECKEN: LayoutSpec = {
   slug: 'safe-ruecklaeufer-verstecken',
+  spin: { x: 0, y: -0.49 },
+  spinMark: { x: 25, y: 37.5 },
   level: 'C',
   since: 112,
   name: 'Mit Rückläufer verstecken',
@@ -6327,6 +6363,7 @@ const DR18_WEISS_ENDE: Point = { x: 10.76, y: 4.32 }
 
 const SAFE_STOPP_ZWEI_BANDEN: LayoutSpec = {
   slug: 'safe-stopp-zwei-banden',
+  spinMark: { x: 50, y: 12.5 },
   level: 'C',
   since: 112,
   name: 'Stoppstoß, Weiß über zwei Banden',
@@ -6374,6 +6411,8 @@ const DR19_WEISS_ENDE: Point = { x: 30.65, y: 40.56 }
 
 const SAFE_ERST_BANDE_DANN_DUENN: LayoutSpec = {
   slug: 'safe-erst-bande-dann-duenn',
+  spin: { x: 0, y: 0.34 },
+  spinMark: { x: 87.5, y: 25 },
   level: 'C',
   since: 112,
   name: 'Erst Bande, dann dünn',
@@ -6432,6 +6471,8 @@ const DR20_WEISS_ENDE: Point = { x: 74.2, y: 48.19 }
 
 const SAFE_BANDE_KUGEL_BANDE: LayoutSpec = {
   slug: 'safe-bande-kugel-bande',
+  spin: { x: 0, y: 0.35 },
+  spinMark: { x: 25, y: 12.5 },
   level: 'C',
   since: 112,
   name: 'Bande, Kugel, Bande',
@@ -8118,11 +8159,12 @@ export function buildLayout(spec: LayoutSpec): Shot {
     balls: spec.balls,
     paths: spec.paths,
     fields: spec.fields,
+    ...(spec.spinMark ? { spinMark: spec.spinMark } : {}),
     target: { pocketId: null, cheat: 0 },
     attributes: {
       shotType: spec.shotType,
       cutAngle: 0,
-      spin: { x: 0, y: 0 },
+      spin: spec.spin ?? { x: 0, y: 0 },
       speed: spec.speed,
       difficulty: spec.difficulty,
       elevation: spec.elevation ?? 0,

@@ -11,7 +11,7 @@
  */
 
 import { deflateSync, inflateSync, strFromU8, strToU8 } from 'fflate'
-import { TABLE, clampBall } from './geometry'
+import { SPIN_MARK_SIZE, TABLE, clampBall } from './geometry'
 import { bool, fields, num, oneOf, str } from './sanitize'
 import { orderedThresholds } from './scoring'
 import { SPEED_MAX, SPEED_MIN, speedFromLegacy } from './tempo'
@@ -187,6 +187,17 @@ function sanitizeFields(raw: unknown): TargetField[] | undefined {
   return felder.length > 0 ? felder : undefined
 }
 
+/** Mittelpunkt des Stosspunkt-Symbols, so dass es ganz auf dem Tisch liegt. */
+function sanitizeSpinMark(raw: unknown): Point | null {
+  if (raw === undefined || raw === null) return null
+  const p = fields(raw)
+  const h = SPIN_MARK_SIZE / 2
+  return {
+    x: num(p.x, h, TABLE.length - h, TABLE.centerSpot.x),
+    y: num(p.y, h, TABLE.width - h, TABLE.centerSpot.y),
+  }
+}
+
 /** Baelle samt Zuordnung alter auf neue Ids, fuer die Wege. */
 function sanitizeBalls(raw: unknown): { balls: Ball[]; idMap: Map<string, string> } {
   const idMap = new Map<string, string>()
@@ -340,11 +351,14 @@ export function sanitizeShot(raw: unknown, fassung = SHARE_VERSION): Shot {
   // gibt: die Stufe ist absichtlich optional.
   const level = LEVELS.find((l) => l === s.level)
   const zielfelder = sanitizeFields(s.fields)
+  // Das Stosspunkt-Symbol bleibt ganz auf der Spielflaeche.
+  const spinMark = sanitizeSpinMark(s.spinMark)
 
   return {
     ...base,
     ...(level ? { level } : {}),
     ...(zielfelder ? { fields: zielfelder } : {}),
+    ...(spinMark ? { spinMark } : {}),
     name: str(s.name, MAX_NAME, base.name).trim() || base.name,
     description: str(s.description, MAX_DESCRIPTION),
     coachNotes: str(s.coachNotes, MAX_NOTES),

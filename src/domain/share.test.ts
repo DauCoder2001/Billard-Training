@@ -352,6 +352,20 @@ describe('Zielfelder, mehrere Weisse und Laufwege beim Teilen', () => {
     expect(zurueck.fields).toMatchObject([{ x: 50, y: 37.5, w: 25, h: 12.5, label: 'Speed 0,5' }])
   })
 
+  it('nimmt das Stosspunkt-Symbol mit und haelt es ganz auf dem Tisch', () => {
+    expect('spinMark' in decodeShot(encodeShot(createShot()))).toBe(false)
+    const mit = { ...createShot(), spinMark: { x: 50, y: 12.5 } }
+    expect(decodeShot(encodeShot(mit)).spinMark).toEqual({ x: 50, y: 12.5 })
+    const fremd = decodeShot(payloadOf({ v: 1, shot: { spinMark: { x: 120, y: -3 } } }))
+    expect(fremd.spinMark).toEqual({ x: 97.5, y: 2.5 })
+  })
+
+  it('spiegelt das Stosspunkt-Symbol mit dem Aufbau', () => {
+    const mit = { ...createShot(), spinMark: { x: 30, y: 12.5 } }
+    expect(mirrorShot(mit, 'horizontal').spinMark).toEqual({ x: 30, y: 37.5 })
+    expect(mirrorShot(mit, 'vertical').spinMark).toEqual({ x: 70, y: 12.5 })
+  })
+
   it('erfindet keine Felder und haelt fremde auf dem Tisch', () => {
     expect('fields' in decodeShot(encodeShot(createShot()))).toBe(false)
     const fremd = decodeShot(

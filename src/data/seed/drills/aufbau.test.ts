@@ -10,7 +10,7 @@
 import { describe, expect, it } from 'vitest'
 import { SEED_VERSION } from '@/data/bootstrap'
 import { feasibilityHints } from '@/domain/feasibility'
-import { POCKET_BY_ID, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
+import { POCKET_BY_ID, SPIN_MARK_SIZE, TABLE, ghostBall, pocketAimPoint } from '@/domain/geometry'
 import type { Point } from '@/domain/types'
 import { atRailGap, clampField, numberCueBalls } from '@/features/builder/store'
 import { AUFBAUTEN } from './aufbau'
@@ -3656,5 +3656,78 @@ describe('Endlos-Position im kleinen Bereich', () => {
   it('bleibt im kleinen Bereich: alle Kugeln weniger als 14 Zoll voneinander', () => {
     const k = [7, 8, 9].map(kugel)
     for (const a of k) for (const b of k) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThan(14)
+  })
+})
+
+describe('Stosspunkt-Symbole der Safe-Uebungen nach BU Exam VI', () => {
+  const s = (slug: string) => layouts.find((x) => x.id === `builtin-${slug}`)!
+  // Gemessen an den Symbolen im PDF, Nr. 1 bis 20: Treffpunkt (x, y) und Ort.
+  const erwartet: [string, number, number, number, number][] = [
+    ['safe-stoppen-und-verstecken', 0, 0, 75, 18.75],
+    ['safe-drei-banden-zwei-wege', 0, 0, 50, 43.75],
+    ['safe-anrollen-und-anschmiegen', 0, 0.42, 50, 25],
+    ['safe-gleicher-abstand-sperrkugeln', 0, 0.43, 37.5, 18.75],
+    ['safe-gleicher-abstand-banden', 0, 0.43, 50, 37.5],
+    ['safe-gleicher-abstand-neun-dazwischen', 0, 0.44, 50, 25],
+    ['safe-gleicher-abstand-selbst-versteckt', 0, 0.42, 50, 25],
+    ['safe-kurze-bruecke-halbvoll', 0, 0.43, 75, 31.25],
+    ['safe-kurze-bruecke-voll', 0, 0.41, 75, 31.25],
+    ['safe-kurze-bruecke-eingeklemmt', 0, 0.44, 81.9, 25],
+    ['safe-auseinander-lange-bande', 0.2, 0.39, 50, 18.75],
+    ['safe-in-die-sperrkugeln', -0.22, 0.39, 50, 25],
+    ['safe-duenn-verstecken', 0, 0.41, 37.5, 25],
+    ['safe-lang-natuerlicher-winkel', 0, 0.4, 62.5, 37.5],
+    ['safe-lang-innerer-effet', -0.47, 0.3, 50, 12.5],
+    ['safe-kick-und-stehen-bleiben', 0, 0.46, 50, 25],
+    ['safe-ruecklaeufer-verstecken', 0, -0.49, 25, 37.5],
+    ['safe-stopp-zwei-banden', 0, 0, 50, 12.5],
+    ['safe-erst-bande-dann-duenn', 0, 0.34, 87.5, 25],
+    ['safe-bande-kugel-bande', 0, 0.35, 25, 12.5],
+  ]
+
+  it('tragen Treffpunkt und Ort des Symbols aus dem PDF', () => {
+    for (const [slug, sx, sy, x, y] of erwartet) {
+      const u = s(slug)
+      expect(u.attributes.spin, slug).toEqual({ x: sx, y: sy })
+      expect(u.spinMark, slug).toEqual({ x, y })
+    }
+  })
+
+  it('legen das Symbol ganz auf den Tisch und auf keine Kugel, keinen Weg und kein Feld', () => {
+    const h = SPIN_MARK_SIZE / 2
+    const imSymbol = (m: Point, p: Point) => Math.abs(p.x - m.x) < h && Math.abs(p.y - m.y) < h
+    for (const [slug] of erwartet) {
+      const u = s(slug)
+      const m = u.spinMark!
+      expect(m.x - h, slug).toBeGreaterThanOrEqual(0)
+      expect(m.x + h, slug).toBeLessThanOrEqual(TABLE.length)
+      expect(m.y - h, slug).toBeGreaterThanOrEqual(0)
+      expect(m.y + h, slug).toBeLessThanOrEqual(TABLE.width)
+      for (const b of u.balls) {
+        const dx = Math.max(Math.abs(b.x - m.x) - h, 0)
+        const dy = Math.max(Math.abs(b.y - m.y) - h, 0)
+        expect(Math.hypot(dx, dy), `${slug} ${b.id}`).toBeGreaterThan(TABLE.ballRadius)
+      }
+      for (const p of u.paths) {
+        let a: Point = p.from ?? u.balls.find((b) => b.id === p.ballId)!
+        for (const seg of p.segments) {
+          for (let i = 0; i <= 100; i++) {
+            const t = i / 100
+            const q = { x: a.x + (seg.to.x - a.x) * t, y: a.y + (seg.to.y - a.y) * t }
+            expect(imSymbol(m, q), `${slug} ${p.id}`).toBe(false)
+          }
+          a = seg.to
+        }
+      }
+      for (const f of u.fields ?? []) {
+        const frei = f.x >= m.x + h || f.x + f.w <= m.x - h || f.y >= m.y + h || f.y + f.h <= m.y - h
+        expect(frei, `${slug} ${f.id}`).toBe(true)
+      }
+    }
+  })
+
+  it('zeichnen bei den uebrigen Uebungen kein Symbol', () => {
+    const mit = new Set(erwartet.map(([slug]) => `builtin-${slug}`))
+    expect(seedShots().filter((x) => x.spinMark && !mit.has(x.id))).toEqual([])
   })
 })
