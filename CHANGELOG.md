@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.114.0 – 19.12.2026
+
+- Neue „Positionsübung Nach- und Rückläufer“ a und b als Übung 4.0 von Technik-Level 0: Kugel 1 geht in die Ecke oben links, danach trifft der Weiße mit Rückläufer (a) oder Nachläufer (b) der Reihe nach die Kugeln 2 bis 8 an der Bande. Je drei Durchgänge zu sieben Stößen.
+
 ## 0.113.0 – 19.12.2026
 
 - Neue „Positionsübung“ als Übung 3.0 von Technik-Level 0: die 9 in die Mitteltasche oben, danach läuft der Weiße der Reihe nach durch acht Lücken zwischen sieben Kugeln. Drei Durchgänge zu je acht Stößen.

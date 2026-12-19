@@ -106,6 +106,8 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-ueber-die-bande',
       ...[1, 2, 3].map((n) => `builtin-spot-on-the-wall-${n}`),
       'builtin-positionsuebung-luecken',
+      'builtin-nach-rueck-laeufer-a',
+      'builtin-nach-rueck-laeufer-b',
     ])
   })
 
@@ -1643,6 +1645,41 @@ describe('Positionsübung', () => {
       const ende = p.segments.at(-1)!.to
       // Mitten in der Luecke: zu jeder Kugel mehr als eine Kugelbreite Platz.
       for (const k of kugeln) expect(Math.hypot(ende.x - k.x, ende.y - k.y), p.id).toBeGreaterThan(TABLE.ballDiameter)
+    }
+  })
+})
+
+describe('Positionsübung Nach- und Rückläufer', () => {
+  const teile = (['a', 'b'] as const).map((t) => layouts.find((x) => x.id === `builtin-nach-rueck-laeufer-${t}`)!)
+
+  it('legt Kugel 1, den Weissen und die Zielkugeln wie in beiden Bildern, jede weniger als 0,4 Zoll daneben', () => {
+    // Gemessen; 2 und 5 hat die Messung nicht gefunden, sie liegen auf Diamant 1 und 4.
+    const zielX: Record<string, number> = { o2: 12.5, o3: 25.2, o4: 37.6, o5: 50, o6: 62.6, o7: 75.05, o8: 87.8 }
+    teile.forEach((s, i) => {
+      const zielY = i === 0 ? 2.6 : 47.7
+      const gemessen: Record<string, [number, number]> = { w: [6.7, 12.6], o1: [3.4, 31.9] }
+      for (const [id, x] of Object.entries(zielX)) gemessen[id] = [x, zielY]
+      expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+      for (const b of s.balls) {
+        const [x, y] = gemessen[b.id]!
+        expect(Math.hypot(b.x - x, b.y - y), `${s.id} ${b.id}`).toBeLessThan(0.4)
+      }
+      expect(s.scoring.countMax).toBe(7)
+    })
+  })
+
+  it('zeigt die 1 in die Ecke oben links und den Weissen an die 2 und die 3', () => {
+    for (const s of teile) {
+      const eins = s.paths.find((p) => p.ballId === 'o1')!
+      expect(eins.segments.at(-1)!.to.x).toBeLessThan(TABLE.ballDiameter)
+      expect(eins.segments.at(-1)!.to.y).toBeGreaterThan(TABLE.width - TABLE.ballDiameter)
+      for (const nr of [2, 3]) {
+        const weg = s.paths.find((p) => p.id === `ziel${nr}`)!
+        const k = s.balls.find((b) => b.id === `o${nr}`)!
+        const ende = weg.segments.at(-1)!.to
+        // Der Weg endet dort, wo der Weisse die Kugel beruehrt.
+        expect(Math.hypot(ende.x - k.x, ende.y - k.y), `${s.id} ${nr}`).toBeCloseTo(TABLE.ballDiameter, 9)
+      }
     }
   })
 })

@@ -4794,6 +4794,82 @@ const POSITIONSUEBUNG_LUECKEN: LayoutSpec = {
     'Drei Durchgänge á 8 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Positionsuebung Nach- und Ruecklaeufer a und b (Technik-Level 0).
+ * Gemessen an beiden Bildern (9,44 Pixel je Zoll, an den Diamanten
+ * geeicht): Kugel 1 bei 3,4 / 31,9, der Weisse bei 6,7 / 12,6. Die
+ * Zielkugeln 2 bis 8 auf Diamant 1 bis 7 (gemessen 25,2 / 37,6 / 62,6 /
+ * 75,05 / 87,8), bei a an der unteren Bande (y 2,4 bis 2,7), bei b an der
+ * oberen (47,5 bis 47,9). Die 1 geht jedes Mal in die Ecke oben links; der
+ * Weisse laeuft bei a mit Ruecklaeufer, bei b mit Nachlaeufer der Reihe nach
+ * an die 2 bis 8. Gezeichnet sind wie im Bild die Wege zur 2 und zur 3. Die
+ * senkrechte Linie auf Diamant 2 begrenzt das Kopffeld: Links davon wird der
+ * Weisse frei aufgesetzt.
+ */
+const NACH_RUECK_KUGEL: Point = { x: 3.4, y: 31.9 }
+
+function nachRueckSpec(teil: 'a' | 'b'): LayoutSpec {
+  const zielY = teil === 'a' ? 2.6 : 47.7
+  const ziele = [2, 3, 4, 5, 6, 7, 8].map((nr) => standardKugel(nr, (nr - 1) * DIA, zielY))
+  const treffpunkt = ghostBall(NACH_RUECK_KUGEL, pocketAimPoint(POCKET_BY_ID.tl))
+  const anlauf = (k: Point): Point => {
+    const d = Math.hypot(treffpunkt.x - k.x, treffpunkt.y - k.y)
+    return {
+      x: k.x + ((treffpunkt.x - k.x) * TABLE.ballDiameter) / d,
+      y: k.y + ((treffpunkt.y - k.y) * TABLE.ballDiameter) / d,
+    }
+  }
+  const art = teil === 'a' ? 'Rückläufer' : 'Nachläufer'
+  const bande = teil === 'a' ? 'unteren' : 'oberen'
+  return {
+    slug: `nach-rueck-laeufer-${teil}`,
+    level: 'B',
+    since: 99,
+    name: `Positionsübung Nach- und Rückläufer ${teil}`,
+    description:
+      'Kugel 1 liegt gut eine Kugelbreite vor der linken Bande und geht jedes Mal in die Ecke ' +
+      `oben links. Sieben Kugeln, 2 bis 8, liegen an der ${bande} Bande auf Diamant 1 bis 7. ` +
+      `Mit ${art} soll der Weiße danach der Reihe nach die 2, die 3 und so weiter bis zur 8 ` +
+      'treffen.',
+    balls: [
+      { id: 'w', kind: 'cue', x: 6.7, y: 12.6 },
+      standardKugel(1, NACH_RUECK_KUGEL.x, NACH_RUECK_KUGEL.y),
+      ...ziele,
+    ],
+    paths: [
+      { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: treffpunkt }] },
+      { id: 'tasche1', ballId: 'o1', role: 'object', segments: [{ to: pocketAimPoint(POCKET_BY_ID.tl) }] },
+      ...ziele.slice(0, 2).map((k) => ({
+        id: `ziel${k.number}`,
+        ballId: null,
+        from: treffpunkt,
+        role: 'cue' as const,
+        segments: [{ to: anlauf(k) }],
+      })),
+    ],
+    fields: [],
+    countMax: 7,
+    skills: [teil === 'a' ? 'draw' : 'follow', 'position'],
+    shotType: 'position',
+    difficulty: 5,
+    speed: 2.5,
+    coachNotes:
+      'Den Weißen vor jedem Stoß links der Linie durch Diamant 2 frei aufsetzen – je weiter ' +
+      'die Zielkugel rechts liegt, desto stärker muss die 1 geschnitten werden. Die 1 liegt ' +
+      'vor jedem Stoß wieder auf ihrem Punkt. ' +
+      `Ein Durchgang sind sieben Stöße mit ${art}: der erste an die 2, der zweite an die 3 ` +
+      'und so weiter bis zur 8. Jeder Stoß zählt einen Punkt, wenn die 1 in die Ecke oben ' +
+      'links fällt und der Weiße danach die richtige Zielkugel berührt. Höchstens 7 Punkte je ' +
+      'Durchgang. ' +
+      (teil === 'a'
+        ? 'Deutlich unterhalb der Mitte treffen; die Weite kommt aus dem Tempo. '
+        : 'Oberhalb der Mitte treffen; die Weite kommt aus dem Tempo. ') +
+      'Drei Durchgänge á 7 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+  }
+}
+
+const NACH_RUECK_LAEUFER: LayoutSpec[] = [nachRueckSpec('a'), nachRueckSpec('b')]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6410,6 +6486,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   UEBER_DIE_BANDE,
   ...SPOT_ON_THE_WALL,
   POSITIONSUEBUNG_LUECKEN,
+  ...NACH_RUECK_LAEUFER,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
