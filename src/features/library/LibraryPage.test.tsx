@@ -195,6 +195,77 @@ describe('Die Seite Stoesse', () => {
   })
 })
 
+describe('Der Workout-Filter in der Sammlung', () => {
+  /** Oeffnet die Filter und gibt das Auswahlfeld fuer das Workout. */
+  async function workoutfeld(): Promise<HTMLElement> {
+    await userEvent.click(await screen.findByRole('button', { name: 'Filter' }))
+    return screen.getByRole('combobox', { name: 'Workout' })
+  }
+
+  beforeEach(async () => {
+    await db.workouts.add({
+      id: 'w1',
+      name: 'Mein Training',
+      description: '',
+      entries: [
+        { shotId: 's1', attempts: 5 },
+        { shotId: 's3', attempts: 3 },
+      ],
+      createdAt: 0,
+      updatedAt: 0,
+    })
+  })
+
+  it('bietet die mitgelieferten Workouts, die eigenen und "In keinem Workout" an', async () => {
+    zeige(<LibraryPage />, ORT)
+
+    const feld = await workoutfeld()
+    await screen.findByRole('option', { name: 'Mein Training' })
+
+    const texte = [...feld.querySelectorAll('option')].map((o) => o.textContent)
+    expect(texte[0]).toBe('Alle Workouts')
+    expect(texte[1]).toBe('SFA-Teil 0')
+    expect(texte).toContain('Banden-Systeme')
+    expect(texte).toContain('Technik-Level 3')
+    expect(texte.at(-2)).toBe('Mein Training')
+    expect(texte.at(-1)).toBe('In keinem Workout')
+    expect([...feld.querySelectorAll('optgroup')].map((g) => g.label)).toEqual(['Mitgeliefert', 'Eigene'])
+  })
+
+  it('zeigt nur die Uebungen des gewaehlten Workouts und zaehlt ihn als Filter', async () => {
+    zeige(<LibraryPage />, ORT)
+
+    const feld = await workoutfeld()
+    await screen.findByRole('option', { name: 'Mein Training' })
+    await userEvent.selectOptions(feld, 'w1')
+
+    expect(await screen.findByText('2 von 3')).toBeTruthy()
+    expect(namen()).toEqual(['Bandenball lang', 'Zentrum halten'])
+    expect(screen.getByRole('button', { name: 'Filter (1)' })).toBeTruthy()
+  })
+
+  it('findet die Uebungen, die in keinem Workout stehen', async () => {
+    zeige(<LibraryPage />, ORT)
+
+    await userEvent.selectOptions(await workoutfeld(), 'none')
+
+    expect(await screen.findByText('1 von 3')).toBeTruthy()
+    expect(namen()).toEqual(['Kurzer Stopper'])
+  })
+
+  it('nimmt den Workout-Filter beim Zuruecksetzen mit', async () => {
+    zeige(<LibraryPage />, ORT)
+
+    await userEvent.selectOptions(await workoutfeld(), 'none')
+    await screen.findByText('1 von 3')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Filter zurücksetzen' }))
+
+    expect(await screen.findByText('3 von 3')).toBeTruthy()
+    expect((screen.getByRole('combobox', { name: 'Workout' }) as HTMLSelectElement).value).toBe('all')
+  })
+})
+
 describe('Die Stufen in der Sammlung', () => {
   /** Oeffnet die Filter und gibt das Auswahlfeld fuer die Stufe. */
   async function stufenfeld(): Promise<HTMLElement> {

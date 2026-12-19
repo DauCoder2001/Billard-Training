@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.129.0 – 19.12.2026
+
+- Die Übungsliste hat einen neuen Filter „Workouts“ neben der Stufe: Er zeigt nur die Übungen eines Workouts, mitgeliefert oder eigen, oder mit „In keinem Workout“ die Übungen, die in keinem Workout stehen. Er wirkt zusammen mit den übrigen Filtern und wird mit „Filter zurücksetzen“ zurückgestellt.
+
 ## 0.128.0 – 19.12.2026
 
 - Die Übung „Referenzlinie 1: gerade an die kurze Bande“ ist entfernt, aus der Sammlung und aus dem Workout Referenz-Linien. Die übrigen rücken auf: Übung 1.0 ist jetzt Referenzlinie 1 an die lange Bande, dann folgen Referenzlinie 2 und 3. Auf Geräten, auf denen die Übung schon stand, verschwindet sie beim nächsten Start mitsamt ihren Einheiten; eine im Baukasten bearbeitete Fassung bleibt erhalten.

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShotDiagram } from '@/components/table/ShotDiagram'
-import { useShotStats, useShots } from '@/data/hooks'
+import { useShotStats, useShots, useWorkouts } from '@/data/hooks'
 import { groupFamilies, inDerListe } from '@/data/seed/drills/familien'
 import type { LibraryEntry } from '@/data/seed/drills/familien'
+import { BUILTIN_WORKOUTS } from '@/data/seed/workouts'
 import { proficiencyFor } from '@/domain/scoring'
 import {
   LEVELS,
@@ -13,7 +14,7 @@ import {
   SKILL_LABELS,
   SKILL_TAGS,
 } from '@/domain/types'
-import type { Level, Shot, ShotType, SkillTag } from '@/domain/types'
+import type { Level, Shot, ShotType, SkillTag, Workout } from '@/domain/types'
 import { useActivePlayer, useApp } from '@/app/store'
 import { DifficultyDots, EmptyState, ProficiencyBadge } from '@/ui/bits'
 
@@ -25,6 +26,21 @@ type Sort = 'name' | 'level' | 'difficulty' | 'recent' | 'weakest'
  * ueber den Filter nicht zu finden.
  */
 type LevelFilter = Level | 'all' | 'none'
+
+/**
+ * Filterwert fuer das Workout: die Id eines Workouts, 'all' fuer alle Uebungen
+ * und 'none' fuer die, die in keinem Workout stehen.
+ */
+type WorkoutFilter = string
+
+/** Die mitgelieferten Workouts in der Reihenfolge der Seite Workouts: SFA, Weitere, Technik. */
+const MITGELIEFERT: readonly Workout[] = [...BUILTIN_WORKOUTS].sort(
+  (a, b) => gruppenRang(a.group) - gruppenRang(b.group),
+)
+
+function gruppenRang(group: (typeof BUILTIN_WORKOUTS)[number]['group']): number {
+  return group === 'sfa' ? 0 : group === null ? 1 : 2
+}
 
 /** Ohne Stufe ans Ende, damit die Reihenfolge A, B, C, D, dann Rest ist. */
 function levelRank(shot: Shot): number {
@@ -39,15 +55,26 @@ export function LibraryPage() {
   const settings = useApp((s) => s.settings)
   const stats = useShotStats(player?.id ?? null)
   const navigate = useNavigate()
+  const eigene = useWorkouts()
 
   const [search, setSearch] = useState('')
   const [skills, setSkills] = useState<SkillTag[]>([])
   const [type, setType] = useState<ShotType | 'all'>('all')
   const [level, setLevel] = useState<LevelFilter>('all')
+  const [workout, setWorkout] = useState<WorkoutFilter>('all')
   const [favoritesOnly, setFavoritesOnly] = useState(false)
   const [maxDifficulty, setMaxDifficulty] = useState(10)
   const [sort, setSort] = useState<Sort>('name')
   const [filtersOpen, setFiltersOpen] = useState(false)
+
+  // Die Uebungen des gewaehlten Workouts - bei 'none' die aller Workouts,
+  // die dann gerade ausgeschlossen werden.
+  const imWorkout = useMemo(() => {
+    if (workout === 'all') return null
+    const alleWorkouts = [...MITGELIEFERT, ...(eigene ?? [])]
+    const gewaehlt = workout === 'none' ? alleWorkouts : alleWorkouts.filter((w) => w.id === workout)
+    return new Set(gewaehlt.flatMap((w) => w.entries.map((e) => e.shotId)))
+  }, [workout, eigene])
 
   const filtered = useMemo(() => {
     const list = (shots ?? []).filter((shot) => {
@@ -55,6 +82,7 @@ export function LibraryPage() {
       if (type !== 'all' && shot.attributes.shotType !== type) return false
       if (level === 'none' && shot.level) return false
       if (level !== 'all' && level !== 'none' && shot.level !== level) return false
+      if (imWorkout && imWorkout.has(shot.id) === (workout === 'none')) return false
       if (shot.attributes.difficulty > maxDifficulty) return false
       if (skills.length > 0 && !skills.every((s) => shot.attributes.skills.includes(s))) return false
       if (search.trim()) {
@@ -96,7 +124,7 @@ export function LibraryPage() {
           return a.name.localeCompare(b.name, 'de')
       }
     })
-  }, [shots, favoritesOnly, type, level, maxDifficulty, skills, search, sort, stats])
+  }, [shots, favoritesOnly, type, level, imWorkout, workout, maxDifficulty, skills, search, sort, stats])
 
   const toggleSkill = (s: SkillTag) =>
     setSkills((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]))
@@ -105,6 +133,7 @@ export function LibraryPage() {
     (favoritesOnly ? 1 : 0) +
     (type !== 'all' ? 1 : 0) +
     (level !== 'all' ? 1 : 0) +
+    (workout !== 'all' ? 1 : 0) +
     (maxDifficulty < 10 ? 1 : 0) +
     skills.length
 
@@ -188,6 +217,32 @@ export function LibraryPage() {
               ))}
               <option value="none">Ohne Stufe</option>
             </select>
+            <select
+              className="select"
+              aria-label="Workout"
+              style={{ width: 230 }}
+              value={workout}
+              onChange={(e) => setWorkout(e.target.value)}
+            >
+              <option value="all">Alle Workouts</option>
+              <optgroup label="Mitgeliefert">
+                {MITGELIEFERT.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.name}
+                  </option>
+                ))}
+              </optgroup>
+              {eigene && eigene.length > 0 && (
+                <optgroup label="Eigene">
+                  {eigene.map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {w.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              <option value="none">In keinem Workout</option>
+            </select>
           </div>
 
           <div className="field">
@@ -226,6 +281,7 @@ export function LibraryPage() {
                   setSkills([])
                   setType('all')
                   setLevel('all')
+                  setWorkout('all')
                   setFavoritesOnly(false)
                   setMaxDifficulty(10)
                 }}
