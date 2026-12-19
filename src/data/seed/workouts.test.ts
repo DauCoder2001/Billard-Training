@@ -49,6 +49,15 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
+  it('fuehren in Technik-Level 0 die Uebungen 1.0 bis 3.0', () => {
+    const w = builtinWorkout('builtin-workout-technik-level-0')!
+    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
+      ['builtin-winkel-staffel', 3],
+      ['builtin-taschen-ansage', 3],
+      ['builtin-positionsuebung-luecken', 3],
+    ])
+  })
+
   it('fuehren in Banden-Systeme die drei Kicks von Spot on the Wall', () => {
     const w = builtinWorkout('builtin-workout-banden-systeme')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([

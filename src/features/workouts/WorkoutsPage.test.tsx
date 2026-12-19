@@ -70,8 +70,8 @@ describe('Die Seite Workouts', () => {
     await screen.findByText('Aufwärmen')
 
     const weitere = screen.getByRole('region', { name: 'Weitere Workouts' })
-    // Technik-Level 0: zwei Uebungen mit je drei Durchgaengen; Level 3: zehn.
-    expect(await within(weitere).findByText('2 Übungen')).toBeTruthy()
+    // Banden-Systeme und Technik-Level 0: je drei Uebungen; Level 3: zehn.
+    expect(await within(weitere).findAllByText('3 Übungen')).toHaveLength(2)
     expect(within(weitere).getByText('10 Übungen')).toBeTruthy()
     // Das eigene Workout: eine Uebung mit fuenf Versuchen.
     const eigene = screen.getByRole('region', { name: 'Eigene Workouts' })

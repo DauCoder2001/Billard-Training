@@ -4722,6 +4722,78 @@ function spotSpec(k: SpotKick, i: number): LayoutSpec {
 
 const SPOT_ON_THE_WALL: LayoutSpec[] = SPOT_KICKS.map(spotSpec)
 
+/**
+ * Positionsuebung (Technik-Level 0): die 9 in die Mitteltasche oben, der
+ * Weisse danach durch eine von acht Luecken. Gemessen am Bild (8,5 Pixel je
+ * Zoll, an den Diamanten geeicht): die 9 bei 48,9 / 34,1, der Weisse bei
+ * 50,3 / 22,6. Kugel 2 bis 6 auf der Diamantlinie 2 bei 46,7 / 36,0 / 25,5 /
+ * 14,8 / 3,7 - hier gleichmaessig 10,75 Zoll auseinander -, Kugel 1 und 7
+ * auf Diamant 3 bei 46,8 und 3,7. Die acht Luecken: Mitteltasche oben bis 1,
+ * 1-2, 2-3, 3-4, 4-5, 5-6, 6-7 und 7 bis Mitteltasche unten; die Wege des
+ * Weissen enden jeweils mitten in der Luecke, auf der Linie der Kugeln.
+ * Die 9 bekommt order 1: Sie ist die angespielte Kugel, die anderen
+ * begrenzen nur den Weg.
+ */
+const LUECKEN_Y = [0, 1, 2, 3, 4].map((k) => 3.75 + 10.75 * k)
+const LUECKEN_NEUN: Point = { x: 48.9, y: 34.1 }
+const LUECKEN_ZIELE: Point[] = [
+  { x: 43.75, y: LUECKEN_Y[4]! },
+  { x: 2.5 * DIA, y: LUECKEN_Y[4]! },
+  { x: 2 * DIA, y: (LUECKEN_Y[4]! + LUECKEN_Y[3]!) / 2 },
+  { x: 2 * DIA, y: (LUECKEN_Y[3]! + LUECKEN_Y[2]!) / 2 },
+  { x: 2 * DIA, y: (LUECKEN_Y[2]! + LUECKEN_Y[1]!) / 2 },
+  { x: 2 * DIA, y: (LUECKEN_Y[1]! + LUECKEN_Y[0]!) / 2 },
+  { x: 2.5 * DIA, y: LUECKEN_Y[0]! },
+  { x: 43.75, y: LUECKEN_Y[0]! },
+]
+
+const POSITIONSUEBUNG_LUECKEN: LayoutSpec = {
+  slug: 'positionsuebung-luecken',
+  level: 'B',
+  since: 98,
+  name: 'Positionsübung',
+  description:
+    'Die 9 liegt knapp unter der Mitteltasche oben und geht in diese Tasche, der Weiße liegt ' +
+    'knapp einen Diamanten darunter. Sieben Kugeln links davon bilden acht Lücken: fünf auf ' +
+    'der Diamantlinie 2, je eine oben und unten auf Diamant 3. Nach jedem Treffer soll der ' +
+    'Weiße durch die nächste Lücke laufen, ohne eine Kugel zu berühren.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 50.3, y: 22.6 },
+    { id: 'o9', kind: 'object', number: 9, order: 1, ...LUECKEN_NEUN },
+    standardKugel(1, 3 * DIA, LUECKEN_Y[4]!),
+    ...[2, 3, 4, 5, 6].map((nr, i) => standardKugel(nr, 2 * DIA, LUECKEN_Y[4 - i]!)),
+    standardKugel(7, 3 * DIA, LUECKEN_Y[0]!),
+  ],
+  paths: [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: ghostBall(LUECKEN_NEUN, grossZiel('tm')) }] },
+    { id: 'tasche9', ballId: 'o9', role: 'object', segments: [{ to: grossZiel('tm') }] },
+    ...LUECKEN_ZIELE.map((to, i) => ({
+      id: `luecke${i + 1}`,
+      ballId: null,
+      from: ghostBall(LUECKEN_NEUN, grossZiel('tm')),
+      role: 'cue' as const,
+      segments: [{ to }],
+    })),
+  ],
+  fields: [],
+  countMax: 8,
+  skills: ['position'],
+  shotType: 'position',
+  difficulty: 5,
+  // Bis in die Luecken unten laeuft der Weisse rund 35 Zoll.
+  speed: 2.5,
+  coachNotes:
+    'Die 9 und den Weißen vor jedem Stoß wie gezeichnet aufsetzen. Ein Durchgang sind acht ' +
+    'Stöße, einer je Lücke, der Reihe nach: Mitteltasche oben bis 1, 1–2, 2–3, 3–4, 4–5, 5–6, ' +
+    '6–7 und 7 bis Mitteltasche unten. ' +
+    'Jeder Stoß zählt einen Punkt, wenn die 9 in die Mitteltasche oben fällt und der Weiße ' +
+    'danach durch die richtige Lücke läuft, ohne eine Kugel zu berühren. Höchstens 8 Punkte ' +
+    'je Durchgang. ' +
+    'Die oberen Lücken brauchen Nachlauf und Effet, die seitlichen einen Stoppball mit Effet, ' +
+    'die unteren einen Rückläufer. ' +
+    'Drei Durchgänge á 8 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6337,6 +6409,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   ZUGBALL_DOSIERUNG,
   UEBER_DIE_BANDE,
   ...SPOT_ON_THE_WALL,
+  POSITIONSUEBUNG_LUECKEN,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

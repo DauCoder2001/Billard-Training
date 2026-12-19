@@ -105,6 +105,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-zugball-dosierung',
       'builtin-ueber-die-bande',
       ...[1, 2, 3].map((n) => `builtin-spot-on-the-wall-${n}`),
+      'builtin-positionsuebung-luecken',
     ])
   })
 
@@ -1605,6 +1606,43 @@ describe('Spot on the Wall', () => {
         const abstand = Math.abs((punkt.x - w.x) * d.y - (punkt.y - w.y) * d.x) / Math.hypot(d.x, d.y)
         expect(abstand, s.id).toBeLessThan(1e-6)
       }
+    }
+  })
+})
+
+describe('Positionsübung', () => {
+  const s = layouts.find((x) => x.id === 'builtin-positionsuebung-luecken')!
+
+  it('legt alle Kugeln wie im Bild, jede weniger als 0,35 Zoll daneben', () => {
+    const gemessen: Record<string, [number, number]> = {
+      w: [50.3, 22.6],
+      o9: [48.9, 34.1],
+      o1: [37.5, 46.8],
+      o2: [24.9, 46.7],
+      o3: [24.9, 36.0],
+      o4: [25.1, 25.5],
+      o5: [24.9, 14.8],
+      o6: [24.9, 3.7],
+      o7: [37.6, 3.7],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.35)
+    }
+    expect(s.scoring.countMax).toBe(8)
+  })
+
+  it('zeigt die 9 in die Mitteltasche oben und je einen Weg in jede der acht Luecken', () => {
+    const neun = s.paths.find((p) => p.ballId === 'o9')!
+    expect(neun.segments.at(-1)!.to.x).toBeCloseTo(TABLE.length / 2, 1)
+    const luecken = s.paths.filter((p) => p.id.startsWith('luecke'))
+    expect(luecken).toHaveLength(8)
+    const kugeln = s.balls.filter((b) => b.kind === 'object' && b.number !== 9)
+    for (const p of luecken) {
+      const ende = p.segments.at(-1)!.to
+      // Mitten in der Luecke: zu jeder Kugel mehr als eine Kugelbreite Platz.
+      for (const k of kugeln) expect(Math.hypot(ende.x - k.x, ende.y - k.y), p.id).toBeGreaterThan(TABLE.ballDiameter)
     }
   })
 })

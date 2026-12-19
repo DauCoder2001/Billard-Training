@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.113.0 – 19.12.2026
+
+- Neue „Positionsübung“ als Übung 3.0 von Technik-Level 0: die 9 in die Mitteltasche oben, danach läuft der Weiße der Reihe nach durch acht Lücken zwischen sieben Kugeln. Drei Durchgänge zu je acht Stößen.
+
 ## 0.112.0 – 19.12.2026
 
 - Das Workout „Banden-Systeme“ hat seine ersten Übungen: „Spot on the Wall“ mit 1, 2 und 3 Banden. Je fünf Weiße laufen über dieselben Banden in dieselbe Ecke; gezielt wird auf einen festen Punkt im Raum hinter der ersten Bande. Im Workout je fünf Durchgänge.

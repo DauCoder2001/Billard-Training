@@ -260,8 +260,9 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 96: "Ueber die Bande" kommt dazu (0.110.0), Uebung 2.0 von Technik-Level 3.
  * 97: "Spot on the Wall" mit 1, 2 und 3 Banden kommt dazu (0.112.0), die
  *    ersten Uebungen des Workouts Banden-Systeme.
+ * 98: "Positionsuebung" kommt dazu (0.113.0), Uebung 3.0 von Technik-Level 0.
  */
-export const SEED_VERSION = 97
+export const SEED_VERSION = 98
 
 let running: Promise<void> | null = null
 
