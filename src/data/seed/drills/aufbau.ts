@@ -4486,6 +4486,81 @@ const ZUGBALL_DOSIERUNG: LayoutSpec = {
     'Fünf Durchgänge á 6 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er gebracht hat.',
 }
 
+/**
+ * Ueber die Bande (Technik-Level 3, im Buch "Bank shot drill 2"). Gemessen
+ * am Buchbild (2,57 Pixel je Zoll, an den Bandenkanten geeicht): zehn Kugeln
+ * auf der Laengsmitte, je 6 Zoll auseinander und spiegelgleich zur
+ * Tischmitte - links bei 14,0 / 20,0 / 26,0 / 32,0 / 38,05, rechts bei 62,3
+ * / 68,2 / 74,1 / 80,2 / 86,3. Gezaehlt wird von der Mitte nach aussen, damit
+ * die Beispielkugel des Bildes die 1 ist: Sie laeuft ueber die obere Bande
+ * in die Mitteltasche unten. Das Buch zeichnet den Bandenpunkt bei 44,0; der
+ * gerade Spiegelweg in die Tasche trifft die Bande gut zwei Zoll weiter
+ * links, und dem folgt die Zeichnung hier. Der Weisse liegt da, wo ihn
+ * das Buch zeichnet (38,1 / 16,4), ein Beispiel, denn gestartet wird mit
+ * Ball in Hand; nach dem Treffer laeuft er nach links unten weg (Pfeilspitze
+ * bei 29,0 / 15,7).
+ */
+const UEBER_BANDE_ABSTAENDE = [12, 18, 24, 30, 36]
+const UEBER_BANDE_KUGELN: Ball[] = [
+  ...UEBER_BANDE_ABSTAENDE.map((a, i) => standardKugel(i + 1, TABLE.length / 2 - a, TABLE.width / 2)),
+  ...UEBER_BANDE_ABSTAENDE.map((a, i) => standardKugel(i + 6, TABLE.length / 2 + a, TABLE.width / 2)),
+]
+
+/** Wo Kugel 1 die obere Bande trifft, um zurueck in die Mitteltasche unten zu laufen. */
+function ueberBandePunkt(): Point {
+  const k = UEBER_BANDE_KUGELN[0]!
+  const ziel = grossZiel('bm')
+  const bande = TABLE.width - R
+  const spiegel = { x: ziel.x, y: 2 * bande - ziel.y }
+  const t = (bande - k.y) / (spiegel.y - k.y)
+  return { x: k.x + (spiegel.x - k.x) * t, y: bande }
+}
+
+const UEBER_DIE_BANDE: LayoutSpec = {
+  slug: 'ueber-die-bande',
+  level: 'B',
+  since: 96,
+  name: 'Über die Bande',
+  description:
+    'Zehn Kugeln liegen auf der Längsmitte, je fünf links und rechts der Tischmitte, 6 Zoll ' +
+    'auseinander. Mit Ball in Hand alle zehn über die Bande versenken, jede angesagt, in ' +
+    'beliebiger Reihenfolge und in jede Tasche – mit so wenigen Stößen wie möglich. Das Bild ' +
+    'zeigt ein Beispiel: die Kugel 1 über die obere Bande in die Mitteltasche unten.',
+  balls: [{ id: 'w', kind: 'cue', x: 38.1, y: 16.4 }, ...UEBER_BANDE_KUGELN],
+  paths: [
+    {
+      id: 'weg1',
+      ballId: 'w',
+      role: 'cue',
+      segments: [{ to: ghostBall(UEBER_BANDE_KUGELN[0]!, ueberBandePunkt()) }, { to: { x: 29, y: 15.7 } }],
+    },
+    {
+      id: 'bande1',
+      ballId: 'o1',
+      role: 'object',
+      segments: [{ to: ueberBandePunkt(), rail: true }, { to: grossZiel('bm') }],
+    },
+  ],
+  fields: [],
+  // Zehn Kugeln und bis zu zehn gesparte Stoesse.
+  countMax: 20,
+  skills: ['bank'],
+  shotType: 'bank',
+  difficulty: 7,
+  speed: 3,
+  coachNotes:
+    'Start mit Ball in Hand. Reihenfolge und Tasche sind frei, aber nur angesagte Bandenbälle ' +
+    'zählen; eine falsch versenkte Kugel wird wieder aufgesetzt. Andere Objektkugeln zu ' +
+    'berühren ist erlaubt. Gezählt werden die Stöße, die für alle zehn nötig sind; nach 20 ' +
+    'Stößen ist die Aufnahme zu Ende. ' +
+    'Punkte je Durchgang: jede angesagt über die Bande versenkte Kugel zählt einen Punkt, dazu ' +
+    'jeder der 20 Stöße, der übrig bleibt. Alle zehn mit 10 Stößen sind 20 Punkte, alle zehn ' +
+    'mit 14 Stößen 16 Punkte, nur sieben Kugeln in 20 Stößen 7 Punkte. ' +
+    'Wer über die Bande noch ungeübt ist, nimmt vor jedem Stoß Ball in Hand. ' +
+    'Fünf Durchgänge á bis zu 20 Stöße. Nach dem Durchgang eintragen, wie viele Punkte er ' +
+    'gebracht hat.',
+}
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -6099,6 +6174,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   PRESS_BANDE_5,
   PRESS_BANDE_6,
   ZUGBALL_DOSIERUNG,
+  UEBER_DIE_BANDE,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {

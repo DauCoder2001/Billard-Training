@@ -103,6 +103,7 @@ describe('Mitgelieferte Uebungen mit festem Aufbau', () => {
       'builtin-press-bande-5',
       'builtin-press-bande-6',
       'builtin-zugball-dosierung',
+      'builtin-ueber-die-bande',
     ])
   })
 
@@ -1515,6 +1516,49 @@ describe('Zugball-Dosierung', () => {
     expect(ende.x).toBeLessThan(z6.x + z6.w)
     expect(ende.y).toBeGreaterThan(z6.y)
     expect(ende.y).toBeLessThan(z6.y + z6.h)
+  })
+})
+
+describe('Über die Bande', () => {
+  const s = layouts.find((x) => x.id === 'builtin-ueber-die-bande')!
+
+  it('legt die zehn Kugeln und den Weissen wie im Buchbild, jede weniger als einen halben Zoll daneben', () => {
+    const mitte = TABLE.width / 2
+    const gemessen: Record<string, [number, number]> = {
+      w: [38.1, 16.4],
+      o1: [38.05, mitte],
+      o2: [32, mitte],
+      o3: [26, mitte],
+      o4: [20, mitte],
+      o5: [14, mitte],
+      o6: [62.3, mitte],
+      o7: [68.2, mitte],
+      o8: [74.1, mitte],
+      o9: [80.2, mitte],
+      o10: [86.3, mitte],
+    }
+    expect(s.balls.map((b) => b.id).sort()).toEqual(Object.keys(gemessen).sort())
+    for (const b of s.balls) {
+      const [x, y] = gemessen[b.id]!
+      expect(Math.hypot(b.x - x, b.y - y), b.id).toBeLessThan(0.5)
+    }
+    expect(s.scoring.countMax).toBe(20)
+  })
+
+  it('zeigt Kugel 1 ueber die obere Bande in die Mitteltasche unten, Einfalls- gleich Ausfallswinkel', () => {
+    const weg = s.paths.find((p) => p.id === 'bande1')!
+    const [bande, tasche] = weg.segments
+    const k = s.balls.find((b) => b.id === 'o1')!
+    expect(bande!.rail).toBe(true)
+    expect(bande!.to.y).toBeCloseTo(TABLE.width - TABLE.ballRadius, 9)
+    const hin = (bande!.to.x - k.x) / (bande!.to.y - k.y)
+    const zurueck = (tasche!.to.x - bande!.to.x) / (bande!.to.y - tasche!.to.y)
+    expect(hin).toBeCloseTo(zurueck, 9)
+    // Das Buch zeichnet den Bandenpunkt bei 44,0, gut zwei Zoll weiter rechts
+    // als der gerade Spiegelweg; die Zeichnung folgt dem Spiegelweg.
+    expect(Math.abs(bande!.to.x - 44)).toBeLessThan(2.5)
+    expect(Math.abs(tasche!.to.x - TABLE.length / 2)).toBeLessThan(0.01)
+    expect(tasche!.to.y).toBeLessThan(TABLE.ballDiameter)
   })
 })
 

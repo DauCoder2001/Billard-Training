@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.110.0 – 19.12.2026
+
+- Neue Übung „Über die Bande“ als Übung 2.0 von Technik-Level 3: zehn Kugeln auf der Längsmitte, alle mit angesagten Bandenbällen versenken. Punkte sind die versenkten Kugeln plus die gesparten der 20 Stöße, höchstens 20. Fünf Durchgänge.
+
 ## 0.109.0 – 19.12.2026
 
 - Neue Übung „Zugball-Dosierung“ als Übung 1.0 von Technik-Level 3: Kugel 1 geht in die Ecke unten links, der Weiße läuft mit Zugball sechsmal zurück, jedes Mal in die nächste von sechs Zonen. Fünf Durchgänge zu je sechs Stößen.

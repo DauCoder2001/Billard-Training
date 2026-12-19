@@ -49,9 +49,12 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Technik-Level 3 die Uebung 1.0', () => {
+  it('fuehren in Technik-Level 3 die Uebungen 1.0 und 2.0', () => {
     const w = builtinWorkout('builtin-workout-technik-level-3')!
-    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([['builtin-zugball-dosierung', 5]])
+    expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
+      ['builtin-zugball-dosierung', 5],
+      ['builtin-ueber-die-bande', 5],
+    ])
   })
 
   it('haben eindeutige Kennungen, die sich von eigenen Workouts unterscheiden', () => {
