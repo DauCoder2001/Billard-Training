@@ -65,7 +65,7 @@ describe('Die mitgelieferten Workouts', () => {
     ])
   })
 
-  it('fuehren in Safe-Sicherheitsspiel die Uebungen 1.0 bis 13.0', () => {
+  it('fuehren in Safe-Sicherheitsspiel die Uebungen 1.0 bis 18.0', () => {
     const w = builtinWorkout('builtin-workout-safe-sicherheitsspiel')!
     expect(w.entries.map((e) => [e.shotId, e.attempts])).toEqual([
       ['builtin-safe-hinter-die-9', 3],
@@ -81,6 +81,11 @@ describe('Die mitgelieferten Workouts', () => {
       ['builtin-safe-kurze-bruecke-halbvoll', 3],
       ['builtin-safe-kurze-bruecke-voll', 3],
       ['builtin-safe-kurze-bruecke-eingeklemmt', 3],
+      ['builtin-safe-auseinander-lange-bande', 3],
+      ['builtin-safe-in-die-sperrkugeln', 3],
+      ['builtin-safe-duenn-verstecken', 3],
+      ['builtin-safe-lang-natuerlicher-winkel', 3],
+      ['builtin-safe-lang-innerer-effet', 3],
     ])
   })
 

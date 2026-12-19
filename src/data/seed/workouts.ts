@@ -526,6 +526,12 @@ const SPECS: WorkoutSpec[] = [
       { drill: 'safe-kurze-bruecke-halbvoll', attempts: 3 },
       { drill: 'safe-kurze-bruecke-voll', attempts: 3 },
       { drill: 'safe-kurze-bruecke-eingeklemmt', attempts: 3 },
+      // Uebung 14.0 bis 18.0: Nr. 11 bis 15 aus demselben PDF.
+      { drill: 'safe-auseinander-lange-bande', attempts: 3 },
+      { drill: 'safe-in-die-sperrkugeln', attempts: 3 },
+      { drill: 'safe-duenn-verstecken', attempts: 3 },
+      { drill: 'safe-lang-natuerlicher-winkel', attempts: 3 },
+      { drill: 'safe-lang-innerer-effet', attempts: 3 },
     ],
   },
   {

@@ -5970,6 +5970,254 @@ const DR_DAVE_SAFES_2: LayoutSpec[] = [
   SAFE_KURZE_BRUECKE_EINGEKLEMMT,
 ]
 
+// Nr. 11 bis 15: der Weisse laeuft ueber zwei bis drei Banden. Bandenpunkte,
+// die das Bild neben die Bande zeichnet, liegen hier genau auf ihr; bei der
+// Objektkugel dort, wo ihre gemessene Richtung die Bande trifft.
+const DR_LINKS = R
+const DR_UNTEN = R
+
+/** Weg der Objektkugel und Weg des Weissen nach dem Treffer, beide ab dem Geisterball. */
+function safeWege(
+  kugel: Ball,
+  kugelWeg: { to: Point; rail?: boolean }[],
+  weissWeg: { to: Point; rail?: boolean }[],
+): LayoutSpec['paths'] {
+  const geist = drGeist(kugel, kugelWeg[0]!.to)
+  return [
+    { id: 'weg', ballId: 'w', role: 'cue', segments: [{ to: geist }] },
+    { id: 'weiss-danach', ballId: null, from: geist, role: 'cue', segments: weissWeg },
+    { id: 'kugel', ballId: kugel.id, role: 'object', segments: kugelWeg },
+  ]
+}
+
+// Nr. 11 - Separate and hide close to long rail (9-Ball)
+const DR11_SIEBEN = standardKugel(7, 4.12, 29.97)
+const DR11_SIEBEN_ENDE: Point = { x: 26.82, y: 4.32 }
+const DR11_WEISS_ENDE: Point = { x: 88.08, y: 7.48 }
+
+const SAFE_AUSEINANDER_LANGE_BANDE: LayoutSpec = {
+  slug: 'safe-auseinander-lange-bande',
+  level: 'C',
+  since: 111,
+  name: 'Auseinander, Weiß an die lange Bande',
+  description:
+    'Die 7 liegt links nah an der Bande, der Weiße in der Tischmitte, die 8 und die 9 unten ' +
+    'vor der Mitteltasche. Die 7 schräg treffen: Sie geht über die linke Bande nach links ' +
+    'unten, der Weiße über die linke, die obere und die rechte Bande nach rechts unten an die ' +
+    'lange Bande. Danach stehen die 8 und die 9 zwischen beiden.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 50.72, y: 30.18 },
+    DR11_SIEBEN,
+    standardKugel(8, 44.22, 7.27),
+    standardKugel(9, 43.98, 3.22),
+  ],
+  paths: safeWege(
+    DR11_SIEBEN,
+    [{ to: { x: DR_LINKS, y: 27.07 }, rail: true }, { to: DR11_SIEBEN_ENDE }],
+    [
+      { to: { x: DR_LINKS, y: 34.23 }, rail: true },
+      { to: { x: 18.48, y: DR_OBEN }, rail: true },
+      { to: { x: DR_RECHTS, y: 16.15 }, rail: true },
+      { to: DR11_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR11_WEISS_ENDE), endlageFeld('kugel', DR11_SIEBEN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 7,
+  speed: 4,
+  coachNotes:
+    'Kein Einlochen. Oberhalb der Mitte, kräftig: Der Weiße braucht Tempo für drei Banden und ' +
+    'den ganzen Tisch. Die 7 nur so treffen, dass sie über die Bande langsam nach unten läuft. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 12 - Come into the line of blockers (8-Ball)
+const DR12_ZEHN: Ball = { ...standardKugel(10, 24.84, 47.03), order: 1 }
+const DR12_ZEHN_ENDE: Point = { x: 43.23, y: 38.02 }
+const DR12_WEISS_ENDE: Point = { x: 30.51, y: 19.93 }
+
+const SAFE_IN_DIE_SPERRKUGELN: LayoutSpec = {
+  slug: 'safe-in-die-sperrkugeln',
+  level: 'C',
+  since: 111,
+  name: 'In die Reihe der Sperrkugeln',
+  description:
+    '8-Ball: Die eigene 10 liegt oben an der Bande, der Weiße darunter, die 8 rechts davon. ' +
+    'Die 11 und die 12 liegen schräg unter der 8. Die 10 schräg treffen: Sie geht über die ' +
+    'obere Bande in die Tischmitte, der Weiße über die obere, die linke und die untere Bande ' +
+    'zurück hinter die 11 und die 12.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 23.37, y: 32.17 },
+    DR12_ZEHN,
+    standardKugel(11, 31.95, 25.22),
+    standardKugel(12, 34.99, 23.19),
+    standardKugel(8, 38.51, 31.79),
+  ],
+  paths: safeWege(
+    DR12_ZEHN,
+    [{ to: { x: 27.19, y: DR_OBEN }, rail: true }, { to: DR12_ZEHN_ENDE }],
+    [
+      { to: { x: 20.81, y: DR_OBEN }, rail: true },
+      { to: { x: DR_LINKS, y: 27.01 }, rail: true },
+      { to: { x: 14.11, y: DR_UNTEN }, rail: true },
+      { to: DR12_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR12_WEISS_ENDE), endlageFeld('kugel', DR12_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'sidespin'],
+  shotType: 'safety',
+  difficulty: 8,
+  speed: 3.5,
+  coachNotes:
+    'Kein Einlochen. Links oberhalb der Mitte treffen: Der linke Effet öffnet den Weg des ' +
+    'Weißen über drei Banden. Er soll von unten in die Lücke hinter der 11 und der 12 ' +
+    'laufen, sodass die beiden zusammen die 8 verdecken. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 13 - Thin-hit hide (8-Ball): hauchduenn, die 10 bleibt fast liegen.
+// Gemessen sind es 85,5 Grad; die Machbarkeitspruefung laesst hoechstens 85
+// zu, deshalb laeuft die 10 hier 1,4 Grad flacher (84 Grad).
+const DR13_ZEHN: Ball = { ...standardKugel(10, 3.17, 18.62), order: 1 }
+const DR13_ZEHN_ENDE: Point = { x: 2.7, y: 17.65 }
+const DR13_WEISS_ENDE: Point = { x: 88.93, y: 34.78 }
+
+const SAFE_DUENN_VERSTECKEN: LayoutSpec = {
+  slug: 'safe-duenn-verstecken',
+  level: 'C',
+  since: 111,
+  name: 'Dünn verstecken',
+  description:
+    '8-Ball: Die eigene 10 liegt links nah an der Bande, der Weiße gut 6 Zoll daneben, die 8 ' +
+    'links oben. Die 11 und die 12 liegen rechts oben. Die 10 hauchdünn anstreifen: Sie ' +
+    'bleibt fast liegen, der Weiße läuft über die linke, die obere und die rechte Bande zu ' +
+    'den beiden Sperrkugeln.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 9.49, y: 18.69 },
+    DR13_ZEHN,
+    standardKugel(11, 83.36, 35.99),
+    standardKugel(12, 85.21, 31.91),
+    standardKugel(8, 1.82, 43.35),
+  ],
+  paths: safeWege(
+    DR13_ZEHN,
+    [{ to: DR13_ZEHN_ENDE }],
+    [
+      { to: { x: DR_LINKS, y: 22.39 }, rail: true },
+      { to: { x: 58.91, y: DR_OBEN }, rail: true },
+      { to: { x: DR_RECHTS, y: 38.86 }, rail: true },
+      { to: DR13_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR13_WEISS_ENDE), endlageFeld('kugel', DR13_ZEHN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'thinCut'],
+  shotType: 'safety',
+  difficulty: 8,
+  speed: 4,
+  coachNotes:
+    'Kein Einlochen. Ein Hauch von Treffer, fast vorbei: Die 10 muss nur berührt werden, ' +
+    'sonst ist es ein Foul. Oberhalb der Mitte und kräftig, damit der Weiße über drei Banden ' +
+    'bis hinter die 11 kommt. ' +
+    DR_WERTUNG,
+}
+
+// Nr. 14 und 15 - Send ball straight down table: die Objektkugel geht an die
+// rechte Bande und laeuft den ganzen Tisch hinunter nach links.
+const DR14_SIEBEN = standardKugel(7, 74.88, 24.88)
+const DR14_SIEBEN_ENDE: Point = { x: 2.14, y: 26.05 }
+const DR14_WEISS_ENDE: Point = { x: 91.43, y: 16.9 }
+
+const SAFE_LANG_NATUERLICHER_WINKEL: LayoutSpec = {
+  slug: 'safe-lang-natuerlicher-winkel',
+  level: 'C',
+  since: 111,
+  name: 'Lang über den Tisch, natürlicher Winkel',
+  description:
+    'Die 7 liegt rechts in der Tischmitte, die 8 und die 9 rechts darunter. Die 7 knapp ' +
+    'treffen: Sie geht an die rechte Bande und läuft den ganzen Tisch hinunter bis vor die ' +
+    'linke Bande. Der Weiße läuft im natürlichen Winkel über die untere und die rechte Bande ' +
+    'hinter die 8.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 56.19, y: 29.21 },
+    DR14_SIEBEN,
+    standardKugel(9, 87.4, 20.68),
+    standardKugel(8, 86.27, 16.76),
+  ],
+  paths: safeWege(
+    DR14_SIEBEN,
+    [{ to: { x: DR_RECHTS, y: 25.02 }, rail: true }, { to: DR14_SIEBEN_ENDE }],
+    [
+      { to: { x: 93, y: DR_UNTEN }, rail: true },
+      { to: { x: DR_RECHTS, y: 8.99 }, rail: true },
+      { to: DR14_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR14_WEISS_ENDE), endlageFeld('kugel', DR14_SIEBEN_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'follow'],
+  shotType: 'safety',
+  difficulty: 6,
+  speed: 4,
+  coachNotes:
+    'Kein Einlochen. Oberhalb der Mitte, ohne Effet: Der Weiße nimmt den natürlichen Winkel ' +
+    'über zwei Banden. Die 7 braucht Tempo für fast zwei Tischlängen. ' +
+    DR_WERTUNG,
+}
+
+const DR15_SECHS = standardKugel(6, 95.87, 24.81)
+const DR15_SECHS_ENDE: Point = { x: 6.65, y: 27.15 }
+const DR15_WEISS_ENDE: Point = { x: 86.23, y: 4.18 }
+
+const SAFE_LANG_INNERER_EFFET: LayoutSpec = {
+  slug: 'safe-lang-innerer-effet',
+  level: 'C',
+  since: 111,
+  name: 'Lang über den Tisch, mit innerem Effet gehalten',
+  description:
+    'Die 6 liegt rechts dicht vor der Bande, die 7 rechts unten an der Bande, die 9 und die 8 ' +
+    'unten vor der Ecke. Die 6 schräg treffen: Sie geht an die rechte Bande und läuft den ' +
+    'ganzen Tisch hinunter. Der Weiße läuft über die rechte und die untere Bande und bleibt ' +
+    'hinter der 9 liegen.',
+  balls: [
+    { id: 'w', kind: 'cue', x: 56.77, y: 37.57 },
+    DR15_SECHS,
+    standardKugel(7, 98.54, 7.27),
+    standardKugel(9, 81.38, 6.34),
+    standardKugel(8, 81.34, 2.7),
+  ],
+  paths: safeWege(
+    DR15_SECHS,
+    [{ to: { x: DR_RECHTS, y: 25.4 }, rail: true }, { to: DR15_SECHS_ENDE }],
+    [
+      { to: { x: DR_RECHTS, y: 17.31 }, rail: true },
+      { to: { x: 87.4, y: DR_UNTEN }, rail: true },
+      { to: DR15_WEISS_ENDE },
+    ],
+  ),
+  fields: [endlageFeld('weiss', DR15_WEISS_ENDE), endlageFeld('kugel', DR15_SECHS_ENDE)],
+  countMax: 10,
+  skills: ['safety', 'sidespin'],
+  shotType: 'safety',
+  difficulty: 8,
+  speed: 4,
+  coachNotes:
+    'Kein Einlochen. Links oberhalb der Mitte, also innerer Effet: Er hält den Weißen nach ' +
+    'der unteren Bande an, sodass er hinter der 9 liegen bleibt statt weiterzulaufen. ' +
+    DR_WERTUNG,
+}
+
+const DR_DAVE_SAFES_3: LayoutSpec[] = [
+  SAFE_AUSEINANDER_LANGE_BANDE,
+  SAFE_IN_DIE_SPERRKUGELN,
+  SAFE_DUENN_VERSTECKEN,
+  SAFE_LANG_NATUERLICHER_WINKEL,
+  SAFE_LANG_INNERER_EFFET,
+]
+
 export const AUFBAUTEN: LayoutSpec[] = [
   {
     slug: 'tempo-vier-felder',
@@ -7596,6 +7844,7 @@ export const AUFBAUTEN: LayoutSpec[] = [
   SAFE_ENDLOS,
   ...DR_DAVE_SAFES_1,
   ...DR_DAVE_SAFES_2,
+  ...DR_DAVE_SAFES_3,
 ]
 
 export function buildLayout(spec: LayoutSpec): Shot {
