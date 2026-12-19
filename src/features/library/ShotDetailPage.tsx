@@ -12,6 +12,7 @@ import {
   toggleFavorite,
 } from '@/data/repositories/shots'
 import { seedShotById } from '@/data/seed/drills'
+import { familySiblings } from '@/data/seed/drills/familien'
 import { POCKET_BY_ID } from '@/domain/geometry'
 import { hasNewerTemplate } from '@/domain/seedStamp'
 import { cueApproachPoint, objectAimPoint, objectBalls } from '@/domain/shot'
@@ -241,6 +242,9 @@ export function ShotDetailPage() {
     focusPageHeading()
   }
 
+  // Andere Stufen derselben Familie, etwa bei den Vier Amigos (0.134.0).
+  const geschwister = familySiblings(shot.id)
+
   return (
     <div className="page stack">
       <div className="page__head">
@@ -251,19 +255,31 @@ export function ShotDetailPage() {
           <h1 style={{ marginTop: 6 }}>{shot.name}</h1>
           {shot.description && <p className="page__sub">{shot.description}</p>}
         </div>
-        <div className="row row--tight">
-          <button
-            className={`chip${shot.favorite ? ' is-on' : ''}`}
-            onClick={() => void markieren()}
-          >
-            ★ Favorit
-          </button>
-          <button className="btn btn--sm" onClick={() => setShareOpen(true)}>
-            Teilen
-          </button>
-          <button className="btn btn--sm" onClick={() => navigate(`/builder/${shot.id}`)}>
-            Bearbeiten
-          </button>
+        <div className="stack" style={{ gap: 10, alignItems: 'flex-end' }}>
+          <div className="row row--tight">
+            <button
+              className={`chip${shot.favorite ? ' is-on' : ''}`}
+              onClick={() => void markieren()}
+            >
+              ★ Favorit
+            </button>
+            <button className="btn btn--sm" onClick={() => setShareOpen(true)}>
+              Teilen
+            </button>
+            <button className="btn btn--sm" onClick={() => navigate(`/builder/${shot.id}`)}>
+              Bearbeiten
+            </button>
+          </div>
+          {geschwister.length > 0 && (
+            <div className="row row--tight" role="group" aria-label="Wechsel auf">
+              <span className="small muted">Wechsel auf:</span>
+              {geschwister.map((m) => (
+                <Link key={m.id} className="chip" to={`/shot/${m.id}`} style={{ textDecoration: 'none' }}>
+                  {m.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

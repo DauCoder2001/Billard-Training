@@ -111,6 +111,15 @@ const FAMILY_OF = new Map<string, DrillFamily>(
   DRILL_FAMILIES.flatMap((f) => f.members.map((m) => [m.id, f] as const)),
 )
 
+/**
+ * Die anderen Mitglieder der Familie einer Uebung, in der Reihenfolge der
+ * Knoepfe - fuer "Wechsel auf" auf der Seite der Uebung (0.134.0). Leer,
+ * wenn die Uebung zu keiner Familie gehoert.
+ */
+export function familySiblings(id: string): readonly FamilyMember[] {
+  return FAMILY_OF.get(id)?.members.filter((m) => m.id !== id) ?? []
+}
+
 /** Eine Karte der Liste: eine einzelne Uebung oder eine Familie. */
 export type LibraryEntry =
   | { kind: 'shot'; shot: Shot }

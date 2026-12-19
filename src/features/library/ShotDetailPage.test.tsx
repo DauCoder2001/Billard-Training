@@ -382,3 +382,39 @@ describe('Die Formen einer Einheit', () => {
     expect(knoepfe()).toEqual(['Kurz · 10', 'Standard · 20', 'Intensiv · 30', 'Frei'])
   })
 })
+
+describe('Stossseite: Wechsel innerhalb einer Familie (0.134.0)', () => {
+  const AMIGOS = ['builtin-stoppball', 'builtin-austauschball', 'builtin-zugball', 'builtin-nachlaeufer']
+
+  beforeEach(async () => {
+    await db.shots.bulkAdd(AMIGOS.map((id) => seedShotById(id)!))
+  })
+
+  it('bietet die anderen Stufen der Familie an und wechselt dorthin', async () => {
+    const { adresse } = zeige(<ShotDetailPage />, { pfad: '/shot/builtin-stoppball', muster: '/shot/:id' })
+    expect(await screen.findByRole('heading', { name: 'Stoppball' })).toBeTruthy()
+
+    const wechsel = screen.getByRole('group', { name: 'Wechsel auf' })
+    expect(within(wechsel).getAllByRole('link').map((l) => l.textContent)).toEqual([
+      'Austauschball',
+      'Zugball',
+      'Nachläufer',
+    ])
+
+    await userEvent.click(within(wechsel).getByRole('link', { name: 'Austauschball' }))
+    expect(await screen.findByRole('heading', { name: 'Austauschball' })).toBeTruthy()
+    expect(adresse()).toBe('/shot/builtin-austauschball')
+    expect(
+      within(screen.getByRole('group', { name: 'Wechsel auf' }))
+        .getAllByRole('link')
+        .map((l) => l.textContent),
+    ).toEqual(['Stoppball', 'Zugball', 'Nachläufer'])
+  })
+
+  it('zeigt bei einer Uebung ohne Familie keinen Wechsel', async () => {
+    await db.shots.add({ ...createShot({ id: 's1', name: 'Bandenball' }), builtIn: true })
+    zeige(<ShotDetailPage />, ORT)
+    expect(await screen.findByRole('heading', { name: 'Bandenball' })).toBeTruthy()
+    expect(screen.queryByRole('group', { name: 'Wechsel auf' })).toBeNull()
+  })
+})

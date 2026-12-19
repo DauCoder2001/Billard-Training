@@ -6,6 +6,10 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.134.0 – 19.12.2026
+
+- Auf der Seite einer Übung, die zu einer Familie gehört (etwa die Vier Amigos, Nachlauf, Rückzieher oder Schnittball), steht oben rechts „Wechsel auf:“ mit den anderen Stufen der Familie. Ein Klick öffnet die gewählte Stufe direkt, ohne Umweg über die Übungsliste.
+
 ## 0.133.0 – 19.12.2026
 
 - Im laufenden Workout fragt „Zurück“ nur noch nach, wenn bei der aktuellen Übung schon ein Durchgang oder Versuch erfasst ist. Ohne Eintrag geht es ohne Rückfrage zurück in die Übersicht; bereits beendete Übungen sind ohnehin gespeichert.
