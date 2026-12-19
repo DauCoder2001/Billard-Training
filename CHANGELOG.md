@@ -6,6 +6,12 @@ Die Versionsnummer steht an genau einer Stelle — in `package.json` — und ers
 unten auf der Seite **Einstellungen** sowie auf der Fehlerseite. Schema:
 `Hauptversion.Funktion.Korrektur`.
 
+## 0.130.0 – 19.12.2026
+
+- Drei neue Fähigkeiten: **Tempo** (die vier Geschwindigkeits-Übungen und die Zugball-Dosierung), **Gerader Stoß** (Stoß-Geradlinigkeit in drei Fassungen, Geradlinigkeit und Fokussierung 1, Referenzlinie 1) und **Abräumen** (37 Übungen, in denen ein ganzer Satz Kugeln abgeräumt wird: 4x4 Kugeln, die 2-Minuten-Challenge, die Endlos-Übungen, Bandenbälle, Über die Bande, die 8- und 9-Ball-Situationen, Großer und Kleiner Positionsbereich 1 bis 6, Bälle Press Bande 1 bis 6 und die 6-Kugeln-Positionsübung). Bei den Tempo-Übungen und beim geraden Stoß ersetzt die neue Fähigkeit die bisherige „Position“. Sie stehen im Filter der Übungsliste, im Baukasten und in der Statistik.
+- „Auseinander, Weiß an die lange Bande“ wird mit Seiteneffet gespielt und trägt jetzt auch die Fähigkeit Seiteneffet.
+- Die Auszeichnung „Allrounder“ verlangt jetzt alle 17 Fähigkeiten; wer sie schon hatte, bekommt sie wieder, sobald auch Tempo, Gerader Stoß und Abräumen einmal trainiert sind. Wer eine eigene Fassung von „Endloser Lauf von Ende zu Ende“ oder „Sechs Kugeln an der Bande“ gespeichert hat, sieht den Hinweis, dass die Vorlage überarbeitet wurde.
+
 ## 0.129.0 – 19.12.2026
 
 - Die Übungsliste hat einen neuen Filter „Workouts“ neben der Stufe: Er zeigt nur die Übungen eines Workouts, mitgeliefert oder eigen, oder mit „In keinem Workout“ die Übungen, die in keinem Workout stehen. Er wirkt zusammen mit den übrigen Filtern und wird mit „Filter zurücksetzen“ zurückgestellt.

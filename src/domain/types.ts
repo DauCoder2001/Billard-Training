@@ -141,6 +141,9 @@ export const SKILL_TAGS = [
   'breakout',
   'safety',
   'position',
+  'tempo',
+  'straight',
+  'runout',
 ] as const
 
 export type SkillTag = (typeof SKILL_TAGS)[number]
@@ -160,6 +163,9 @@ export const SKILL_LABELS: Record<SkillTag, string> = {
   breakout: 'Cluster öffnen',
   safety: 'Safe',
   position: 'Position',
+  tempo: 'Tempo',
+  straight: 'Gerader Stoß',
+  runout: 'Abräumen',
 }
 
 export const SHOT_TYPES = [

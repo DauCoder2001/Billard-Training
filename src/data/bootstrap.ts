@@ -290,8 +290,10 @@ import { speedFromLegacy } from '@/domain/tempo'
  * 113: Stosspunkt und Stosspunkt-Symbol fuer die 20 Safe-Uebungen nach BU Exam VI (0.126.0).
  * 114: Die Referenzlinien 1 bis 3 nach Ralph Eckert (0.127.0), Uebung 1.0 bis 3.0
  *    von Referenz-Linien.
+ * 115: Neue Faehigkeiten Tempo, Gerader Stoss und Abraeumen (0.130.0) an 23
+ *    Uebungen, dazu Seiteneffet bei "Auseinander, Weiss an die lange Bande".
  */
-export const SEED_VERSION = 114
+export const SEED_VERSION = 115
 
 let running: Promise<void> | null = null
 

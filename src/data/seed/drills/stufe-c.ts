@@ -480,7 +480,7 @@ export const STUFE_C: DrillSpec[] = [
     // damit 50 Prozent, sieben bis acht Baelle 60, zehn 80 - die Leiter
     // steht in scoring.ts bei DEFAULT_RUN_TARGET.
     runTarget: 12,
-    skills: ['position', 'cut'],
+    skills: ['position', 'cut', 'runout'],
     shotType: 'position',
     difficulty: 7,
     speed: 1.25,
@@ -527,7 +527,7 @@ export const STUFE_C: DrillSpec[] = [
     // ist die volle Punktzahl. Anders als beim endlosen Lauf hoert die
     // Uebung nach der 6 auf.
     runTarget: 6,
-    skills: ['rail', 'cut', 'position'],
+    skills: ['rail', 'cut', 'position', 'runout'],
     shotType: 'cut',
     difficulty: 8,
     speed: 1.25,

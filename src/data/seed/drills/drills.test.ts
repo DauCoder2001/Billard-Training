@@ -19,7 +19,7 @@ import {
   pocketAimPoint,
 } from '@/domain/geometry'
 import { LEVELS } from '@/domain/types'
-import type { Ball, Level, Point, Shot, TargetZone } from '@/domain/types'
+import type { Ball, Level, Point, Shot, SkillTag, TargetZone } from '@/domain/types'
 import { feasibilityHints } from '@/domain/feasibility'
 import { computeCutAngle } from '@/domain/shot'
 import {
@@ -529,9 +529,9 @@ describe('mitgelieferte Uebungen', () => {
       'builtin-safe-hinter-ball': 'c4abc5f6',
       'builtin-lange-gerade': '51cfaee6',
       // Neu in 0.23.0, Aufbau berichtigt in 0.23.1.
-      'builtin-endloser-lauf': '28d038b1',
+      'builtin-endloser-lauf': '3d2aab5c',
       // Neu in 0.24.0.
-      'builtin-sechs-an-der-bande': '90e629a0',
+      'builtin-sechs-an-der-bande': 'c16dfea3',
     }
     expect(Object.fromEntries(shots.map((s) => [s.id, s.seedStamp]))).toEqual(erwartet)
   })
@@ -1015,5 +1015,83 @@ describe('mitgelieferte Uebungen', () => {
     // der Eckmuendung gezielt laege der Geisterball ausserhalb der
     // Spielflaeche (siehe DrillSpec.cheat).
     expect(uebung.target.cheat).toBe(-0.8)
+  })
+})
+
+describe('Faehigkeiten Tempo, Gerader Stoss und Abraeumen (0.130.0)', () => {
+  const mit = (skill: SkillTag) =>
+    seedShots()
+      .filter((s) => s.attributes.skills.includes(skill))
+      .map((s) => s.id.replace('builtin-', ''))
+      .sort()
+
+  it('stehen an den Uebungen, die genau das trainieren', () => {
+    expect(mit('tempo')).toEqual(
+      ['tempo-eins-bis-vier', 'tempo-kopffeld', 'tempo-vier-felder', 'tempo-viertel', 'zugball-dosierung'].sort(),
+    )
+    expect(mit('straight')).toEqual(
+      [
+        'geradlinigkeit-fokussierung-1',
+        'referenzlinie-1-lange-bande',
+        'stoss-geradlinigkeit',
+        'stoss-geradlinigkeit-speed-3',
+        'stoss-geradlinigkeit-speed-4',
+      ].sort(),
+    )
+    expect(mit('runout')).toEqual(
+      [
+        'bandenbaelle',
+        'endlos-kleiner-bereich',
+        'endlos-positionsuebung',
+        'endlos-press-bande',
+        'endlos-uebung',
+        'endloser-lauf',
+        'grosser-positionsbereich-endlos',
+        'positionsbereich-endlos',
+        'sechs-an-der-bande',
+        'ueber-die-bande',
+        'vier-mal-vier',
+        'zwei-minuten-challenge',
+        // Nachgetragen in derselben Version: Saetze, die ganz abgeraeumt werden.
+        'neun-ball-situation',
+        'neun-ball-situation-2',
+        'neun-ball-situation-3',
+        'neun-ball-situation-4',
+        'alternative-neun-ball-situation',
+        'acht-ball-situation',
+        'kleiner-positionsbereich-1',
+        'grosser-positionsbereich-1',
+        'press-bande-1',
+        'kleiner-positionsbereich-2',
+        'grosser-positionsbereich-2',
+        'press-bande-2',
+        'kleiner-positionsbereich-3',
+        'grosser-positionsbereich-3',
+        'press-bande-3',
+        'kleiner-positionsbereich-4',
+        'grosser-positionsbereich-4',
+        'press-bande-4',
+        'kleiner-positionsbereich-5',
+        'grosser-positionsbereich-5',
+        'press-bande-5',
+        'kleiner-positionsbereich-6',
+        'grosser-positionsbereich-6',
+        'press-bande-6',
+        'sechs-kugeln-position-1',
+      ].sort(),
+    )
+  })
+
+  it('ersetzen bei Tempo- und Geradlinigkeits-Uebungen die blosse Position', () => {
+    for (const id of ['tempo-vier-felder', 'stoss-geradlinigkeit', 'referenzlinie-1-lange-bande']) {
+      expect(seedShots().find((s) => s.id === `builtin-${id}`)!.attributes.skills).not.toContain('position')
+    }
+  })
+
+  it('fuehren Seiteneffet bei jeder Uebung, deren Weisser Seiteneffet bekommt', () => {
+    const ohne = seedShots().filter(
+      (s) => Math.abs(s.attributes.spin.x) >= 0.2 && !s.attributes.skills.includes('sidespin'),
+    )
+    expect(ohne.map((s) => s.id)).toEqual([])
   })
 })
